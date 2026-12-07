@@ -10,9 +10,14 @@ const mime = { html: 'text/html', css: 'text/css', js: 'text/javascript', mjs: '
 let server;
 let browser;
 let url;
+let originUnavailable = false;
 
 before(async () => {
   server = createServer(async (request, response) => {
+    if (originUnavailable) {
+      response.destroy();
+      return;
+    }
     const path = (new URL(request.url, 'http://localhost').pathname).replace(/^\/Ggg\//, '') || 'index.html';
     if (!/^[a-z\d.-]+$/i.test(path)) {
       response.writeHead(404).end();
@@ -112,7 +117,8 @@ test('service worker enables offline reload, privacy and play under a subpath', 
   const { context, page, errors } = await open('en-US');
   try {
     await page.locator('#offline').waitFor({ timeout: 20_000 });
-    await context.setOffline(true);
+    originUnavailable = true;
+    await assert.rejects(fetch(url + 'uncached'));
     await page.reload();
     await page.waitForFunction(() => !document.querySelector('#start').disabled);
     await start(page, '2');
@@ -121,7 +127,10 @@ test('service worker enables offline reload, privacy and play under a subpath', 
     await page.goto(url + 'privacy.html');
     assert.equal(await page.locator('h2').innerText(), 'Between Us privacy policy');
     assert.deepEqual(errors, []);
-  } finally { await context.close(); }
+  } finally {
+    originUnavailable = false;
+    await context.close();
+  }
 });
 
 test('small viewport, reduced motion and blocked storage preserve usability', async () => {
