@@ -1,1 +1,28 @@
-const CACHE='baynana-release-13';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon.svg'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('baynana-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('./index.html')));return;}e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
+const prefix = 'baynana-';
+const cacheName = prefix + 'release-14';
+const assets = [
+  './', './index.html', './style.css', './app.mjs', './game.mjs', './cards.json',
+  './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html',
+];
+const assetURLs = new Set(assets.map(path => new URL(path, self.registration.scope).href));
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(
+    assets.map(path => new Request(path, { cache: 'reload' }))
+  )).then(() => self.skipWaiting()));
+});
+
+self.addEventListener('activate', event => {
+  event.waitUntil(caches.keys().then(keys =>
+    Promise.all(keys.filter(key => key.startsWith(prefix) && key !== cacheName).map(key => caches.delete(key)))
+  ).then(() => self.clients.claim()));
+});
+
+self.addEventListener('fetch', event => {
+  const requested = new URL(event.request.url);
+  requested.search = '';
+  if (event.request.method !== 'GET' || !assetURLs.has(requested.href)) return;
+  event.respondWith(caches.open(cacheName).then(cache =>
+    cache.match(requested.href).then(cached => cached || fetch(event.request))
+  ));
+});

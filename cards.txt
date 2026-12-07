@@ -1,0 +1,219 @@
+# Round | Phase (1–3) | Kind | Arabic title | English title
+# Each round has three curated instructions and fourteen situations.
+# A topic starts with 0 for everyone or 1–5 for the corresponding relationship length.
+@1|question|أول الشرارة|First spark
+متى تذكّرتني بسبب هذا الموقف؟ احكِ عن تفصيل صغير بقي معك.|When did this situation make you think of me? Tell me one little detail that stayed with you.
+لو اخترت لهذا المشهد عنوانًا من كلمتين، ماذا سيكون؟ ولماذا؟|If you gave this scene a two-word title, what would it be and why?
+لو عشنا هذا الموقف غدًا، ما اللفتة التي ستجعله أجمل؟|If we lived through this situation tomorrow, what small gesture would make it sweeter?
+0|مشوار بلا خطة|An unplanned drive
+0|كوب قهوة نتقاسمه|A cup of coffee we share
+0|ضحكة لا نستطيع إيقافها|A laugh we cannot stop
+0|وقت قصير قبل الفراق|A few minutes before saying goodbye
+1|حديثنا الأول الطويل|Our first long conversation
+1|المرة الأولى التي لاحظت فيها طريقتي في الضحك|The first time you noticed how I laugh
+2|مكان صرنا نسميه مكاننا|The place we started calling ours
+2|أول صورة قررنا الاحتفاظ بها|The first photo we decided to keep
+3|عادة طريفة انتقلت من أحدنا للآخر|A funny habit one of us picked up from the other
+3|تجربة جديدة اقترحها أحدنا وفاجأتنا|A new experience one of us suggested that surprised us
+4|شيء بسيط أعدنا اكتشافه بعد غياب|A little thing we rediscovered after a long time
+4|أمسية صارت ذكراها ألطف مع السنين|An evening whose memory has grown sweeter
+5|لحظة قديمة نتذكر تفاصيلها بشكل مختلف|An old moment we remember differently
+5|دعابة بدأت قبل سنوات وما زالت تضحكنا|A joke from years ago that still makes us laugh
+@1|action|لعب خفيف|A little play
+كل واحد يمثّل هذا الموقف بحركتين صامتتين. احزرا ما أضافه كل منكما للمشهد.|Each act out the scene with two silent gestures. Guess the detail the other added.
+اختارا له موسيقى افتتاحية من ذاكرتكما وهمهما بها. لا بأس إن ضاعت النغمة.|Pick a soundtrack from memory and hum it together. Losing the tune is fine.
+اخترعا إعلانًا لهذا المشهد. يقول كل منكما جملة واحدة فقط.|Make up an ad for this scene. Each of you gets one line.
+0|موعد في المطر|A date in the rain
+0|حلويات في منتصف الليل|A midnight dessert
+0|تحدي الطبخ بمكوّنين|A cooking contest with two ingredients
+0|مسابقة لأطرف ابتسامة|A contest for the funniest smile
+1|الطلب الأول من مطعم لا نعرفه|Our first order from an unfamiliar restaurant
+1|صورة ثنائية يصعب ضبطها|A couple’s photo that refuses to go right
+2|اختيار فيلم نتوقع نهايته|Choosing a film whose ending we can predict
+2|زيارة سوق لا نعرف طريقه|Visiting a market we keep getting lost in
+3|العثور على تذكار من رحلة|Finding a souvenir from a trip
+3|تحويل مشوار عادي إلى مغامرة|Turning an ordinary errand into an adventure
+4|برنامج إذاعي نقدمه نحن الاثنين|A radio show hosted by the two of us
+4|مسابقة عائلية بقواعد من اختراعنا|A family game with rules we invented
+5|متحف صغير للأشياء بيننا|A little museum of things between us
+5|حجز تذكرة إلى زمن من ماضينا|Booking a ticket to a moment in our past
+@1|question|عين على التفاصيل|Knowing glance
+في هذا الموقف، ما التفصيل الذي أتمنى أن تلاحظه؟ خمن أولًا ثم دعني أجيب.|In this situation, what detail do I hope you will notice? Guess first, then let me answer.
+كيف أعرف من تعبير وجهك أنك مرتاح هنا؟ اذكر علامة واحدة خارج الكلمات.|How can I read from your face that you feel at ease here? Name one sign beyond words.
+ما السؤال البسيط الذي لو سألتك إياه هنا سيشعرك بأني أسمعك؟|What simple question could I ask here that would make you feel heard?
+0|العودة من يوم مزدحم|Coming back from a busy day
+0|صمت هادئ بيننا|A peaceful silence between us
+0|انتظار خبر مفرح|Waiting for good news
+0|دقائق قبل النوم|The minutes before sleep
+1|تجربة شيء معًا لأول مرة|Trying something together for the first time
+1|مشاركة هواية لم أحدثك عنها كثيرًا|Sharing a hobby I have barely told you about
+2|مفاجأة خرجت عن الخطة|A surprise that went off script
+2|اليوم الذي نختلف فيه على المزاج|A day when we are in very different moods
+3|لقاء بعد أسابيع من الانشغال|Reconnecting after weeks of being busy
+3|توزيع المهام في يوم مزدحم|Dividing up tasks on a hectic day
+4|مناسبة يهمني أن نتذكرها|An occasion I care about remembering
+4|أول مساء هادئ بعد فترة ضغط|The first quiet evening after a stressful stretch
+5|لحظة أحتاج فيها دعمًا يتغير مع الزمن|A moment when the support I need has changed over time
+5|مراجعة وعد قديم بيننا|Checking in on an old promise between us
+@1|surprise|ظرف البداية|The first envelope
+أكملا بالتناوب جملة «هذا يذكّرني بك لأن…». على كل إجابة أن تذكر شيئًا مختلفًا.|Take turns finishing “This reminds me of you because…” Give a different reason each time.
+لكل منكما عشر ثوانٍ لاختراع اسم سري لهذا. اختارا الاسم الذي ستستخدمانه فعلًا.|You each get ten seconds to invent a code name for this. Pick the one you would really use.
+ليختر كل منكما صوتًا يرافق هذا المشهد. اجمعا الصوتين في مؤثر واحد.|Pick a sound for this scene each. Try blending both into one sound effect.
+0|رائحة خبز في المساء|The smell of bread in the evening
+0|رسالة بخط اليد|A handwritten note
+0|نجمة تظهر قبل بقية النجوم|A star that appears before the rest
+0|نافذة مضاءة في شارع هادئ|A lit window on a quiet street
+1|اللون الذي كان واضحًا في أول لقاء|The color that stood out when we first met
+1|تعبير استخدمناه أول مرة معًا|A phrase we used together for the first time
+2|قطعة أثاث اخترناها معًا|A piece of furniture we chose together
+2|أكلة صار إعدادها من طقوسنا|A meal that has become one of our rituals
+3|ممر نعرف كل منعطف فيه|A path whose every turn we know
+3|صوت اعتدنا سماعه في رحلاتنا|A sound we often hear on our trips
+4|شيء قديم ما زال في خزانة البيت|Something old that is still in the cupboard
+4|عبارة نتبادلها من بعيد بإشارة واحدة|A phrase we can exchange from across the room with one gesture
+5|لحن نعرف منه أول ثانيتين|A tune we recognize from the first two seconds
+5|غرض عادي يعرف أحدنا قصته كاملة|An ordinary object whose whole story one of us knows
+@2|action|مجاملة على طريقتك|Your kind of compliment
+ليقل كل واحد للآخر مجاملة صريحة مستوحاة من هذا. اربطاها بتصرف حقيقي.|Give each other a direct compliment inspired by this. Connect it to something the other really did.
+ابدآ بدور المذيع والضيف. قدّم المذيع شريكه بجملة عن هذه الصفة، ثم بدّلا الدور.|Play host and guest. Introduce your partner with one line about this quality, then swap.
+صِفا هذه الصفة في بعضكما من دون صفة مباشرة. استخدما استعارة من مكان تحبانه.|Describe this quality in each other without naming it. Use an image from somewhere you love.
+0|طريقتك في إضحاكي|How you make me laugh
+0|أسلوبك في التخفيف عني|The way you put me at ease
+0|الشجاعة في اعتراف بسيط|The courage to admit something small
+0|الذوق في اختيار الكلمات|Your care in choosing words
+1|الحماس لشيء تحبّه|Your enthusiasm for something you love
+1|الحضور عندما تتكلم عن أحلامك|The presence you have when you talk about your dreams
+2|تصرف لطيف تعلمته لأجلي|A kind thing you learned to do for me
+2|الألفة التي تصنعها في مكان جديد|The warmth you bring to an unfamiliar place
+3|طريقة ملاحظتك التفاصيل الصغيرة|Your eye for the little details
+3|هدوؤك عندما أحتاج وقتًا|Your calm when I need some time
+4|حمايتك لوقتنا معًا|How you protect our time together
+4|روحك الخفيفة وسط الزحام|Your lightness in the middle of the chaos
+5|الكرم في إعطاء مساحة|Your generosity in making space
+5|صدقك عندما تغير رأيك|Your honesty when you change your mind
+@2|question|مساحة للصراحة|Room for honesty
+ما الجملة التي تتمنى أن أبدأ بها حديثنا عندما يحدث هذا؟|What sentence would you like me to start with when this happens?
+متى يكون الكلام أنسب لك في هذا الموقف؟ صِف إشارة تساعدني أعرف الوقت المناسب.|When is it easier for you to talk in this situation? Describe a signal that tells me the timing is right.
+ما الشيء الصغير الذي بوسعي فعله هنا؟ اختر شيئًا أقدر أبدأ به هذا الأسبوع.|What small thing could I do here? Pick something I can start doing this week.
+0|حين تختلط المزحة بالجد|When a joke starts to feel serious
+0|حين نحتاج إلى بعض الوقت لأنفسنا|When we each need a little time to ourselves
+0|حين يكون لأحدنا يوم سيئ|When one of us is having a bad day
+0|حين نفهم نفس الكلمة بشكل مختلف|When we hear the same word differently
+1|حين يسبق الحماس قدرتنا على التعبير|When excitement makes it hard to find words
+1|حين يحتار أحدنا في طلب الدعم|When one of us hesitates to ask for support
+2|حين تظهر عادة لم ننتبه لها سابقًا|When we notice a habit we had missed before
+2|حين يختلف إيقاع يومينا|When our daily rhythms feel out of sync
+3|حين نؤجل حديثًا مهمًا أكثر من مرة|When we keep putting off an important conversation
+3|حين يحمل كل منا مسؤولية لا يراها الآخر|When each of us is carrying something the other cannot see
+4|حين نعيد ترتيب أولوياتنا|When we are reshuffling our priorities
+4|حين يزدحم البيت ونحتاج إلى لحظة هدوء|When home is busy and we need a quiet moment
+5|حين نكتشف أن عادة قديمة لم تعد تناسبنا|When we discover an old habit no longer fits us
+5|حين يخوض أحدنا فصلًا جديدًا وحده|When one of us is entering a new chapter on their own
+@2|question|بين النظرات|Between glances
+أي جزء من هذا المشهد يجعلك تشعر أنك مرغوب؟ صفه بكلماتك.|What part of this scene makes you feel wanted? Describe it in your own words.
+لو بدأنا هذا المشهد بإشارة بيننا، ما الإشارة التي تختارها؟|If we could begin this scene with a signal between us, what would you choose?
+اذكر شيئًا عن هذا المشهد تتمنى أن يبادر به شريكك، ثم اسأله كيف يفضّل أن يبدأ.|Name something you would welcome your partner initiating in this scene, then ask how they would like to begin.
+0|استقبال بعضنا في آخر اليوم|Greeting each other at the end of the day
+0|موعد نلبس له بعناية|A date we dress up for
+0|كلمة لطيفة حين نكون وسط الناس|A sweet word when we are around other people
+0|توديع يستحق ثواني إضافية|A goodbye that deserves a few extra seconds
+1|لحظة يتلاقى فيها نظرنا فجأة|A moment when our eyes unexpectedly meet
+1|أول مرة نرقص فيها ببطء|Our first slow dance
+2|دعوة لمشوار على غير العادة|An invitation to go somewhere on a whim
+2|عودة أغنية حملت معنى جديدًا|Hearing a familiar song that now means something new
+3|إعادة ترتيب مساء مزدحم من أجل موعد|Rearranging a busy evening to go on a date
+3|الصمت المريح بعد حوار طويل|The comfortable silence after a long talk
+4|موعد في مكان لم نزره منذ زمن|A date somewhere we have not been in years
+4|بادرة خاصة وسط أسبوع عادي|A private gesture in an otherwise ordinary week
+5|الالتقاء في مكان لا يتوقع أحد أن نكون فيه|Meeting somewhere neither of us expects
+5|مجاملة نحب سماعها مهما مر الوقت|A compliment we love hearing no matter how much time passes
+@2|surprise|الخطة السرية|The secret plan
+على كل منكما اختراع تفصيل واحد يُبقيه مفاجأة. اتفقا الآن على اليوم فقط.|Each invent one detail to keep a surprise. Agree on the day for now.
+قررا بالقرعة من يبدأ التخطيط. يختار الآخر شيئًا واحدًا يجعل الموعد مناسبًا له.|Flip a coin to decide who starts planning. The other names one thing that would make the date right for them.
+أعطيا هذا الموعد ميزانية رمزية من ثلاث كلمات: الوقت والمكان والمزاج. اختاراها بالتناوب.|Give this date a three-word budget: time, place, and mood. Choose the words in turns.
+0|موعد لا يحتاج إلى شراء شيء|A date that costs nothing
+0|فطور غير متوقع|An unexpected breakfast
+0|ساعة من دون شاشات|An hour without screens
+0|نزهة بعد المغرب|A stroll after sunset
+1|موعد مبني على أول نكتة بيننا|A date based on our first inside joke
+1|مساء نختار فيه شيئًا لم نجربه|An evening to try something new
+2|إعادة أول موعد بتفصيل مختلف|Recreating our first date with one twist
+2|بيك نك داخل البيت|An indoor picnic
+3|تحويل غرفة مألوفة إلى مكان لموعد|Turning a familiar room into a date spot
+3|ليلة نعيد فيها وصفة نجحت معنا|A night to remake a recipe that worked
+4|موعد قصير بين التزامين|A quick date between two commitments
+4|خروجة إلى مكان توقفنا عن زيارته|An outing somewhere we stopped going
+5|تجربة نخالف فيها توقعاتنا اللطيفة عن بعضنا|A shared experience that playfully surprises us both
+5|موعد نأخذ فكرته من صورتين قديمتين|A date inspired by two old photographs
+@3|question|اعتراف صغير|A small confession
+قل لشريكك ما تتمناه في هذا الموقف بصيغة «أحب لو…». ثم اسأله عن أمنيته.|Tell your partner what you would welcome here, starting with “I would love it if…” Then ask what they would like.
+ما الذي يبدو جريئًا ومريحًا لك هنا في الوقت نفسه؟ صفه ضمن حدود الكلمات.|What would feel bold and comfortable at the same time here? Put it into words.
+أكملا بالتناوب «أكثر شيء يسعدني في هذه اللحظة منك هو…». لا تعيدا نفس الإجابة.|Take turns finishing “What would make me happiest from you in this moment is…” Give different answers.
+0|لقاء لا يسمع فيه أحد حديثنا|Meeting somewhere no one can overhear us
+0|حين نريد إظهار إعجابنا ببعض|When we want to show our attraction
+0|وقت يكفي لننسى الساعة|Having enough time to forget the clock
+0|دعوة رومانسية نتلقاها بالهمس|A romantic invitation offered in a whisper
+1|عندما تحتاج المبادرة إلى جرأة من أحدنا|When making the first move takes a little courage
+1|لقاء نكتشف فيه لغة جديدة للغزل|A meeting where we find a new way to flirt
+2|مفاجأة تجعلني أخجل وأبتسم|A surprise that makes me blush and smile
+2|لحظة أختار فيها كلمة لم أقلها من قبل|A moment to choose a word I have never said before
+3|حين يعود الشوق بعد يومين بعيدين|When we miss each other after a few days apart
+3|مساء ننسى فيه قائمة المهام|An evening when we forget the to-do list
+4|عندما تبدأ الأمسية بمجاملة غير معتادة|When the evening opens with an unexpected compliment
+4|حين نقتطع وقتًا للرومانسية وسط مسؤولياتنا|When we make room for romance among our responsibilities
+5|عندما نشعر أننا نتعارف من جديد|When it feels as though we are getting to know each other again
+5|حين نستبدل روتينًا مألوفًا ببادرة جديدة|When we replace a familiar routine with a new gesture
+@3|action|قرب باختياركما|Closeness by choice
+إذا وافقتما، خذا ثلاثين ثانية لتمثيل المشهد معًا. يختار كل منكما مساحته وحركته.|If you both agree, take thirty seconds to act out the scene together. Each chooses their own space and movement.
+اقترح كل واحد نسخة من هذا المشهد، ثم اجمعا تفصيلين تحبانهما في نسخة واحدة.|Each propose a version of this scene, then combine one detail from each into a version you both like.
+تبادلا دور الراوي: يصف الأول بداية المشهد والآخر يختار الجملة التي تنهيه.|Take turns narrating: one of you sets the scene and the other gives it a closing line.
+0|رقصة بطيئة من دون موسيقى|A slow dance without music
+0|رسالة حب تُقرأ بصوت منخفض|A love note read softly
+0|موعد وكأن كل واحد يغازل الآخر للمرة الأولى|A date where you flirt as if for the first time
+0|دقيقة تنظران فيها لبعض وتبتسمان|A moment to meet each other’s eyes and smile
+1|مجاملتان تكشفان شيئًا جديدًا|Two compliments that reveal something new
+1|صورة خيالية تلتقط نظرة لم ينقلها الكلام|An imaginary photograph of a look beyond words
+2|ردّ التحية بطريقة اخترعتموها|Greeting each other in a way you invented
+2|استعادة لحظة حب دون استخدام كلماتها الأصلية|Reliving a loving moment without using its original words
+3|موعد يبدأ بإطفاء الإضاءة القوية|A date that starts by dimming the bright lights
+3|إعلان صغير أن الليلة لنا|A small announcement that tonight is ours
+4|مجاملة تشبه عنوان فصل جديد|A compliment that sounds like the title of a new chapter
+4|لقاء يختار كل منكما فيه مسافة جلوس مريحة|A meeting where each of you chooses a comfortable distance
+5|وقفة في منتصف يوم عادي لاسترجاع ذكرى حلوة|A pause in an ordinary day to recall a sweet memory
+5|تحية جديدة تليق بسنواتنا معًا|A new greeting worthy of our years together
+@3|question|أمنية بصوت عالٍ|A wish out loud
+لو أمكنك طلب شيء واحد مني هنا، ما هو؟ اترك لي مساحة لأقول ما يناسبني أيضًا.|If you could ask me for one thing here, what would it be? Give me room to say what works for me too.
+ما أبسط نسخة من هذه الأمنية يمكن أن نتفق عليها الآن؟|What is the simplest version of this wish we could agree on now?
+اذكر شيئًا تتردد في طلبه هنا، ثم اختر عبارة تجعل طرحه أسهل في المرة القادمة.|Name something you hesitate to ask for here, then choose words that would make it easier to bring up next time.
+0|موعد يكون فيه لكل منا صوت في الخطة|A date where each of us has a say in the plan
+0|عادة رومانسية مرة في الأسبوع|A weekly romantic habit
+0|اختيار طريقة ألطف للسؤال عن القرب|Finding a gentler way to ask for closeness
+0|كلمة بيننا تعني أنني أحتاج إلى لحظة|A word between us that means I need a moment
+1|إضافة عادة مشتركة بعد استيقاظنا|Adding a shared habit after we wake up
+1|تجربة فكرة اقترحناها ثم استحينا منها|Trying an idea we suggested and then felt shy about
+2|ترك بعض المواعيد للعفوية|Leaving some of our dates to chance
+2|اختيار مناسبة خاصة من اختراعنا|Making up a special occasion of our own
+3|حجز وقت ثابت لنا مهما تغير الأسبوع|Setting aside a regular time for us as weeks change
+3|العودة إلى عادة افتقدناها مع الانشغال|Reviving a habit we have missed while busy
+4|إعادة تعريف المساء المثالي بيننا|Redefining our ideal evening together
+4|التعبير عن الإعجاب بشكل أقرب لذوق كل منا|Expressing attraction in ways that feel right to each of us
+5|صنع عادة نريدها للعقد القادم|Creating a habit we want for the next decade
+5|إحياء حلم مؤجل بطريقة تناسبنا اليوم|Bringing a postponed dream back in a way that suits us now
+@3|surprise|آخر ظرف|The last envelope
+اختارا خطوة صغيرة مرتبطة بهذا يتولى أحدكما تذكير الآخر بها. اتفقا على وقتها قبل إنهاء الليلة.|Pick a small step connected to this and decide who will remind the other. Agree on when before you finish tonight.
+أغمضا أعينكما إن أحببتما. يتخيل كل منكما هذا للحظات، ثم يروي تفصيلًا واحدًا رآه.|Close your eyes if you like. Each imagine this for a moment, then share a single detail you pictured.
+أكملا «سأحتفظ بهذه الليلة لأنها…». بعدها اختارا شيئًا بسيطًا يذكركما بها لاحقًا.|Finish “I will keep tonight with me because…” Then choose a small reminder to take with you.
+0|صباح يحمل أثر هذه الليلة|A morning that carries a trace of tonight
+0|اختيار موعدنا التالي|Choosing our next date
+0|رسالة نتركها في مكان غير متوقع|A note left somewhere unexpected
+0|أغنية نسمعها بعد شهر|A song to listen to in a month
+1|صورة خيالية من أول سنة بيننا|An imaginary picture from our first year together
+1|تذكار من تجربة جربناها لأول مرة|A keepsake from something we tried for the first time
+2|ركن بيننا لا يحتاج مناسبة|A little corner for us that needs no special occasion
+2|رسالة قصيرة إلى أنفسنا في العام القادم|A short note to ourselves next year
+3|أمسية نعيد فيها أفضل لحظتين من هذه الليلة|An evening to relive the best two moments of tonight
+3|جملة نختم بها واحدًا من الأيام الصعبة|A line to end a difficult day on
+4|موعد نحميه في تقويم مزدحم|A date we protect in a full calendar
+4|تفصيل صغير يلمع في أسبوع عادي|A small detail that stands out in an ordinary week
+5|ذكرى نضيفها إلى تقاليدنا القديمة|A memory to add to our old traditions
+5|وعد رقيق نختار مراجعته بعد عام|A gentle promise we choose to revisit in a year
