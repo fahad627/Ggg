@@ -2,7 +2,7 @@
 
 ## المنتج
 
-[نسخة الويب](https://fahad627.github.io/Ggg/) · [سياسة الخصوصية](https://fahad627.github.io/Ggg/privacy.html)
+[نسخة الويب](https://fahad627.github.io/Ggg/) · [سياسة الخصوصية](https://fahad627.github.io/Ggg/privacy.html) · [الدعم](https://fahad627.github.io/Ggg/support.html)
 
 لعبة رومانسية للزوجين البالغين على جهاز واحد. تتكوّن من ١٢ جولة موزعة على ثلاث مراحل، مع أسئلة وتحديات وأظرف مخفية، وإمكانية تخطي أي بطاقة، ومؤقت اختياري، وملخص للجلسة. المحتوى غزل وحوار ناضج وقد اختير أسلوبه مع مراعاة إرشادات مراجعة المتجر 1.1.4.
 
@@ -40,7 +40,7 @@
 
 1. تسجيل معرّف الحزمة النهائي وإنشاء سجل التطبيق واختيار فريق التوقيع. التأكد من توفر الاسم في واجهة المتجر المطلوبة.
 2. إتمام عقد التطبيقات المدفوعة والبيانات البنكية والضريبية، وتعيين المتجر السعودي والسعر المتاح المطابق لـ 29.99 ريال. السعر يُضبط في App Store Connect.
-3. إدخال رابط الخصوصية العام ورابط الدعم الذي يعتمده الناشر، وإكمال استبيان العمر وإفصاحات الخصوصية والتوفر. التصنيف النهائي تحدده Apple.
+3. إدخال رابط الخصوصية العام ورابط الدعم بعد اعتماد قناة التواصل، وإكمال استبيان العمر وإفصاحات الخصوصية والتوفر. التصنيف النهائي تحدده Apple.
 4. تشغيل جلسة على iPhone حقيقي والتحقق من الصوت، والتعريب، والوضع دون اتصال، وVoiceOver. التقاط صور المتجر من التطبيق وتوقيع الأرشيف ورفعه إلى TestFlight ثم إرساله للمراجعة.
 
 [إرشادات مراجعة Apple](https://developer.apple.com/app-store/review/guidelines/) · [متطلبات SDK](https://developer.apple.com/support/upcoming-requirements/requirement-20260428a) · [تسعير App Store](https://developer.apple.com/help/app-store-connect/manage-app-pricing/set-a-price/) · [الخصوصية في App Store Connect](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy)

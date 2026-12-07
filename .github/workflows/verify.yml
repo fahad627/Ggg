@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   web:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -44,3 +44,30 @@ jobs:
           test -f "$app/finish.wav"
           plutil -lint "$app/PrivacyInfo.xcprivacy"
           test -f "$app/Assets.car"
+      - name: Launch on iPhone simulator and capture both languages
+        run: |
+          set -euo pipefail
+          app="$RUNNER_TEMP/between-us-build/Build/Products/Release-iphonesimulator/BetweenUs.app"
+          device="$(xcrun simctl list devices available -j | python3 -c '
+          import json, sys
+          devices = json.load(sys.stdin)["devices"]
+          phones = [device for runtime in sorted(devices, reverse=True)
+                    for device in devices[runtime]
+                    if "iPhone" in device["name"] and " SE" not in device["name"]]
+          preferred = next((phone for phone in phones if phone["name"] in ("iPhone 17 Pro", "iPhone 16 Pro")), None)
+          print((preferred or phones[0])["udid"])
+          ')"
+          xcrun simctl boot "$device"
+          xcrun simctl bootstatus "$device" -b
+          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState unplugged --batteryLevel 100
+          xcrun simctl install "$device" "$app"
+          mkdir -p "$RUNNER_TEMP/between-us-screenshots"
+          for lang in ar en; do
+            xcrun simctl launch --terminate-running-process "$device" com.fahad627.betweenus -AppleLanguages "($lang)"
+            sleep 4
+            xcrun simctl io "$device" screenshot "$RUNNER_TEMP/between-us-screenshots/home-$lang.png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-screenshots
+          path: ${{ runner.temp }}/between-us-screenshots

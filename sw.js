@@ -1,8 +1,8 @@
 const prefix = 'baynana-';
-const cacheName = prefix + 'release-14';
+const cacheName = prefix + 'release-15';
 const assets = [
   './', './index.html', './style.css', './app.mjs', './game.mjs', './cards.json',
-  './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html',
+  './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html', './support.html',
 ];
 const assetURLs = new Set(assets.map(path => new URL(path, self.registration.scope).href));
 

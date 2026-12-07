@@ -304,6 +304,11 @@ struct GameView: View {
                     Text(t("تم مسح سجل البطاقات.", "Card history cleared."))
                         .foregroundStyle(ColorPalette.gold)
                 }
+                if let support = URL(string: "https://fahad627.github.io/Ggg/support.html") {
+                    Link(t("دعم اللعبة", "Game support"), destination: support)
+                        .tint(ColorPalette.gold)
+                        .frame(minHeight: 44)
+                }
                 Button(t("إغلاق", "Close")) { privacy = false }
                     .buttonStyle(GoldButton(filled: true))
             }
