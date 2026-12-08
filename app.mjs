@@ -5,7 +5,7 @@ const copy = {
     brand: 'بيننا', eyebrow: 'لعبة للزوجين', lead: 'خلّوا الدنيا شوي. الليلة لكم.',
     metrics: '١٢ جولة · ٥٠٤ بطاقات', age: 'من متى وإنتوا مع بعض؟', adult: 'كلنا بالغين، وكل بطاقة على راحتنا.',
     choices: ['اختاروا مدة العلاقة', 'أقل من سنة', 'من سنة إلى ٣ سنوات', 'من ٤ إلى ٧ سنوات', 'من ٨ إلى ١٥ سنة', 'أكثر من ١٥ سنة'],
-    start: 'يلا نبدأ', sound: 'الصوت', secret: 'مفاجأة داخل الظرف تنتظركم.', reveal: 'افتحوا الظرف',
+    start: 'يلا نبدأ', sound: 'الصوت', secret: 'بطاقتكم مخفية. اضغطوا على صاحب الدور عشان تنفتح.',
     pass: 'نتخطّاها', done: 'خلصنا', exit: 'نخلّص اللعب', keep: 'نكمّل اللعب',
     exitBody: 'ودّكم تخلّصون الجلسة؟', finished: 'ليلة تبقى بينكم', again: 'نلعب مرة ثانية', home: 'نرجع للبداية',
     privacy: 'الخصوصية', policy: 'سياسة الخصوصية', clear: 'امسحوا سجل البطاقات', close: 'سكّر',
@@ -22,7 +22,7 @@ const copy = {
     brand: 'Between Us', eyebrow: 'A game for couples', lead: 'Let the world wait. Tonight is yours.',
     metrics: '12 rounds · 504 cards', age: 'How long have you been together?', adult: 'We are both adults. Every card is optional.',
     choices: ['Choose relationship length', 'Under 1 year', '1 to 3 years', '4 to 7 years', '8 to 15 years', 'Over 15 years'],
-    start: 'Start playing', sound: 'Sound', secret: 'A sealed surprise for both of you.', reveal: 'Open the envelope',
+    start: 'Start playing', sound: 'Sound', secret: 'Your card is hidden. Tap the turn button to open it.',
     pass: 'Skip', done: 'Card complete', exit: 'End session', keep: 'Keep playing',
     exitBody: 'This will end the current session.', finished: 'A night between us', again: 'Play again', home: 'Back to start',
     privacy: 'Privacy', policy: 'Privacy policy', clear: 'Clear card history', close: 'Close',
@@ -137,9 +137,10 @@ function renderRound({ animate = false } = {}) {
   $('kind').textContent = strings[round.kind];
   const questionsBefore = session.slice(0, position).filter(item => item.kind === 'question').length;
   $('turn').textContent = round.kind === 'question' ? strings.player[questionsBefore % 2] : strings.together;
+  $('reveal').textContent = $('turn').textContent;
   $('card').dataset.phase = round.phase;
-  $('topic').textContent = round.card.topic[lang];
-  $('instruction').textContent = round.card.instruction[lang];
+  $('topic').textContent = revealed ? round.card.topic[lang] : '';
+  $('instruction').textContent = revealed ? round.card.instruction[lang] : '';
   $('prompt').hidden = !revealed;
   $('envelope').hidden = revealed;
   $('done').disabled = !revealed;
@@ -148,14 +149,13 @@ function renderRound({ animate = false } = {}) {
   if (animate) {
     $('card').classList.remove('flash');
     requestAnimationFrame(() => $('card').classList.add('flash'));
-    $('round-title').focus({ preventScroll: true });
+    $('reveal').focus({ preventScroll: true });
   }
 }
 
 function nextCard() {
   resetTimer();
-  revealed = session[position].kind !== 'surprise';
-  if (revealed) rememberCurrent();
+  revealed = false;
   renderRound({ animate: true });
 }
 

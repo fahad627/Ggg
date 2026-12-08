@@ -65,8 +65,17 @@ test('Arabic and English sessions preserve the same card and recover from cancel
     await page.locator('#start').click();
     assert.equal(await page.locator('#play').isVisible(), false);
     await start(page);
-    const historyBefore = await page.evaluate(() => localStorage.getItem('baynana.history.v2'));
+    assert.equal(await page.locator('#reveal').innerText(), 'دور الزوج');
+    assert.equal(await page.locator('#prompt').isVisible(), false);
+    assert.equal(await page.locator('#instruction').textContent(), '');
+    assert.equal(await page.locator('#done').isDisabled(), true);
+    assert.equal(await page.evaluate(() => localStorage.getItem('baynana.history.v2')), null);
     await page.locator('#language').click();
+    assert.equal(await page.locator('#reveal').innerText(), 'Husband’s turn');
+    assert.equal(await page.locator('#prompt').isVisible(), false);
+    await page.locator('#reveal').click();
+    const historyBefore = await page.evaluate(() => localStorage.getItem('baynana.history.v2'));
+    assert.equal(JSON.parse(historyBefore).length, 1);
     assert.equal(await page.locator('html').getAttribute('dir'), 'ltr');
     assert.match(await page.locator('#instruction').innerText(), /[A-Za-z]/);
     assert.equal(await page.evaluate(() => localStorage.getItem('baynana.history.v2')), historyBefore);
@@ -84,14 +93,21 @@ test('12-round game completes with hidden envelope, timer, skip and history rese
   try {
     await page.clock.install();
     await start(page, '5');
+    await page.locator('#reveal').click();
     await page.locator('#done').click();
     assert.equal(await page.locator('#turn').innerText(), 'Together');
+    assert.equal(await page.locator('#prompt').isVisible(), false);
+    assert.equal(await page.locator('#timer').isVisible(), false);
+    await page.locator('#reveal').click();
     await page.locator('#timer').click();
     assert.equal(await page.locator('#timer').innerText(), '30');
     await page.clock.fastForward(31_000);
     assert.equal(await page.locator('#timer').innerText(), 'Restart timer');
     await page.locator('#pass').click();
     assert.equal(await page.locator('#timer').isVisible(), false);
+    assert.equal(await page.locator('#reveal').innerText(), 'Wife’s turn');
+    assert.equal(await page.locator('#instruction').textContent(), '');
+    await page.locator('#reveal').click();
     await page.locator('#done').click();
     assert.equal(await page.locator('#prompt').isVisible(), false);
     assert.equal(await page.locator('#done').isDisabled(), true);
@@ -99,7 +115,10 @@ test('12-round game completes with hidden envelope, timer, skip and history rese
     assert.equal(await page.locator('#done').isDisabled(), false);
     await page.locator('#done').click();
     for (let round = 5; round <= 12; round++) {
-      if (await page.locator('#reveal').isVisible()) await page.locator('#reveal').click();
+      assert.equal(await page.locator('#prompt').isVisible(), false);
+      assert.equal(await page.locator('#instruction').textContent(), '');
+      assert.equal(await page.locator('#done').isDisabled(), true);
+      await page.locator('#reveal').click();
       await page.locator('#done').click();
     }
     assert.equal(await page.locator('#summary').innerText(), '11 of 12 cards completed · 1 skipped');
@@ -122,6 +141,7 @@ test('service worker enables offline reload, privacy and play under a subpath', 
     await page.reload();
     await page.waitForFunction(() => !document.querySelector('#start').disabled);
     await start(page, '2');
+    await page.locator('#reveal').click();
     await page.locator('#done').click();
     assert.equal(await page.locator('#count').innerText(), '2 / 12');
     await page.goto(url + 'privacy.html');

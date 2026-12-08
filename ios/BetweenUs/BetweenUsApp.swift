@@ -220,8 +220,8 @@ struct GameView: View {
                         .frame(maxWidth: .infinity)
                         .foregroundStyle(ColorPalette.gold)
                         .accessibilityHidden(true)
-                    Text(t("مفاجأة داخل الظرف تنتظركم.", "A sealed surprise for both of you."))
-                    Button(t("افتحوا الظرف", "Open the envelope")) {
+                    Text(t("بطاقتكم مخفية. اضغطوا على صاحب الدور عشان تنفتح.", "Your card is hidden. Tap the turn button to open it."))
+                    Button(player(turn.round.kind)) {
                         animate { revealed = true }
                         recordCard()
                         playChime()
@@ -358,8 +358,7 @@ struct GameView: View {
 
     private func loadCard() {
         deadline = nil
-        revealed = turns[index].round.kind != .surprise
-        if revealed { recordCard() }
+        revealed = false
         cardFocused = true
     }
 

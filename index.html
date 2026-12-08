@@ -45,11 +45,11 @@
       <progress id="progress" value="1" max="12"></progress>
       <article id="card" class="card">
         <div class="card-top"><span id="kind"></span><span id="turn"></span></div>
-        <div id="prompt" class="prompt"><p id="topic" class="topic"></p><p id="instruction"></p></div>
+        <div id="prompt" class="prompt" hidden><p id="topic" class="topic"></p><p id="instruction"></p></div>
         <div id="envelope" class="prompt" hidden>
           <div class="envelope-mark" aria-hidden="true">✦</div>
-          <p data-copy="secret">مفاجأة داخل الظرف تنتظركم.</p>
-          <button id="reveal" type="button" class="primary" data-copy="reveal">افتحوا الظرف</button>
+          <p data-copy="secret">بطاقتكم مخفية. اضغطوا على صاحب الدور عشان تنفتح.</p>
+          <button id="reveal" type="button" class="primary">دور الزوج</button>
         </div>
         <button id="timer" type="button" class="quiet timer" hidden></button>
         <span id="timer-message" class="sr-only" role="status"></span>
