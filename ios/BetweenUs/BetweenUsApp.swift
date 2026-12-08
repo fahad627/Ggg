@@ -182,7 +182,7 @@ struct GameView: View {
 
     private func round(_ turn: Turn) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            let phases = [t("البدايات", "The beginning"), t("نقرّب أكثر", "Getting closer"), t("وقت خاص", "Just us")]
+            let phases = [t("سوالف وضحك", "Talk and laughter"), t("اهتمام وغزل", "Care and flirting"), t("قرب على راحتكم", "Closeness by choice")]
             Text(phases[turn.round.phase - 1])
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(ColorPalette.gold)
