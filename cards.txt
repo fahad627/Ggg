@@ -2,9 +2,9 @@
 # Each round has three curated instructions and fourteen situations.
 # A topic starts with 0 for everyone or 1–5 for the corresponding relationship length.
 @1|question|أول شرارة|First spark
-متى ذكّرك هالموقف فيني؟ احكِ لي عن تفصيل صغير للحين تتذكره.|When did this situation make you think of me? Tell me one little detail that stayed with you.
-لو بتعطي هالمشهد عنوان من كلمتين، وش بيكون؟ وليه؟|If you gave this scene a two-word title, what would it be and why?
-لو عشنا هالموقف بكرة، وش الحركة اللي بتخليه أحلى؟|If we lived through this situation tomorrow, what small gesture would make it sweeter?
+وش أحلى شي تتذكره عن «{topic}»؟ وإذا ما صار لكم، وش ودّك يصير؟|What is your happiest memory of “{topic}”? If it has not happened, what would you enjoy about it?
+في «{topic}»، وش التفصيل اللي تتوقع يضحّكنا؟|What little detail in “{topic}” do you think would make us laugh?
+لو كررنا «{topic}»، وش بتضيف عشان تفرّحني؟|If we enjoyed “{topic}” together again, what would you add to make me happy?
 0|مشوار على البركة|An unplanned drive
 0|كوب قهوة نتقاسمه|A cup of coffee we share
 0|ضحكة مو قادرين نوقفها|A laugh we cannot stop
@@ -20,9 +20,9 @@
 5|موقف قديم وكل واحد يتذكره بطريقة|An old moment we remember differently
 5|مزحة من سنين وللحين تضحّكنا|A joke from years ago that still makes us laugh
 @1|action|لعب خفيف|A little play
-كل واحد يمثّل هالموقف بحركتين ومن دون كلام. خمّنوا وش أضاف كل واحد للمشهد.|Each act out the scene with two silent gestures. Guess the detail the other added.
-اختاروا لحن تتذكرونه يناسب بداية المشهد ودندنوا مع بعض. عادي لو ضاع اللحن!|Pick a soundtrack from memory and hum it together. Losing the tune is fine.
-سوّوا إعلان لهالمشهد. كل واحد له جملة وحدة بس.|Make up an ad for this scene. Each of you gets one line.
+مثّلوا «{topic}» عشر ثواني بدون كلام. واحد يمثّل والثاني يخمّن، وبعدين بدّلوا.|Act out “{topic}” without words for ten seconds. One acts and the other guesses, then swap.
+اخترعوا سالفة مضحكة عن «{topic}». الأول يقول جملة، والثاني يكمّلها بجملة.|Make up a funny story about “{topic}”. One starts with a sentence and the other adds one.
+تخيّلوا إنكم تصوّرون «{topic}». كل واحد يسوي وقفة مضحكة للصورة، بدون ما تحتاجون جوال.|Imagine taking a photo of “{topic}”. Each strike a funny pose. No phone needed.
 0|طلعة تحت المطر|A date in the rain
 0|حلا بنص الليل|A midnight dessert
 0|تحدي طبخ بمكوّنين|A cooking contest with two ingredients
@@ -38,9 +38,9 @@
 5|متحف صغير لأشياء لها معنى بيننا|A little museum of things between us
 5|تذكرة ترجعنا لوقت من أيامنا|Booking a ticket to a moment in our past
 @1|question|عين على التفاصيل|Knowing glance
-في هالموقف، وش التفصيل اللي أتمنى تنتبه له؟ خمّن أول وبعدين خلني أجاوب.|In this situation, what detail do I hope you will notice? Guess first, then let me answer.
-كيف أعرف من ملامحك إنك مرتاح هنا؟ قل لي علامة وحدة من غير كلام.|How can I read from your face that you feel at ease here? Name one sign beyond words.
-وش السؤال البسيط اللي لو سألتك إياه هنا بتحس إني أسمعك؟|What simple question could I ask here that would make you feel heard?
+في «{topic}»، وش حركة بسيطة مني تفرّحك؟|During “{topic}”, what small gesture from me would make you happy?
+في «{topic}»، تفضّل أسمع سوالفك أو نسوي شي تحبه سوا؟ قل لي وش تختار.|During “{topic}”, would you like me to listen to you or do something you enjoy together? Tell me your choice.
+في «{topic}»، وش كلمة حلوة تحب تسمعها مني؟|During “{topic}”, what kind words would you like to hear from me?
 0|الرجعة من يوم زحمة|Coming back from a busy day
 0|سكتة هادية بيننا|A peaceful silence between us
 0|ننتظر خبر يفرّح|Waiting for good news
@@ -56,9 +56,9 @@
 5|لحظة أحتاج فيها دعم غير اللي كنت أحتاجه قبل|A moment when the support I need has changed over time
 5|نرجع لوعد قديم بيننا|Checking in on an old promise between us
 @1|surprise|ظرف البداية|The first envelope
-كمّلوا بالدور جملة «هذا يذكّرني فيك لأن…». كل واحد يقول سبب غير الثاني.|Take turns finishing “This reminds me of you because…” Give a different reason each time.
-كل واحد عنده عشر ثواني يخترع اسم سرّي لهذا. اختاروا الاسم اللي فعلًا بتستخدمونه.|You each get ten seconds to invent a code name for this. Pick the one you would really use.
-كل واحد يختار صوت يناسب هالمشهد. جرّبوا تجمعون الصوتين في مؤثر واحد.|Pick a sound for this scene each. Try blending both into one sound effect.
+موضوعكم «{topic}». كل واحد يقول للثاني «هذا يذكّرني فيك لأن…» ويكمّل بسبب حلو.|Your topic is “{topic}”. Each tell the other “This reminds me of you because…” and add a sweet reason.
+اخترعوا اسم دلع لـ«{topic}». كل واحد يقترح اسم، وبعدين اختاروا اللي يضحّككم أكثر.|Make up a nickname for “{topic}”. Suggest one each, then pick the one that makes you laugh most.
+كل واحد يقول وش أول ذكرى حلوة تجيه لما يسمع «{topic}». إذا ما عندكم ذكرى، اخترعوا وحدة ودكم تعيشونها.|Each share the first happy memory that comes to mind with “{topic}”. If you do not have one, imagine one you would enjoy.
 0|ريحة خبز آخر اليوم|The smell of bread in the evening
 0|رسالة بخط اليد|A handwritten note
 0|نجمة تطلع قبل باقي النجوم|A star that appears before the rest
@@ -74,9 +74,9 @@
 5|لحن نعرفه من أول ثانيتين|A tune we recognize from the first two seconds
 5|غرض عادي واحد فينا يعرف قصته كاملة|An ordinary object whose whole story one of us knows
 @2|action|مجاملة على طريقتك|Your kind of compliment
-كل واحد يقول للثاني مجاملة صريحة مستوحاة من هالشي. اربطوها بموقف صار فعلًا.|Give each other a direct compliment inspired by this. Connect it to something the other really did.
-خذوا دور المذيع والضيف. المذيع يقدّم شريكه بجملة عن هالصفة، وبعدين بدّلوا.|Play host and guest. Introduce your partner with one line about this quality, then swap.
-اوصفوا هالصفة في بعض بصورة من مكان تحبونه، من غير ما تقولون اسم الصفة.|Describe this quality in each other without naming it. Use an image from somewhere you love.
+قل لشريكك «أحب فيك {topic}»، واذكر موقف خلاك تحب هالشي فيه.|Tell your partner “I love {topic} about you” and share a moment when you appreciated it.
+اشكر شريكك على «{topic}» بجملة واضحة تبدأ بـ«شكرًا لأنك…». وبعدين اسمع رده.|Thank your partner for “{topic}” with a sentence starting “Thank you for…” Then listen to their reply.
+عن «{topic}»، كل واحد يقول للثاني مجاملة تبدأ بـ«هالشي فيك يفرّحني لأنه…».|About “{topic}”, each give the other a compliment starting “This makes me happy because…”
 0|كيف تخليني أضحك|How you make me laugh
 0|أسلوبك في التخفيف عني|The way you put me at ease
 0|جرأتك في اعتراف بسيط|The courage to admit something small
@@ -92,9 +92,9 @@
 5|كرمك في إعطائي مساحتي|Your generosity in making space
 5|صدقك لما تغيّر رأيك|Your honesty when you change your mind
 @2|question|خلّنا نصارح بعض|Room for honesty
-وش الجملة اللي ودّك أبدأ فيها كلامنا إذا صار هالشي؟|What sentence would you like me to start with when this happens?
-متى يناسبك نتكلم في هالموقف؟ اوصف لي إشارة أعرف منها إن الوقت مناسب.|When is it easier for you to talk in this situation? Describe a signal that tells me the timing is right.
-وش الشي البسيط اللي أقدر أسويه هنا؟ اختر شي أقدر أبدأ فيه هالأسبوع.|What small thing could I do here? Pick something I can start doing this week.
+في «{topic}»، وش أقدر أسوي عشان أحسّسك إني معك؟|During “{topic}”, what could I do to help you feel supported?
+في «{topic}»، وش الكلام اللي يطمنك مني؟ عطِني مثال لجملة تحب تسمعها.|During “{topic}”, what could I say to reassure you? Give me an example of words you would like to hear.
+في «{topic}»، وش شي بسيط نسويه سوا ويحسّن يومنا؟|During “{topic}”, what simple thing could we do together to make our day better?
 0|لما تختلط المزحة بالجد|When a joke starts to feel serious
 0|لما كل واحد يحتاج وقت لنفسه|When we each need a little time to ourselves
 0|لما واحد فينا يمر بيوم متعب|When one of us is having a bad day
@@ -110,9 +110,9 @@
 5|لما نكتشف إن عادة قديمة ما عادت تناسبنا|When we discover an old habit no longer fits us
 5|لما واحد فينا يبدأ مرحلة جديدة لحاله|When one of us is entering a new chapter on their own
 @2|question|بين النظرات|Between glances
-وش في هالمشهد يخليك تحس إني أبي قربك؟ اوصفه بكلامك.|What part of this scene makes you feel wanted? Describe it in your own words.
-لو بدأنا هالمشهد بإشارة بيننا، وش الإشارة اللي بتختارها؟|If we could begin this scene with a signal between us, what would you choose?
-قل شي في هالمشهد ودّك شريكك يبادر فيه، وبعدين اسأله كيف يفضّل يبدأ.|Name something you would welcome your partner initiating in this scene, then ask how they would like to begin.
+في «{topic}»، وش أكثر حركة مني تحسّسك إني أحبك؟|During “{topic}”, which gesture from me makes you feel most loved?
+في «{topic}»، كيف تحب أستقبلك أو أبدأ كلامي معك؟ قل لي مثال.|During “{topic}”, how would you like me to greet you or start talking with you? Give me an example.
+في «{topic}»، وش الكلمة اللي ودّك أقولها لك حتى لو استحيت تطلبها؟|During “{topic}”, what loving words would you like me to say even if you feel shy asking?
 0|استقبال بعض بآخر اليوم|Greeting each other at the end of the day
 0|موعد نتكشّخ عشانه|A date we dress up for
 0|كلمة حلوة وإحنا بين الناس|A sweet word when we are around other people
@@ -128,9 +128,9 @@
 5|نتقابل بمكان ما نتوقع نشوف بعض فيه|Meeting somewhere neither of us expects
 5|مجاملة نحب نسمعها مهما مر الوقت|A compliment we love hearing no matter how much time passes
 @2|surprise|الخطة السرّية|The secret plan
-كل واحد يفكّر بتفصيل واحد ويخليه مفاجأة. الحين اتفقوا على اليوم بس.|Each invent one detail to keep a surprise. Agree on the day for now.
-سوّوا قرعة على مين يبدأ التخطيط. الثاني يختار شي واحد يخلي الموعد مناسب له.|Flip a coin to decide who starts planning. The other names one thing that would make the date right for them.
-رتّبوا الموعد بثلاث كلمات، وحدة للوقت ووحدة للمكان ووحدة للمزاج. اختاروا الكلمات بالدور.|Give this date a three-word budget: time, place, and mood. Choose the words in turns.
+خطّطوا لـ«{topic}». اتفقوا على يوم ومكان، وكل واحد يختار تفصيل يفرّح الثاني.|Plan “{topic}”. Agree on a day and a place, then each choose a detail the other would enjoy.
+عن «{topic}»، كل واحد يقترح فكرة بسيطة ما تحتاج تجهيز كثير. اختاروا فكرة تسوونها هالأسبوع.|For “{topic}”, suggest one simple idea each that needs little preparation. Choose one to try this week.
+رتّبوا «{topic}» سوا. واحد يختار الوقت، والثاني يختار الأكلة أو المشروب.|Arrange “{topic}” together. One chooses the time and the other chooses the food or drink.
 0|موعد ما يحتاج نشري له شي|A date that costs nothing
 0|فطور على غفلة|An unexpected breakfast
 0|ساعة من دون شاشات|An hour without screens
@@ -146,9 +146,9 @@
 5|تجربة نفاجئ فيها بعض بشي حلو|A shared experience that playfully surprises us both
 5|موعد فكرته من صورتين قديمة|A date inspired by two old photographs
 @3|question|أعترف لك|Let me tell you
-وش في هالمشهد يخليك تنجذب لشريكك؟ قل له تفصيل تحبه ويمكن ما قد صارحته فيه.|What draws you to your partner in this scene? Tell them a detail you love and may never have mentioned.
-طالع شريكك وكمّل «أحبك أكثر لما…». خذ راحتك وخلّه يسمع منك السبب.|Look at your partner and finish “I love you even more when…” Take your time and let them hear why.
-لو بتغازل شريكك في هاللحظة، وش بتقول؟ قلها له كأنكم توكم متعرفين.|If you were flirting with your partner in this moment, what would you say? Say it as if you had just met.
+في «{topic}»، وش أكثر شي يعجبك في شريكك؟ قل له مباشرة «يعجبني فيك…».|During “{topic}”, what do you find most lovely about your partner? Tell them directly “I love your…”
+تخيّل شريكك قدامك في «{topic}». وش جملة الغزل اللي ودك تقولها له؟ قولها الحين.|Imagine your partner in front of you during “{topic}”. What flirtatious line would you like to say? Say it now.
+في «{topic}»، وش يسوي شريكك ويخليك تبتسم وتستحي؟ قل له وش الحركة.|During “{topic}”, what does your partner do that makes you smile and blush? Tell them the gesture.
 0|لقاء ما أحد يسمع فيه سوالفنا|Meeting somewhere no one can overhear us
 0|لما نبي نبيّن إعجابنا ببعض|When we want to show our attraction
 0|وقت يخلينا ننسى الساعة|Having enough time to forget the clock
@@ -164,9 +164,9 @@
 5|لما نحس إننا نتعرف على بعض من جديد|When it feels as though we are getting to know each other again
 5|لما نغيّر روتيننا بحركة جديدة|When we replace a familiar routine with a new gesture
 @3|action|قرب على راحتكم|Closeness by choice
-إذا ودكم، قرّبوا من بعض ومثّلوا هالمشهد لثلاثين ثانية. خلوه ينتهي بمجاملة تقولونها وجهًا لوجه.|If you both like, sit close and act out this scene for thirty seconds. End with a face-to-face compliment.
-ابدأوا هالمشهد بكلمة حلوة. كل واحد يسأل الثاني إذا ودّه بمسك اليد أو حضن، واختاروا اللي يريحكم سوا.|Begin this scene with a kind word. Each ask whether the other would like to hold hands or share a hug, and choose what feels comfortable together.
-كل واحد يهمس للثاني بجملة غزل تناسب هالمشهد. إذا ودكم، اختموها برقصة هادية سوا.|Each whisper a flirtatious line that fits this scene. If you both like, end with a gentle dance together.
+تخيّلوا «{topic}» سوا. كل واحد يطالع الثاني ويقول له مجاملة بصوت هادي.|Imagine “{topic}” together. Look at each other and each offer a quiet compliment.
+ابدأوا «{topic}» بكلمة حب. بعدها اسألوا بعض إذا ودكم تمسكون يدين بعض شوي.|Start “{topic}” with a loving word. Then ask each other whether you would like to hold hands for a moment.
+في «{topic}»، كل واحد يسأل الثاني «ودّك بحضن؟». إذا ودكم الاثنين، خذوا لحظة حضن على راحتكم.|During “{topic}”, each ask the other “Would you like a hug?” If you both would, share an unhurried hug.
 0|رقصة على مهل من دون موسيقى|A slow dance without music
 0|رسالة حب نقراها بصوت واطي|A love note read softly
 0|موعد نغازل فيه بعض كأنها أول مرة|A date where you flirt as if for the first time
@@ -182,9 +182,9 @@
 5|وقفة بنص يوم عادي نتذكر فيها لحظة حلوة|A pause in an ordinary day to recall a sweet memory
 5|تحية جديدة تليق بسنيننا سوا|A new greeting worthy of our years together
 @3|question|وش ودّك الليلة؟|What would you love tonight?
-لو كنتوا بهالموقف، وش اللفتة الرومانسية اللي ودّك شريكك يبادر فيها؟ قل له بوضوح واسمع وش يناسبه.|In this situation, what romantic gesture would you like your partner to initiate? Say it clearly and listen to what suits them.
-طالع شريكك وكمّل «الليلة ودي منك…» بطلب رومانسي يرتبط بهالأمنية. اسأله بعدها وش ودّه منك.|Look at your partner and finish “Tonight I would love…” with a romantic request connected to this wish. Then ask what they would like from you.
-وش شي رومانسي تستحي تطلبه هنا؟ قلّه بطريقتك، وخلّوا القرار على راحتكم الاثنين.|What romantic thing would you feel shy asking for here? Say it your way and leave the choice comfortable for both of you.
+بخصوص «{topic}»، وش الطلب الرومانسي اللي ودك تقوله لي؟ قل لي بوضوح، وبعدين اسمع أمنيتي.|For “{topic}”, what romantic request would you like to make of me? Tell me clearly, then listen to my wish.
+في «{topic}»، تفضّل كلمة غزل أو حضن أو جلسة قريبة؟ قل لي اختيارك وليه تحبه.|During “{topic}”, would you prefer a flirtatious word, a hug, or sitting close? Tell me your choice and why you like it.
+بخصوص «{topic}»، كمّل «أفرح لو نسوي سوا…» بفكرة رومانسية بسيطة نقدر نتفق عليها.|For “{topic}”, finish “I would love for us to…” with a simple romantic idea you could both enjoy.
 0|موعد كل واحد فينا له رأي في خطته|A date where each of us has a say in the plan
 0|حضن بعد يوم طويل|A hug after a long day
 0|نختار طريقة ألطف نطلب فيها القرب|Finding a gentler way to ask for closeness
@@ -200,9 +200,9 @@
 5|لحظة قرب نحس فيها إن السنين زادت حبنا|A moment of closeness that shows how our love has grown with the years
 5|أمنية رومانسية مؤجلة جاء وقت نقولها|A romantic wish we have been waiting to share
 @3|surprise|خلّنا نطوّلها|Stay a little longer
-خذوا هالفكرة بداية للحظة خاصة بينكم. كل واحد يسأل الثاني إذا ودّه بقبلة أو حضن طويل، واختاروا مع بعض.|Let this idea begin a private moment together. Each ask whether the other would like a kiss or a long hug, and choose together.
-قبل تخلّصون، كل واحد يهمس للثاني «أحب قربك لما…». خلّوا هالفكرة تلهمكم، وخذوا وقتكم تسمعون بعض.|Before you finish, each whisper “I love being close to you when…” Let this idea inspire you and take time to hear each other.
-خلّوا هالفكرة تلهم ختام الليلة. اسألوا بعض «ودّك نطوّل هاللحظة؟ وكيف تحب نكمل ليلتنا؟» واختاروا اللي يفرحكم سوا.|Let this idea inspire the end of tonight. Ask each other “Would you like to stay in this moment? How would you like us to spend the rest of tonight?” Choose what makes you both happy.
+خلّوا «{topic}» فكرة لموعدكم الجاي. كل واحد يقول للثاني كلمة حب، وبعدين اتفقوا متى تسوّون الموعد.|Let “{topic}” inspire your next date. Each say a loving word, then agree on when to have the date.
+قبل تخلّصون، قولوا وش عجبكم في فكرة «{topic}». بعدها كل واحد يسأل الثاني إذا ودّه بقبلة أو حضن، ويخليه يختار على راحته.|Before you finish, share what you like about “{topic}”. Then each ask whether the other would like a kiss or a hug, leaving them free to choose.
+خذوا من «{topic}» فكرة لباقي الليلة. كل واحد يجاوب «وش يفرّحك نسوي سوا الحين؟» واتفقوا على شي يعجبكم الاثنين.|Take inspiration from “{topic}” for the rest of tonight. Each answer “What would you enjoy doing together now?” and agree on something you both like.
 0|صباح نبدأه بكلمة حب|A morning that starts with a loving word
 0|موعد نختمه برقصة هادية|A date that ends with a gentle dance
 0|رسالة غزل نقراها لبعض|A flirtatious note we read to each other

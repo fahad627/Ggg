@@ -16,6 +16,8 @@ test('504 original card pairs have stable IDs and 12 escalating rounds', () => {
     const pairs = cards.map(card => card.topic[lang] + '\n' + card.instruction[lang]);
     assert.equal(new Set(pairs).size, 504);
     assert.ok(cards.every(card => card.topic[lang] && card.instruction[lang]));
+    assert.ok(cards.every(card => card.instruction[lang].includes(card.topic[lang])));
+    assert.ok(cards.every(card => !card.instruction[lang].includes('{topic}')));
     const script = lang === 'ar' ? /\p{Script=Arabic}/u : /\p{Script=Latin}/u;
     assert.ok(pairs.every(value => script.test(value)));
   }

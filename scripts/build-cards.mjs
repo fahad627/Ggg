@@ -32,7 +32,11 @@ const deck = rounds.map(({ phase, kind, title, topics, instructions }, round) =>
       instructions.map((instruction, variant) => ({
         id: `r${round + 1}-t${topic + 1}-v${variant + 1}`, age,
         topicId: `r${round + 1}-t${topic + 1}`,
-        topic: { ar, en }, instruction,
+        topic: { ar, en },
+        instruction: {
+          ar: instruction.ar.replaceAll('{topic}', ar),
+          en: instruction.en.replaceAll('{topic}', en),
+        },
       }))
     ),
   };
