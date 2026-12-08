@@ -103,11 +103,11 @@ struct GameView: View {
             privacySheet
                 .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
         }
-        .confirmationDialog(t("إنهاء الجلسة", "End session"), isPresented: $exit, titleVisibility: .visible) {
-            Button(t("إنهاء الجلسة", "End session"), role: .destructive, action: goHome)
-            Button(t("متابعة اللعب", "Keep playing"), role: .cancel) {}
+        .confirmationDialog(t("نخلّص اللعب", "End session"), isPresented: $exit, titleVisibility: .visible) {
+            Button(t("نخلّص اللعب", "End session"), role: .destructive, action: goHome)
+            Button(t("نكمّل اللعب", "Keep playing"), role: .cancel) {}
         } message: {
-            Text(t("ستنتهي الجلسة الحالية.", "This will end the current session."))
+            Text(t("ودّكم تخلّصون الجلسة؟", "This will end the current session."))
         }
     }
 
@@ -128,7 +128,7 @@ struct GameView: View {
                     .frame(minWidth: 44, minHeight: 44)
             }
             .accessibilityLabel(t("الصوت", "Sound"))
-            .accessibilityValue(sound ? t("يعمل", "On") : t("صامت", "Muted"))
+            .accessibilityValue(sound ? t("شغّال", "On") : t("صامت", "Muted"))
         }
         .tint(ColorPalette.gold)
     }
@@ -148,15 +148,15 @@ struct GameView: View {
             Text(t("بيننا", "Between Us"))
                 .font(.system(.largeTitle, design: .serif, weight: .semibold))
                 .accessibilityAddTraits(.isHeader)
-            Text(t("اتركا العالم قليلًا. هذه الليلة لكما.", "Let the world wait. Tonight is yours."))
+            Text(t("خلّوا الدنيا شوي. الليلة لكم.", "Let the world wait. Tonight is yours."))
             Text(t("١٢ جولة · ٥٠٤ بطاقات", "12 rounds · 504 cards"))
                 .font(.subheadline)
                 .foregroundStyle(ColorPalette.gold)
             VStack(alignment: .leading, spacing: 14) {
-                Text(t("من متى وأنتما معًا؟", "How long have you been together?"))
+                Text(t("من متى وإنتوا مع بعض؟", "How long have you been together?"))
                     .font(.headline)
                 Picker(t("مدة العلاقة", "Relationship length"), selection: $age) {
-                    Text(t("اختارا المدة", "Choose a length")).tag(0)
+                    Text(t("اختاروا المدة", "Choose a length")).tag(0)
                     Text(t("أقل من سنة", "Under 1 year")).tag(1)
                     Text(t("من سنة إلى ٣ سنوات", "1 to 3 years")).tag(2)
                     Text(t("من ٤ إلى ٧ سنوات", "4 to 7 years")).tag(3)
@@ -164,14 +164,14 @@ struct GameView: View {
                     Text(t("أكثر من ١٥ سنة", "Over 15 years")).tag(5)
                 }
                 .tint(ColorPalette.gold)
-                Toggle(t("كلانا بالغ، وكل بطاقة اختيارية.", "We are both adults. Every card is optional."), isOn: $adult)
+                Toggle(t("كلنا بالغين، وكل بطاقة على راحتنا.", "We are both adults. Every card is optional."), isOn: $adult)
                     .tint(ColorPalette.rose)
-                Button(t("ابدآ اللعبة", "Start playing"), action: start)
+                Button(t("يلا نبدأ", "Start playing"), action: start)
                     .buttonStyle(GoldButton(filled: true))
                     .disabled(age == 0 || !adult || deck.isEmpty)
                     .opacity(age == 0 || !adult || deck.isEmpty ? 0.55 : 1)
                 if deck.isEmpty {
-                    Text(t("تعذّر فتح البطاقات.", "The cards could not be opened."))
+                    Text(t("ما قدرنا نفتح البطاقات.", "The cards could not be opened."))
                 }
             }
             .padding(18)
@@ -182,7 +182,7 @@ struct GameView: View {
 
     private func round(_ turn: Turn) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            let phases = [t("البدايات", "The beginning"), t("اقتراب", "Getting closer"), t("وقت خاص", "Just us")]
+            let phases = [t("البدايات", "The beginning"), t("نقرّب أكثر", "Getting closer"), t("وقت خاص", "Just us")]
             Text(phases[turn.round.phase - 1])
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(ColorPalette.gold)
@@ -220,8 +220,8 @@ struct GameView: View {
                         .frame(maxWidth: .infinity)
                         .foregroundStyle(ColorPalette.gold)
                         .accessibilityHidden(true)
-                    Text(t("مفاجأة مغلقة لكما.", "A sealed surprise for both of you."))
-                    Button(t("افتحا الظرف", "Open the envelope")) {
+                    Text(t("مفاجأة داخل الظرف تنتظركم.", "A sealed surprise for both of you."))
+                    Button(t("افتحوا الظرف", "Open the envelope")) {
                         animate { revealed = true }
                         recordCard()
                         playChime()
@@ -238,14 +238,14 @@ struct GameView: View {
             )
             .overlay(RoundedRectangle(cornerRadius: 23).strokeBorder(ColorPalette.gold.opacity(0.24)))
             HStack {
-                Button(t("تخطّي", "Skip")) { advance(done: false) }
+                Button(t("نتخطّاها", "Skip")) { advance(done: false) }
                     .buttonStyle(GoldButton(filled: false))
-                Button(t("تمت البطاقة", "Card complete")) { advance(done: true) }
+                Button(t("خلصنا", "Card complete")) { advance(done: true) }
                     .buttonStyle(GoldButton(filled: true))
                     .disabled(!revealed)
                     .opacity(revealed ? 1 : 0.5)
             }
-            Button(t("إنهاء الجلسة", "End session")) { exit = true }
+            Button(t("نخلّص اللعب", "End session")) { exit = true }
                 .frame(maxWidth: .infinity, minHeight: 44)
                 .tint(ColorPalette.gold)
         }
@@ -259,7 +259,7 @@ struct GameView: View {
                     .monospacedDigit()
                     .accessibilityLabel(t("الثواني المتبقية", "Seconds remaining"))
             } else {
-                Button(deadline == nil ? t("مؤقت ٣٠ ثانية", "30-second timer") : t("أعيدوا تشغيل المؤقت", "Restart timer")) {
+                Button(deadline == nil ? t("مؤقت ٣٠ ثانية", "30-second timer") : t("شغّلوا المؤقت مرة ثانية", "Restart timer")) {
                     deadline = Date().addingTimeInterval(30)
                 }
                 .buttonStyle(GoldButton(filled: false))
@@ -273,14 +273,14 @@ struct GameView: View {
                 .font(.largeTitle)
                 .foregroundStyle(ColorPalette.gold)
                 .accessibilityHidden(true)
-            Text(t("ليلة تبقى بينكما", "A night between us"))
+            Text(t("ليلة تبقى بينكم", "A night between us"))
                 .font(.system(.largeTitle, design: .serif))
                 .accessibilityAddTraits(.isHeader)
-            Text(t("أكملتما \(language.number(completed)) من ١٢ بطاقة · تخطيتما \(language.number(12 - completed))",
+            Text(t("خلّصتوا \(language.number(completed)) من ١٢ بطاقة · تخطّيتوا \(language.number(12 - completed))",
                    "\(completed) of 12 cards completed · \(12 - completed) skipped"))
-            Button(t("العبا من جديد", "Play again"), action: start)
+            Button(t("نلعب مرة ثانية", "Play again"), action: start)
                 .buttonStyle(GoldButton(filled: true))
-            Button(t("العودة للبداية", "Back to start"), action: goHome)
+            Button(t("نرجع للبداية", "Back to start"), action: goHome)
                 .buttonStyle(GoldButton(filled: false))
         }
         .multilineTextAlignment(.center)
@@ -290,18 +290,18 @@ struct GameView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text(t("الخصوصية", "Privacy")).font(.title.bold()).accessibilityAddTraits(.isHeader)
-                Text(t("اللعبة تعمل محليًا. تبقى إعدادات اللغة والصوت ومعرّفات البطاقات على هذا الجهاز. لا تطلب اللعبة حسابًا، ولا تسجل الإجابات أو تجمع بيانات استخدام أو تعرض إعلانات.",
+                Text(t("اللعبة تشتغل على جهازكم. إعدادات اللغة والصوت وسجل البطاقات تبقى بهالجهاز. ما تحتاجون حساب، وما نسجّل إجاباتكم أو نجمع بيانات استخدام، وما فيها إعلانات.",
                        "The game runs locally. Language, sound preferences, and card IDs stay on this device. The game has no accounts and does not record answers, collect usage data, or show ads."))
-                Text(t("يمكنكما مسح سجل البطاقات هنا أو حذف التطبيق لإزالة بياناته المحلية. تعالج Apple عمليات الشراء وفق سياساتها.",
+                Text(t("يمكنكما امسحوا سجل البطاقات هنا أو حذف التطبيق لإزالة بياناته المحلية. تعالج Apple عمليات الشراء وفق سياساتها.",
                        "Clear card history here or delete the app to remove its local data. Apple processes purchases under its own policies."))
-                Button(t("مسح سجل البطاقات", "Clear card history")) {
+                Button(t("امسحوا سجل البطاقات", "Clear card history")) {
                     history = []
                     UserDefaults.standard.removeObject(forKey: Game.historyKey)
                     cleared = true
                 }
                 .buttonStyle(GoldButton(filled: false))
                 if cleared {
-                    Text(t("تم مسح سجل البطاقات.", "Card history cleared."))
+                    Text(t("انمسح سجل البطاقات.", "Card history cleared."))
                         .foregroundStyle(ColorPalette.gold)
                 }
                 if let support = URL(string: "https://fahad627.github.io/Ggg/support.html") {
@@ -309,7 +309,7 @@ struct GameView: View {
                         .tint(ColorPalette.gold)
                         .frame(minHeight: 44)
                 }
-                Button(t("إغلاق", "Close")) { privacy = false }
+                Button(t("سكّر", "Close")) { privacy = false }
                     .buttonStyle(GoldButton(filled: true))
             }
             .padding(24)
@@ -324,13 +324,13 @@ struct GameView: View {
     private func kind(_ kind: Round.Kind) -> String {
         switch kind {
         case .question: return t("سؤال", "Question")
-        case .action: return t("تحدٍّ", "Challenge")
+        case .action: return t("تحدّي", "Challenge")
         case .surprise: return t("مفاجأة", "Surprise")
         }
     }
 
     private func player(_ kind: Round.Kind) -> String {
-        guard kind == .question else { return t("لكما معًا", "Together") }
+        guard kind == .question else { return t("دوركم سوا", "Together") }
         let questions = turns.prefix(index).filter { $0.round.kind == .question }.count
         return questions.isMultiple(of: 2) ? t("دور الطرف الأول", "Player one") : t("دور الطرف الثاني", "Player two")
     }

@@ -25,14 +25,14 @@
         <div class="mark" aria-hidden="true"><span>✦</span><strong>♡</strong><span>✦</span></div>
         <p class="eyebrow" data-copy="eyebrow">لعبة للزوجين</p>
         <h1 id="home-title" data-copy="brand">بيننا</h1>
-        <p class="lead" data-copy="lead">اتركا العالم قليلًا. هذه الليلة لكما.</p>
+        <p class="lead" data-copy="lead">خلّوا الدنيا شوي. الليلة لكم.</p>
         <p class="metrics" data-copy="metrics">١٢ جولة · ٥٠٤ بطاقات</p>
       </div>
       <form id="setup" class="panel">
-        <label for="age" data-copy="age">من متى وأنتما معًا؟</label>
+        <label for="age" data-copy="age">من متى وإنتوا مع بعض؟</label>
         <select id="age" required></select>
-        <label class="check"><input id="adult" type="checkbox" required><span data-copy="adult">كلانا بالغ، وكل بطاقة اختيارية.</span></label>
-        <button class="primary" id="start" type="submit" data-copy="start" disabled>ابدآ اللعبة</button>
+        <label class="check"><input id="adult" type="checkbox" required><span data-copy="adult">كلنا بالغين، وكل بطاقة على راحتنا.</span></label>
+        <button class="primary" id="start" type="submit" data-copy="start" disabled>يلا نبدأ</button>
         <p id="loading" role="status" class="muted"></p>
       </form>
       <p id="offline" class="muted footer-note" role="status"></p>
@@ -48,41 +48,41 @@
         <div id="prompt" class="prompt"><p id="topic" class="topic"></p><p id="instruction"></p></div>
         <div id="envelope" class="prompt" hidden>
           <div class="envelope-mark" aria-hidden="true">✦</div>
-          <p data-copy="secret">مفاجأة مغلقة لكما.</p>
-          <button id="reveal" type="button" class="primary" data-copy="reveal">افتحا الظرف</button>
+          <p data-copy="secret">مفاجأة داخل الظرف تنتظركم.</p>
+          <button id="reveal" type="button" class="primary" data-copy="reveal">افتحوا الظرف</button>
         </div>
         <button id="timer" type="button" class="quiet timer" hidden></button>
         <span id="timer-message" class="sr-only" role="status"></span>
       </article>
       <div class="actions">
-        <button id="pass" type="button" class="secondary" data-copy="pass">تخطّي</button>
-        <button id="done" type="button" class="primary" data-copy="done">تمت البطاقة</button>
+        <button id="pass" type="button" class="secondary" data-copy="pass">نتخطّاها</button>
+        <button id="done" type="button" class="primary" data-copy="done">خلصنا</button>
       </div>
-      <button id="exit" type="button" class="text-button" data-copy="exit">إنهاء الجلسة</button>
+      <button id="exit" type="button" class="text-button" data-copy="exit">نخلّص اللعب</button>
     </section>
     <section id="result" class="panel result" hidden aria-labelledby="result-title">
       <div class="result-mark" aria-hidden="true">♡</div>
-      <h1 id="result-title" tabindex="-1" data-copy="finished">ليلة تبقى بينكما</h1>
+      <h1 id="result-title" tabindex="-1" data-copy="finished">ليلة تبقى بينكم</h1>
       <p id="summary"></p>
-      <button id="again" type="button" class="primary" data-copy="again">العبا من جديد</button>
-      <button id="home-button" type="button" class="text-button" data-copy="home">العودة للبداية</button>
+      <button id="again" type="button" class="primary" data-copy="again">نلعب مرة ثانية</button>
+      <button id="home-button" type="button" class="text-button" data-copy="home">نرجع للبداية</button>
     </section>
     <footer><button id="privacy" type="button" class="text-button" data-copy="privacy">الخصوصية</button></footer>
   </main>
   <dialog id="privacy-dialog" aria-labelledby="privacy-heading">
     <h2 id="privacy-heading" data-copy="privacy">الخصوصية</h2>
-    <p data-copy="privacyBody">لا حسابات ولا إعلانات. تبقى إعدادات اللعبة ومعرّفات البطاقات في هذا الجهاز. اللعبة لا تسجّل إجاباتكما.</p>
-    <button id="clear" type="button" class="secondary" data-copy="clear">مسح سجل البطاقات</button>
+    <p data-copy="privacyBody">اللعبة ما تحتاج حساب، وما فيها إعلانات. إعداداتكم وسجل البطاقات تبقى بهالجهاز، وإجاباتكم ما نسجّلها.</p>
+    <button id="clear" type="button" class="secondary" data-copy="clear">امسحوا سجل البطاقات</button>
     <p id="cleared" class="muted" role="status"></p>
     <a href="./privacy.html" class="text-button" data-copy="policy">سياسة الخصوصية</a>
-    <form method="dialog"><button class="primary" data-copy="close">إغلاق</button></form>
+    <form method="dialog"><button class="primary" data-copy="close">سكّر</button></form>
   </dialog>
   <dialog id="exit-dialog" aria-labelledby="exit-heading">
-    <h2 id="exit-heading" data-copy="exit">إنهاء الجلسة</h2>
-    <p data-copy="exitBody">ستنتهي الجلسة الحالية.</p>
+    <h2 id="exit-heading" data-copy="exit">نخلّص اللعب</h2>
+    <p data-copy="exitBody">ودّكم تخلّصون الجلسة؟</p>
     <div class="actions">
-      <form method="dialog"><button class="secondary" data-copy="keep">متابعة اللعب</button></form>
-      <button id="end" type="button" class="primary" data-copy="exit">إنهاء الجلسة</button>
+      <form method="dialog"><button class="secondary" data-copy="keep">نكمّل اللعب</button></form>
+      <button id="end" type="button" class="primary" data-copy="exit">نخلّص اللعب</button>
     </div>
   </dialog>
   <noscript>الرجاء تفعيل JavaScript لتشغيل اللعبة. Enable JavaScript to play.</noscript>
