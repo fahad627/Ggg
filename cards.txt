@@ -145,10 +145,10 @@
 4|طلعة لمكان وقفنا نزوره|An outing somewhere we stopped going
 5|تجربة نفاجئ فيها بعض بشي حلو|A shared experience that playfully surprises us both
 5|موعد فكرته من صورتين قديمة|A date inspired by two old photographs
-@3|question|اعتراف صغير|A small confession
-قل لشريكك وش تتمنى في هالموقف وابدأ بـ«أحب لو…». وبعدين اسأله وش يتمنى.|Tell your partner what you would welcome here, starting with “I would love it if…” Then ask what they would like.
-وش الشي اللي تحسّه جريء ومريح لك بنفس الوقت هنا؟ اوصفه بالكلام.|What would feel bold and comfortable at the same time here? Put it into words.
-كمّلوا بالدور «أكثر شي يفرّحني منك بهاللحظة هو…». كل واحد يجاوب جواب مختلف.|Take turns finishing “What would make me happiest from you in this moment is…” Give different answers.
+@3|question|أعترف لك|Let me tell you
+وش في هالمشهد يخليك تنجذب لشريكك؟ قل له تفصيل تحبه ويمكن ما قد صارحته فيه.|What draws you to your partner in this scene? Tell them a detail you love and may never have mentioned.
+طالع شريكك وكمّل «أحبك أكثر لما…». خذ راحتك وخلّه يسمع منك السبب.|Look at your partner and finish “I love you even more when…” Take your time and let them hear why.
+لو بتغازل شريكك في هاللحظة، وش بتقول؟ قلها له كأنكم توكم متعرفين.|If you were flirting with your partner in this moment, what would you say? Say it as if you had just met.
 0|لقاء ما أحد يسمع فيه سوالفنا|Meeting somewhere no one can overhear us
 0|لما نبي نبيّن إعجابنا ببعض|When we want to show our attraction
 0|وقت يخلينا ننسى الساعة|Having enough time to forget the clock
@@ -164,9 +164,9 @@
 5|لما نحس إننا نتعرف على بعض من جديد|When it feels as though we are getting to know each other again
 5|لما نغيّر روتيننا بحركة جديدة|When we replace a familiar routine with a new gesture
 @3|action|قرب على راحتكم|Closeness by choice
-إذا كلكم موافقين، خذوا ثلاثين ثانية تمثّلون هالمشهد سوا. كل واحد يختار مساحته وحركته.|If you both agree, take thirty seconds to act out the scene together. Each chooses their own space and movement.
-كل واحد يقترح نسخة لهالمشهد، وبعدين اجمعوا تفصيل تحبونه من كل نسخة.|Each propose a version of this scene, then combine one detail from each into a version you both like.
-خذوا دور الراوي بالدور. الأول يوصف بداية المشهد والثاني يختار الجملة اللي تختمه.|Take turns narrating: one of you sets the scene and the other gives it a closing line.
+إذا ودكم، قرّبوا من بعض ومثّلوا هالمشهد لثلاثين ثانية. خلوه ينتهي بمجاملة تقولونها وجهًا لوجه.|If you both like, sit close and act out this scene for thirty seconds. End with a face-to-face compliment.
+ابدأوا هالمشهد بكلمة حلوة. كل واحد يسأل الثاني إذا ودّه بمسك اليد أو حضن، واختاروا اللي يريحكم سوا.|Begin this scene with a kind word. Each ask whether the other would like to hold hands or share a hug, and choose what feels comfortable together.
+كل واحد يهمس للثاني بجملة غزل تناسب هالمشهد. إذا ودكم، اختموها برقصة هادية سوا.|Each whisper a flirtatious line that fits this scene. If you both like, end with a gentle dance together.
 0|رقصة على مهل من دون موسيقى|A slow dance without music
 0|رسالة حب نقراها بصوت واطي|A love note read softly
 0|موعد نغازل فيه بعض كأنها أول مرة|A date where you flirt as if for the first time
@@ -181,39 +181,39 @@
 4|لقاء كل واحد يختار فيه مسافة جلوس تريّحه|A meeting where each of you chooses a comfortable distance
 5|وقفة بنص يوم عادي نتذكر فيها لحظة حلوة|A pause in an ordinary day to recall a sweet memory
 5|تحية جديدة تليق بسنيننا سوا|A new greeting worthy of our years together
-@3|question|أمنية بصوت مسموع|A wish out loud
-لو بتطلب مني شي واحد هنا، وش بيكون؟ عطِني مساحة أقول وش يناسبني بعد.|If you could ask me for one thing here, what would it be? Give me room to say what works for me too.
-وش أبسط طريقة نحقق فيها هالأمنية ونقدر نتفق عليها الحين؟|What is the simplest version of this wish we could agree on now?
-قل شي تتردد تطلبه هنا، وبعدين اختر عبارة تسهّل عليك تقوله المرة الجاية.|Name something you hesitate to ask for here, then choose words that would make it easier to bring up next time.
+@3|question|وش ودّك الليلة؟|What would you love tonight?
+لو كنتوا بهالموقف، وش اللفتة الرومانسية اللي ودّك شريكك يبادر فيها؟ قل له بوضوح واسمع وش يناسبه.|In this situation, what romantic gesture would you like your partner to initiate? Say it clearly and listen to what suits them.
+طالع شريكك وكمّل «الليلة ودي منك…» بطلب رومانسي يرتبط بهالأمنية. اسأله بعدها وش ودّه منك.|Look at your partner and finish “Tonight I would love…” with a romantic request connected to this wish. Then ask what they would like from you.
+وش شي رومانسي تستحي تطلبه هنا؟ قلّه بطريقتك، وخلّوا القرار على راحتكم الاثنين.|What romantic thing would you feel shy asking for here? Say it your way and leave the choice comfortable for both of you.
 0|موعد كل واحد فينا له رأي في خطته|A date where each of us has a say in the plan
-0|عادة رومانسية مرة بالأسبوع|A weekly romantic habit
+0|حضن بعد يوم طويل|A hug after a long day
 0|نختار طريقة ألطف نطلب فيها القرب|Finding a gentler way to ask for closeness
-0|كلمة بيننا معناها إني أحتاج لحظة|A word between us that means I need a moment
-1|نضيف عادة نسويها سوا بعد ما نصحى|Adding a shared habit after we wake up
-1|نجرب فكرة اقترحناها وبعدين استحينا منها|Trying an idea we suggested and then felt shy about
-2|نخلّي بعض مواعيدنا على البركة|Leaving some of our dates to chance
-2|نختار مناسبة خاصة من عندنا|Making up a special occasion of our own
-3|نحجز وقت ثابت لنا مهما تغيّر الأسبوع|Setting aside a regular time for us as weeks change
-3|نرجع لعادة اشتقنا لها مع الانشغال|Reviving a habit we have missed while busy
-4|نفكّر من جديد وش الليلة المثالية لنا|Redefining our ideal evening together
-4|نعبّر عن إعجابنا بطريقة تناسب ذوق كل واحد|Expressing attraction in ways that feel right to each of us
-5|نسوي عادة نبيها للسنين العشر الجاية|Creating a habit we want for the next decade
-5|نرجع لحلم مؤجّل بطريقة تناسبنا اليوم|Bringing a postponed dream back in a way that suits us now
-@3|surprise|آخر ظرف|The last envelope
-اختاروا خطوة بسيطة مرتبطة بهالشي، وحددوا مين يذكّر الثاني فيها. اتفقوا على وقتها قبل تخلص الليلة.|Pick a small step connected to this and decide who will remind the other. Agree on when before you finish tonight.
-غمّضوا عيونكم إذا ودكم. كل واحد يتخيّل هالمشهد شوي، وبعدين يحكي تفصيل واحد شافه.|Close your eyes if you like. Each imagine this for a moment, then share a single detail you pictured.
-كمّلوا «بتبقى هالليلة بذاكرتي لأنها…». وبعدين اختاروا شي بسيط يذكّركم فيها بعدين.|Finish “I will keep tonight with me because…” Then choose a small reminder to take with you.
-0|صباح نحس فيه بأثر هالليلة|A morning that carries a trace of tonight
-0|نختار موعدنا الجاي|Choosing our next date
-0|رسالة نخليها بمكان ما نتوقعه|A note left somewhere unexpected
-0|أغنية نسمعها بعد شهر|A song to listen to in a month
-1|صورة بخيالنا من أول سنة بيننا|An imaginary picture from our first year together
-1|تذكار من تجربة جرّبناها لأول مرة|A keepsake from something we tried for the first time
-2|ركن لنا ما يحتاج مناسبة|A little corner for us that needs no special occasion
-2|رسالة قصيرة لأنفسنا بالسنة الجاية|A short note to ourselves next year
-3|ليلة نرجع فيها لأحلى لحظتين من هالليلة|An evening to relive the best two moments of tonight
-3|جملة نختم فيها يوم متعب|A line to end a difficult day on
-4|موعد نحافظ عليه وسط زحمة المواعيد|A date we protect in a full calendar
-4|تفصيل بسيط يلمع وسط أسبوع عادي|A small detail that stands out in an ordinary week
-5|ذكرى نضيفها لعوايدنا القديمة|A memory to add to our old traditions
-5|وعد لطيف نتفق نرجع له بعد سنة|A gentle promise we choose to revisit in a year
+0|كلمة بيننا تفتح باب الغزل|A word between us that opens the door to flirting
+1|أول مرة أقول لك وش أحب في قربك|The first time I tell you what I love about being close to you
+1|نجرب فكرة رومانسية اقترحناها وبعدين استحينا منها|Trying a romantic idea we suggested and then felt shy about
+2|موعد يخلينا ننسى الساعة|A date that makes us forget the clock
+2|مناسبة خاصة نختارها عشان ندلّع بعض|An occasion we choose to make each other feel cherished
+3|وقت لنا بعيد عن زحمة الأسبوع|Time for us away from a busy week
+3|لفتة رومانسية اشتقنا لها مع الانشغال|A romantic gesture we have missed while busy
+4|ليلة نرجع فيها نغازل بعض مثل البدايات|A night to flirt with each other as we did at the beginning
+4|نعبر عن إعجابنا بطريقة تناسب ذوق كل واحد|Expressing attraction in a way that feels right to each of us
+5|لحظة قرب نحس فيها إن السنين زادت حبنا|A moment of closeness that shows how our love has grown with the years
+5|أمنية رومانسية مؤجلة جاء وقت نقولها|A romantic wish we have been waiting to share
+@3|surprise|خلّنا نطوّلها|Stay a little longer
+خذوا هالفكرة بداية للحظة خاصة بينكم. كل واحد يسأل الثاني إذا ودّه بقبلة أو حضن طويل، واختاروا مع بعض.|Let this idea begin a private moment together. Each ask whether the other would like a kiss or a long hug, and choose together.
+قبل تخلّصون، كل واحد يهمس للثاني «أحب قربك لما…». خلّوا هالفكرة تلهمكم، وخذوا وقتكم تسمعون بعض.|Before you finish, each whisper “I love being close to you when…” Let this idea inspire you and take time to hear each other.
+خلّوا هالفكرة تلهم ختام الليلة. اسألوا بعض «ودّك نطوّل هاللحظة؟ وكيف تحب نكمل ليلتنا؟» واختاروا اللي يفرحكم سوا.|Let this idea inspire the end of tonight. Ask each other “Would you like to stay in this moment? How would you like us to spend the rest of tonight?” Choose what makes you both happy.
+0|صباح نبدأه بكلمة حب|A morning that starts with a loving word
+0|موعد نختمه برقصة هادية|A date that ends with a gentle dance
+0|رسالة غزل نقراها لبعض|A flirtatious note we read to each other
+0|أغنية نخليها أغنية ليلتنا|A song we choose for tonight
+1|أول ذكرى رومانسية نبي نصنعها سوا|The first romantic memory we want to make together
+1|لحظة نتشجع فيها ونقول اللي بقلوبنا|A moment when we find the courage to say what is in our hearts
+2|ركن لنا ننسى فيه زحمة اليوم|A corner for us to forget the bustle of the day
+2|كلمة حب ودّنا نسمعها مرة ثانية|A loving word we would like to hear again
+3|نرجع لأحلى لحظتين من هالليلة|Reliving the sweetest two moments of tonight
+3|نلقى بعض بعد يوم طويل ونحس بالراحة|Finding comfort in each other after a long day
+4|موعد نحافظ عليه مهما زادت المسؤوليات|A date we protect as responsibilities grow
+4|نرجع لفتة قرب نسيناها مع الانشغال|Bringing back a gesture of closeness we have missed while busy
+5|لحظة نحس فيها إننا للحين نختار بعض|A moment when we feel we still choose each other
+5|غزل جديد يليق بسنيننا سوا|A new way to flirt worthy of our years together
