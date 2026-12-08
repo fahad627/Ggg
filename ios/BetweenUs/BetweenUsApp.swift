@@ -332,7 +332,7 @@ struct GameView: View {
     private func player(_ kind: Round.Kind) -> String {
         guard kind == .question else { return t("دوركم سوا", "Together") }
         let questions = turns.prefix(index).filter { $0.round.kind == .question }.count
-        return questions.isMultiple(of: 2) ? t("دور الطرف الأول", "Player one") : t("دور الطرف الثاني", "Player two")
+        return questions.isMultiple(of: 2) ? t("دور الزوج", "Husband’s turn") : t("دور الزوجة", "Wife’s turn")
     }
 
     private func animate(_ action: () -> Void) {
