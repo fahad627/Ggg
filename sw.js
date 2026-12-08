@@ -1,5 +1,5 @@
 const prefix = 'baynana-';
-const cacheName = prefix + 'release-21';
+const cacheName = prefix + 'release-22';
 const assets = [
   './', './index.html', './style.css', './app.mjs', './game.mjs', './cards.json',
   './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './privacy.html', './support.html',

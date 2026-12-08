@@ -81,7 +81,7 @@ test('Arabic and English sessions preserve the same card and recover from cancel
     assert.equal(await page.evaluate(() => localStorage.getItem('baynana.history.v2')), historyBefore);
     await page.locator('#exit').click();
     await page.getByRole('button', { name: 'Keep playing' }).click();
-    assert.equal(await page.locator('#round-title').innerText(), 'Your kind of happy');
+    assert.equal(await page.locator('#round-title').innerText(), 'The little things you love');
     await page.reload();
     assert.equal(await page.locator('html').getAttribute('lang'), 'en');
     assert.deepEqual(errors, []);
