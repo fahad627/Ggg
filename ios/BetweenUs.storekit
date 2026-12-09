@@ -1,0 +1,26 @@
+{
+  "identifier": "8D68E906-A195-4B22-8396-D3BF3BBE4A8C",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "19.99",
+      "familyShareable": false,
+      "internalID": "full-access-v2",
+      "localizations": [
+        {"description": "الألعاب العشر والمحتوى المضمن، بدفعة واحدة.", "displayName": "عالم بيننا الكامل", "locale": "ar_SA"},
+        {"description": "All ten games and the included library with one payment.", "displayName": "Between Us Full Access", "locale": "en_US"}
+      ],
+      "productID": "com.fahad627.betweenus.fullunlock",
+      "referenceName": "Full access one-time unlock",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_failTransactionsEnabled": false,
+    "_locale": "ar_SA",
+    "_storefront": "SAU",
+    "_storeKitErrors": []
+  },
+  "subscriptionGroups": [],
+  "version": {"major": 3, "minor": 0}
+}
