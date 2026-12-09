@@ -1,0 +1,790 @@
+import {createSession,transition,publicView,serializeSession,restoreSession} from '../core/game-engine.mjs';
+import {RoomClient} from '../core/room-client.mjs';
+import {createWorld} from './scenes.mjs';
+import {games,stageNames,achievementNames} from './catalog.mjs';
+import {translator,localized} from './i18n.mjs';
+import {element as h,button,field} from './dom.mjs';
+import {savePrivate,loadPrivate,erasePrivate} from './secure-store.mjs';
+
+const reviewBuild = typeof __REVIEW_BUILD__ !== 'undefined' && __REVIEW_BUILD__;
+const main = document.querySelector('#main');
+const modal = document.querySelector('#modal');
+const canvas = document.querySelector('#world');
+const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const initialLanguage = navigator.language.startsWith('ar') ? 'ar' : 'en';
+let data = {
+  schemaVersion:2,
+  preferences:{language:initialLanguage,sound:false,music:false,haptics:true,reduceMotion:false,theme:'auto',players:{husband:'',wife:''},relationshipAge:1,rounds:10,durationMinutes:15,level:5,excludedTags:[],preferredTags:[],endpoint:''},
+  sessions:{},history:[],achievements:[],customCards:[],completedSessions:0,completedGames:[],
+};
+let library = [];
+let tab = 'discover';
+let selectedIndex = 0;
+let session = null;
+let roomClient = null;
+let roomSnapshot = null;
+let roomConnection = 'connected';
+let pending = false;
+let saveQueue = Promise.resolve();
+let toastTimer;
+let temporalTimer;
+let world;
+let lastScene = '';
+let revealProposal = null;
+let memoryOrder = [];
+let runtimePrivate = null;
+let storageAvailable = true;
+let soundContext;
+const expiredSessionNotices = new Set();
+const soundtrack = h('audio',{id:'ambient-audio',src:'./assets/audio/a-world-for-two.mp3',loop:true,preload:'none',hidden:true,'aria-hidden':'true'});
+soundtrack.volume = 0.28;
+document.body.append(soundtrack);
+
+const preferences = () => data.preferences;
+const language = () => preferences().language;
+const t = key => translator(language())(key);
+const loc = value => localized(value,language());
+const selectedGame = () => games[selectedIndex];
+const gameById = id => games.find(game => game.id === id);
+const reducedMotion = () => preferences().reduceMotion || systemMotion.matches;
+const fullAccess = () => reviewBuild;
+const canPlay = game => fullAccess() || game.free === true || game.free === 'preview';
+
+function toast(message) {
+  const notifications = document.querySelector('#notifications');
+  notifications.replaceChildren(h('div',{className:'toast',role:'status'},message));
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => notifications.replaceChildren(),4500);
+}
+
+function feedback(finish = false) {
+  if (preferences().haptics && navigator.vibrate) navigator.vibrate(finish ? [15,45,15] : 10);
+  if (!preferences().sound) return;
+  try {
+    soundContext ??= new (window.AudioContext || window.webkitAudioContext)();
+    void soundContext.resume();
+    const notes = finish ? [392,494,587,784] : [440,554,659];
+    notes.forEach((frequency,index) => {
+      const oscillator = soundContext.createOscillator();
+      const gain = soundContext.createGain();
+      const start = soundContext.currentTime + index * 0.06;
+      oscillator.frequency.value = frequency;
+      gain.gain.setValueAtTime(0.0001,start);
+      gain.gain.exponentialRampToValueAtTime(0.05,start+0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001,start+0.35);
+      oscillator.connect(gain).connect(soundContext.destination);
+      oscillator.start(start);
+      oscillator.stop(start+0.36);
+    });
+  } catch { /* Optional audio is unavailable in some browsers. */ }
+}
+
+async function updateAmbience(explicit = false) {
+  if (!preferences().music || document.hidden) { soundtrack.pause(); return; }
+  if (!soundtrack.paused) return;
+  try { await soundtrack.play(); }
+  catch {
+    if (explicit && preferences().music && !document.hidden) {
+      preferences().music = false;
+      void persist();
+      render();
+      toast(t('musicUnavailable'));
+    }
+  }
+}
+
+function persist() {
+  if (!storageAvailable) return Promise.resolve();
+  const snapshot = structuredClone(data);
+  saveQueue = saveQueue.catch(() => {}).then(() => savePrivate(snapshot)).catch(() => {
+    storageAvailable = false;
+    toast(language() === 'ar' ? 'الحفظ مو متاح بهالمتصفح. تقدرون تكملون هالجلسة، وخلو الصفحة مفتوحة.' : 'Saving is unavailable in this browser. You can keep playing this session while the page stays open.');
+  });
+  return saveQueue;
+}
+
+function saveSession() {
+  if (!session) return;
+  data.history = [...new Set(session.history)].slice(-5000);
+  data.achievements = [...new Set([...data.achievements,...session.achievements])];
+  if (session.status === 'active') data.sessions[session.gameId] = serializeSession(session);
+  else {
+    delete data.sessions[session.gameId];
+    if (session.status === 'complete' && !data.completedGames.includes(session.id)) {
+      data.completedSessions++;
+      data.completedGames.push(session.id);
+      data.completedGames = data.completedGames.slice(-500);
+    }
+  }
+  return persist();
+}
+
+function activeView() {
+  if (roomSnapshot) return roomSnapshot.state;
+  if (!session) return null;
+  return publicView(session,session.activeRole);
+}
+
+function currentRole(view) {
+  return roomSnapshot?.room.role ?? view.activeRole;
+}
+
+function roleName(role,view = activeView()) {
+  const name = view?.settings?.players?.[role] || preferences().players[role];
+  const defaultName = role === 'husband' ? 'الزوج' : 'الزوجة';
+  const translatedDefault = role === 'husband' ? 'Husband' : 'Wife';
+  if (!name || name === defaultName || name === translatedDefault) return t(role);
+  return name + ' · ' + t(role);
+}
+
+function applyAppearance() {
+  document.documentElement.lang = language();
+  document.documentElement.dir = language() === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.dataset.reduceMotion = String(reducedMotion());
+  const light = preferences().theme === 'light' || preferences().theme === 'auto' && !systemDark.matches;
+  document.body.classList.toggle('light-mode',light);
+  document.title = t('brand') + ' | ' + selectedGame().name.en;
+  world?.setReducedMotion(reducedMotion());
+}
+
+function showModal(title,...children) {
+  modal.replaceChildren(
+    h('div',{className:'modal-header'},h('h2',{id:'modal-title'},title),button(t('close'),() => modal.close(),{className:'text-button'})),
+    h('div',{className:'modal-content'},...children),
+  );
+  if (!modal.open) modal.showModal();
+}
+
+function renderChrome() {
+  document.querySelector('#header').replaceChildren(
+    button([h('img',{src:'./assets/brand-mark.svg',alt:''}),t('brand')],() => navigate('discover'),{className:'brand','aria-label':t('discover')}),
+    h('div',{className:'header-controls'},
+      button(language() === 'ar' ? 'English' : 'العربية',() => {
+        preferences().language = language() === 'ar' ? 'en' : 'ar';
+        void persist();
+        render();
+      },{className:'language-toggle',id:'language'}),
+      button('♪',() => { preferences().sound = !preferences().sound; feedback(); void persist(); render(); },{className:'icon-button','aria-label':t('sound'),'aria-pressed':String(preferences().sound),id:'sound'}),
+    ),
+  );
+  const banner = document.querySelector('#review-banner');
+  banner.hidden = !reviewBuild;
+  banner.textContent = t('review');
+  document.querySelector('#navigation').setAttribute('aria-label',language() === 'ar' ? 'التنقل الرئيسي' : 'Main navigation');
+  document.querySelector('#navigation').replaceChildren(...['discover','experiences','achievements','settings'].map(id =>
+    button(t(id),() => navigate(id),{'aria-current':tab === id ? 'page' : undefined,id:'nav-'+id}),
+  ));
+}
+
+function navigate(nextTab) {
+  if (session?.status === 'active') saveSession();
+  tab = nextTab;
+  runtimePrivate = null;
+  render();
+  window.scrollTo({top:0,behavior:reducedMotion() ? 'instant' : 'smooth'});
+}
+
+function switchExperience(index) {
+  selectedIndex = (index+games.length)%games.length;
+  feedback();
+  render();
+}
+
+function discoverView() {
+  const game = selectedGame();
+  const availability = game.free === true ? 'free' : game.free === 'preview' ? 'preview' : 'full';
+  const startButton = button(t(canPlay(game) ? 'start' : 'startLocked'),() => canPlay(game) ? setupGame(game) : purchaseModal(),{className:'primary warm',id:'start-experience'});
+  const copy = h('div',{className:'scene-copy'},
+    h('h1',{},loc(game.name)),
+    h('p',{className:'description'},loc(game.line)),
+    h('div',{className:'scene-meta'},h('span',{className:'availability'},t(availability)),h('span',{},game.minutes+' '+t('minutes'))),
+    h('div',{className:'cta-row'},startButton,data.sessions[game.id] ? button(t('resume'),() => resumeGame(game.id),{className:'secondary',id:'resume-experience'}) : null),
+    h('div',{className:'scene-navigation'},
+      button(t('previous'),() => switchExperience(selectedIndex-1),{className:'scene-switch'}),
+      h('div',{className:'scene-pagination','aria-label':t('experiences')},...games.map((item,index) => button('',() => switchExperience(index),{'aria-label':loc(item.name),'aria-current':String(index === selectedIndex)}))),
+      button(t('nextExperience'),() => switchExperience(selectedIndex+1),{className:'scene-switch'}),
+    ),
+  );
+  const section = h('section',{className:'discover','aria-label':loc(game.name)},
+    h('div',{className:'world-intro'},h('p',{className:'wordmark'},language() === 'ar' ? 'عالم خاص لشخصين' : 'A world for two'),h('p',{},t('slogan'))),copy,
+  );
+  let pointerStart = null;
+  section.addEventListener('pointerdown',event => { if (!event.target.closest('button,a,input')) pointerStart = {x:event.clientX,y:event.clientY}; });
+  section.addEventListener('pointerup',event => {
+    if (!pointerStart) return;
+    const difference = event.clientX-pointerStart.x;
+    const vertical = Math.abs(event.clientY-pointerStart.y);
+    pointerStart = null;
+    if (Math.abs(difference)>65 && Math.abs(difference)>vertical*1.5) switchExperience(selectedIndex + (difference<0 ? 1 : -1));
+  });
+  return section;
+}
+
+function selectInput(options,value,attributes = {}) {
+  const select = h('select',attributes,...options.map(option => h('option',{value:String(option.value)},option.label)));
+  select.value = String(value);
+  return select;
+}
+
+function checkbox(label,checked,onchange,attributes = {}) {
+  return h('label',{className:'toggle'},h('span',{},label),h('input',{type:'checkbox',checked,onchange,...attributes}));
+}
+
+function setupGame(game) {
+  if (roomSnapshot) return toast(t('leaveRoom'));
+  const husband = h('input',{value:preferences().players.husband,maxLength:40,placeholder:t('husband'),autocomplete:'off',id:'husband-name'});
+  const wife = h('input',{value:preferences().players.wife,maxLength:40,placeholder:t('wife'),autocomplete:'off',id:'wife-name'});
+  const age = selectInput(t('ages').map((label,index) => ({value:index+1,label})),preferences().relationshipAge,{id:'relationship-age'});
+  const duration = selectInput([5,15,30,60,0].map(value => ({value,label:value ? value+' '+t('minutes') : t('open')})),preferences().durationMinutes,{id:'session-duration'});
+  const rounds = selectInput([5,10,15,20,30].map(value => ({value,label:String(value)})),preferences().rounds,{id:'round-count'});
+  const level = selectInput([1,2,3,4,5].map(value => ({value,label:value+' · '+loc(stageNames[value-1])})),Math.max(game.id === 'afterhours' ? 3 : 1,preferences().level),{id:'comfort-level'});
+  if (game.id === 'afterhours') [...level.options].filter(option => Number(option.value)<3).forEach(option => option.remove());
+  const adults = h('input',{type:'checkbox',required:true,id:'adult-consent'});
+  const form = h('form',{id:'setup-form'},
+    h('div',{className:'two-cols'},field(t('husbandName'),husband),field(t('wifeName'),wife)),
+    h('div',{className:'settings-section'},field(t('length'),age),h('div',{className:'two-cols'},field(t('duration'),duration),field(t('rounds'),rounds)),game.id !== 'story' ? field(t('level'),level) : null),
+    h('label',{className:'checkbox-line'},adults,h('span',{},t('adults'))),
+    h('div',{className:'game-actions'},h('button',{type:'submit',className:'primary warm',id:'begin-game'},t('go'))),
+    button(t('twoPhones'),() => { capturePreferences(); modal.close(); roomModal(game); },{className:'text-button',id:'setup-room'}),
+  );
+  function capturePreferences() {
+    preferences().players = {husband:husband.value.trim(),wife:wife.value.trim()};
+    preferences().relationshipAge = Number(age.value);
+    preferences().durationMinutes = Number(duration.value);
+    preferences().rounds = Number(rounds.value);
+    preferences().level = Number(level.value);
+    preferences().maxStage = Number(level.value);
+  }
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    capturePreferences();
+    modal.close();
+    launchGame(game);
+  });
+  showModal(loc(game.name),h('p',{className:'muted'},t('names')),form);
+}
+
+function sessionSettings(game) {
+  return {
+    ...preferences(),
+    players:{husband:preferences().players.husband || t('husband'),wife:preferences().players.wife || t('wife')},
+    maxStage:!fullAccess() && game.id === 'story' ? 1 : game.id === 'afterhours' ? preferences().level : 5,
+  };
+}
+
+function launchGame(game) {
+  try {
+    const available = fullAccess() ? library : library.filter(card => card.premium !== true);
+    const custom = data.customCards.filter(card => card.game === game.id);
+    session = createSession(game.id,sessionSettings(game),[...available,...custom],data.history);
+    tab = 'play';
+    selectedIndex = games.indexOf(game);
+    memoryOrder = [];
+    revealProposal = null;
+    runtimePrivate = null;
+    saveSession();
+    feedback();
+    render();
+  } catch (error) { showError(error); }
+}
+
+function resumeGame(id) {
+  const game = gameById(id);
+  if (!canPlay(game)) return purchaseModal();
+  try {
+    session = restoreSession(data.sessions[id]);
+    if (!fullAccess() && session.deck.some(card => card.premium === true)) return purchaseModal();
+    if (session.status !== 'active') throw new Error('Finished session');
+    selectedIndex = games.indexOf(game);
+    tab = 'play';
+    runtimePrivate = null;
+    memoryOrder = [];
+    render();
+  } catch {
+    delete data.sessions[id];
+    void persist();
+    toast(language() === 'ar' ? 'ما قدرنا نفتح الجلسة المحفوظة. ابدأوا جلسة جديدة.' : 'We could not open the saved session. Start a new one.');
+    render();
+  }
+}
+
+function showError(error) {
+  const keys = {NO_CONTENT:language() === 'ar' ? 'ما فيه محتوى كافي لهالخيارات. جرّبوا مستوى أعلى أو مواضيع أكثر.' : 'There is not enough content for these settings. Try more topics or a higher level.',WRONG_ROLE:language() === 'ar' ? 'الدور على الطرف الثاني الحين.' : 'It is your partner’s turn.',TIMER_RUNNING:t('timerReady'),REVEAL_PENDING:t('waiting'),STALE_EVENT:t('reconnect'),CONSENT_REQUIRED:language() === 'ar' ? 'نحتاج موافقة الطرفين أول.' : 'Both partners need to agree first.'};
+  toast(keys[error.code] ?? (error.name === 'RoomError' ? t('roomError') : t('error')));
+}
+
+async function dispatch(event) {
+  if (pending) return;
+  const view = activeView();
+  if (!view) return;
+  pending = true;
+  try {
+    const action = {...event,role:roomSnapshot ? roomSnapshot.room.role : view.activeRole,now:Date.now()};
+    if (roomClient) {
+      try { roomSnapshot = await roomClient.send(action); }
+      catch (error) {
+        if (error.status === 409) roomSnapshot = await roomClient.getState();
+        throw error;
+      }
+    } else {
+      session = transition(session,action);
+      saveSession();
+    }
+    runtimePrivate = null;
+    if (event.type === 'next' || event.type === 'done' || event.type === 'skip') memoryOrder = [];
+    feedback(activeView()?.status === 'complete');
+    render();
+    main.querySelector('[data-focus]')?.focus({preventScroll:true});
+  } catch (error) { showError(error); }
+  finally { pending = false; }
+}
+
+function islandMap(view) {
+  return h('div',{className:'island-map','aria-label':loc(stageNames[view.stage-1])},...stageNames.map((name,index) =>
+    h('div',{className:'island-node '+(view.stage === index+1 ? 'active ' : '')+(view.stageProgress.unlocked<index+1 ? 'locked' : '')},h('i',{'aria-hidden':'true'},view.stageProgress.completed.includes(index+1) ? '✓' : String(index+1)),h('span',{},loc(name))),
+  ));
+}
+
+function turnInstruction(gameId) {
+  const instructions = {
+    mind:['صاحب الدور يختار بالسر، والطرف الثاني يخمّن بعده.','Choose secretly. Your partner will guess next.'],
+    sync:['كل واحد يختار لحاله. ما تنكشف الإجابات إلا بعد اختياركم الاثنين.','Each choose privately. Answers stay hidden until you both choose.'],
+    lines:['صاحب الدور يبدأ الكتابة، وبعده الطرف الثاني يكمل عبارته.','The current player writes first. Your partner follows.'],
+    moments:['صاحب الدور يضيف ذكرى وتاريخها، وبعده شريكه.','The current player adds a memory and date, then their partner does.'],
+    messages:['صاحب الدور يكتب رسالته، وبعده الطرف الثاني يكتب رسالته.','The current player writes their message first, then their partner writes.'],
+    unspoken:['صاحب الدور يشوف التحدي ويمثّله، وشريكه يخمّن بدون ما يشوفه.','The current player reads the clue and acts it out. Their partner guesses without seeing it.'],
+  };
+  const fallback=['صاحب الدور يفتح البطاقة ويبدأ بالرد أو تنفيذ المطلوب.','The current player opens the prompt and starts the response or activity.'];
+  return (instructions[gameId] ?? fallback)[language() === 'ar' ? 0 : 1];
+}
+
+function hiddenView(view) {
+  const mayReveal = view.availableActions.includes('reveal');
+  return h('div',{className:'reveal-scene'},
+    button(roleName(view.activeRole,view),() => dispatch({type:'reveal'}),{className:'reveal-object',id:'reveal-card',disabled:!mayReveal,'data-focus':true,'aria-label':t('reveal')+' · '+roleName(view.activeRole,view)}),
+    h('p',{},mayReveal ? t('hidden') : t('waitingPartner')),
+    mayReveal ? h('p',{className:'small'},turnInstruction(view.gameId)) : null,
+  );
+}
+
+function promptView(view) {
+  if (!view.current) return null;
+  return h('div',{className:'prompt-surface',id:'visible-prompt'},
+    h('h2',{},loc(view.current.title)),
+    h('p',{className:'prompt-text',id:'prompt-text','data-focus':true,tabIndex:-1},loc(view.current.text)),
+  );
+}
+
+function choiceView(view) {
+  const guessing = view.phase === 'guess';
+  const owner = roomSnapshot ? roomSnapshot.room.role === view.activeRole : true;
+  return h('div',{},
+    guessing ? h('p',{className:'game-note'},t('guess')) : null,
+    h('div',{className:'options-grid'},...(view.current?.options ?? []).map(option =>
+      button(loc(option.label),() => dispatch({type:guessing ? 'guess' : 'answer',value:option.id}),{className:'option',disabled:!owner,'data-option':option.id}),
+    )),
+  );
+}
+
+function answerForm(view) {
+  if (!view.availableActions.includes('answer')) return h('p',{className:'game-note'},t('waitingPartner'));
+  const text = h('textarea',{maxLength:view.gameId === 'moments' ? 240 : 2000,required:true,placeholder:view.gameId === 'messages' ? t('writeMessage') : t('answer'),id:'answer-text',autocomplete:'off'});
+  const date = h('input',{type:'date',required:true,id:'memory-date',max:new Date().toISOString().slice(0,10)});
+  const form = h('form',{className:'answer-form'},
+    text,
+    view.gameId === 'moments' ? field(t('memoryDate'),date,language() === 'ar' ? 'تاريخ تقريبي يكفي. كل واحد يكتب ذكرى وتاريخها.' : 'An approximate date is fine. Each add one memory and its date.') : null,
+    view.gameId === 'messages' ? h('p',{className:'game-note'},t('privateNotice')) : null,
+    h('button',{type:'submit',className:'primary',id:'submit-answer'},t('submit')),
+  );
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    void dispatch({type:'answer',value:view.gameId === 'moments' ? {label:text.value,date:date.value} : text.value});
+    text.value = '';
+  });
+  return form;
+}
+
+function answerLabel(value,view) {
+  if (typeof value === 'object') return [value?.label,value?.date].filter(Boolean).join(' · ');
+  const option = view.current?.options?.find(item => item.id === value);
+  return option ? loc(option.label) : String(value ?? '');
+}
+
+function resultView(view) {
+  const answers = view.result?.answers ?? view.answers;
+  const match = view.result?.match ?? view.result?.correct;
+  return h('div',{},
+    typeof match === 'boolean' ? h('p',{className:'match-title'},t(match ? 'matched' : 'different')) : null,
+    Object.keys(answers ?? {}).length ? h('div',{className:'result-comparison'},...['husband','wife'].filter(role => answers[role] !== undefined).map(role =>
+      h('section',{className:'answer-result'},h('h3',{},roleName(role,view)),h('p',{},answerLabel(answers[role],view))),
+    )) : null,
+    ['mind','sync'].includes(view.gameId) ? h('p',{className:'game-note'},t('compatibility')) : null,
+  );
+}
+
+function orderView(view) {
+  if (!memoryOrder.length) memoryOrder = view.memories.map(memory => memory.role);
+  const move = (index,direction) => {
+    const other = index+direction;
+    if (other<0 || other>=memoryOrder.length) return;
+    [memoryOrder[index],memoryOrder[other]] = [memoryOrder[other],memoryOrder[index]];
+    render();
+  };
+  return h('div',{},
+    h('p',{className:'game-note'},t('orderMemories')),
+    h('div',{className:'timeline-items'},...memoryOrder.map((role,index) => {
+      const memory = view.memories.find(item => item.role === role);
+      return h('div',{className:'timeline-item'},h('p',{},memory?.label ?? roleName(role,view)),h('div',{className:'order-controls'},button(t('moveUp'),() => move(index,-1),{disabled:index===0}),button(t('moveDown'),() => move(index,1),{disabled:index===memoryOrder.length-1})));
+    })),
+    button(t('checkOrder'),() => dispatch({type:'order',value:memoryOrder}),{className:'primary',disabled:!view.availableActions.includes('order')}),
+  );
+}
+
+function messagesWaiting(view) {
+  const agreed = view.revealAt !== null;
+  const proposal = Object.values(view.revealProposals).find(value => value !== null);
+  const controls = [];
+  if (proposal && !agreed) {
+    controls.push(h('p',{className:'game-note'},new Date(proposal).toLocaleTimeString(language(),{hour:'2-digit',minute:'2-digit'})));
+    controls.push(button(language() === 'ar' ? 'موافق على نفس الوقت' : 'Agree to this time',() => dispatch({type:'set-reveal-time',revealAt:proposal}),{className:'primary'}));
+  } else if (!agreed) {
+    controls.push(h('div',{className:'inline-options'},...[{key:'now',offset:10000},{key:'oneMinute',offset:60000},{key:'fiveMinutes',offset:300000}].map(option => button(t(option.key),() => {
+      revealProposal = Date.now()+option.offset;
+      void dispatch({type:'set-reveal-time',revealAt:revealProposal});
+    },{className:'secondary'}))));
+  }
+  if (agreed) {
+    controls.push(h('p',{className:'timer-display','data-reveal-countdown':String(view.revealAt)},''));
+    controls.push(button(t('compare'),() => dispatch({type:'reveal-messages'}),{className:'primary',disabled:Date.now()<view.revealAt,id:'reveal-messages'}));
+  }
+  return h('div',{className:'prompt-surface'},h('h2',{},t('revealTime')),h('p',{className:'muted'},t('waiting')),...controls);
+}
+
+function roomStatus() {
+  if (!roomSnapshot) return null;
+  return h('div',{className:'room-state'},h('span',{},t(roomConnection)),h('strong',{className:'room-code',dir:'ltr'},roomSnapshot.room.code),h('span',{},roleName(roomSnapshot.room.role)),button(t('leaveRoom'),() => endRoom(),{className:'text-button'}));
+}
+
+function gameView() {
+  const view = activeView();
+  if (!view) { tab = 'discover'; return discoverView(); }
+  const game = gameById(view.gameId);
+  if (view.status !== 'active') return completionView(view,game);
+  const actions = new Set(view.availableActions);
+  const content = [];
+  if (view.phase === 'doors') {
+    content.push(h('p',{className:'turn-label'},roleName(view.role,view)+' · '+t('chooseDoor')),
+      h('div',{className:'door-choices'},...view.doors.map((door,index) => button(t('door')+' '+(index+1),() => dispatch({type:'choose-door',door:door.id}),{className:'door-choice',disabled:!actions.has('choose-door'),'data-door':door.id}))),
+    );
+  } else if (view.phase === 'hidden') content.push(hiddenView(view));
+  else {
+    content.push(h('p',{className:'turn-label'},t('turn')+' '+roleName(view.activeRole,view)));
+    if (view.current && !(view.gameId === 'unspoken' && ['timer-running','timer-done'].includes(view.phase))) content.push(promptView(view));
+    if (['answer','second-answer','guess'].includes(view.phase)) {
+      if (['mind','sync'].includes(view.gameId)) content.push(choiceView(view));
+      else if (['lines','moments','messages'].includes(view.gameId)) content.push(answerForm(view));
+    }
+    if (view.phase === 'ordering') content.push(orderView(view));
+    if (view.phase === 'consent') content.push(h('p',{className:'game-note'},t('adults')),button(language() === 'ar' ? 'مرتاح، موافق' : 'Comfortable, I agree',() => dispatch({type:'consent'}),{className:'primary',disabled:!actions.has('consent')}));
+    if (view.phase === 'timer-ready') content.push(h('p',{className:'game-note'},t('timerReady')),button(t('timerStart'),() => dispatch({type:'start-timer'}),{className:'primary',disabled:!actions.has('start-timer'),id:'start-timer'}));
+    if (view.timer && ['timer-running','timer-done'].includes(view.phase)) {
+      content.push(h('div',{className:'timer-ring'},h('p',{className:'timer-display','data-deadline':String(view.timer.deadline)},Math.max(0,Math.ceil((view.timer.deadline-Date.now())/1000)))));
+    }
+    if (view.phase === 'result') content.push(resultView(view));
+    if (view.phase === 'reveal-wait') content.push(messagesWaiting(view));
+  }
+  const actionButtons = [];
+  if (actions.has('judge')) actionButtons.push(button(t('success'),() => dispatch({type:'judge',success:true}),{className:'primary'}),button(t('noGuess'),() => dispatch({type:'judge',success:false}),{className:'secondary'}));
+  if (actions.has('done')) actionButtons.push(button(t('done'),() => dispatch({type:'done'}),{className:'primary',id:'done-card'}));
+  if (actions.has('next')) actionButtons.push(button(t('next'),() => dispatch({type:'next'}),{className:'primary',id:'next-round'}));
+  if (actions.has('skip')) actionButtons.push(button(t('skip'),() => dispatch({type:'skip'}),{className:'secondary',id:'skip-card'}));
+  const section = h('section',{className:'game-page mode-'+view.gameId,id:'game-page'},
+    roomStatus(),
+    h('div',{className:'game-heading'},h('h1',{},loc(game.name)),h('span',{className:'round-label'},(view.roundIndex+1)+' / '+view.rounds)),
+    view.sessionDeadline ? h('p',{className:'game-note','data-session-deadline':String(view.sessionDeadline)},'') : null,
+    h('div',{className:'progress-track',role:'progressbar','aria-valuenow':view.roundIndex+1,'aria-valuemin':0,'aria-valuemax':view.rounds,'aria-label':loc(game.name)},h('span',{style:'width:'+((view.roundIndex+1)/view.rounds*100)+'%'})),
+    view.gameId === 'story' ? islandMap(view) : null,
+    h('div',{className:'play-space'},...content,h('div',{className:'game-actions'},...actionButtons),
+      ['mind','sync','moments'].includes(view.gameId) ? h('p',{className:'game-note'},t('score')+' · '+view.score.matches+' / '+view.score.attempts) : null,
+      h('div',{className:'game-footer'},button(t('end'),() => endModal(),{className:'text-button'}),view.gameId === 'messages' ? button(t('deleteMessages'),() => dispatch({type:'delete-messages'}),{className:'text-button'}) : null),
+    ),
+  );
+  return section;
+}
+
+function completionView(view,game) {
+  return h('section',{className:'page'},h('div',{className:'completion'},
+    h('p',{className:'muted'},loc(game.name)),h('h1',{},t(view.status === 'complete' ? 'complete' : 'ended')),
+    h('p',{className:'score-number'},String(view.score.completed)),h('p',{className:'muted'},language() === 'ar' ? 'لحظات عشتوها سوا' : 'moments shared together'),
+    h('div',{className:'game-actions'},button(t('again'),() => setupGame(game),{className:'primary warm'}),button(t('backDiscover'),() => { session = null; navigate('discover'); },{className:'secondary'})),
+  ));
+}
+
+function endModal() {
+  showModal(t('end'),h('p',{className:'muted'},t('endConfirm')),
+    !roomSnapshot ? button(t('saveExit'),async () => { await saveSession(); modal.close(); tab='experiences'; session=null; render(); },{className:'secondary'}) : null,
+    button(t('end'),async () => { modal.close(); if (roomClient) await endRoom(); else await dispatch({type:'end'}); },{className:'primary'}),
+  );
+}
+
+function purchaseModal() {
+  showModal(t('purchase'),h('div',{className:'purchase-art','aria-hidden':true},h('span'),h('span')),
+    h('p',{className:'prompt-text'},t('purchaseLine')),
+    h('p',{className:'muted'},t('included')),
+    h('p',{className:'notice'},t('proposed')),
+    h('p',{className:'muted'},t('noPurchaseWeb')),
+    h('p',{className:'small muted'},t('futurePacks')),
+    h('div',{className:'legal-links'},h('a',{href:'./terms.html',target:'_blank',rel:'noopener'},t('terms')),h('a',{href:'./privacy.html',target:'_blank',rel:'noopener'},t('privacy'))),
+  );
+}
+
+function experiencesView() {
+  const saved = Object.keys(data.sessions).map(id => gameById(id)).filter(Boolean);
+  return h('section',{className:'page'},h('div',{className:'page-top'},h('h1',{},t('experiences'))),
+    h('div',{className:'page-surface'},saved.length ? h('div',{className:'session-list'},...saved.map(game => h('div',{className:'session-row'},h('div',{},h('h2',{},loc(game.name)),h('p',{className:'muted small'},t('resume'))),button(t('resume'),() => resumeGame(game.id),{className:'secondary'})))) : h('p',{className:'muted'},t('noSession')),
+      h('div',{className:'settings-section'},h('h2',{},t('custom')),h('p',{className:'muted small'},String(data.customCards.length)+' '+(language() === 'ar' ? 'بطاقات على ذوقكم' : 'cards of your own')),button(t('createCard'),customCardModal,{className:'secondary'}),...data.customCards.map(card => h('div',{className:'session-row'},h('p',{},loc(card.title)),button(t('delete'),() => { data.customCards = data.customCards.filter(item => item.id !== card.id); void persist(); render(); },{className:'text-button'})))),
+    ),
+  );
+}
+
+function customCardModal() {
+  const title = h('input',{maxLength:80,required:true,id:'custom-title'});
+  const englishTitle = h('input',{maxLength:80,required:true,id:'custom-title-en',dir:'ltr'});
+  const arabic = h('textarea',{maxLength:1000,required:true,id:'custom-ar',dir:'rtl'});
+  const english = h('textarea',{maxLength:1000,required:true,id:'custom-en',dir:'ltr'});
+  const gameSelect = selectInput(games.filter(game => ['story','lines','timed','afterhours'].includes(game.id)).map(game => ({value:game.id,label:loc(game.name)})),'story');
+  const level = selectInput(stageNames.map((name,index) => ({value:index+1,label:loc(name)})),1);
+  const form = h('form',{},field(t('cardTitle')+' · العربية',title),field(t('cardTitle')+' · English',englishTitle),field(t('arabic'),arabic),field(t('english'),english),h('div',{className:'two-cols'},field(t('experiences'),gameSelect),field(t('level'),level)),h('button',{type:'submit',className:'primary'},t('save')));
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const id = 'custom-'+crypto.randomUUID();
+    data.customCards.push({id,game:gameSelect.value,stage:Math.max(gameSelect.value === 'afterhours' ? 3 : 1,Number(level.value)),age:0,kind:gameSelect.value === 'lines' ? 'prompt' : gameSelect.value === 'timed' ? 'action' : 'question',title:{ar:title.value.trim(),en:englishTitle.value.trim()},text:{ar:arabic.value.trim(),en:english.value.trim()},tags:['custom'],role:'either',premium:false,duration:30});
+    void persist();
+    modal.close();
+    render();
+  });
+  showModal(t('createCard'),h('p',{className:'notice'},t('privateNotice')),form);
+}
+
+function achievementsView() {
+  const aliases = {'same-wave':'in-sync','discover-us':'discovery'};
+  const earned = new Set(data.achievements.map(id => aliases[id] ?? id));
+  const badges = Object.entries(achievementNames).map(([id,name]) => {
+    const completed = earned.has(id);
+    const description = completed
+      ? (language() === 'ar' ? 'عشتوها سوا' : 'Shared together')
+      : achievementHint(id);
+    return h('section',{className:'achievement '+(completed ? '' : 'locked')},
+      h('div',{className:'achievement-orb','aria-hidden':true}),
+      h('h2',{},loc(name)),
+      h('p',{className:'small muted'},description),
+    );
+  });
+  return h('section',{className:'page'},
+    h('div',{className:'page-top'},h('h1',{},t('achievements'))),
+    h('div',{className:'page-surface'},
+      h('p',{className:'muted',style:'margin-bottom:24px'},t('noAchievements')),
+      h('div',{className:'achievement-list'},...badges),
+    ),
+  );
+}
+
+function achievementHint(id) {
+  const hints = {
+    'first-story':['أكملوا أول رحلة في حكايتنا','Complete your first story journey'],
+    'in-sync':['تطابقوا في ثلاث اختيارات بجلسة واحدة','Match three choices in one session'],
+    'different-night':['أكملوا أول تجربة','Complete your first experience'],
+    'ten-moments':['أكملوا عشر تفاعلات في جلسة','Complete ten interactions in a session'],
+    'discovery':['أكملوا تجربة معرفة أو حوار','Complete a discovery or conversation game'],
+    'new-story':['ختموا حكايتكم واختاروا وقتًا لحكاية ثانية','Finish a story and make room for another'],
+  };
+  return hints[id][language() === 'ar' ? 0 : 1];
+}
+
+function settingsView() {
+  const change = (key,value) => { preferences()[key]=value; void persist(); render(); };
+  const languageSelect = selectInput([{value:'ar',label:'العربية'},{value:'en',label:'English'}],language(),{onchange:event => change('language',event.target.value)});
+  const themeSelect = selectInput(['auto','dark','light'].map(value => ({value,label:t(value)})),preferences().theme,{onchange:event => change('theme',event.target.value)});
+  const endpoint = h('input',{type:'url',value:preferences().endpoint,placeholder:'https://rooms.example.com',dir:'ltr',autocomplete:'off'});
+  const saveEndpoint = () => {
+    try {
+      if (endpoint.value.trim()) new RoomClient(endpoint.value.trim());
+      preferences().endpoint = endpoint.value.trim();
+      void persist();
+      toast(t('saved'));
+    } catch (error) { showError(error); }
+  };
+  return h('section',{className:'page'},h('div',{className:'page-top'},h('h1',{},t('settings'))),h('div',{className:'page-surface'},
+    h('div',{className:'settings-section'},field(t('language'),languageSelect),field(t('theme'),themeSelect),checkbox(t('sound'),preferences().sound,event => change('sound',event.target.checked)),checkbox(t('music'),preferences().music,event => { change('music',event.target.checked); void updateAmbience(true); }),checkbox(t('haptics'),preferences().haptics,event => change('haptics',event.target.checked)),checkbox(t('motion'),preferences().reduceMotion,event => change('reduceMotion',event.target.checked))),
+    h('div',{className:'settings-section'},h('h2',{},t('topics')),...['travel','memories','closeness','dreams'].map(tag => checkbox(t(tag),preferences().excludedTags.includes(tag),event => {
+      const tags = new Set(preferences().excludedTags);
+      event.target.checked ? tags.add(tag) : tags.delete(tag);
+      preferences().excludedTags = [...tags];
+      void persist();
+    }))),
+    h('div',{className:'settings-section'},h('h2',{},language() === 'ar' ? 'مواضيع نحبها أكثر' : 'Topics we enjoy most'),...['memories','romance','plans','support'].map(tag => checkbox(t(tag === 'support' ? 'careTopic' : tag),preferences().preferredTags.includes(tag),event => {
+      const tags = new Set(preferences().preferredTags);
+      if (event.target.checked) tags.add(tag);
+      else tags.delete(tag);
+      preferences().preferredTags = [...tags];
+      void persist();
+    }))),
+    h('div',{className:'settings-section'},h('h2',{},t('room')),h('p',{className:'notice'},t('roomUnavailable')),field(t('endpoint'),endpoint),button(t('save'),saveEndpoint,{className:'secondary'}),button(t('joinRoom'),() => roomModal(selectedGame()),{className:'secondary'})),
+    h('div',{className:'settings-section'},h('h2',{},t('privacy')),h('p',{className:'muted small'},t('privacyBody')),h('p',{className:'muted small'},t('offline')),button(t('clearHistory'),() => { data.history=[]; void persist(); toast(t('saved')); },{className:'secondary'}),button(t('clearData'),eraseModal,{className:'secondary'})),
+    h('div',{className:'legal-links'},...['privacy','terms','support'].map(id => h('a',{href:'./'+id+'.html',target:'_blank',rel:'noopener'},t(id))),h('a',{href:'./about.html',target:'_blank',rel:'noopener'},t('landing'))),
+  ));
+}
+
+function eraseModal() {
+  showModal(t('clearData'),h('p',{className:'muted'},t('eraseConfirm')),button(t('delete'),async () => {
+    data.sessions = {};
+    data.customCards = [];
+    data.history = [];
+    data.achievements = [];
+    data.completedGames = [];
+    data.completedSessions = 0;
+    session = null;
+    runtimePrivate = null;
+    preferences().players = {husband:'',wife:''};
+    if (roomClient) await endRoom();
+    await saveQueue.catch(() => {});
+    await erasePrivate().catch(() => {});
+    modal.close();
+    tab='settings';
+    render();
+    toast(t('dataDeleted'));
+  },{className:'primary'}));
+}
+
+function roomModal(game) {
+  if (roomSnapshot) { modal.close(); tab='play'; render(); return; }
+  const endpoint = h('input',{type:'url',required:true,value:preferences().endpoint,placeholder:'https://rooms.example.com',dir:'ltr',id:'room-endpoint'});
+  const role = selectInput([{value:'husband',label:t('husband')},{value:'wife',label:t('wife')}],'husband',{id:'room-role'});
+  const name = h('input',{maxLength:40,required:true,value:preferences().players.husband,placeholder:t('husbandName'),id:'room-name'});
+  const code = h('input',{maxLength:8,minLength:8,placeholder:'ABCDEFGH',dir:'ltr',autocomplete:'off',id:'room-code',style:'text-transform:uppercase'});
+  const consent = h('input',{type:'checkbox',required:true,id:'room-consent'});
+  const errorNode = h('p',{className:'notice error',hidden:true,role:'alert'});
+  role.addEventListener('change',() => { name.value=preferences().players[role.value] || ''; name.placeholder=t(role.value); });
+  let busy = false;
+  async function connect(joining) {
+    if (busy) return;
+    if (!endpoint.reportValidity() || !name.reportValidity() || !consent.reportValidity()) return;
+    if (joining && code.value.trim().length !== 8) { code.setCustomValidity(language() === 'ar' ? 'الكود من ثمان خانات.' : 'Enter an eight-character code.'); code.reportValidity(); return; }
+    code.setCustomValidity('');
+    busy = true;
+    errorNode.hidden=true;
+    try {
+      const client = new RoomClient(endpoint.value.trim());
+      preferences().endpoint = endpoint.value.trim();
+      preferences().players[role.value] = name.value.trim();
+      const response = joining ? await client.join({code:code.value.trim().toUpperCase(),role:role.value,name:name.value.trim(),privateAnswersConsent:true}) : await client.create({gameId:game.id,role:role.value,name:name.value.trim(),settings:sessionSettings(game),privateAnswersConsent:true});
+      roomClient = client;
+      roomSnapshot = response;
+      roomConnection = response.room.joined ? 'connected' : 'waitingPartner';
+      await persist();
+      modal.close();
+      tab='play';
+      selectedIndex=games.findIndex(item => item.id === response.state.gameId);
+      render();
+      client.startPolling({onState:state => {
+        const nextConnection=state.room.joined?'connected':'waitingPartner';
+        const changed=JSON.stringify(roomSnapshot)!==JSON.stringify(state) || roomConnection!==nextConnection;
+        roomSnapshot=state;
+        roomConnection=nextConnection;
+        if(changed && tab==='play') render();
+      },onError:error => {
+        roomConnection='reconnect';
+        if(tab==='play') render();
+        if(error.status===401 || error.status===404){client.disconnect();roomClient=null;roomSnapshot=null;tab='discover';render();toast(t('roomError'));}
+      }});
+    } catch (error) {
+      errorNode.hidden=false;
+      errorNode.textContent = error.code === 'PAID_ROOM_UNAVAILABLE' ? (language() === 'ar' ? 'الغرف حاليًا للألعاب المجانية وبداية حكايتنا. تحتاج الألعاب الكاملة ربط تحقق مشتريات Apple على الخادم.' : 'Rooms currently support free games and the first story island. Full-game rooms need Apple server purchase verification.') : t('roomError');
+    } finally { busy=false; }
+  }
+  showModal(t('room'),h('p',{className:'notice'},t('roomUnavailable')),field(t('endpoint'),endpoint),h('div',{className:'two-cols'},field(t('role'),role),field(t('names'),name)),h('label',{className:'checkbox-line'},consent,h('span',{},t('roomConsent'))),button(t('createRoom')+' · '+loc(game.name),() => connect(false),{className:'primary'}),field(t('code'),code),button(t('joinRoom'),() => connect(true),{className:'secondary'}),errorNode);
+}
+
+async function endRoom() {
+  try { await roomClient?.end(); }
+  catch { roomClient?.disconnect(); }
+  roomClient=null;
+  roomSnapshot=null;
+  tab='discover';
+  render();
+}
+
+function render() {
+  applyAppearance();
+  renderChrome();
+  const views = {discover:discoverView,experiences:experiencesView,achievements:achievementsView,settings:settingsView,play:gameView};
+  main.replaceChildren((views[tab] ?? discoverView)());
+  const view=activeView();
+  const gameId=tab==='play' && view ? view.gameId : selectedGame().id;
+  const stage=tab==='play' && view ? view.stage : 1;
+  const scene=gameId+'-'+stage;
+  if(scene!==lastScene){world?.setGame(gameId,stage);lastScene=scene;}
+  world?.setProgress(view ? view.roundIndex/view.rounds : 0);
+  document.querySelector('#app').setAttribute('aria-busy','false');
+  updateTemporalDisplays();
+}
+
+function updateTemporalDisplays() {
+  const now=Date.now();
+  document.querySelectorAll('[data-deadline]').forEach(node => { node.textContent=String(Math.max(0,Math.ceil((Number(node.dataset.deadline)-now)/1000))); });
+  document.querySelectorAll('[data-reveal-countdown]').forEach(node => { node.textContent=String(Math.max(0,Math.ceil((Number(node.dataset.revealCountdown)-now)/1000))); });
+  document.querySelectorAll('[data-session-deadline]').forEach(node => {
+    const seconds = Math.max(0,Math.ceil((Number(node.dataset.sessionDeadline)-now)/1000));
+    node.textContent = t('remaining')+' · '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+  });
+  const revealButton=document.querySelector('#reveal-messages');
+  const view=activeView();
+  if(revealButton && view?.revealAt) revealButton.disabled=now<view.revealAt;
+  if(tab==='play' && view?.status==='active' && view.sessionDeadline && view.sessionDeadline<=now && !expiredSessionNotices.has(view.id)) {
+    expiredSessionNotices.add(view.id);
+    toast(language() === 'ar' ? 'خلص الوقت اللي اخترتوه. تقدرون تكملون على راحتكم أو تحفظون الجلسة.' : 'Your chosen time is up. Keep enjoying the session or save it for later.');
+  }
+  if(view?.phase==='timer-running' && view.timer?.deadline<=now && !pending && view.availableActions.includes('timer-expired')) void dispatch({type:'timer-expired'});
+}
+
+async function boot() {
+  try {
+    const stored=await loadPrivate();
+    if(stored?.schemaVersion===2){
+      data={...data,...stored,preferences:{...data.preferences,...stored.preferences,players:{...data.preferences.players,...stored.preferences?.players}}};
+    }
+  } catch { storageAvailable=false; }
+  try {
+    const response=await fetch('./content/library.json');
+    if(!response.ok) throw new Error('Content unavailable');
+    library=await response.json();
+    if(!Array.isArray(library) || library.length<1000) throw new Error('Incomplete content');
+    world=createWorld(canvas,{gameId:selectedGame().id,stage:1,reducedMotion:reducedMotion(),onSelect:selection => {
+      const view=activeView();
+      if(tab==='play' && selection.id==='door' && view?.phase==='doors'){
+        const door=view.doors[selection.index];
+        if(door && view.availableActions.includes('choose-door')) void dispatch({type:'choose-door',door:door.id});
+      }
+    }});
+    render();
+    temporalTimer=setInterval(updateTemporalDisplays,500);
+    systemMotion.addEventListener('change',render);
+    systemDark.addEventListener('change',render);
+    document.addEventListener('visibilitychange',() => { if(document.hidden && session) saveSession(); });
+    if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  } catch (error) {
+    console.error('Between Us could not start:',error);
+    main.replaceChildren(h('section',{className:'page'},h('div',{className:'page-surface'},h('p',{className:'notice error',role:'alert'},t('loadError')),button(language()==='ar'?'تحديث':'Reload',() => location.reload(),{className:'primary'}))));
+  }
+}
+
+window.addEventListener('pointerdown',() => { void updateAmbience(); },{passive:true});
+window.addEventListener('keydown',() => { void updateAmbience(); });
+document.addEventListener('visibilitychange',() => { void updateAmbience(); });
+window.addEventListener('pagehide',() => { soundtrack.pause(); roomClient?.stopPolling(); if(session) saveSession(); });
+window.addEventListener('pageshow',event => { if(event.persisted && roomClient) roomClient.startPolling({onState:state => {roomSnapshot=state;roomConnection=state.room.joined?'connected':'waitingPartner';render();},onError:() => {roomConnection='reconnect';if(tab==='play')render();}}); });
+void boot();

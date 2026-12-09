@@ -1,391 +1,342 @@
-import AVFoundation
 import SwiftUI
 
 @main
 struct BetweenUsApp: App {
     var body: some Scene {
-        WindowGroup {
-            GameView()
-                .preferredColorScheme(.dark)
-        }
+        WindowGroup { BetweenUsRoot() }
     }
 }
 
-private enum ColorPalette {
-    static let background = Color(red: 0.09, green: 0.055, blue: 0.1)
-    static let plum = Color(red: 0.24, green: 0.11, blue: 0.21)
-    static let rose = Color(red: 0.35, green: 0.15, blue: 0.23)
-    static let paper = Color(red: 1, green: 0.95, blue: 0.91)
-    static let gold = Color(red: 0.95, green: 0.79, blue: 0.62)
-}
-
-private struct GoldButton: ButtonStyle {
-    let filled: Bool
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
+struct WorldButton: ButtonStyle {
+    var filled = true
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.headline)
-            .frame(maxWidth: .infinity, minHeight: 48)
-            .padding(.horizontal, 10)
-            .foregroundStyle(filled ? ColorPalette.background : ColorPalette.gold)
-            .background(filled ? ColorPalette.gold : Color.white.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
-            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(ColorPalette.gold.opacity(0.34)))
-            .opacity(configuration.isPressed && !reduceMotion ? 0.78 : 1)
+            .frame(maxWidth: .infinity, minHeight: 50)
+            .padding(.horizontal, 14)
+            .foregroundStyle(filled ? Color.night : Color.primary)
+            .background(filled ? AnyShapeStyle(Color.sunset) : AnyShapeStyle(.thinMaterial), in: RoundedRectangle(cornerRadius: 18))
+            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.sky.opacity(filled ? 0 : 0.35)))
+            .opacity(configuration.isPressed ? 0.78 : 1)
     }
 }
 
-private final class Chime {
-    private var player: AVAudioPlayer?
-
-    func play(finish: Bool = false) {
-        guard let url = Bundle.main.url(forResource: finish ? "finish" : "chime", withExtension: "wav") else { return }
-        do {
-            try AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
-            player = try AVAudioPlayer(contentsOf: url)
-            player?.play()
-        } catch {
-            player = nil
-        }
-    }
-}
-
-struct GameView: View {
+struct BetweenUsRoot: View {
+    @StateObject private var model = AppModel()
+    @StateObject private var storefront = Storefront()
+    @StateObject private var gate = AppGate()
     @AppStorage("baynana-language") private var languageCode = Language.initial.rawValue
-    @AppStorage("baynana-sound") private var sound = false
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @AccessibilityFocusState private var cardFocused: Bool
-    @State private var deck = Game.deck()
-    @State private var history = UserDefaults.standard.stringArray(forKey: Game.historyKey) ?? []
-    @State private var chime = Chime()
-    @State private var age = 0
-    @State private var adult = false
-    @State private var turns: [Turn] = []
-    @State private var index = 0
-    @State private var completed = 0
-    @State private var revealed = false
-    @State private var deadline: Date?
-    @State private var privacy = false
-    @State private var exit = false
-    @State private var cleared = false
-
+    @AppStorage("baynana-appearance") private var appearance = 0
+    @AppStorage("baynana-lock") private var appLock = false
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var tab = 0
+    @State private var selected: NativeGame = .story
+    @State private var setupGame: NativeGame?
+    @State private var paywall = false
+    @State private var custom = false
+    @State private var rooms = false
+    @State private var legalDocument: NativeLegalDocument?
+    @State private var eraseConfirmation = false
     private var language: Language { Language(rawValue: languageCode) ?? .ar }
+    private var tint: Color { colorScheme == .dark ? .sky : .night }
 
     var body: some View {
         ZStack {
-            RadialGradient(colors: [ColorPalette.plum, ColorPalette.background], center: .top, startRadius: 5, endRadius: 550)
-                .ignoresSafeArea()
-            ScrollView {
-                VStack(spacing: 20) {
-                    toolbar
-                    if turns.isEmpty {
-                        home
-                    } else if index == turns.count {
-                        result
-                    } else {
-                        round(turns[index])
+            (colorScheme == .dark ? Color.night : Color.cream).ignoresSafeArea()
+            VStack(spacing: 0) {
+                header
+                Group {
+                    switch tab {
+                    case 0: discover
+                    case 1: experiences
+                    case 2: achievements
+                    default: NavigationStack { settings }
                     }
-                    Button(t("الخصوصية", "Privacy")) {
-                        cleared = false
-                        privacy = true
-                    }
-                    .tint(ColorPalette.gold)
-                    .frame(minHeight: 44)
                 }
-                .padding(20)
-                .frame(maxWidth: 540)
-                .frame(maxWidth: .infinity)
+                bottomBar
             }
+            if scenePhase != .active {
+                Color.night.ignoresSafeArea()
+                Image(systemName: "circle.grid.cross").font(.system(size: 50)).foregroundStyle(Color.sky)
+            }
+            if appLock && !gate.unlocked && scenePhase == .active { locked }
         }
-        .foregroundStyle(ColorPalette.paper)
+        .foregroundStyle(colorScheme == .dark ? Color.cream : Color.night)
+        .tint(tint)
+        .preferredColorScheme(appearance == 1 ? .dark : appearance == 2 ? .light : nil)
         .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
-        .sheet(isPresented: $privacy) {
-            privacySheet
-                .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+        .sheet(item: $setupGame) { game in
+            SetupSheet(game: game, model: model, language: language, unlocked: storefront.unlocked) { setupGame = nil }
         }
-        .confirmationDialog(t("نخلّص اللعب", "End session"), isPresented: $exit, titleVisibility: .visible) {
-            Button(t("نخلّص اللعب", "End session"), role: .destructive, action: goHome)
-            Button(t("نكمّل اللعب", "Keep playing"), role: .cancel) {}
-        } message: {
-            Text(t("ودّكم تخلّصون الجلسة؟", "This will end the current session."))
+        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language) }
+        .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
+        .sheet(isPresented: $rooms) { RoomsView(language: language, settings: model.archive.settings) }
+        .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
+        .fullScreenCover(isPresented: $model.showSession) {
+            ZStack {
+                NativeSessionView(model: model, language: language)
+                    .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+                if appLock && !gate.unlocked { locked }
+            }
+        }
+        .alert(t("حذف بيانات الجهاز؟", "Delete local data?"), isPresented: $eraseConfirmation) {
+            Button(t("احذف البيانات", "Delete data"), role: .destructive) { model.eraseAll() }
+            Button(t("خلّها", "Keep it"), role: .cancel) {}
+        } message: { Text(t("تنحذف الجلسة والرسائل والأسماء والبطاقات الخاصة والإنجازات من الجهاز.", "This deletes the session, messages, names, custom cards, and achievements from this device.")) }
+        .task { if appLock { await gate.unlock(language: language) }; syncAmbience() }
+        .onChange(of: model.archive.settings.music) { _, _ in syncAmbience() }
+        .onChange(of: gate.unlocked) { _, _ in syncAmbience() }
+        .onChange(of: scenePhase) { _, phase in
+            if phase != .active { gate.unlocked = false; model.persist() }
+            if phase == .active && appLock { Task { await gate.unlock(language: language) } }
+            syncAmbience()
         }
     }
 
-    private var toolbar: some View {
+    private func syncAmbience() {
+        model.setAmbience(active: scenePhase == .active && (!appLock || gate.unlocked))
+    }
+
+    private var header: some View {
         HStack {
-            Label(t("بيننا", "Between Us"), systemImage: "heart")
-                .font(.headline)
-                .foregroundStyle(ColorPalette.gold)
-                .accessibilityAddTraits(.isHeader)
+            HStack(spacing: 8) {
+                Image(systemName: "circle.grid.cross")
+                    .font(.title2.weight(.ultraLight))
+                    .foregroundStyle(tint)
+                Text(t("بيننا", "Between Us")).font(.title3.weight(.semibold))
+            }
+            .accessibilityElement(children: .combine)
             Spacer()
-            Button(t("English", "العربية")) { languageCode = language == .ar ? "en" : "ar" }
+            Button(language == .ar ? "English" : "العربية") { languageCode = language == .ar ? "en" : "ar" }
+                .font(.subheadline.weight(.semibold))
                 .frame(minHeight: 44)
-            Button {
-                sound.toggle()
-                if sound { chime.play() }
-            } label: {
-                Image(systemName: sound ? "speaker.wave.2" : "speaker.slash")
-                    .frame(minWidth: 44, minHeight: 44)
-            }
-            .accessibilityLabel(t("الصوت", "Sound"))
-            .accessibilityValue(sound ? t("شغّال", "On") : t("صامت", "Muted"))
         }
-        .tint(ColorPalette.gold)
+        .padding(.horizontal, 22)
+        .padding(.top, 8)
     }
 
-    private var home: some View {
-        VStack(spacing: 17) {
-            Image(systemName: "heart")
-                .font(.system(size: 52, weight: .ultraLight))
-                .frame(width: 100, height: 100)
-                .background(ColorPalette.rose, in: Circle())
-                .overlay(Circle().strokeBorder(ColorPalette.gold.opacity(0.55)))
-                .foregroundStyle(ColorPalette.gold)
-                .accessibilityHidden(true)
-            Text(t("لعبة للزوجين", "A game for couples"))
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ColorPalette.gold)
-            Text(t("بيننا", "Between Us"))
-                .font(.system(.largeTitle, design: .serif, weight: .semibold))
-                .accessibilityAddTraits(.isHeader)
-            Text(t("خلّوا الدنيا شوي. الليلة لكم.", "Let the world wait. Tonight is yours."))
-            Text(t("١٢ جولة · ٥٠٤ بطاقات", "12 rounds · 504 cards"))
-                .font(.subheadline)
-                .foregroundStyle(ColorPalette.gold)
-            VStack(alignment: .leading, spacing: 14) {
-                Text(t("من متى وإنتوا مع بعض؟", "How long have you been together?"))
-                    .font(.headline)
-                Picker(t("مدة العلاقة", "Relationship length"), selection: $age) {
-                    Text(t("اختاروا المدة", "Choose a length")).tag(0)
-                    Text(t("أقل من سنة", "Under 1 year")).tag(1)
-                    Text(t("من سنة إلى ٣ سنوات", "1 to 3 years")).tag(2)
-                    Text(t("من ٤ إلى ٧ سنوات", "4 to 7 years")).tag(3)
-                    Text(t("من ٨ إلى ١٥ سنة", "8 to 15 years")).tag(4)
-                    Text(t("أكثر من ١٥ سنة", "Over 15 years")).tag(5)
-                }
-                .tint(ColorPalette.gold)
-                Toggle(t("كلنا بالغين، وكل بطاقة على راحتنا.", "We are both adults. Every card is optional."), isOn: $adult)
-                    .tint(ColorPalette.rose)
-                Button(t("يلا نبدأ", "Start playing"), action: start)
-                    .buttonStyle(GoldButton(filled: true))
-                    .disabled(age == 0 || !adult || deck.isEmpty)
-                    .opacity(age == 0 || !adult || deck.isEmpty ? 0.55 : 1)
-                if deck.isEmpty {
-                    Text(t("ما قدرنا نفتح البطاقات.", "The cards could not be opened."))
-                }
-            }
-            .padding(18)
-            .background(ColorPalette.plum.opacity(0.75), in: RoundedRectangle(cornerRadius: 20))
-        }
-        .multilineTextAlignment(.center)
-    }
-
-    private func round(_ turn: Turn) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
-            let phases = [t("سوالف وضحك", "Talk and laughter"), t("اهتمام وغزل", "Care and flirting"), t("قرب على راحتكم", "Closeness by choice")]
-            Text(phases[turn.round.phase - 1])
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ColorPalette.gold)
-            HStack(alignment: .lastTextBaseline) {
-                Text(turn.round.title.text(language))
-                    .font(.system(.title, design: .serif, weight: .semibold))
-                    .accessibilityAddTraits(.isHeader)
-                    .accessibilityFocused($cardFocused)
-                Spacer()
-                Text("\(language.number(index + 1)) / \(language.number(turns.count))")
-                    .monospacedDigit()
-            }
-            ProgressView(value: Double(index + 1), total: Double(turns.count))
-                .tint(ColorPalette.gold)
-                .accessibilityLabel(t("تقدّم الجلسة", "Session progress"))
-            VStack(alignment: .leading, spacing: 16) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text(kind(turn.round.kind))
-                    Spacer()
-                    Text(player(turn.round.kind))
-                }
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(ColorPalette.gold)
-                if revealed {
-                    Text(turn.card.topic.text(language))
-                        .font(.title3.bold())
-                        .foregroundStyle(ColorPalette.gold)
-                    Text(turn.card.instruction.text(language))
-                        .font(.body)
-                        .fixedSize(horizontal: false, vertical: true)
-                    if turn.round.kind != .question { timer }
-                } else {
-                    Image(systemName: "sparkle")
-                        .font(.largeTitle)
-                        .frame(maxWidth: .infinity)
-                        .foregroundStyle(ColorPalette.gold)
-                        .accessibilityHidden(true)
-                    Text(t("بطاقتكم مخفية. اضغطوا على صاحب الدور عشان تنفتح.", "Your card is hidden. Tap the turn button to open it."))
-                    Button(player(turn.round.kind)) {
-                        animate { revealed = true }
-                        recordCard()
-                        playChime()
+    private var discover: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(t("كل ليلة لها حكاية.", "Every night, a new story."))
+                .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 24)
+            TabView(selection: $selected) {
+                ForEach(NativeGame.allCases) { game in
+                    VStack(alignment: .leading, spacing: 14) {
+                        WorldScene(game: game)
+                            .frame(maxHeight: .infinity)
+                            .frame(minHeight: 180)
+                            .clipShape(RoundedRectangle(cornerRadius: 34))
+                            .overlay(alignment: .bottomLeading) {
+                                Text(game.isFree ? t("مجانية كاملة", "Free to play") : game == .story ? t("بداية مجانية", "Free first island") : t("ضمن النسخة الكاملة", "Included with full access"))
+                                    .font(.subheadline.weight(.medium))
+                                    .foregroundStyle(Color.cream)
+                                    .padding(14)
+                            }
+                        Text(game.title.text(language)).font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                        Text(game.summary.text(language)).font(.body).fixedSize(horizontal: false, vertical: true).foregroundStyle(.secondary)
+                        HStack {
+                            Label(t("على وقتكم", "At your pace"), systemImage: "clock")
+                            Spacer()
+                            Text(t("جهاز واحد أو غرفة خاصة", "One phone or a private room"))
+                        }.font(.caption).foregroundStyle(.secondary)
+                        Button(t("نبدأ التجربة", "Start this experience")) { open(game) }.buttonStyle(WorldButton())
                     }
-                    .buttonStyle(GoldButton(filled: true))
+                    .padding(.horizontal, 22)
+                    .padding(.top, 18)
+                    .padding(.bottom, 34)
+                    .tag(game)
                 }
             }
-            .padding(21)
-            .frame(maxWidth: .infinity, minHeight: 220, alignment: .topLeading)
-            .background(
-                LinearGradient(colors: [turn.round.phase == 3 ? ColorPalette.rose : ColorPalette.plum, ColorPalette.background],
-                               startPoint: .topLeading, endPoint: .bottomTrailing),
-                in: RoundedRectangle(cornerRadius: 23)
-            )
-            .overlay(RoundedRectangle(cornerRadius: 23).strokeBorder(ColorPalette.gold.opacity(0.24)))
-            HStack {
-                Button(t("نتخطّاها", "Skip")) { advance(done: false) }
-                    .buttonStyle(GoldButton(filled: false))
-                Button(t("خلصنا", "Card complete")) { advance(done: true) }
-                    .buttonStyle(GoldButton(filled: true))
-                    .disabled(!revealed)
-                    .opacity(revealed ? 1 : 0.5)
-            }
-            Button(t("نخلّص اللعب", "End session")) { exit = true }
-                .frame(maxWidth: .infinity, minHeight: 44)
-                .tint(ColorPalette.gold)
+            .tabViewStyle(.page(indexDisplayMode: .always))
+            .indexViewStyle(.page(backgroundDisplayMode: .always))
         }
     }
 
-    private var timer: some View {
-        TimelineView(.periodic(from: .now, by: 0.25)) { timeline in
-            let seconds = max(0, Int(ceil(deadline?.timeIntervalSince(timeline.date) ?? 0)))
-            if seconds > 0 {
-                Text(language.number(seconds))
-                    .monospacedDigit()
-                    .accessibilityLabel(t("الثواني المتبقية", "Seconds remaining"))
-            } else {
-                Button(deadline == nil ? t("مؤقت ٣٠ ثانية", "30-second timer") : t("شغّلوا المؤقت مرة ثانية", "Restart timer")) {
-                    deadline = Date().addingTimeInterval(30)
-                }
-                .buttonStyle(GoldButton(filled: false))
-            }
-        }
-    }
-
-    private var result: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "heart.fill")
-                .font(.largeTitle)
-                .foregroundStyle(ColorPalette.gold)
-                .accessibilityHidden(true)
-            Text(t("ليلة تبقى بينكم", "A night between us"))
-                .font(.system(.largeTitle, design: .serif))
-                .accessibilityAddTraits(.isHeader)
-            Text(t("خلّصتوا \(language.number(completed)) من ١٢ بطاقة · تخطّيتوا \(language.number(12 - completed))",
-                   "\(completed) of 12 cards completed · \(12 - completed) skipped"))
-            Button(t("نلعب مرة ثانية", "Play again"), action: start)
-                .buttonStyle(GoldButton(filled: true))
-            Button(t("نرجع للبداية", "Back to start"), action: goHome)
-                .buttonStyle(GoldButton(filled: false))
-        }
-        .multilineTextAlignment(.center)
-    }
-
-    private var privacySheet: some View {
+    private var experiences: some View {
         ScrollView {
+            VStack(alignment: .leading, spacing: 18) {
+                Text(t("تجاربنا", "Our experiences")).font(.largeTitle.bold())
+                if let session = model.archive.session {
+                    VStack(alignment: .leading, spacing: 12) {
+                        Text(session.game.title.text(language)).font(.title2.bold())
+                        Text(t("وصلتوا للدور \(language.number(min(session.index + 1, session.cards.count))) من \(language.number(session.cards.count))", "Round \(min(session.index + 1, session.cards.count)) of \(session.cards.count)"))
+                        Button(t(session.isFinished ? "شوفوا ختام الجلسة" : "نكمّل من مكاننا", session.isFinished ? "View the ending" : "Continue where we left off")) { model.showSession = true }
+                            .buttonStyle(WorldButton())
+                    }.worldPanel()
+                } else {
+                    Text(t("أول تجربة تنتظركم. اختاروا عالمكم من اكتشف.", "Your first experience is waiting. Choose a world in Discover."))
+                        .foregroundStyle(.secondary)
+                }
+                Button { rooms = true } label: { Label(t("غرفة على جهازين", "A room for two phones"), systemImage: "iphone.gen3.radiowaves.left.and.right") }
+                    .buttonStyle(WorldButton(filled: false))
+                Button { custom = true } label: { Label(t("نكتب بطاقة لنا", "Create a card for us"), systemImage: "square.and.pencil") }
+                    .buttonStyle(WorldButton(filled: false))
+                if !model.archive.customCards.isEmpty {
+                    Text(t("بطاقاتنا الخاصة", "Our custom cards")).font(.title2.bold())
+                    ForEach(model.archive.customCards) { card in
+                        HStack {
+                            VStack(alignment: .leading, spacing: 6) {
+                                Text(card.title.text(language)).font(.headline)
+                                Text(card.text.text(language)).font(.subheadline).lineLimit(2)
+                            }
+                            Spacer()
+                            Button(role: .destructive) {
+                                model.archive.customCards.removeAll { $0.id == card.id }; model.persist()
+                            } label: { Image(systemName: "trash").frame(width: 44, height: 44) }
+                            .accessibilityLabel(t("حذف البطاقة", "Delete card"))
+                        }.worldPanel()
+                    }
+                }
+                if !model.archive.playedGames.isEmpty {
+                    Text(t("عوالم زرناها", "Worlds we have visited")).font(.title2.bold())
+                    ForEach(model.archive.playedGames, id: \.self) { raw in
+                        if let game = NativeGame(rawValue: raw) {
+                            Label(game.title.text(language), systemImage: game.symbol).font(.headline)
+                        }
+                    }
+                }
+            }.padding(22)
+        }
+    }
+
+    private var achievements: some View {
+        let items: [(String, String, String, String)] = [
+            ("first-story", "أول حكاية", "Our first story", "sparkle"),
+            ("same-wave", "على نفس الموجة", "On the same wave", "waveform.path"),
+            ("different-night", "ليلة مختلفة", "A different night", "moon.stars"),
+            ("ten-moments", "عشر لحظات", "Ten moments", "circle.grid.2x2"),
+            ("know-you", "اكتشفنا بعض", "Getting to know us", "binoculars"),
+            ("new-story", "حكاية جديدة", "A new story", "book.closed")]
+        return ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(t("الخصوصية", "Privacy")).font(.title.bold()).accessibilityAddTraits(.isHeader)
-                Text(t("اللعبة تشتغل على جهازكم. إعدادات اللغة والصوت وسجل البطاقات تبقى بهالجهاز. ما تحتاجون حساب، وما نسجّل إجاباتكم أو نجمع بيانات استخدام، وما فيها إعلانات.",
-                       "The game runs locally. Language, sound preferences, and card IDs stay on this device. The game has no accounts and does not record answers, collect usage data, or show ads."))
-                Text(t("يمكنكما امسحوا سجل البطاقات هنا أو حذف التطبيق لإزالة بياناته المحلية. تعالج Apple عمليات الشراء وفق سياساتها.",
-                       "Clear card history here or delete the app to remove its local data. Apple processes purchases under its own policies."))
-                Button(t("امسحوا سجل البطاقات", "Clear card history")) {
-                    history = []
-                    UserDefaults.standard.removeObject(forKey: Game.historyKey)
-                    cleared = true
+                Text(t("إنجازاتنا", "Our milestones")).font(.largeTitle.bold())
+                Text(t("لحظاتكم سوا هي المكسب.", "Time together is the reward.")).foregroundStyle(.secondary)
+                ForEach(items, id: \.0) { item in
+                    let earned = model.archive.achievements.contains { $0.id == item.0 }
+                    HStack(spacing: 18) {
+                        Image(systemName: item.3).font(.title).foregroundStyle(earned ? Color.sunset : .secondary).frame(width: 50)
+                        Text(t(item.1, item.2)).font(.headline)
+                        Spacer()
+                        Image(systemName: earned ? "checkmark.seal.fill" : "lock").foregroundStyle(.secondary)
+                    }.worldPanel().accessibilityElement(children: .combine)
                 }
-                .buttonStyle(GoldButton(filled: false))
-                if cleared {
-                    Text(t("انمسح سجل البطاقات.", "Card history cleared."))
-                        .foregroundStyle(ColorPalette.gold)
+            }.padding(22)
+        }
+    }
+
+    private var settings: some View {
+        Form {
+            Section(t("على راحتكم", "Make it yours")) {
+                TextField(t("اسم الزوج", "Husband’s name"), text: setting(\.husband))
+                    .textContentType(.nickname).autocorrectionDisabled()
+                TextField(t("اسم الزوجة", "Wife’s name"), text: setting(\.wife))
+                    .textContentType(.nickname).autocorrectionDisabled()
+                Toggle(t("المؤثرات الصوتية", "Sound effects"), isOn: setting(\.sound))
+                Toggle(t("موسيقى هادية", "Ambient music"), isOn: Binding(get: { model.archive.settings.music == true }, set: { value in model.updateSettings { $0.music = value } }))
+                Toggle(t("المؤثرات اللمسية", "Haptics"), isOn: setting(\.haptics))
+                Picker(t("المظهر", "Appearance"), selection: $appearance) {
+                    Text(t("حسب الجهاز", "System")).tag(0)
+                    Text(t("ليلي", "Dark")).tag(1)
+                    Text(t("نهاري", "Light")).tag(2)
                 }
-                if let support = URL(string: "https://fahad627.github.io/Ggg/support.html") {
-                    Link(t("دعم اللعبة", "Game support"), destination: support)
-                        .tint(ColorPalette.gold)
-                        .frame(minHeight: 44)
-                }
-                Button(t("سكّر", "Close")) { privacy = false }
-                    .buttonStyle(GoldButton(filled: true))
             }
-            .padding(24)
-        }
-        .background(ColorPalette.background)
-    }
-
-    private func t(_ ar: String, _ en: String) -> String {
-        language.text(ar, en)
-    }
-
-    private func kind(_ kind: Round.Kind) -> String {
-        switch kind {
-        case .question: return t("سؤال", "Question")
-        case .action: return t("تحدّي", "Challenge")
-        case .surprise: return t("مفاجأة", "Surprise")
-        }
-    }
-
-    private func player(_ kind: Round.Kind) -> String {
-        guard kind == .question else { return t("دوركم سوا", "Together") }
-        let questions = turns.prefix(index).filter { $0.round.kind == .question }.count
-        return questions.isMultiple(of: 2) ? t("دور الزوج", "Husband’s turn") : t("دور الزوجة", "Wife’s turn")
-    }
-
-    private func animate(_ action: () -> Void) {
-        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.27), action)
-    }
-
-    private func playChime(finish: Bool = false) {
-        if sound { chime.play(finish: finish) }
-    }
-
-    private func start() {
-        guard age > 0 && adult else { return }
-        let session = Game.session(deck: deck, age: age, history: history)
-        guard session.count == 12 else { return }
-        animate {
-            turns = session
-            index = 0
-            completed = 0
-            loadCard()
-        }
-        playChime()
-    }
-
-    private func loadCard() {
-        deadline = nil
-        revealed = false
-        cardFocused = true
-    }
-
-    private func recordCard() {
-        history = Game.remembering(turns[index].card, in: history)
-        UserDefaults.standard.set(history, forKey: Game.historyKey)
-    }
-
-    private func advance(done: Bool) {
-        guard index < turns.count && (!done || revealed) else { return }
-        animate {
-            if done { completed += 1 }
-            index += 1
-            if index < turns.count {
-                loadCard()
-            } else {
-                deadline = nil
+            Section(t("المحتوى", "Content")) {
+                NavigationLink(t("المواضيع اللي نفضّل نتجاوزها", "Topics we prefer to skip")) {
+                    TopicSettings(model: model, language: language)
+                }
+                Toggle(t("حذف الرسائل عند نهاية الجلسة", "Delete messages when the session ends"), isOn: setting(\.deleteMessagesAfterSession))
+            }
+            Section(t("خصوصيتكم", "Your privacy")) {
+                Toggle(t("قفل الجهاز / Face ID", "Device lock / Face ID"), isOn: Binding(get: { appLock }, set: { enabled in
+                    guard !enabled || gate.available else { model.issue = "lockUnavailable"; return }
+                    appLock = enabled
+                    gate.unlocked = !enabled
+                    if enabled { Task { await gate.unlock(language: language) } }
+                }))
+                Button(t("مسح سجل البطاقات", "Clear card history")) { model.archive.history = []; model.persist() }
+                Button(t("حذف كل بيانات الجهاز", "Delete all local data"), role: .destructive) { eraseConfirmation = true }
+                Text(t("الرسائل والجلسة محفوظة محليًا بملف مشفّر، ومفتاحه في Keychain. اللعب بالغرف يحتاج موافقة منفصلة.", "Messages and the session are stored locally in an encrypted file with a Keychain key. Room play requires separate consent."))
+                    .font(.footnote).foregroundStyle(.secondary)
+            }
+            Section(t("النسخة الكاملة", "Full access")) {
+                Button(storefront.unlocked ? t("النسخة الكاملة مفتوحة", "Full access is unlocked") : t("اكتشفوا النسخة الكاملة", "Explore full access")) { paywall = true }
+                Button(t("استعادة المشتريات", "Restore purchases")) { Task { await storefront.restore() } }.disabled(storefront.busy)
+                if let message = storefront.message(language) { Text(message).font(.footnote) }
+            }
+            Section(t("نساعدكم", "Here to help")) {
+                Button(t("سياسة الخصوصية", "Privacy policy")) { legalDocument = .privacy }
+                Button(t("الشروط", "Terms")) { legalDocument = .terms }
+                Link(t("الدعم", "Support"), destination: URL(string: "https://github.com/fahad627/Ggg/issues")!)
+                Text("Between Us 2.0").font(.footnote).foregroundStyle(.secondary)
+            }
+            if let issue = model.issue {
+                Section {
+                    Text(issueText(issue)).foregroundStyle(Color.sunset)
+                }
             }
         }
-        if done || index == turns.count { playChime(finish: index == turns.count) }
+        .scrollContentBackground(.hidden)
     }
 
-    private func goHome() {
-        animate {
-            turns = []
-            index = 0
-            deadline = nil
+    private var bottomBar: some View {
+        HStack(spacing: 0) {
+            tabButton(0, ar: "اكتشف", en: "Discover", icon: "safari")
+            tabButton(1, ar: "تجاربنا", en: "Our experiences", icon: "square.stack.3d.up")
+            tabButton(2, ar: "إنجازاتنا", en: "Milestones", icon: "sparkles")
+            tabButton(3, ar: "الإعدادات", en: "Settings", icon: "slider.horizontal.3")
         }
+        .padding(.top, 8)
+        .background(.ultraThinMaterial)
+    }
+
+    private var locked: some View {
+        ZStack {
+            Color.night.ignoresSafeArea()
+            VStack(spacing: 22) {
+                Image(systemName: "faceid").font(.system(size: 58, weight: .ultraLight)).foregroundStyle(Color.sky)
+                Text(t("عالمكم الخاص", "Your private world")).font(.title.bold()).foregroundStyle(Color.cream)
+                Button(t("افتح القفل", "Unlock")) { Task { await gate.unlock(language: language) } }
+                    .buttonStyle(WorldButton()).disabled(gate.checking)
+                if let message = gate.message { Text(message).foregroundStyle(Color.cream).font(.subheadline) }
+            }.padding(30).frame(maxWidth: 420)
+        }
+    }
+
+    private func tabButton(_ value: Int, ar: String, en: String, icon: String) -> some View {
+        Button { tab = value } label: {
+            VStack(spacing: 5) {
+                Image(systemName: icon).font(.title3)
+                Text(t(ar, en)).font(.caption2.weight(tab == value ? .bold : .regular))
+            }.frame(maxWidth: .infinity, minHeight: 48)
+                .foregroundStyle(tab == value ? tint : Color.secondary)
+        }
+        .accessibilityAddTraits(tab == value ? .isSelected : [])
+    }
+
+    private func open(_ game: NativeGame) {
+        if !game.isFree && game != .story && !storefront.unlocked { paywall = true }
+        else { setupGame = game }
+    }
+    private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
+    private func setting<Value>(_ keyPath: WritableKeyPath<PlayerSettings, Value>) -> Binding<Value> {
+        Binding(get: { model.archive.settings[keyPath: keyPath] }, set: { value in model.updateSettings { $0[keyPath: keyPath] = value } })
+    }
+    private func issueText(_ issue: String) -> String {
+        switch issue {
+        case "music": return t("ما قدرنا نشغّل الموسيقى. جرّبوا مرة ثانية.", "The music could not play. Please try again.")
+        case "content": return t("تعذّر فتح مكتبة المحتوى. تواصلوا مع الدعم.", "The content library could not be opened. Please contact support.")
+        case "filtered": return t("اختياراتكم ما فيها بطاقات كافية. جرّبوا مستوى آخر أو خففوا استبعاد المواضيع.", "No cards match these settings. Try another level or fewer excluded topics.")
+        case "lockUnavailable": return t("فعّلوا رمز قفل للجهاز أولًا عشان تستخدمون قفل التطبيق.", "Set a device passcode first to use app locking.")
+        default: return t("تعذّر فتح أو حفظ بياناتكم بأمان. تأكدوا إن الجهاز مفتوح، وأعيدوا فتح التطبيق. بياناتكم الحالية محفوظة.", "Your data could not be opened or saved securely. Unlock the device and reopen the app. Your existing archive is retained.")
+        }
+    }
+}
+
+extension View {
+    func worldPanel() -> some View {
+        padding(18).frame(maxWidth: .infinity, alignment: .leading)
+            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 22))
+            .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Color.sky.opacity(0.2)))
     }
 }

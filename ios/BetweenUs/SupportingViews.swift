@@ -1,0 +1,181 @@
+import SwiftUI
+
+struct PurchaseSheet: View {
+    @ObservedObject var storefront: Storefront
+    let count: Int
+    let language: Language
+    @Environment(\.dismiss) private var dismiss
+    @State private var legalDocument: NativeLegalDocument?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    WorldScene(game: .story, stage: 5).frame(height: 230).clipShape(RoundedRectangle(cornerRadius: 28))
+                    Text(t("عالم كامل لشخصين", "A whole world for two")).font(.largeTitle.bold())
+                    Text(t("شراء واحد يفتح الألعاب العشر، والجزر الخمس، ومكتبة المحتوى المضمّنة.", "One purchase unlocks all ten games, all five islands, and the included content library."))
+                        .foregroundStyle(.secondary)
+                    VStack(alignment: .leading, spacing: 14) {
+                        Label(t("\(language.number(count)) تفاعل مضمن بالنسخة الحالية", "\(count) interactions in the current library"), systemImage: "text.book.closed")
+                        Label(t("جلسات محلية بدون حد", "Unlimited local sessions"), systemImage: "infinity")
+                        Label(t("تخصيص الجولات والمواضيع والوقت", "Personalized rounds, topics, and session time"), systemImage: "slider.horizontal.3")
+                        Label(t("خصوصية محلية، بدون إعلانات أو اشتراك إجباري", "Local privacy, no ads or required subscription"), systemImage: "lock.shield")
+                    }.worldPanel()
+                    ForEach(NativeGame.allCases) { game in
+                        HStack {
+                            Image(systemName: game.symbol).frame(width: 30).foregroundStyle(Color.sunset)
+                            Text(game.title.text(language))
+                            Spacer()
+                            if game.isFree { Text(t("مجانية أصلًا", "Already free")).font(.caption).foregroundStyle(.secondary) }
+                        }
+                    }
+                    if storefront.unlocked {
+                        Label(t("النسخة الكاملة مفتوحة لكم", "Full access is yours"), systemImage: "checkmark.seal.fill")
+                            .font(.headline).foregroundStyle(Color.mint)
+                    } else if let product = storefront.fullProduct {
+                        Text(product.displayPrice).font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                        Text(t("دفعة واحدة. تفتح المحتوى المضمّن وقت الشراء. أي باقات إضافية مستقبلية لها عرض منفصل وواضح.", "One payment for the included content. Any future optional packs will have their own clearly described offer."))
+                            .font(.footnote).foregroundStyle(.secondary)
+                        Button(t("افتحوا عالمنا كامل", "Unlock our whole world")) { Task { await storefront.purchase() } }
+                            .buttonStyle(WorldButton()).disabled(storefront.busy)
+                    }
+                    if !storefront.loaded || storefront.busy { ProgressView().frame(maxWidth: .infinity) }
+                    if let message = storefront.message(language) { Text(message).font(.subheadline).foregroundStyle(.secondary) }
+                    if storefront.fullProduct == nil && !storefront.busy {
+                        Button(t("إعادة تحميل السعر", "Reload the price")) { Task { await storefront.load() } }.buttonStyle(WorldButton(filled: false))
+                    }
+                    Button(t("استعادة المشتريات", "Restore purchases")) { Task { await storefront.restore() } }
+                        .frame(maxWidth: .infinity, minHeight: 46).disabled(storefront.busy)
+                    HStack {
+                        Button(t("الخصوصية", "Privacy")) { legalDocument = .privacy }
+                        Spacer()
+                        Button(t("شروط الشراء", "Purchase terms")) { legalDocument = .terms }
+                    }.font(.footnote)
+                }.padding(24)
+            }
+            .navigationTitle(t("النسخة الكاملة", "Full access"))
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(t("سكّر", "Close")) { dismiss() } } }
+        }
+        .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+        .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
+    }
+    private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
+}
+
+struct TopicSettings: View {
+    @ObservedObject var model: AppModel
+    let language: Language
+    private let tags = ["preferences", "play", "memories", "appreciation", "support", "romance", "closeness", "plans", "expression"]
+
+    var body: some View {
+        Form {
+            Section(language.text("نتجاوز", "Skip these topics")) {
+                ForEach(tags, id: \.self) { tag in
+                    Toggle(label(tag), isOn: Binding(get: { model.archive.settings.excludedTags.contains(tag) }, set: { value in
+                        model.updateSettings {
+                            $0.excludedTags.removeAll { $0 == tag }
+                            if value { $0.excludedTags.append(tag) }
+                        }
+                    }))
+                }
+            }
+            Section(language.text("نفضّل", "Favor these topics")) {
+                ForEach(tags, id: \.self) { tag in
+                    Toggle(label(tag), isOn: Binding(get: { model.archive.settings.preferredTags.contains(tag) }, set: { value in
+                        model.updateSettings {
+                            $0.preferredTags.removeAll { $0 == tag }
+                            if value { $0.preferredTags.append(tag) }
+                        }
+                    }))
+                    .disabled(model.archive.settings.excludedTags.contains(tag))
+                }
+            }
+        }
+        .navigationTitle(language.text("اختيارات المحتوى", "Content preferences"))
+    }
+
+    private func label(_ tag: String) -> String {
+        let labels = ["preferences": ("التفضيلات", "Preferences"), "play": ("اللعب والضحك", "Play and laughter"),
+                      "memories": ("الذكريات", "Memories"), "appreciation": ("التقدير", "Appreciation"),
+                      "support": ("الدعم", "Support"), "romance": ("الرومانسية", "Romance"),
+                      "closeness": ("القرب", "Closeness"), "plans": ("الخطط", "Plans"), "expression": ("التعبير", "Expression")]
+        guard let value = labels[tag] else { return tag }
+        return language.text(value.0, value.1)
+    }
+}
+
+struct CustomCardSheet: View {
+    @ObservedObject var model: AppModel
+    let language: Language
+    @Environment(\.dismiss) private var dismiss
+    @State private var title = ""
+    @State private var englishTitle = ""
+    @State private var arabic = ""
+    @State private var english = ""
+    @State private var game = NativeGame.story
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section(language.text("بطاقة منكم لكم", "A card from you, for you")) {
+                    TextField(language.text("عنوان البطاقة", "Card title"), text: $title)
+                    TextField(language.text("عنوان البطاقة بالإنجليزي", "Card title in English"), text: $englishTitle)
+                    Picker(language.text("اللعبة", "Game"), selection: $game) {
+                        Text(NativeGame.story.title.text(language)).tag(NativeGame.story)
+                        Text(NativeGame.afterhours.title.text(language)).tag(NativeGame.afterhours)
+                    }
+                    TextField(language.text("سؤالكم بالعربي", "Your question in Arabic"), text: $arabic, axis: .vertical)
+                        .lineLimit(3...6)
+                    TextField(language.text("نفس المعنى بالإنجليزي", "The same idea in English"), text: $english, axis: .vertical)
+                        .lineLimit(3...6)
+                    Text(language.text("تبقى بطاقتكم على هالجهاز، وتظهر ضمن الجلسات المناسبة. تقدرون تحذفونها من تجاربنا.", "Your card stays on this device and appears in suitable local sessions. Delete it from Our experiences whenever you like."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                    Button(language.text("احفظوا بطاقتنا", "Save our card")) {
+                        model.addCustom(title: title, englishTitle: englishTitle, text: arabic, english: english, game: game)
+                        dismiss()
+                    }.buttonStyle(WorldButton())
+                        .disabled(arabic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || english.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || arabic.count > 600 || english.count > 600 || title.count > 80 || englishTitle.count > 80)
+                }
+            }
+            .navigationTitle(language.text("بطاقتكم الخاصة", "Your custom card"))
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(language.text("سكّر", "Close")) { dismiss() } } }
+        }
+        .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+    }
+}
+
+struct LegalDocumentSheet: View {
+    let document: NativeLegalDocument
+    let language: Language
+    @Environment(\.dismiss) private var dismiss
+    private var content: String? { try? document.text(language) }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    if let content {
+                        let paragraphs = content.components(separatedBy: "\n\n")
+                        ForEach(paragraphs.indices, id: \.self) { index in
+                            let paragraph = paragraphs[index]
+                            if paragraph.hasPrefix("#") {
+                                Text(paragraph.trimmingCharacters(in: CharacterSet(charactersIn: "# ")))
+                                    .font(.title3.bold()).padding(.top, 8)
+                            } else {
+                                Text((try? AttributedString(markdown: paragraph)) ?? AttributedString(paragraph))
+                                    .font(.body).lineSpacing(5)
+                            }
+                        }
+                    } else {
+                        Text(language.text("ما قدرنا نفتح الوثيقة. تواصلوا مع الدعم.", "This document could not be opened. Please contact support."))
+                    }
+                    Link(language.text("صفحة الدعم", "Support page"), destination: URL(string: "https://github.com/fahad627/Ggg/issues")!)
+                        .frame(minHeight: 44)
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(22).textSelection(.enabled)
+            }
+            .navigationTitle(document.title(language))
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(language.text("سكّر", "Close")) { dismiss() } } }
+        }
+        .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+    }
+}

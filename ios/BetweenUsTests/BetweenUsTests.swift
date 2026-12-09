@@ -1,0 +1,254 @@
+import XCTest
+import StoreKitTest
+import AVFoundation
+@testable import BetweenUs
+
+final class BetweenUsTests: XCTestCase {
+    func testBundledLibraryIsCompleteAndBilingual() throws {
+        let cards = try NativeRules.library()
+        XCTAssertGreaterThanOrEqual(cards.count, 1000)
+        XCTAssertEqual(Set(cards.map(\.id)).count, cards.count)
+        XCTAssertTrue(cards.allSatisfy { !$0.text.ar.isEmpty && !$0.text.en.isEmpty })
+        for game in NativeGame.allCases {
+            XCTAssertTrue(cards.contains { $0.game == game.rawValue })
+        }
+    }
+
+    func testEveryGameStartsHiddenWithoutRepeats() throws {
+        let cards = try NativeRules.library()
+        for game in NativeGame.allCases {
+            let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: PlayerSettings(), library: cards, history: [], unlocked: true))
+            XCTAssertEqual(session.phase, "hidden")
+            XCTAssertTrue(session.answers.isEmpty)
+            XCTAssertTrue(NativeRules.valid(session))
+            XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+            XCTAssertTrue(session.cards.allSatisfy { $0.game == game.rawValue })
+        }
+    }
+
+    func testFreeStoryCannotLoadPaidIslands() throws {
+        let cards = try NativeRules.library()
+        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: cards, history: [], unlocked: false))
+        XCTAssertTrue(session.cards.allSatisfy { !$0.premium && $0.stage == 1 })
+        XCTAssertNil(NativeRules.makeSession(game: .afterhours, settings: PlayerSettings(), library: cards, history: [], unlocked: false))
+    }
+
+    func testStoryMovesThroughAllFiveIslands() throws {
+        let cards = try NativeRules.library()
+        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: cards, history: [], unlocked: true))
+        XCTAssertEqual(Set(session.cards.map(\.stage)), Set(1...5))
+        XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+    }
+
+    func testExcludedTopicsNeverEnterSession() throws {
+        let cards = try NativeRules.library()
+        var settings = PlayerSettings()
+        settings.excludedTags = ["romance", "closeness"]
+        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: cards, history: [], unlocked: true))
+        XCTAssertTrue(session.cards.allSatisfy { Set($0.tags).isDisjoint(with: settings.excludedTags) })
+    }
+
+    func testSessionRoundTripRetainsPrivateHandoffState() throws {
+        let cards = try NativeRules.library()
+        var session = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: PlayerSettings(), library: cards, history: [], unlocked: true))
+        session.answers["husband"] = "a"
+        session.actor = "wife"
+        let encoded = try JSONEncoder().encode(session)
+        let restored = try JSONDecoder().decode(NativeSession.self, from: encoded)
+        XCTAssertEqual(restored.actor, "wife")
+        XCTAssertEqual(restored.phase, "hidden")
+        XCTAssertEqual(restored.answers["husband"], "a")
+        XCTAssertTrue(NativeRules.valid(restored))
+    }
+    @MainActor
+    func testAfterHoursActivityRequiresTwoSeparateRevealsAndConsents() throws {
+        let library = try NativeRules.library()
+        let action = try XCTUnwrap(library.first { $0.game == "afterhours" && $0.kind == "action" })
+        let model = AppModel(persistLocally: false)
+        model.archive.settings.sound = false
+        model.archive.settings.haptics = false
+        model.archive.session = NativeSession(game: .afterhours, settings: model.archive.settings, cards: [action])
+        model.timer()
+        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        model.reveal()
+        XCTAssertEqual(model.archive.session?.phase, "consent")
+        model.consentToActivity()
+        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        XCTAssertEqual(model.archive.session?.actor, "wife")
+        model.consentToActivity()
+        XCTAssertEqual(model.archive.session?.activityConsents.count, 1)
+        model.timer()
+        XCTAssertNil(model.archive.session?.deadline)
+        model.reveal()
+        XCTAssertEqual(model.archive.session?.phase, "consent")
+        model.consentToActivity()
+        XCTAssertEqual(model.archive.session?.phase, "timerReady")
+        XCTAssertEqual(model.archive.session?.activityConsents.count, 2)
+        model.timer()
+        XCTAssertEqual(model.archive.session?.phase, "running")
+        XCTAssertNotNil(model.archive.session?.deadline)
+    }
+
+    func testCustomCardCannotBypassPaidGameAccess() throws {
+        let library = try NativeRules.library()
+        var custom = try XCTUnwrap(library.first { $0.game == "afterhours" })
+        custom.id = "custom-unpaid-test"
+        custom.premium = false
+        XCTAssertNil(NativeRules.makeSession(game: .afterhours, settings: PlayerSettings(), library: [custom], history: [], unlocked: false))
+    }
+
+    func testProgressiveGamesHonorRequestedRoundCount() throws {
+        let cards = try NativeRules.library()
+        for game in [NativeGame.story, .afterhours] {
+            for count in [5, 10, 15, 20] {
+                var settings = PlayerSettings()
+                settings.rounds = count
+                let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: cards, history: [], unlocked: true))
+                XCTAssertEqual(session.cards.count, count, "\(game): \(count) rounds")
+                XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+            }
+        }
+    }
+
+    @MainActor
+    func testAllTenNativeMechanicsCompleteRealRounds() throws {
+        for game in NativeGame.allCases {
+            let model = AppModel(persistLocally: false)
+            model.archive.settings.rounds = 5
+            model.archive.settings.durationMinutes = 0
+            model.archive.settings.sound = false
+            model.archive.settings.haptics = false
+            model.start(game, unlocked: true)
+            let count = try XCTUnwrap(model.archive.session).cards.count
+            var steps = 0
+            while let session = model.archive.session, !session.isFinished, steps < 150 {
+                steps += 1
+                switch session.phase {
+                case "hidden": model.reveal()
+                case "doors": model.door(1)
+                case "answer", "guess":
+                    model.answer(try XCTUnwrap(session.card?.options?.first?.id))
+                case "write": model.answer("A private thought from \(session.actor)")
+                case "memory": model.answer("Our memory \(session.index)", year: session.actor == "husband" ? 2020 : 2021)
+                case "timeline":
+                    let sorted = session.memories.sorted { $0.year < $1.year }.map(\.id)
+                    for (target, id) in sorted.enumerated() {
+                        for _ in 0..<sorted.count {
+                            guard let index = model.archive.session?.timelineOrder.firstIndex(of: id), index > target else { break }
+                            model.moveMemory(id, offset: -1)
+                        }
+                    }
+                    XCTAssertEqual(model.archive.session?.timelineOrder, sorted)
+                    model.checkTimeline()
+                    model.next(done: true)
+                case "consent": model.consentToActivity()
+                case "timerReady":
+                    model.timer()
+                    if game != .unspoken {
+                        model.next(done: true)
+                        XCTAssertEqual(model.archive.session?.index, session.index, "A timed challenge cannot finish early")
+                    }
+                    model.archive.session?.deadline = Date().addingTimeInterval(-1)
+                case "running", "prompt", "result": model.next(done: true)
+                case "schedule": model.agreeToRevealTime()
+                case "sealed":
+                    model.revealMessages()
+                    XCTAssertEqual(model.archive.session?.phase, "sealed")
+                    model.archive.session?.revealAt = Date().addingTimeInterval(-1)
+                    model.revealMessages()
+                default: XCTFail("Unhandled \(game) phase: \(session.phase)"); return
+                }
+            }
+            let finished = try XCTUnwrap(model.archive.session)
+            XCTAssertTrue(finished.isFinished, "\(game) did not finish")
+            XCTAssertEqual(finished.completed, count)
+            XCTAssertEqual(model.archive.completedSessions, 1)
+            XCTAssertTrue(finished.answers.isEmpty)
+        }
+    }
+
+    @MainActor
+    private func purchaseSession() throws -> SKTestSession {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "BetweenUs", withExtension: "storekit"))
+        let session = try SKTestSession(contentsOf: url)
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        return session
+    }
+
+    @MainActor
+    private func waitForStore(_ condition: @MainActor () -> Bool) async throws {
+        for _ in 0..<100 {
+            if condition() { return }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        XCTAssertTrue(condition(), "The StoreKit update did not arrive within ten seconds")
+    }
+
+    @MainActor
+    func testLocalStoreKitPurchaseRestoreAndRefund() async throws {
+        executionTimeAllowance = 60
+        let session = try purchaseSession()
+        defer { session.clearTransactions(); session.resetToDefaultState() }
+        let store = Storefront()
+        await store.load()
+        _ = try XCTUnwrap(store.fullProduct, "The local StoreKit product must load before this test continues")
+        XCTAssertFalse(store.unlocked)
+        await store.purchase()
+        XCTAssertTrue(store.unlocked)
+        XCTAssertNil(store.status)
+        let restored = Storefront()
+        await restored.load()
+        XCTAssertTrue(restored.unlocked)
+        await restored.restore()
+        XCTAssertEqual(restored.status, "restored")
+        let transaction = try XCTUnwrap(session.allTransactions().first)
+        try session.refundTransaction(identifier: transaction.identifier)
+        try await waitForStore { !store.unlocked && !restored.unlocked }
+    }
+
+    @MainActor
+    func testLocalStoreKitPendingApprovalClearsPendingMessage() async throws {
+        executionTimeAllowance = 60
+        let session = try purchaseSession()
+        defer { session.clearTransactions(); session.resetToDefaultState() }
+        session.askToBuyEnabled = true
+        let store = Storefront()
+        await store.load()
+        _ = try XCTUnwrap(store.fullProduct, "The local StoreKit product must load before this test continues")
+        await store.purchase()
+        XCTAssertFalse(store.unlocked)
+        XCTAssertEqual(store.status, "pending")
+        let pending = try XCTUnwrap(session.allTransactions().first)
+        try session.approveAskToBuyTransaction(identifier: pending.identifier)
+        try await waitForStore { store.unlocked && store.status == nil }
+    }
+
+    func testBundledLegalDocumentsOpenOfflineInBothLanguages() throws {
+        for document in NativeLegalDocument.allCases {
+            let arabic = try document.text(.ar)
+            let english = try document.text(.en)
+            XCTAssertFalse(arabic.isEmpty)
+            XCTAssertFalse(english.isEmpty)
+            XCTAssertTrue(arabic.contains("بيننا"))
+            XCTAssertTrue(english.contains("Between Us"))
+            XCTAssertFalse(arabic.contains("Between Us is"))
+            XCTAssertFalse(english.contains("مراجعة اعتماد الناشر"))
+            XCTAssertFalse(english.contains("مراجع إجراءات الشراء"))
+        }
+    }
+
+    func testOptionalMusicDefaultsOffAndItsOriginalTrackIsBundled() throws {
+        XCTAssertFalse(PlayerSettings().music == true)
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "a-world-for-two", withExtension: "mp3"))
+        let player = try AVAudioPlayer(contentsOf: url)
+        XCTAssertEqual(player.duration, 48, accuracy: 1)
+        let encoded = try JSONEncoder().encode(PlayerSettings())
+        var old = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        old.removeValue(forKey: "music")
+        let restored = try JSONDecoder().decode(PlayerSettings.self, from: JSONSerialization.data(withJSONObject: old))
+        XCTAssertNil(restored.music)
+    }
+
+}
