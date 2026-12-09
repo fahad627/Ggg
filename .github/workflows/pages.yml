@@ -43,3 +43,17 @@ jobs:
           path: dist
       - uses: actions/deploy-pages@v4
         id: deployment
+      - name: Confirm the live URL serves this verified build
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          base="${PAGE_URL%/}"
+          test -n "$base"
+          curl --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 10 --max-time 30 "$base/build-info.json?run=$GITHUB_RUN_ID" -o /tmp/between-live-build.json
+          node -e 'const fs=require("fs");const expected=JSON.parse(fs.readFileSync("dist/build-info.json"));const actual=JSON.parse(fs.readFileSync("/tmp/between-live-build.json"));if(actual.cache!==expected.cache||actual.reviewBuild!==false||actual.contentCount!==expected.contentCount)throw Error("Live build does not match verified artifact");console.log("Live build verified:",actual.version,actual.contentCount)'
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 30 "$base/" -o /tmp/between-live-index.html
+          grep -q 'world.mjs' /tmp/between-live-index.html
+          curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 30 "$base/world.mjs" -o /tmp/between-live-world.mjs
+          cmp dist/world.mjs /tmp/between-live-world.mjs
+          echo "Verified deployed game URL: $base/" >> "$GITHUB_STEP_SUMMARY"
