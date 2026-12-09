@@ -1,5 +1,6 @@
 import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
+import {createWebServer} from '../scripts/serve-web.mjs';
 const production=process.env.BETWEEN_UI_MODE==='production';
 async function start(page,name='Our Story') {
   if (page.url().startsWith('http://127.0.0.1:3100/')) await page.locator('#nav-discover').click();
@@ -86,4 +87,36 @@ test('root HTML uses hashed assets and shows the build identity',async({page,req
   expect(html).toContain(build.script);expect(build.script).toMatch(/^world-[A-Z0-9]+\.mjs$/);
   expect(html).toContain(build.style);expect(build.content).toMatch(/library-[a-f0-9]+\.json/);
   await page.goto('/');await page.locator('#nav-settings').click();await expect(page.locator('#build-identity')).toContainText(build.buildId);
+});
+
+test('an installed V2 worker migrates the canonical root without clearing user storage',async({browser,browserName})=>{
+  test.skip(browserName!=='chromium','Service-worker migration is exercised in Chromium; physical Safari remains a device gate.');
+  const server=createWebServer();
+  const serve=server.listeners('request')[0];server.removeAllListeners('request');
+  let legacy=true;
+  const oldHTML='<title>Old edition</title><h1 id="legacy">Old edition</h1><script>navigator.serviceWorker.register("./sw.js").then(r=>r.update())</script>';
+  const oldWorker=`self.addEventListener('install',e=>e.waitUntil(caches.open('between-world-v2-test').then(c=>c.put('./index.html',new Response(${JSON.stringify(oldHTML)},{headers:{'Content-Type':'text/html'}}))).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(caches.open('between-world-v2-test').then(c=>c.match('./index.html')))});`;
+  server.on('request',(request,response)=>{
+    const path=new URL(request.url,'http://localhost').pathname;
+    if(legacy&&(path==='/'||path==='/sw.js')) {
+      response.writeHead(200,{'Content-Type':path==='/sw.js'?'text/javascript':'text/html','Cache-Control':'no-store'}).end(path==='/sw.js'?oldWorker:oldHTML);
+    } else serve(request,response);
+  });
+  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+  const context=await browser.newContext({locale:'en-US',serviceWorkers:'allow',reducedMotion:'reduce'});
+  const page=await context.newPage();
+  try {
+    await page.goto('http://127.0.0.1:'+server.address().port+'/');
+    await page.evaluate(()=>navigator.serviceWorker.ready);
+    await page.waitForFunction(()=>navigator.serviceWorker.controller!==null);
+    await page.evaluate(()=>localStorage.setItem('migration-preserved','yes'));
+    await expect(page.locator('#legacy')).toBeVisible();
+    legacy=false;
+    await page.evaluate(async()=>{const registration=await navigator.serviceWorker.getRegistration();await registration.update()});
+    await expect(page.locator('#start-experience')).toBeVisible({timeout:30000});
+    expect(await page.evaluate(()=>localStorage.getItem('migration-preserved'))).toBe('yes');
+    expect(await page.evaluate(()=>caches.keys())).not.toContain('between-world-v2-test');
+    await context.setOffline(true);await page.reload();
+    await expect(page.locator('#start-experience')).toBeVisible();
+  } finally {await context.close();await new Promise(resolve=>server.close(resolve));}
 });

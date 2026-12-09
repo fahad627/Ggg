@@ -92,6 +92,7 @@ struct SetupSheet: View {
             }
         }
         .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+        .onAppear { model.log("onboarding_started", game: game) }
     }
 
     private func begin() {
@@ -335,6 +336,9 @@ struct NativeSessionView: View {
             }
             if session.game == .mind {
                 Text(t("نقاطكم \(language.number(session.points ?? 0)) · متتالية \(language.number(session.streak ?? 0))", "Your points: \(session.points ?? 0) · Streak: \(session.streak ?? 0)")).font(.subheadline).foregroundStyle(Color.sunset)
+                if (session.bestStreak ?? 0) >= 3 && session.bonusAccepted != true && session.cards.count < (session.reserve?.count ?? 0) {
+                    Button(t("نضيف جولة مكافأة؟", "Add a bonus round?")) { model.bonus() }.buttonStyle(WorldButton(filled: false))
+                }
             }
             if session.game == .lines {
                 HStack {

@@ -16,6 +16,10 @@
 
 استخدموا أوامر حذف الرسائل أو الجلسة أو بيانات اللعب داخل التطبيق بحسب حاجتكم. إنهاء الجلسة ومسح بيانات التطبيق عمليتان مختلفتان. قبل تسليم الجهاز للآخر، اطلعوا على البيانات التي تختارون إبقاءها.
 
+### إحصاءات اختيارية على الجهاز
+
+الإحصاءات مقفلة افتراضيًا. إذا فعلتوها، يحفظ التطبيق آخر ١٠٠٠ حدث مثل بدء الجلسة وإكمالها واسم اللعبة ووقت الحدث، بدون أسماء اللاعبين أو الإجابات أو نصوص الرسائل أو عمر العلاقة. تبقى على الجهاز ولا تُرسل لخدمة تحليلات. تقدرون تصدّرونها باختياركم؛ إيقاف الإحصاءات يحذف سجلها المحلي. الملف المصدّر خارج التطبيق يظل عندكم لين تحذفونه.
+
 ### اللعب من جهازين
 
 خدمة الغرف تعمل عند تهيئة عنوان خادم متاح. قبل إنشاء الغرفة أو الانضمام لها، يطلب التطبيق موافقة واضحة على إرسال بيانات الجلسة إلى الخادم. تشمل البيانات الاسم المستعار، ودور اللاعب، وإعدادات اللعبة، والاختيارات، والإجابات المكتوبة اللازمة للمزامنة، وحالة التقدم. يستخدم الخادم عنوان الاتصال مؤقتًا لتحديد معدلات الطلبات ومنع الإساءة.
@@ -45,6 +49,10 @@ On iOS, session data is stored in an encrypted file with a device-specific key i
 In a browser, saved sessions rely on site storage and a key held by that browser. Device and browser security remain important. Someone who controls the device or site code may be able to access local data. Clearing site data removes local saves, and losing the key may make a saved session unrecoverable.
 
 Use the available controls to delete messages, a session, or game data. Ending a session and erasing all app data are different actions. Check what you have chosen to keep before sharing your device.
+
+### Optional on-device usage events
+
+Usage recording is off by default. If enabled, the app keeps up to 1,000 events such as session starts and completions, game type and timestamps. Events exclude player names, answers, message text and relationship age. They stay on the device and are not sent to an analytics service. You can explicitly export them; disabling recording erases the local event history. Previously exported copies remain wherever you saved or shared them until you delete them.
 
 ### Optional two-device rooms
 

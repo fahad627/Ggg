@@ -150,6 +150,8 @@ struct NativeSession: Codable, Identifiable {
     var bestStreak: Int? = nil
     var points: Int? = nil
     var followup: String? = nil
+    var reserve: [LibraryCard]? = nil
+    var bonusAccepted: Bool? = nil
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -246,7 +248,25 @@ enum NativeRules {
             selected = Array(ordered.prefix(max(1, settings.rounds)))
         }
         guard !selected.isEmpty else { return nil }
-        return NativeSession(game: game, settings: settings, cards: selected)
+        var session = NativeSession(game: game, settings: settings, cards: selected)
+        session.reserve = ordered
+        return session
+    }
+
+    static func prioritize(_ session: inout NativeSession) {
+        guard let current = session.card, !(session.index == 0 && current.intro == true) else { return }
+        let pathTags = session.journeyPath == "play" ? ["play", "adventure"] : session.journeyPath == "heart" ? ["memories", "appreciation", "support"] : session.journeyPath == "wonder" ? ["plans", "expression", "dreams"] : []
+        let used = Set(session.cards.map(\.id))
+        let role = session.index % 2 == 0 ? "husband" : "wife"
+        func score(_ card: LibraryCard) -> Int {
+            let avoided = card.tags.reduce(0) { $0 + (session.skippedTags?[$1] ?? 0) }
+            return (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 4) - avoided * 2
+        }
+        var best = current
+        for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) {
+            if score(card) > score(best) { best = card }
+        }
+        session.cards[session.index] = best
     }
 
     static func valid(_ session: NativeSession) -> Bool {

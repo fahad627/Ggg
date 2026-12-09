@@ -18,9 +18,11 @@ export function prioritizeRemaining(state) {
   const index = state.roundIndex;
   const candidate = state.deck[index];
   if (!candidate) return;
+  if (index === 0 && candidate.intro) return;
   const role = index % 2 === 0 ? 'husband' : 'wife';
   let best = index;
-  const score = card => adaptationScore(card, state.settings, state.signals, state.journey?.path);
+  const path = state.journey?.paths?.length ? state.journey.path : undefined;
+  const score = card => adaptationScore(card, state.settings, state.signals, path);
   for (let next = index + 1; next < state.deck.length; next++) {
     const card = state.deck[next];
     const otherRole = next % 2 === 0 ? 'husband' : 'wife';
@@ -28,6 +30,14 @@ export function prioritizeRemaining(state) {
     if (card.stage === candidate.stage && fits(card, role) && fits(candidate, otherRole) && score(card) > score(state.deck[best])) best = next;
   }
   [state.deck[index], state.deck[best]] = [state.deck[best], state.deck[index]];
+  // Short journeys have one planned card per island. Select from the already
+  // filtered reserve too, otherwise a route could change only its closing copy.
+  const used = new Set([...state.shownIds, ...state.deck.map(card => card.id)]);
+  for (const card of state.pool ?? []) {
+    if (used.has(card.id) || card.stage !== candidate.stage || !['either', 'together', role].includes(card.role)) continue;
+    if (!state.history.includes(state.deck[index].id) && state.history.includes(card.id)) continue;
+    if (score(card) > score(state.deck[index])) state.deck[index] = card;
+  }
 }
 
 export function keepsake(state) {

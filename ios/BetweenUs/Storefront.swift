@@ -71,6 +71,9 @@ final class Storefront: ObservableObject {
             case .userCancelled: status = "cancelled"; recordEvent?("purchase_cancelled")
             @unknown default: status = "unavailable"
             }
+        } catch StoreKitError.userCancelled {
+            status = "cancelled"
+            recordEvent?("purchase_cancelled")
         } catch {
             status = "network"
         }

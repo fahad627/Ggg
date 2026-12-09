@@ -253,6 +253,7 @@ final class AppModel: ObservableObject {
         // Time is an invitation, not a reason to cut a private conversation short.
         session.durationExpired = session.settings.durationMinutes > 0 && Date().timeIntervalSince(session.startedAt) >= Double(session.settings.durationMinutes * 60)
         session.index += 1
+        if session.settings.journeyEnabled == true { NativeRules.prioritize(&session) }
         session.firstRole = session.firstRole == "husband" ? "wife" : "husband"
         session.actor = session.firstRole
         if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
@@ -288,10 +289,7 @@ final class AppModel: ObservableObject {
     func choosePath(_ path: String) {
         guard var session = archive.session, session.phase == "path", ["play", "heart", "wonder"].contains(path) else { return }
         session.journeyPath = path
-        let tags = path == "play" ? ["play", "adventure"] : path == "heart" ? ["memories", "appreciation", "support"] : ["plans", "expression", "dreams"]
-        if let candidate = session.cards.indices.dropFirst(session.index).first(where: { index in
-            session.cards[index].stage == session.stage && !Set(session.cards[index].tags).isDisjoint(with: tags)
-        }) { session.cards.swapAt(session.index, candidate) }
+        NativeRules.prioritize(&session)
         session.phase = "hidden"
         archive.session = session
         persist()
@@ -300,6 +298,14 @@ final class AppModel: ObservableObject {
     func chooseFollowup(_ path: String) {
         guard var session = archive.session, session.game == .lines, session.phase == "result", ["listen", "plan", "play"].contains(path) else { return }
         session.followup = path; session.phase = "followup"; session.answers = [:]
+        archive.session = session; persist()
+    }
+
+    func bonus() {
+        guard var session = archive.session, session.game == .mind, session.phase == "result",
+              (session.bestStreak ?? 0) >= 3, session.bonusAccepted != true, session.cards.count < 60,
+              let card = session.reserve?.first(where: { candidate in !session.cards.contains(where: { $0.id == candidate.id }) }) else { return }
+        session.cards.append(card); session.bonusAccepted = true
         archive.session = session; persist()
     }
 

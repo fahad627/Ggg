@@ -256,6 +256,42 @@ final class BetweenUsTests: XCTestCase {
         try await waitForStore { store.unlocked && store.status == nil }
     }
 
+    @MainActor
+    func testLocalStoreKitFailedAndCancelledPurchaseNeverUnlocks() async throws {
+        let session = try purchaseSession()
+        defer { session.clearTransactions(); session.resetToDefaultState() }
+        let store = Storefront()
+        await store.load()
+        _ = try XCTUnwrap(store.fullProduct)
+        try await session.setSimulatedError(.generic(.networkError), forAPI: .purchase)
+        await store.purchase()
+        XCTAssertFalse(store.unlocked)
+        XCTAssertFalse(store.busy)
+        XCTAssertEqual(store.status, "network")
+        try await session.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
+        await store.purchase()
+        XCTAssertFalse(store.unlocked)
+        XCTAssertFalse(store.busy)
+        XCTAssertEqual(store.status, "cancelled")
+        try await session.setSimulatedError(nil, forAPI: .purchase)
+    }
+
+    @MainActor
+    func testAnalyticsOptInExportAndErasure() {
+        let model = AppModel(persistLocally: false)
+        model.log("app_opened")
+        XCTAssertTrue(model.archive.events?.isEmpty ?? true)
+        model.analyticsConsent(true)
+        model.archive.settings.husband = "PRIVATE NAME"
+        model.log("session_started", game: .mind, stage: 2)
+        model.log("PRIVATE TEXT")
+        XCTAssertEqual(model.archive.events?.count, 1)
+        XCTAssertFalse(model.analyticsExport.contains("PRIVATE"))
+        model.analyticsConsent(false)
+        XCTAssertTrue(model.archive.events?.isEmpty == true)
+        XCTAssertFalse(model.analyticsExport.contains("session_started"))
+    }
+
     func testBundledLegalDocumentsOpenOfflineInBothLanguages() throws {
         for document in NativeLegalDocument.allCases {
             let arabic = try document.text(.ar)

@@ -164,7 +164,9 @@ function doorOptions(state) {
   const unseen = state.pool.filter(card => !used.has(card.id));
   const available = unseen.filter(card => roleEligible(card, state.role) &&
     canAllocateRoles(unseen.filter(candidate => candidate.id !== card.id), state.roundIndex + 1, state.rounds - state.roundIndex - 1));
-  available.sort((first, second) => Math.abs(first.stage - state.routeStage) - Math.abs(second.stage - state.routeStage));
+  const routeScore = card => adaptationScore(card, state.settings, state.signals, state.journey?.path) +
+    (state.journey?.path === 'play' && card.kind === 'action' ? 4 : 0);
+  available.sort((first, second) => Math.abs(first.stage - state.routeStage) - Math.abs(second.stage - state.routeStage) || routeScore(second) - routeScore(first));
   const options = [];
   for (const [index, id] of DOOR_IDS.entries()) {
     const wanted = index === 0 ? 'action' : 'question';
@@ -302,7 +304,7 @@ export function createSession(gameId, settings, library, history = [], random = 
     current: null,
     revealed: false,
     deck,
-    pool: ['curtain', 'mind'].includes(gameId) ? pool : [],
+    pool,
     doors: [],
     route: [],
     routeStage: 1,

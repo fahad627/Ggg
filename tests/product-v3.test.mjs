@@ -113,3 +113,20 @@ test('weekly invitations change on Riyadh Monday and suggestions stay within ent
   assert.deepEqual(unlockedRewards([]),{starlight:false,hiddenPath:false});
   assert.equal(unlockedRewards(['different-night']).starlight,true);
 });
+
+test('a five-island path changes the next interaction from the eligible reserve',()=>{
+  let s=createSession('story',{rounds:5,journeyEnabled:true},library,[],()=>0.3);
+  while(s.roundIndex===0)s=advance(s);
+  const before=s.current.id;
+  const currentTags=s.current.tags;
+  const path=currentTags.includes('memories')?'wonder':'heart';
+  const target=s.pool.find(c=>c.stage===2&&c.id!==before&&!s.deck.some(d=>d.id===c.id));
+  assert.ok(target);
+  // Give the unused eligible interaction the selected path's topic; selection
+  // must reach beyond a deck containing only one card per island.
+  target.tags=path==='wonder'?['dreams']:['memories'];
+  s=act(s,'choose-path',{path});
+  assert.notEqual(s.current.id,before);
+  assert.equal(s.current.stage,2);
+  assert.equal(s.rounds,5);
+});

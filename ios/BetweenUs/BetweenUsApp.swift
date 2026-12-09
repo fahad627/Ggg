@@ -72,7 +72,7 @@ struct BetweenUsRoot: View {
         .sheet(item: $setupGame) { game in
             SetupSheet(game: game, model: model, language: language, unlocked: storefront.unlocked) { setupGame = nil }
         }
-        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language) }
+        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language).onAppear { model.log("paywall_viewed") } }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
         .sheet(isPresented: $rooms) { RoomsView(language: language, settings: model.archive.settings) }
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }

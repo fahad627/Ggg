@@ -100,7 +100,7 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await self.clients.claim();
  if(old.length)for(const client of await self.clients.matchAll({type:'window'})){
    if(!client.url.startsWith(self.registration.scope))continue;
-   if(legacy){await client.navigate(client.url);}else{client.postMessage({type:'BETWEEN_UPDATE'});}
+   if(legacy){client.navigate(client.url).catch(()=>{});}else{client.postMessage({type:'BETWEEN_UPDATE'});}
  }
 })()));
 self.addEventListener('fetch',e=>{
