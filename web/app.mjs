@@ -96,7 +96,7 @@ async function updateAmbience(explicit = false) {
 
 function persist() {
   if (!storageAvailable) return Promise.resolve();
-  const snapshot = structuredClone(data);
+  const snapshot = typeof structuredClone==='function' ? structuredClone(data) : JSON.parse(JSON.stringify(data));
   saveQueue = saveQueue.catch(() => {}).then(() => savePrivate(snapshot)).catch(() => {
     storageAvailable = false;
     toast(language() === 'ar' ? 'الحفظ مو متاح بهالمتصفح. تقدرون تكملون هالجلسة، وخلو الصفحة مفتوحة.' : 'Saving is unavailable in this browser. You can keep playing this session while the page stays open.');
@@ -727,8 +727,14 @@ function render() {
   const gameId=tab==='play' && view ? view.gameId : selectedGame().id;
   const stage=tab==='play' && view ? view.stage : 1;
   const scene=gameId+'-'+stage;
-  if(scene!==lastScene){world?.setGame(gameId,stage);lastScene=scene;}
-  world?.setProgress(view ? view.roundIndex/view.rounds : 0);
+  try {
+    if(scene!==lastScene){world?.setGame(gameId,stage);lastScene=scene;}
+    world?.setProgress(view ? view.roundIndex/view.rounds : 0);
+  } catch(error) {
+    try { world?.dispose(); } catch {}
+    world=undefined; canvas.dataset.renderer='unavailable';
+    console.warn('Optional graphics unavailable',error);
+  }
   document.querySelector('#app').setAttribute('aria-busy','false');
   updateTemporalDisplays();
 }
@@ -753,7 +759,9 @@ function updateTemporalDisplays() {
 
 async function boot() {
   try {
-    const stored=await loadPrivate();
+    // Safari may leave an IndexedDB request pending indefinitely in restricted webviews.
+    let storageTimer;
+    const stored=await Promise.race([loadPrivate(),new Promise((_,reject)=>{storageTimer=setTimeout(()=>reject(new Error('Storage startup timeout')),2500);})]).finally(()=>clearTimeout(storageTimer));
     if(stored?.schemaVersion===2){
       data={...data,...stored,preferences:{...data.preferences,...stored.preferences,players:{...data.preferences.players,...stored.preferences?.players}}};
     }
@@ -763,17 +771,20 @@ async function boot() {
     if(!response.ok) throw new Error('Content unavailable');
     library=await response.json();
     if(!Array.isArray(library) || library.length<1000) throw new Error('Incomplete content');
-    world=createWorld(canvas,{gameId:selectedGame().id,stage:1,reducedMotion:reducedMotion(),onSelect:selection => {
+    // Graphics are optional: never let a mobile GPU failure block local play.
+    try { world=createWorld(canvas,{gameId:selectedGame().id,stage:1,reducedMotion:reducedMotion(),onSelect:selection => {
       const view=activeView();
       if(tab==='play' && selection.id==='door' && view?.phase==='doors'){
         const door=view.doors[selection.index];
         if(door && view.availableActions.includes('choose-door')) void dispatch({type:'choose-door',door:door.id});
       }
-    }});
+    }}); } catch (error) { canvas.dataset.renderer='unavailable'; world=undefined; console.warn('Optional graphics unavailable',error); }
     render();
     temporalTimer=setInterval(updateTemporalDisplays,500);
-    systemMotion.addEventListener('change',render);
-    systemDark.addEventListener('change',render);
+    for(const query of [systemMotion,systemDark]) {
+      if(typeof query.addEventListener==='function') query.addEventListener('change',render);
+      else if(typeof query.addListener==='function') query.addListener(render);
+    }
     document.addEventListener('visibilitychange',() => { if(document.hidden && session) saveSession(); });
     if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   } catch (error) {
