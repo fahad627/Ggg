@@ -1,53 +1,89 @@
-name: Verify Between Us
+name: Verify World for Two
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'develop/**']
   pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  web:
+  engines-content-rooms:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - run: node scripts/build-cards.mjs --check
-      - run: node --test tests/game.test.mjs
-      - run: npm install --no-save --no-package-lock playwright@1.57.0
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: node content/build-library.mjs --check
+      - run: node scripts/audit-content.mjs
+      - run: npm test
+      - name: Build production web edition
+        run: npm run build
+      - name: Check real production access configuration
+        run: node -e "const fs=require('fs');const b=JSON.parse(fs.readFileSync('dist/build-info.json'));if(b.reviewBuild||b.contentCount<1000)process.exit(1)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: production-web
+          path: dist
+
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npx playwright install --with-deps chromium webkit
-      - run: node --test tests/browser.test.mjs
-      - run: PLAYWRIGHT_ENGINE=webkit node --test tests/browser.test.mjs
+      - run: npm run build:review
+      - name: Exercise all ten games in the review build
+        run: npx playwright test
+      - run: npm run build
+      - name: Verify free and paid presentation in production build
+        run: BETWEEN_UI_MODE=production npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-evidence
+          path: |
+            test-results
+            playwright-report
 
   ios:
     runs-on: macos-26
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -version
-      - name: Build unsigned iOS Simulator app
+      - name: Build unsigned iPhone simulator app
         run: >
           xcodebuild -project ios/BetweenUs.xcodeproj -scheme BetweenUs
-          -configuration Release -destination 'generic/platform=iOS Simulator'
+          -configuration Debug -destination 'generic/platform=iOS Simulator'
           -derivedDataPath "$RUNNER_TEMP/between-us-build"
           CODE_SIGNING_ALLOWED=NO build
-      - name: Verify offline app bundle
+      - name: Verify bundled offline content and privacy
         run: |
           set -euo pipefail
-          app="$RUNNER_TEMP/between-us-build/Build/Products/Release-iphonesimulator/BetweenUs.app"
-          test -f "$app/cards.json"
+          app="$RUNNER_TEMP/between-us-build/Build/Products/Debug-iphonesimulator/BetweenUs.app"
+          test -f "$app/library.json"
           test -f "$app/chime.wav"
           test -f "$app/finish.wav"
           plutil -lint "$app/PrivacyInfo.xcprivacy"
           test -f "$app/Assets.car"
-      - name: Launch on iPhone simulator and capture both languages
+      - name: Run native unit and UI tests
         run: |
           set -euo pipefail
-          app="$RUNNER_TEMP/between-us-build/Build/Products/Release-iphonesimulator/BetweenUs.app"
           device="$(xcrun simctl list devices available -j | python3 -c '
           import json, sys
           devices = json.load(sys.stdin)["devices"]
@@ -57,17 +93,22 @@ jobs:
           preferred = next((phone for phone in phones if phone["name"] in ("iPhone 17 Pro", "iPhone 16 Pro")), None)
           print((preferred or phones[0])["udid"])
           ')"
-          xcrun simctl boot "$device"
-          xcrun simctl bootstatus "$device" -b
-          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
-          xcrun simctl install "$device" "$app"
+          xcodebuild -project ios/BetweenUs.xcodeproj -scheme BetweenUs \
+            -configuration Debug -destination "platform=iOS Simulator,id=$device" \
+            -derivedDataPath "$RUNNER_TEMP/between-us-build" \
+            -resultBundlePath "$RUNNER_TEMP/native-tests.xcresult" \
+            CODE_SIGNING_ALLOWED=NO test
           mkdir -p "$RUNNER_TEMP/between-us-screenshots"
+          xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
           for lang in ar en; do
-            xcrun simctl launch --terminate-running-process "$device" com.fahad627.betweenus -AppleLanguages "($lang)"
+            xcrun simctl launch --terminate-running-process "$device" com.fahad627.betweenus -AppleLanguages "($lang)" -baynana-language "$lang" -baynana-lock NO
             sleep 4
             xcrun simctl io "$device" screenshot "$RUNNER_TEMP/between-us-screenshots/home-$lang.png"
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: ios-simulator-screenshots
-          path: ${{ runner.temp }}/between-us-screenshots
+          name: native-test-evidence
+          path: |
+            ${{ runner.temp }}/native-tests.xcresult
+            ${{ runner.temp }}/between-us-screenshots
