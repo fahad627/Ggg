@@ -1,0 +1,514 @@
+# New prompts are individually authored pairs. @game header. Fields title ar|title en|text ar|text en|choice pairs (optional).
+@mind
+مشروبك|Your drink|لو جبت لك مشروب بدون سؤال، وش الأقرب لذوقك؟|If I brought you a drink without asking, what would suit you best?|قهوة~Coffee;شاي~Tea;عصير~Juice
+طلعة سريعة|A quick outing|عندنا ساعة برا البيت، وين ودك نروح؟|We have an hour to go out. Where would you like to go?|مقهى~A café;ممشى~A walking trail;نتمشى بالسيارة~A drive
+راحة الإجازة|A restful day off|وش أول شي تختاره إذا صحيت وإنت مرتاح بإجازة؟|What would you choose first on a relaxed day off?|فطور طويل~A leisurely breakfast;نوم زيادة~More sleep;طلعة بدري~An early outing
+مفاجأة صغيرة|A small surprise|وش مفاجأة بسيطة بتفرّحك اليوم أكثر؟|Which little surprise would make you happiest today?|رسالة لطيفة~A sweet message;أكلتي المفضلة~My favorite meal;وقت فاضي سوا~Unhurried time together
+الجو المناسب|Your favorite atmosphere|وش الجو اللي تختاره لجلستنا؟|What atmosphere would you choose for our time together?|ضوء النهار~Daylight;إضاءة هادية~Soft lighting;جلسة برا~Outdoors
+أول لقمة|The first bite|إذا طلبنا حلا نتقاسمه، وش بتختار؟|What dessert would you choose for us to share?|شوكولاتة~Chocolate;حلا فواكه~Fruit dessert;شي بالقهوة~Coffee-flavored dessert
+نهاية الأسبوع|The weekend|أي خطة تفرحك أكثر للويكند الجاي؟|Which plan would you enjoy most next weekend?|طلعة جديدة~A new outing;راحة بالبيت~Relaxing at home;زيارة ناس نحبهم~Seeing people we love
+صوت الخلفية|Background sound|وش تحب تسمع وإحنا نرتب البيت سوا؟|What would you enjoy hearing while we tidy up together?|أغاني نحبها~Favorite songs;بودكاست~A podcast;سوالفنا بس~Just our conversation
+وجهة حلم|A dream destination|لو بنخطط سفرة مريحة، وش تختار أول؟|What would you choose for a relaxing trip together?|بحر~The sea;جبال~The mountains;مدينة جديدة~A new city
+هدية على ذوقك|A gift your way|كيف تحب أختار هديتك؟|How would you like me to choose your gift?|مفاجأة كاملة~A complete surprise;من قائمة أحبها~From my wish list;نختارها سوا~Choose it together
+جلسة فيلم|Movie time|إذا اختلفنا وش نشوف، أي نوع تتوقع أختار أنا؟|If we cannot choose a film, which genre do you think I would pick?|كوميدي~Comedy;مغامرة~Adventure;قصة إنسانية~Drama
+الوقت الفاضي|A spare moment|لقيت عشر دقايق فاضية، وش غالبًا بتسوي؟|What would you most likely do with ten spare minutes?|أشرب شي~Have a drink;أتصفح الجوال~Check my phone;أتمشى شوي~Take a short walk
+مزاج الأكل|Food mood|إذا جيت جوعان ومتعب، وش يسعدك أكثر؟|When you are tired and hungry, what would feel best?|أكل بيتي~A homemade meal;طلب سريع~A quick takeaway;نطبخ شي سهل~Cooking something easy
+دعوة الموعد|The invitation|وش طريقة الدعوة للموعد اللي بتعجبك أكثر؟|Which way of being invited on a date would you enjoy most?|رسالة مفاجئة~A surprise text;دعوة وجهًا لوجه~An invitation in person;نتفق من بدري~Planning ahead together
+بالهدوء|Quiet time|إذا احتجت تهدأ، وش الخيار الأقرب لك؟|When you need to unwind, what suits you best?|مساحة لحالي~Time alone;جلسة معك~Time with you;طلعة خفيفة~A short outing
+ذكرى في الجوال|A photo memory|وش صورة ودك نحطها خلفية لنا؟|Which photo would you like us to use as a shared wallpaper?|صورة لنا~A photo of us;مكان نحبه~A place we love;ذكرى مناسبة~A celebration memory
+جوع آخر الليل|A late-night snack|وش بتختار لسناك آخر الليل؟|What would you choose for a late-night snack?|مالح~Something savory;حلو~Something sweet;مشروب دافي~A warm drink
+خطة تحت المطر|Rainy-day plans|لو تغير الجو وصار مطر، وش ودك بخطتنا؟|If it starts raining, what would you want to do with our plans?|نطلع نشوف المطر~Go out to enjoy it;نجلس بالبيت~Stay at home;نأجل الموعد~Reschedule the date
+طريقة التعلّم|Learning something new|وش يشجعك تجرب هواية جديدة معي؟|What would help you try a new hobby with me?|نشوف شرح أول~Watching a tutorial;نجرب مباشرة~Jumping straight in;نأخذ درس~Taking a class
+الرسالة اللي تنتظرها|The message you want|وش رسالة تفرحك لو وصلتك مني بنص اليوم؟|Which message from me would brighten your afternoon most?|تذكرتك~Thinking of you;رتبت لنا طلعة~I planned an outing;كيف أقدر أساعدك؟~How can I help?
+روح المنافسة|A little competition|إذا لعبنا لعبة جديدة، وش أسلوبك غالبًا؟|How do you usually approach a new game together?|أركز أفوز~I aim to win;أستانس بالتجربة~I enjoy trying;أحب نتعاون~I prefer teamwork
+جلسة قهوة|Coffee together|وين تختار قهوتنا إذا كان الجو مناسب؟|Where would you choose to have coffee in nice weather?|جلسة خارجية~An outdoor table;مكان هادي جوّا~A quiet indoor spot;بالبيت~At home
+ساعة زيادة|An extra hour|لو يومنا زاد ساعة، وين بتحطها؟|If we had an extra hour today, how would you spend it?|نوم وراحة~Rest and sleep;وقت لنا~Time for us;هواية أحبها~A favorite hobby
+تحية الرجعة|Welcome home|وش أكثر تحية تفرحك لما ترجع؟|What welcome would make you happiest when you return?|كلمة حلوة~Warm words;اهتمام بيومي~Interest in my day;شوي وقت أرتاح~A little time to settle
+موسم تحبه|A favorite season|أي أجواء تختار لطلعة طويلة سوا؟|What weather would you choose for a long outing together?|برد خفيف~Cool weather;دفا معتدل~Mild warmth;جو شتوي ومطر~Winter rain
+شراء جديد|A new purchase|إذا احتجنا غرض للبيت، كيف تفضّل نختاره؟|How would you prefer to choose something for our home?|نبحث من بدري~Research first;نشوفه بالمحل~See it in a shop;نحدد ميزانية أول~Set a budget first
+عادة صباحية|A morning habit|وش عادة تحب نضيفها لصباحنا؟|Which habit would you like us to add to our mornings?|فطور سوا~Breakfast together;كلمة طيبة~A kind word;تمشية قصيرة~A short walk
+أمنية صغيرة|A little wish|وش الشي اللي تتوقع إني أتمناه هالأسبوع؟|What do you think I would most like this week?|وقت أروق~Time to unwind;طلعة مختلفة~A different outing;إنجاز شغلة معلقة~Finishing a pending task
+طريقة التذكير|A helpful reminder|كيف تحب أذكرك بموعد مهم؟|How would you like me to remind you about an important date?|رسالة قبلها~An early message;تقويم مشترك~A shared calendar;سؤال لطيف بنفس اليوم~A gentle reminder that day
+الطبخة المشتركة|Cooking together|أي جزء من الطبخ تختار لو قسمنا الشغل؟|Which part of cooking would you choose if we shared it?|تقطيع وتجهيز~Preparation;الطبخ نفسه~Cooking;التقديم والترتيب~Serving and setting up
+صحبة الطريق|On the road|وش يخلّي السفر بالسيارة ألطف عندك؟|What makes a road trip enjoyable for you?|سوالف طويلة~Long conversations;أغاني~Music;وقفات كثيرة~Plenty of stops
+موقف مضحك|Something funny|إذا صار موقف يضحّك، مين غالبًا بيحكيه أول؟|Who usually tells the story after something funny happens?|الزوج~The husband;الزوجة~The wife;كل واحد يكمله~We tell it together
+التخطيط والصدفة|Planning or spontaneity|وش نوع الطلعات اللي يمشي معك أكثر؟|What style of outing usually suits you best?|مخططة بالتفصيل~Carefully planned;على البركة~Spontaneous;خطة بسيطة ونرتجل~A loose plan
+كلمة تسعدك|Words that help|إذا تعبت على شغلة، وش رد يفرحك أكثر؟|After you work hard on something, what response feels best?|لاحظت تعبك~I noticed your effort;خلني أساعدك~Let me help;نحتفل بإنجازك~Let us celebrate
+ركن البيت|Your corner at home|وش تختار نضيف لركن جلستنا؟|What would you add to our favorite spot at home?|إضاءة ألطف~Softer lighting;جلسة أريح~More comfortable seating;نبات أو تفصيل جميل~A plant or lovely detail
+زيارة خفيفة|A casual visit|قبل زيارة مفاجئة، وش يهمك أكثر؟|What matters most before an unexpected visit?|نعرف الوقت~Knowing the timing;نرتب المكان~Tidying up;نحدد وقت الرجعة~Agreeing when to leave
+أثر الذكرى|Keeping a memory|كيف تحب نحتفظ بذكرى طلعة حلوة؟|How would you like us to keep a memory of a lovely outing?|صورة~A photo;تذكار صغير~A small keepsake;نسولف عنها~Tell its story
+رد المفاجأة|Reacting to a surprise|إذا فاجأتك بشي حلو، وش غالبًا أول رد منك؟|What is usually your first reaction to a lovely surprise?|أضحك~I laugh;أستحي~I get shy;أبدأ أسأل عن التفاصيل~I ask how it happened
+شكل الاحتفال|How to celebrate|كيف تفضّل نحتفل بإنجاز لك؟|How would you prefer to celebrate an achievement of yours?|احتفال بيننا~Just the two of us;مع المقربين~With close people;تجربة جديدة~A new experience
+لون الليلة|Tonight’s atmosphere|أي أجواء تختار لسهرتنا الليلة؟|Which atmosphere would you choose for tonight?|ضحك ولعب~Laughter and games;سوالف هادية~Quiet conversation;طبخ وتذوق~Cooking and tasting
+شي تتعلمه|Something to learn|وش تجربة تتوقع الثاني يتحمس لها أكثر؟|Which new experience do you think your partner would enjoy most?|تصوير~Photography;طبخ~Cooking;حرفة يدوية~A craft
+رد على يومك|Responding to your day|إذا حكيت يومك، وش تحتاج مني أول؟|When you tell me about your day, what would you like first?|أسمعك~Listening;أعطيك رأيي~Advice;أسألك أكثر~Follow-up questions
+موعد صباحي|A morning date|وش تختار لموعد صباحي لنا؟|What would you pick for a morning date?|فطور برا~Breakfast out;تمشية~A walk;فطور نجهزه سوا~Breakfast we make together
+خبر جميل|Sharing good news|كيف تتوقع توصلني خبرًا حلوًا يخصك؟|How would you share good news with me?|أتصل فورًا~Call right away;أنتظر أشوفك~Wait to see you;أرسل تلميحًا~Send a hint
+هدوء الرحلة|A restful trip|وش راحة السفر عندك أكثر؟|What makes a trip feel restful to you?|جدول خفيف~A light schedule;كل شي محجوز~Everything booked;وقت شخصي كفاية~Enough personal space
+طلب مفاجئ|A spontaneous invitation|إذا قلت لك نطلع الحين، وش أول سؤال بتسأله؟|If I suggest going out now, what would you ask first?|وين؟~Where?;كم بنطول؟~For how long?;وش ألبس؟~What should I wear?
+ألعابنا|Our games|وش نوع لعبة تستانس فيها معي أكثر؟|Which kind of game do you enjoy most with me?|تخمين~Guessing;تعاون~Cooperation;تحديات خفيفة~Playful challenges
+استراحة قصيرة|A short break|عندنا استراحة عشرين دقيقة، وش تختار؟|What would you choose for a twenty-minute break together?|شاي وسوالف~Tea and conversation;هواء وتمشية~Fresh air and a walk;هدوء بدون كلام~Comfortable silence
+لفتة شكر|A thank-you gesture|وش يوصلك الشكر بشكل أقرب لقلبك؟|What makes a thank-you feel most meaningful to you?|كلام محدد~Specific words;مساعدة بالمقابل~Help in return;وقت حلو سوا~Enjoyable time together
+آخر اليوم|At the end of the day|وش تحب نركز عليه إذا حكينا يومنا؟|What would you like us to focus on when sharing our day?|أحلى لحظة~The best moment;أصعب شي~The hardest part;شي تعلمناه~Something we learned
+سفر خفيف|Packing light|إذا بنسافر يومين، وش يتوقع الثاني يكثر بشنطته؟|What would your partner most likely overpack for a two-day trip?|ملابس~Clothes;شواحن وأجهزة~Chargers and gadgets;سناكات~Snacks
+رسالة أم اتصال|Text or call|إذا عندك سالفة تضحك، كيف تفضّل تشاركني؟|How would you share a funny story with me?|اتصال~A call;رسالة صوتية~A voice message;أنتظر نجلس~Wait until we sit together
+وجبة مريحة|A comforting meal|وش تتوقع الثاني يختار بعشاء يوم بارد؟|What would your partner choose for dinner on a cold day?|شوربة~Soup;أكلة رز~A rice dish;ساندويتش دافي~A warm sandwich
+أجمل طريق|The scenic route|إذا طريقنا له خيارين، وش تفضّل؟|If we have two ways to get there, what do you prefer?|الأسرع~The quickest;الأجمل منظرًا~The most scenic;الأهدى زحمة~The least crowded
+صباح السفر|Leaving for a trip|كيف تحب نبدأ يوم السفر؟|How would you like us to start a travel day?|بدري وبراحة~Early and relaxed;فطور مرتب~A proper breakfast;نخفف الأغراض ونمشي~Pack light and go
+رأي يهمك|An opinion that matters|إذا بتختار شي شخصي، متى تحب آخذ رأيك؟|When would you like me to ask your opinion about a personal choice?|من البداية~At the start;بين خيارين~When choosing between two;بعد ما أقرر~After I decide
+@sync
+ميزانية الموعد|A date budget|وش أهم شي نصرف عليه في موعد مميز؟|What matters most to spend on for a special date?|الأكل~The food;المكان~The setting;التجربة~The experience
+ساعة من هدية|An hour as a gift|لو أهدي كل واحد الثاني ساعة من وقته، كيف يستخدمها؟|If we gave each other an hour of time, how would we use it?|ننجز له شغلة~Help with a task;نسمع له~Listen;نشاركه هواية~Join a hobby
+بيت يستقبلنا|A welcoming home|وش تفصيل يخلي بيتنا أريح لنا الاثنين؟|What detail would make our home more comfortable for both of us?|ترتيب أبسط~Less clutter;جلسة مشتركة~A shared sitting area;هدوء أكثر~More quiet
+موعد بربع ساعة|A fifteen-minute date|أي موعد قصير نقدر نحافظ عليه بسهولة؟|Which short date could we keep up most easily?|قهوة الصباح~Morning coffee;تمشية المساء~An evening walk;سوالف قبل النوم~A bedtime conversation
+مساعدة وقت الضغط|Help under pressure|إذا انضغط يومنا كلنا، وش أول اتفاق يفيدنا؟|When both our days feel overwhelming, what agreement helps first?|نخفف المهام~Reduce tasks;نقسمها~Share tasks;نؤجل اللي يقدر ينتظر~Postpone what can wait
+يوم بدون خطط|An unplanned day|لو عندنا يوم فاضي كامل، وش نبدأ فيه؟|What should come first on a completely free day?|راحة~Rest;مغامرة بسيطة~A small adventure;زيارة خفيفة~A casual visit
+شي نستثمر فيه|An investment in us|وش عادة تستاهل نعطيها وقتًا أكثر؟|Which habit deserves more of our time?|مشي سوا~Walking together;طبخ سوا~Cooking together;حوار بدون شاشات~Screen-free conversation
+الخروج من الروتين|A different routine|وش طريقة التجديد اللي تريحنا هالفترة؟|What kind of change feels right for us now?|مكان جديد~Somewhere new;نشاط جديد~A new activity;توقيت مختلف~A different time of day
+نهاية الخلاف البسيط|After a small disagreement|وش يساعدنا نرجع نتكلم بلطف؟|What helps us return to a kind conversation after a small disagreement?|استراحة قصيرة~A short break;اعتراف بالشعور~Acknowledging feelings;طلب واضح~A clear request
+صورة علاقتنا|A picture of us|لو نختار صورة تعبّر عن وقتنا سوا، وش نختار؟|What image best represents our time together?|فريق ينجز~A team accomplishing things;رفقة طريق~Travel companions;بيت مريح~A welcoming home
+ذكرى نسويها|A memory to make|أي نوع ذكرى ودنا نصنعها قريب؟|What kind of memory would we like to create soon?|سفرة قصيرة~A short trip;احتفال خاص~A private celebration;تجربة أول مرة~A first-time experience
+وقت الزيارة|Time for visitors|وش يوازن بين راحتنا وزيارات الناس اللي نحبهم؟|What balances our rest with seeing people we love?|نحدد المدة~Set a duration;نختار يومًا ثابتًا~Choose a regular day;نتفق كل مرة~Decide each time
+تعلم مشترك|Learning together|وش مهارة تحسون تعلمها سوا بيكون ممتعًا؟|Which skill would be fun for us to learn together?|تصوير~Photography;طبخة جديدة~A new recipe;لغة جديدة~A new language
+قسمة التخطيط|Sharing the planning|وش طريقة تخطيط الموعد الأقرب لنا؟|Which way of planning a date suits us best?|نتبادل المسؤولية~Take turns planning;نخطط كلنا~Plan together;كل واحد له جزء~Each plan a part
+ليلة داخل البيت|A night in|وش يسوي أكبر فرق في سهرة بالبيت؟|What makes the biggest difference to an evening at home?|نرتب جو المكان~Set the atmosphere;نختار نشاطًا~Choose an activity;نتفرغ لبعض~Give each other attention
+طعم الويكند|Weekend flavor|وش نبي نضيف أكثر لنهاية أسبوعنا؟|What do we want more of in our weekends?|هدوء~Quiet;ضحك~Laughter;اكتشاف~Discovery
+المشاركة الحلوة|A lovely thing to share|وش شي بسيط يستاهل يصير عادة مشتركة؟|What small thing would make a lovely shared routine?|صورة أسبوعية~A weekly photo;وصفة شهرية~A monthly recipe;كلمة شكر يومية~A daily thank-you
+موعد مؤجل|A postponed date|إذا فاتنا موعدنا، وش الاتفاق اللي يريحنا؟|If we miss a date, what agreement would feel good?|نعوّضه بوقت قريب~Reschedule soon;نسوي نسخة أقصر~Have a shorter version;نسأل عن الأنسب~Ask what works now
+نسمع بدون استعجال|Listening without rushing|وش يساعدنا نعطي السالفة حقها؟|What helps us give a conversation enough attention?|وقت محدد~A dedicated time;مكان هادي~A quiet place;الجوال بعيد~Phones put away
+هدية مشتركة|A shared gift|لو اشترينا هدية لنا الاثنين، وش بتكون؟|If we bought a gift for both of us, what would it be?|تجربة~An experience;شي للبيت~Something for home;تذكار شخصي~A personal keepsake
+الطريق الطويل|The long road|في سفر طويل، وش توزيع الوقت اللي يعجبنا؟|How would we enjoy spending a long journey?|سوالف ثم هدوء~Talk, then quiet;أغاني ثم سوالف~Music, then talk;وقفات كثيرة~Plenty of stops
+شي نحميه|Something to protect|وش نبي نحافظ عليه حتى إذا زاد انشغالنا؟|What do we want to protect when life gets busier?|موعد ثابت~A regular date;تحية دافية~A warm greeting;سؤال عن اليوم~Asking about our day
+بداية الصلح|A gentle restart|وش بداية مناسبة لكلام هادي بعد توتر؟|What is a good opening for a calm conversation after tension?|خل نفهم بعض~Let us understand each other;أنا سامعك~I am listening;وش تحتاج مني؟~What do you need from me?
+الاحتفال بنا|Celebrating us|أي مناسبة صغيرة نقدر نخترعها لأنفسنا؟|What little occasion could we create just for ourselves?|ذكرى أول ضحكة~Our first shared laugh;يوم بلا مهام~A day without tasks;موعد نصف الشهر~A mid-month date
+الحضور أهم|Being present|أي علامة تحسّسنا إن الثاني حاضر فعلًا؟|What tells us that the other person is truly present?|يسأل متابعة~Asking follow-up questions;يتذكر التفاصيل~Remembering details;يترك المقاطعات~Putting distractions aside
+هدف هذا الشهر|This month’s goal|وش هدف مشترك خفيف نبدأ فيه هالشهر؟|What manageable shared goal should we start this month?|نجرب مكانين~Visit two new places;نرتب ركنًا~Refresh a corner at home;نمشي بانتظام~Walk regularly
+ليلة عفوية|A spontaneous night|أي مفاجأة عفوية ممكن تروق لنا كلنا؟|Which spontaneous surprise might we both enjoy?|حلا بالمشاوير~Dessert on an outing;عشاء بسيط~A simple dinner;جلسة برا~Time outdoors
+معنى الدلع|Feeling cherished|وش أقرب لفتة لطيفة نختارها الليلة؟|Which affectionate gesture would we choose tonight?|مدح صادق~A heartfelt compliment;مساعدة~A helpful act;جلسة قريبة~Sitting close
+الطاقة القليلة|A low-energy day|إذا طاقتنا قليلة، كيف نحتفظ بوقت حلو لنا؟|How can we enjoy time together on a low-energy day?|نشاط قصير~A brief activity;جلسة بدون خطة~Unstructured time;نأجل ونطمّن بعض~Reschedule with reassurance
+شي نوثقه|Something to remember|وش نحب نسجل من حياتنا أكثر؟|What would we like to record more of from our lives?|اللحظات اليومية~Everyday moments;الطلعات~Outings;الكلمات الحلوة~Loving words
+أول اختيار|Our first choice|إذا جانا عرض إجازة قصيرة، وش نرتب أول؟|What would we arrange first for a short holiday?|الوقت المناسب~The right dates;الميزانية~The budget;نوع التجربة~The kind of experience
+ركن بلا شاشات|A screen-free corner|وش نشاط نخلي له ركنًا بلا شاشات؟|Which activity should have a screen-free corner?|القراءة~Reading;القهوة~Coffee;الألعاب~Games
+تغيّر الذوق|Changing tastes|كيف نحب نكتشف تغيّر ذوق بعض؟|How would we like to keep discovering each other’s changing tastes?|نجرب اختياراته~Try their choices;نسأله مباشرة~Ask directly;نرتب تبادل توصيات~Swap recommendations
+سؤالنا المعتاد|Our regular check-in|وش سؤال بسيط نخليه من عوايدنا؟|Which simple question should become one of our regular check-ins?|وش فرحك؟~What made you happy?;وش أقدر أخفف؟~What could I make easier?;وش تنتظر بكرة؟~What are you looking forward to?
+مساحة شخصية|Personal space|وش يخلّي طلب المساحة واضحًا ولطيفًا؟|What makes asking for personal space clear and kind?|تحديد وقت~Giving a time frame;طمأنة~Offering reassurance;توضيح الاحتياج~Explaining the need
+موعد رخيص وحلو|A lovely low-cost date|أي فكرة مجانية ودنا نجربها؟|Which free date idea would we enjoy trying?|مراقبة الغروب~Watching the sunset;لعبة بالبيت~A game at home;صور بأماكننا~Photos at our favorite places
+غرض قديم|An old object|وش نسوي بغرض له ذكرى وما نستخدمه؟|What should we do with something meaningful we no longer use?|نحتفظ فيه~Keep it;نصوره ونستغني عنه~Photograph it and let it go;نلاقي له استخدامًا~Find a new use
+طموح لنا|A shared ambition|وش تجربة نبي نوفر لها خلال السنة؟|What experience would we like to save for this year?|سفرة~A trip;دورة سوا~A class together;احتفال خاص~A special celebration
+زيارة لمكان قديم|An old favorite place|إذا رجعنا لمكان قديم، وش ودنا نعيد فيه؟|What would we want to recreate at an old favorite place?|نفس الأكلة~The same meal;نفس الصورة~The same photo;نفس السالفة~The same conversation
+وقت المبادرة|Taking the initiative|وش يخلّي المبادرة للموعد أسهل بيننا؟|What makes initiating a date easier for us?|اقتراحان جاهزان~Two ready suggestions;وقت مرن~Flexible timing;دعوة قصيرة~A simple invitation
+قائمة لنا|Our shared list|وش قائمة ودنا نبدأ نسويها سوا؟|What shared list would we like to start?|أماكن نجربها~Places to try;أشياء نمتن لها~Things we appreciate;أفكار هدايا~Gift ideas
+مشاركة الهواية|Sharing a hobby|كيف نشارك هواياتنا بدون ضغط على الثاني؟|How can we share hobbies without pressuring each other?|تجربة قصيرة~A short trial;نتفرج أول~Watch first;نختار جزءًا ممتعًا~Choose one fun part
+حديث عن المال|Talking about spending|وش طريقة مريحة نخطط فيها ميزانية طلعاتنا؟|What is a comfortable way to plan our outing budget?|مبلغ شهري~A monthly amount;اتفاق لكل طلعة~Agree per outing;تبادل خيارات مجانية ومدفوعة~Mix free and paid outings
+روتين المساء|Our evening routine|أي تغيير يخفف استعجال المساء؟|What change would make evenings feel less rushed?|نجهز من بدري~Prepare earlier;نخفف الجدول~Simplify the schedule;نقسم المهمات~Share the tasks
+التعبير عن الفرح|Showing happiness|وش طريقة نحب نشارك فيها فرحة بعض؟|How do we like to share each other’s happiness?|نسمع التفاصيل~Hear all the details;نسوي احتفالًا~Celebrate it;نسأل عن الخطوة الجاية~Ask what comes next
+الرجعة بعد غيبة|Reuniting|وش نعطيه أولوية بأول ساعة بعد غيبة؟|What matters most in the first hour after time apart?|راحة واستقبال~Rest and a welcome;سوالف~Catching up;أكلة سوا~A meal together
+كلمة تقدير|A word of appreciation|متى تفرق معنا كلمة الشكر أكثر؟|When does a thank-you mean most to us?|بعد مجهود~After effort;بوقت عادي~On an ordinary day;قدام المقربين~Around close people
+خطة لو تغيّر الجو|A weather backup|إذا ألغى الجو طلعتنا، وش البديل الممتع؟|If the weather cancels our outing, what is a fun backup?|جلسة طبخ~Cooking together;لعبة جديدة~A new game;صور وذكريات~Photos and memories
+يوم نحتفل فيه|A day to celebrate|وش شي يومي يستحق نحتفل فيه أكثر؟|What everyday thing deserves more celebration?|إنجاز بسيط~A small achievement;تعاوننا~Our teamwork;وقت لقيناه لبعض~Time we made for each other
+مغامرة مريحة|A comfortable adventure|وش درجة التجديد اللي تناسبنا حاليًا؟|What level of novelty suits us right now?|نغير تفصيلًا~Change one detail;نجرب نشاطًا~Try an activity;نستكشف مكانًا~Explore somewhere
+نهاية الجلسة|Ending our time together|وش ختام نحب نخليه لجلساتنا؟|What ending would we like for our time together?|كلمة شكر~A thank-you;اتفاق على موعد~Planning the next date;لحظة هدوء~A quiet moment
+وقت مفتوح|Unhurried time|إذا عندنا وقت مفتوح، وش نبغى نقلله؟|When we have unhurried time, what would we like less of?|الجوال~Phone use;التخطيط الزايد~Overplanning;المقاطعات~Interruptions
+مفاجأة مدروسة|A thoughtful surprise|وش يخلي المفاجأة على ذوقنا؟|What makes a surprise feel right for us?|تعرف اهتماماتنا~Knowing our interests;تراعي وقتنا~Respecting our time;تكون بسيطة~Keeping it simple
+صباح غير معتاد|A different morning|أي تغيير بسيط ودنا نجربه بكرة؟|Which small change would we like to try tomorrow morning?|نفطر سوا~Eat breakfast together;نبدأ بهدوء~Start slowly;نطلع بدري~Go out early
+اهتمام يرجع|Bringing care back|وش لفتة نقدر نرجعها من هالأسبوع؟|Which caring gesture could we bring back this week?|رسالة بنص اليوم~A midday message;سؤال عن المزاج~A mood check-in;مشروب جاهز~A drink prepared
+ليلة نتذكرها|A memorable night|وش نبي نتذكره من هالليلة بعد شهر؟|What would we like to remember about tonight in a month?|الضحك~The laughter;شي فهمناه~Something we understood;موعد خططناه~A date we planned
+@lines
+وجودك|Your presence|وجودك يصير أجمل جزء من يومي لما…|Your presence becomes the best part of my day when…
+راحة الكلام|Easy conversation|أحس إني أقدر أتكلم على راحتي معك إذا…|I find it easier to speak openly with you when…
+أنتبه لك|Noticing you|آخر تفصيل حلو انتبهت له فيك كان…|The last lovely detail I noticed about you was…
+فخر فينا|Proud of us|شي سويناه سوا وأحب أفتخر فيه هو…|Something we did together that makes me proud is…
+موعد مختلف|A different date|لو برتب لك موعد على ذوقك، ببدأ بـ…|If I planned a date especially for you, I would start with…
+سعادة بسيطة|Simple happiness|شي بسيط منك يغيّر يومي للأحسن هو…|One little thing you do that brightens my day is…
+وجهتك المفضلة|Your favorite destination|أعتقد إن المكان اللي يريحك أكثر هو…|I think the place where you feel most at ease is…
+نصير فريق|Being a team|أحس إننا فريق فعلًا يوم…|I really feel we are a team when…
+أمان الطلب|Feeling safe to ask|يصير أسهل علي أطلب مساعدتك لما…|It becomes easier for me to ask for your help when…
+لو بقول شكرًا|A proper thank-you|ودي أشكرك بشكل أوضح على…|I would like to thank you more clearly for…
+حديث مؤجل|A conversation to make time for|فيه سالفة حلوة ودي نلقى لها وقت، وهي…|A lovely conversation I would like us to make time for is…
+أتعلم منك|Learning from you|شي تعلّمته من طريقتك بالحياة هو…|Something your way of living has taught me is…
+وقت لنا|Time for us|أكثر وقت أشتاق أجلس فيه معك هو…|The time I most look forward to being with you is…
+بهالمرحلة|At this stage|في هالمرحلة من حياتنا، أكثر شي أحتاجه هو…|At this stage in our lives, what I most need is…
+ضحكتك|Your laugh|إذا سمعت ضحكتك، أول شي أحس فيه هو…|When I hear your laugh, the first thing I feel is…
+نخليها عادة|Making it a habit|عادة صغيرة ودي نبدأها من بكرة هي…|A little habit I would like us to start tomorrow is…
+راحة البيت|Feeling at home|أحس إن بيتنا مكاني المريح أكثر لما…|Our home feels most comforting to me when…
+شي نكرره|Worth repeating|لو نكرر يوم واحد من أيامنا، بختار…|If we could repeat one day of ours, I would choose…
+تغيّر جميل|A lovely change|شي جميل تغيّر فيني من يوم عرفتك هو…|A good way I have changed since knowing you is…
+غزل على ذوقي|Flirting I enjoy|الغزل اللي يوصل لقلبي بسهولة يكون…|The kind of flirting that reaches me most easily is…
+صوتك|Your voice|أحب أسمع صوتك خصوصًا لما…|I especially love hearing your voice when…
+أختارنا|Choosing us|اليوم اخترت أخصص وقت لنا لأن…|I chose to make time for us today because…
+بلا استعجال|Without rushing|لو عندنا ساعة بدون استعجال، ودي…|If we had an hour with no rush, I would love to…
+أحفظ الذكرى|Keeping a memory|ذكرى ودي أحافظ على تفاصيلها هي…|A memory whose details I want to hold on to is…
+لفتة أفهمها|A gesture I understand|أعرف إنك تهتم فيني حتى بدون كلام إذا…|I can tell you care without words when…
+دعوة مني|My invitation|لو بدعوك لشي لطيف الليلة، بقول…|If I invited you to something lovely tonight, I would say…
+قرب مريح|Comfortable closeness|أرتاح للقرب أكثر إذا…|I feel most comfortable with closeness when…
+اهتمام أقدّره|Care I appreciate|من طرق اهتمامك اللي صرت أقدّرها أكثر…|One way you care for me that I appreciate more now is…
+أنتظرها|Looking forward to it|شغلة أحب أنتظرها منك خلال اليوم هي…|Something I enjoy looking forward to from you during the day is…
+أفاجئك|Surprising you|لو بأفاجئك بشي ما يحتاج فلوس، بسوي…|If I surprised you with something free, I would…
+خل نكتشف|Let us discover|شي للحين ودي أكتشفه عنك هو…|Something I would still love to discover about you is…
+وقت التعب|When I am tired|إذا كنت تعبان، أحس بدعمك أكثر لما…|When I am tired, I feel most supported when you…
+رد يطمّن|A reassuring response|إذا حكيت لك شي يهمني، يطمنّي إنك تقول…|When I share something important, I feel reassured if you say…
+مجاملة تستاهلها|A compliment you deserve|مجاملة تستاهل أقولها لك أكثر هي…|A compliment you deserve to hear more often is…
+ننهي اليوم|Ending the day|أحب ننهي يومنا بشي بسيط مثل…|I would love us to end our day with something simple like…
+صورة بخيالي|A picture in my mind|لو أصوّر راحتنا سوا بصورة، بتكون…|If I pictured our comfort together, it would look like…
+أيامنا الأولى|Our early days|شي من أول أيامنا ودي يرجع هو…|Something from our early days I would love to bring back is…
+طبع أحبه|A quality I love|طبع فيك يعجبني أكثر كل ما عرفتك هو…|A quality I love more as I get to know you is…
+أسمعك|Hearing you|أبيك تعرف إني أسمعك فعلًا لما…|I want you to know I am really listening when…
+شي نخففه|Something to simplify|لو نخفف شي واحد من جدولنا، بختار…|If we simplified one thing in our schedule, I would choose…
+فكرة لنا|An idea for us|فكرة تناسبنا حنا الاثنين وأتمنى نجربها هي…|An idea that feels right for both of us and I hope we try is…
+ألاحظ مزاجك|Noticing your mood|أول علامة أعرف منها إن مزاجك تحسّن هي…|The first sign that tells me your mood has lifted is…
+حدودي براحة|My comfort matters|إذا شي ما ناسبني، أسهل طريقة أقولها لك هي…|If something does not suit me, the easiest way to tell you is…
+اهتمام جديد|A new interest|اهتمام جديد عندي ودي تشاركني فيه هو…|A new interest of mine I would like to share with you is…
+حلم قريب|A near-term dream|حلم صغير نقدر نبدأ فيه قريب هو…|A little dream we could begin soon is…
+وقت الغيبة|When we are apart|إذا ابتعدنا عن بعض فترة، أشتاق لـ…|When we spend time apart, I miss…
+أحلى استقبال|A lovely welcome|الاستقبال اللي يفرّحني منك يكون…|The welcome I most enjoy from you is…
+سند واضح|Support I can name|أحس إنك واقف معي يوم…|I feel you are on my side when…
+نحتفل بالأقل|Celebrating little things|شي صغير حققناه ويستاهل نفرح فيه هو…|A small achievement of ours worth celebrating is…
+سؤال جديد|A fresh question|سؤال ودي تسألني إياه الليلة هو…|A question I would like you to ask me tonight is…
+أغيّر رأيي|Changing my mind|شي غيّرت رأيي عنه وودي تعرفه هو…|Something I have changed my mind about and want you to know is…
+نحب بطريقتنا|Loving in our own way|شي في علاقتنا أحبه لأنه يشبهنا هو…|Something I love about our relationship because it feels like us is…
+رسالة بكرة|A message for tomorrow|لو أترك لك رسالة لبكرة، بكتب…|If I left you a message for tomorrow, I would write…
+شي نفتخر فيه|Something to be proud of|أحب إننا صرنا أفضل في…|I love that we have become better at…
+خصوصيتنا|Our privacy|أحب نحافظ على خصوصيتنا لما…|I like how we protect our privacy when…
+ختام من القلب|A heartfelt ending|بعد هالجلسة، ودي تاخذ معك مني…|After this time together, I would like you to take away…
+@messages
+وصلتني لفتتك|Your gesture reached me|اكتب رسالة عن لفتة صغيرة من شريكك انتبهت لها هذا الأسبوع.|Write a note about a small gesture from your partner you noticed this week.
+أحب انتباهك|I love your attention|اكتب له عن مرة حسّسك فيها إن تفاصيلك تهمه.|Write about a time your partner made you feel your details mattered.
+لصباحه|For their morning|اكتب رسالة ودك تكون أول شي يقراه شريكك صباحًا.|Write a message you would love your partner to read first thing in the morning.
+بعد يوم طويل|After a long day|اكتب جملة تستقبل فيها شريكك إذا كان يومه طويلًا.|Write a welcoming line for your partner after a long day.
+أحكي لك فخري|Sharing my pride|اكتب عن إنجاز لشريكك أنت فخور فيه، وقل له ليه.|Write about an achievement of your partner’s that makes you proud and why.
+شكرًا على وقتك|Thank you for your time|اكتب شكرًا لشريكك على وقت خصصه لك رغم انشغاله.|Thank your partner for making time for you despite being busy.
+لليلة ثانية|For another night|اكتب دعوة بسيطة لسهرة ودك ترتبها لشريكك.|Write a simple invitation to an evening you would like to plan.
+بدون مناسبة|For no occasion|اكتب مجاملة صادقة ما تحتاج مناسبة عشان تقولها.|Write a sincere compliment that needs no special occasion.
+فكرة ما قلتها|An idea I have not shared|اكتب فكرة موعد جديدة ودك تقترحها على شريكك.|Write a new date idea you would like to suggest.
+لاحظت تطورك|I noticed your progress|اكتب عن شي تعلّمه شريكك أو صار أفضل فيه وأعجبك.|Write about something your partner learned or improved at that impressed you.
+ذكرى بخاطري|A memory on my mind|اكتب تفاصيل ذكرى بسيطة بينكم رجعت لك اليوم.|Write the details of a little shared memory that came back to you today.
+لو أرسل صورة|If I sent a photo|اوصف بالكلام صورة من ذكرياتكم ودك ترسلها له وليه.|Describe a shared photo you would love to send and explain why.
+ضحّكتني|You made me laugh|اكتب لشريكك عن تعليق له للحين يضحّكك.|Write about a comment of your partner’s that still makes you laugh.
+أشتاق لجلستنا|I miss our time|اكتب عن نوع جلسة بينكم اشتقت له مؤخرًا.|Write about a kind of time together you have missed recently.
+هدية كلام|A gift of words|اكتب كلمات تقدير لشريكك بدل هدية مادية.|Give your partner words of appreciation instead of a physical gift.
+أنت مو مسؤولياتك|More than your responsibilities|اكتب عن صفة تحبها في شريكك بعيد عن الأشياء اللي يسويها للبيت.|Write about a quality you love beyond what your partner does for the household.
+أحب هدوءك|Your calm matters|اكتب عن مرة هدّاك فيها حضور شريكك أو طريقته.|Write about a time your partner’s presence or manner helped you feel calmer.
+من أول لقاء|From our first meeting|اكتب شي أعجبك بأول لقاء وما قلته وقتها.|Write about something you liked at your first meeting but did not mention.
+تغيّرت معك|Growing alongside you|اكتب عن تغيير جميل فيك تشعر إن شريكك ساهم فيه.|Write about a good change in yourself that your partner helped you make.
+حركة على ذوقي|A gesture I enjoy|اكتب له وش لفتة اهتمام منه تحب تتكرر أكثر.|Tell your partner which caring gesture you would enjoy more often.
+أفهم راحتك|Understanding your comfort|اكتب سؤالًا لطيفًا عن الطريقة اللي يحب يرتاح فيها شريكك.|Write a gentle question about how your partner likes to unwind.
+أبي أسمعك|I want to hear you|اكتب دعوة لسالفة ما تستعجل فيها شريكك ولا تقدم حلولًا قبل يسمعك.|Invite your partner to an unhurried conversation without rushing to solutions.
+مكاننا|Our place|اكتب عن مكان صار له معنى بسبب وجود شريكك فيه.|Write about a place that became meaningful because of your partner.
+أيام جاية|Days ahead|اكتب شي صغير تتحمس تعيشه مع شريكك هالشهر.|Write about something small you are excited to share this month.
+سؤال عن حلمك|Asking about your dream|اكتب لشريكك سؤالًا يشجعه يحكي لك عن حلمه الحالي.|Write a question inviting your partner to tell you about a current dream.
+موعد محفوظ|A date to keep|اكتب اقتراحًا لوقت ثابت لكم مع مراعاة ظروف شريكك.|Suggest a regular time together that respects your partner’s circumstances.
+أطمنك|A reassuring note|اكتب كلمات تطمئن بها شريكك إنه يقدر يطلب منك وقتًا أو مساحة.|Reassure your partner that they can ask you for time together or personal space.
+شكر خاص|A personal thank-you|اكتب شكرًا عن شغلة يسويها شريكك ويمكن يحسبك تعودت عليها.|Thank your partner for something they may think you take for granted.
+أحب عفويتك|Your natural self|اكتب عن تصرف عفوي تحبه في شريكك وتمنى يظل على طبيعته.|Write about a natural habit you love and hope your partner keeps.
+كلام للغيبة|Words for time apart|اكتب رسالة تقراها له قبل فترة قصيرة تنشغلون فيها عن بعض.|Write a message to share before a short period when you will both be busy.
+وعد أقدر عليه|A promise I can keep|اكتب وعدًا بسيطًا واقعيًا تقدر تنفذه هالأسبوع.|Write a small, realistic promise you can keep this week.
+شي نخففه|Something to ease|اكتب عرض مساعدة واضح في شغلة متعبة على شريكك.|Offer clear help with something your partner finds tiring.
+على صوتك|In your voice|اكتب جملة تحب تسمعها من شريكك، واشرح معناها عندك.|Write a sentence you would love to hear from your partner and what it means to you.
+وقت أعجب فيك|Admiring you|اكتب عن موقف حديث طالعت فيه شريكك بإعجاب.|Describe a recent moment when you admired your partner.
+أنتبه لذوقك|Noticing your taste|اكتب كيف ودك تفاجئ شريكك بشي يناسب اهتماماته.|Write how you would like to surprise your partner with something that suits their interests.
+لو ترجع الليلة|If tonight returned|اكتب عن لحظة من هالسهرة ودك تسترجعها بعدين.|Write about a moment from tonight you would like to revisit.
+نكمل حكايتنا|Continuing our story|اكتب عنوانًا لمرحلة جميلة ودك تبدأونها، ومعه سطر يشرحها.|Give a title to a lovely chapter you would like to begin and add a line explaining it.
+أحب اختلافنا|Enjoying our differences|اكتب عن اختلاف بسيط بينكم يخلي حياتكم ألطف.|Write about a small difference between you that makes life more enjoyable.
+تعلمت ذوقك|Learning your preferences|اكتب شي فهمته عن ذوق شريكك متأخرًا وغيّر طريقة اهتمامك فيه.|Write about a preference you learned later that changed how you care for your partner.
+شي بيننا|Something just for us|اخترع عبارة حب خاصة بينكم واكتب معناها لشريكك.|Invent a personal expression of affection and explain it to your partner.
+لوقت الخجل|When words feel shy|اكتب مجاملة تحب تقولها لكن تستحي تنطقها وجهًا لوجه.|Write a compliment you enjoy giving but feel shy saying face to face.
+تهنئة بسيطة|A little celebration|اكتب بطاقة تهنئة لإنجاز يومي صغير لشريكك.|Write a congratulatory note for a small everyday achievement.
+أقولها اليوم|Saying it today|اكتب شي طيب كنت تؤجل قوله لشريكك، إذا كنت مرتاحًا تشاركه.|If comfortable, write something kind you have been meaning to tell your partner.
+السند اللي أحبه|The support I value|اكتب وصفًا لطريقة دعم من شريكك تناسبك فعلًا.|Describe a way your partner supports you that truly suits you.
+مكالمة أتذكرها|A call I remember|اكتب عن مكالمة بينكم غيّرت شعورك بيومك.|Write about a call between you that changed how your day felt.
+طعم ذكرى|A taste of a memory|اكتب عن أكلة تربطها بذكرى جميلة مع شريكك.|Write about a food you associate with a lovely shared memory.
+على طريقنا|Along our path|اكتب لشريكك عن شي صغير ودك يحافظ عليه مهما تغيّرت أيامكم.|Write about a small thing you hope your partner keeps as life changes.
+نكتشف من جديد|Discovering again|اكتب سؤالًا فضوليًا لطيفًا عن اهتمام جديد عند شريكك.|Write a curious, kind question about a new interest of your partner’s.
+للويكند الجاي|For next weekend|اكتب خطة قصيرة من تفصيلين تتمنى تسوونها بالويكند.|Write a two-detail plan you would enjoy next weekend.
+أرحب باختيارك|Your choice is welcome|اكتب لشريكك إن اقتراحاته للوقت المشترك مرحب فيها، واطلب فكرة منه.|Let your partner know you welcome their ideas for time together and invite one.
+أحب صحبتك|I enjoy your company|اكتب ليه تستمتع بصحبة شريكك حتى إذا ما سويتوا شي خاص.|Write why you enjoy your partner’s company even without doing anything special.
+موعد بلا ضغط|An easy invitation|اكتب دعوة رومانسية يقدر شريكك يختار وقتها أو يغيّر فكرتها.|Write a romantic invitation your partner can comfortably reschedule or adapt.
+مجاملة أدق|A specific compliment|اكتب مجاملة محددة عن طريقة يتعامل فيها شريكك مع الناس.|Write a specific compliment about how your partner treats people.
+قرب نختاره|Closeness we choose|اكتب طلبًا رومانسيًا بسيطًا واترك لشريكك مجالًا يختار ما يريحه.|Write a simple romantic request that leaves your partner room to choose comfortably.
+كلمة قبل النوم|A word before sleep|اكتب جملة لطيفة ودك تنهي فيها يوم شريكك.|Write a kind line you would love your partner to end the day with.
+لنفسي بعد سنة|For a year from now|اكتب رسالة لشريكك عن شي تتمنى تتذكرونه من مرحلتكم الحالية.|Write a note about something from this stage you hope to remember together later.
+@moments
+قبل أول لقاء|Before our first meeting|وش تتذكر من آخر ساعة قبل أول لقاء لنا؟|What do you remember about the last hour before our first meeting?
+أول صوت|The first voice|متى سمعت صوتي أول مرة، ووش كان انطباعك؟|When did you first hear my voice, and what was your impression?
+أول ضحكة|Our first shared laugh|وش أول موقف تتذكر إننا ضحكنا فيه سوا؟|What is the first time you remember us laughing together?
+أول اختلاف لطيف|An early little difference|وش اختلاف بسيط اكتشفناه بيننا بالبداية وصرنا نضحك عليه؟|What little difference did we discover early on that became funny to us?
+أول خطة|Our first plan|وش أول شي خططنا نسويه سوا؟ ووش صار فعلًا؟|What did we first plan to do together, and how did it turn out?
+مكان البداية|Where it began|اوصف مكانًا من بداياتنا بتفصيل يمكن الثاني ناسيه.|Describe a place from our early days with a detail your partner may have forgotten.
+لبس المناسبة|What we wore|اختاروا مناسبة قديمة، وكل واحد يحاول يتذكر وش كان لابس الثاني.|Choose an old occasion and each try to remember what the other wore.
+ترتيب طلعاتنا|Our outing order|اذكروا ثلاث طلعات مبكرة ورتبوها من الأقدم للأحدث، ثم قارنوا ذاكرتكم.|Recall three early outings, put them in order, and compare your memories.
+قبل أو بعد؟|Before or after?|اختاروا سفرة ومناسبة من ذكرياتكم، واتفقوا أي وحدة صارت أول.|Choose a trip and a celebration from your memories and decide which came first.
+خبر أول|An early announcement|وش أول خبر مهم تذكر إنك كنت متحمس تشاركني فيه؟|What early piece of important news were you excited to share with me?
+أول تعاون|Our first teamwork|وش أول شغلة أنجزناها سوا وحسينا إننا فريق؟|What was an early task that made us feel like a team?
+أول بيت|Our first home|وش أول تفصيل انتبهت له يوم دخلنا بيتنا؟|What detail did you first notice when we entered our home?
+زاوية تغيرت|A corner that changed|اختاروا ركنًا بالبيت واحكوا كيف كان أول وما صار عليه اليوم.|Choose a corner at home and recall how it has changed.
+غرض له قصة|An object with a story|كل واحد يذكر غرضًا عندكم والثاني يحاول يتذكر متى اقتنيتوه.|Name an object you own and let your partner recall when you got it.
+أول طبخة|Our first meal cooked|وش تتذكر من أول مرة طبخنا أو جهزنا أكل سوا؟|What do you remember about the first time we prepared food together?
+أول طلبية|Our first takeaway|حاولوا تتذكرون طلبًا مبكرًا من مطعم، ومين اختاره.|Try to remember an early takeaway order and who chose it.
+صورة ببالي|A photo in my mind|اوصفوا صورة مشتركة بدون عرضها، وخلو الثاني يخمّنها.|Describe a shared photo without showing it and let your partner guess.
+الصورة اللي ناقصة|The missing photograph|وش موقف جميل تتمنى لو عندنا صورة له؟|What lovely moment do you wish we had photographed?
+قبل التصوير|Before the photo|اختاروا صورة تعرفونها كلنا، واحكوا وش صار قبلها مباشرة.|Choose a photo you both know and recall what happened just before it.
+بعد المناسبة|After the celebration|وش سالفة حلوة صارت بعد ما خلصت مناسبة لكم؟|What lovely moment happened after one of your celebrations ended?
+سفرة بثلاث محطات|A trip in three stops|اختاروا سفرة ورتبوا ثلاث محطات تتذكرونها منها.|Choose a trip and put three memorable stops in order.
+ضياع الطريق|Losing our way|متى ضعنا بطريق وبالأخير صار الموقف ذكرى حلوة؟|When did losing our way turn into a happy memory?
+أكلة السفر|A meal from a trip|وش أكلة من سفرة تذكر مكانها ورفقتها أكثر من طعمها؟|Which meal from a trip do you remember for the place and company?
+تذكار صغير|A little souvenir|وش تذكار من رحلة ما زلت تعرف قصته؟|Which souvenir from a trip still has a story you remember?
+طقس مفاجئ|Unexpected weather|وش مرة غيّر الجو خطتنا وصارت أحلى؟|When did the weather change our plans for the better?
+مفاجأة انكشفت|A surprise revealed early|وش مفاجأة لطيفة انكشفت قبل وقتها وكيف صار ردكم؟|What sweet surprise was discovered early, and how did you react?
+هدية مفاجئة|An unexpected gift|وش تتذكر من المكان والوقت يوم وصلك مني شيء غير متوقع؟|What do you remember about where and when I unexpectedly gave you something?
+احتفالنا الصغير|Our little celebration|اذكروا إنجازًا بسيطًا احتفلتوا فيه ورتبوا تفاصيل يومه.|Recall a small achievement you celebrated and reconstruct that day.
+ذكرى من مكالمة|A phone-call memory|وش مكالمة بيننا تتذكر المكان اللي كنت فيه وقتها؟|Which call between us do you remember by where you were?
+رسالة انتظرتها|A message I awaited|وش رسالة قديمة كنت تنتظرها ووش حسّيت يوم وصلتك؟|What old message were you waiting for, and how did it feel when it arrived?
+توقع ما صار|A funny unmet expectation|وش شي توقعناه عن طلعة وبالأخير صار العكس بطريقة تضحك؟|What did we expect from an outing that turned out amusingly different?
+عادة بدأت بالصدفة|An accidental tradition|أي عادة بيننا بدأت مرة بالصدفة وبعدين كررناها؟|Which of our traditions began by accident and then stuck?
+اسم اخترعناه|A name we invented|وش اسم دلع لمكان أو غرض اخترعناه، وكيف بدأ؟|What nickname did we invent for a place or object, and how did it begin?
+جملة مشهورة بيننا|A familiar phrase|قولوا عبارة من عوايدكم وحاولوا تتذكرون أول مرة قلتموها.|Share a familiar phrase and try to remember when you first used it.
+حدثان بنفس اليوم|Two things on one day|وش يوم تتذكرون إنه جمع مناسبتين أو خبرين حلوين؟|Which day brought two celebrations or pieces of good news?
+توقيت اختلفنا عليه|Different timelines|كل واحد يختار ذكرى ويقول متى يحسبها صارت، ثم ناقشوا الفرق بمرح.|Each choose a memory and say when you think it happened, then compare playfully.
+مكان ما عاد موجود|A place that changed|وش مكان من ذكرياتكم تغيّر أو اختفى، ووش تتذكرون منه؟|Which place from your memories changed or disappeared, and what remains vivid?
+وجهة غير مخططة|An unplanned destination|وش طلعة بدأناها لمكان وانتهينا بمكان ثاني؟|Which outing began with one destination and ended somewhere else?
+انتظار صار سالفة|A memorable wait|وش وقت انتظرنا فيه طويل ولقينا طريقة ننبسط؟|When did we find a way to enjoy a long wait together?
+أحلى استقبال قديم|A lovely old welcome|وش استقبال من شريكك بعد غيبة بقى ببالك؟|Which welcome from your partner after time apart stayed with you?
+مساندة أتذكرها|Support I remember|اذكروا موقفًا ساند فيه أحدكم الثاني، وكل واحد يحكي تفصيله.|Recall a time one supported the other and each share your side.
+تعلّمنا شيء|Something we learned|وش تجربة سويناها وطلعنا منها نعرف عن بعض أكثر؟|Which shared experience helped us learn more about each other?
+صوت يردني|A sound that brings it back|وش صوت أو لحن يرجعك مباشرة لذكرى بيننا؟|What sound or tune takes you straight back to a shared memory?
+ريحة ذكرى|The scent of a memory|وش ريحة تربطها بمكان أو فترة حلوة عشناها؟|What scent reminds you of a lovely place or period we shared?
+ألوان مناسبة|The colors of an occasion|اختاروا مناسبة وكل واحد يذكر لونًا كان بارزًا فيها.|Choose an occasion and each recall a color that stood out.
+تفصيل كنت ناسيه|A forgotten detail|احكِ ذكرى قصيرة وخلي شريكك يضيف تفصيلًا من عنده.|Tell a brief shared memory and let your partner add a detail.
+ثلاث مراحل|Three chapters|رتبوا ثلاث ذكريات تمثل بداياتكم ووسط الطريق ووقتكم الحالي.|Order three memories that represent your beginnings, the middle, and the present.
+متى صرنا نعرف؟|When we learned each other|وش موقف خلاك تعرف اختيار شريكك قبل ما يقوله؟|What moment showed you that you could anticipate your partner’s choice?
+ضحكنا على غلطتنا|Laughing at our mistake|وش غلطة بسيطة سويناها سوا وصار عادي نضحك عليها؟|What harmless mistake did we make together that we can now laugh about?
+وعد نفذناه|A promise we kept|وش فكرة قلنا بنسويها وبالفعل نفذناها بعد وقت؟|What idea did we say we would try and eventually make happen?
+رجعنا لمكاننا|Returning to our place|وش حسّيت يوم رجعنا لمكان كان لنا فيه ذكرى قديمة؟|How did it feel to revisit somewhere with an old shared memory?
+صورة السنة|A picture for each year|اختاروا ذهنيًا صورة تمثل كل سنة من آخر ثلاث سنوات.|Pick a picture in your mind to represent each of the past three years.
+حكاية جديدة من قديم|A new side to an old story|احكِ لشريكك شعورًا في ذكرى مشتركة يمكن ما سمعه منك قبل.|Share a feeling about a shared memory your partner may not have heard before.
+المخطط والحقيقة|Plans and reality|اختاروا يومًا حلوًا وتذكروا وش كانت خطته ووش صار فعلًا.|Choose a happy day and compare the original plan with what actually happened.
+شي رجعناه|Something we revived|وش عادة أو طلعة تركناها فترة وبعدين رجعنا لها؟|Which habit or outing did we stop for a while and later revive?
+ذكرى الليلة|Remembering tonight|رتبوا ثلاث لحظات من جلستكم اليوم، واختاروا اللي ودكم تتذكرونه.|Put three moments from today’s time together in order and choose one to keep.
+@unspoken
+طلب قهوة|Ordering coffee|مثّل طلب قهوتك المفضلة بدون كلام، وخلي شريكك يخمّن الطلب.|Mime ordering your favorite coffee and let your partner guess the order.
+صباح متأخر|A late morning|مثّل إنك صحيت متأخر وتحاول تتجهز بسرعة، بدون ما تتكلم.|Act out oversleeping and getting ready in a hurry, without speaking.
+المفتاح الضايع|The missing key|مثّل شخصًا يدور مفتاحه وبالأخير يلقاه بجيبه.|Act out looking for a key and finally finding it in your pocket.
+سفر خفيف|Packing for a trip|مثّل إنك تقفل شنطة مليانة زيادة، وخلي شريكك يخمّن المشكلة.|Mime trying to close an overfilled suitcase and let your partner guess the problem.
+أكل حار|Spicy food|مثّل أول لقمة من أكل حار جدًا، بحركات وجه ويدين فقط.|Act out taking a surprisingly spicy first bite using only your face and hands.
+هدية جميلة|A lovely gift|مثّل فتح هدية عجبتك، بدون ما تشير لغرض موجود حولكم.|Mime opening a gift you love without pointing at objects nearby.
+تصوير رسمي|A formal photograph|مثّل شخصًا يحاول ياخذ صورة رسمية وكل شوي يضحك.|Act out trying to pose for a formal photo but repeatedly laughing.
+مطر مفاجئ|Unexpected rain|مثّل طلعة مشي فاجأها المطر، بدون كلام أو أصوات.|Mime being caught in unexpected rain during a walk, without words or sounds.
+طبخة ناقصة|A missing ingredient|مثّل إنك تجهز طبخة وتكتشف إن أهم مكوّن ناقص.|Act out cooking and discovering the main ingredient is missing.
+نوم مع فيلم|Falling asleep at a film|مثّل شخصًا يحاول يثبت إنه متابع الفيلم وهو يغفى.|Mime someone insisting through gestures that they are following a film while dozing off.
+جوال بلا شحن|A flat battery|مثّل إنك تبي تصور لحظة مهمة وتكتشف إن الجوال طافي.|Act out preparing to photograph an important moment and finding your phone dead.
+عشاء مفاجئ|A surprise dinner|مثّل تجهيز مفاجأة عشاء ومحاولة تخبيها عن شريكك.|Mime secretly setting up a surprise dinner for your partner.
+ممشى جديد|A new walking trail|مثّل إنك تتبع خريطة في ممشى وتكتشف إنك رجعت لنفس المكان.|Act out following a walking map and realizing you are back where you started.
+انتظار طلبية|Waiting for delivery|مثّل شخصًا كل شوي يطالع الباب لأنه ينتظر أكله.|Mime repeatedly checking the door while waiting for food delivery.
+كوب ممتلئ|A full cup|مثّل المشي بكوب ممتلئ وتحاول ما ينكب، بدون استخدام كوب فعلي.|Mime carrying a very full cup carefully, without using a real cup.
+حلا أخير|The last dessert|مثّل إنك تعرض آخر قطعة حلا لشريكك وأنت تتمنى يقول خذها.|Act out offering your partner the last dessert while hoping they let you have it.
+تجربة طبخ|Trying a recipe|مثّل قراءة وصفة طبخ معقدة ثم اتخاذ قرار بطلب أكل.|Mime struggling with a complicated recipe and deciding to order food.
+ركن هادي|A quiet corner|مثّل بحثك عن مكان هادي للجلوس وسط مكان زحمة.|Mime looking for a peaceful seat in a busy place.
+حجز طاولة|Booking a table|مثّل شخصًا يحاول يحدد طاولة لشخصين بالإشارات فقط.|Act out asking for a table for two using gestures only.
+طريق مزدحم|A busy road|مثّل قيادة بطريق زحمة ثم الفرح يوم ينفتح الطريق، وإنت جالس.|While seated, mime being in traffic and then happily finding the road clear.
+أغنية أحبها|A favorite song|مثّل رد فعلك لما تسمع أغنية تحبها بمكان عام، بدون غناء.|Mime your reaction to hearing a favorite song in public, without singing.
+فوز بسيط|A little win|مثّل فرحتك لو فزت بلعبة بسيطة مع شريكك، بدون كلام.|Mime celebrating a win in a little game with your partner.
+مقاس غلط|The wrong size|مثّل تجربة لبس جديد واكتشاف إن المقاس أكبر بكثير.|Act out trying on an imaginary outfit that is much too big.
+شاحن قصير|A short charger|مثّل محاولة استخدام جوال وسلك الشاحن ما يوصل للمكان المريح.|Mime trying to use a phone when the charger will not reach your seat.
+موسيقى خفيفة|Keeping the volume down|مثّل إنك تسمع شي بحماس ثم تتذكر إن أحدًا نايم.|Act out enjoying some music and then remembering someone is asleep.
+أول رياضة|A first workout|مثّل تجربة تمرين جديد ومحاولة فهم حركته بدون ما تسويه فعلًا.|Mime trying to understand a new exercise without actually performing it.
+زراعة صغيرة|Plant care|مثّل اهتمامك بنبتة صغيرة والفرحة بورقة جديدة.|Mime caring for a small plant and celebrating a new leaf.
+قائمة مشتريات|The shopping list|مثّل وصولك للمتجر ثم تذكرك إن قائمة الأغراض بالبيت.|Act out arriving at a shop and realizing the shopping list is at home.
+منظر جميل|A beautiful view|مثّل اكتشاف منظر جميل ومحاولة لفت انتباه شريكك له.|Mime noticing a beautiful view and drawing your partner’s attention to it.
+تحية من بعيد|A distant greeting|مثّل إنك شفت شريكك من بعيد وتحاول تسلّم عليه بدون صوت.|Act out greeting your partner from far away without making a sound.
+طلب حساب|Asking for the bill|مثّل طلب الفاتورة في مطعم ومحاولة تعرف إذا فيها خطأ.|Mime asking for a restaurant bill and checking it for a mistake.
+مشروب بارد|A cold drink|مثّل أول رشفة من مشروب شديد البرودة في يوم حار.|Act out the first sip of an icy drink on a hot day.
+هدوء المكتب|A quiet workspace|مثّل محاولة فتح كيس سناك بدون ما تطلع صوتًا بمكان هادي.|Mime trying to open a snack bag silently in a quiet room.
+تلفزيون ما يشتغل|The TV will not start|مثّل محاولة تشغيل تلفزيون خيالي ثم اكتشاف إن الريموت مقلوب.|Mime trying to start an imaginary television and realizing the remote is upside down.
+طبخة نجحت|A successful dish|مثّل تذوق طبخة سويتها واكتشاف إنها ضبطت من أول مرة.|Mime tasting something you cooked and discovering it worked first time.
+دخول هادي|A quiet arrival|مثّل الرجوع للبيت على أطراف الأصابع ثم تذكر إنك لحالك.|Act out sneaking home quietly and then remembering you are alone.
+ترتيب مخدة|Getting comfortable|مثّل محاولة تلقى وضعية جلوس مريحة بمخدة خيالية.|Mime trying to get comfortable with an imaginary cushion.
+صور كثيرة|Too many photographs|مثّل طلب صورة وحدة وتحول الموضوع لجلسة تصوير طويلة.|Act out asking for one photo and ending up in a long photo shoot.
+كتاب مشوّق|A gripping book|مثّل قراءة كتاب مشوّق وصعوبة تركه عشان تطلع.|Mime struggling to put down a gripping book when it is time to leave.
+فرصة نوم|A chance to nap|مثّل الاستعداد لقيلولة ثم سماع منبه خيالي فورًا.|Mime settling down for a nap and immediately hearing an imaginary alarm.
+وصفة مالحة|Too much salt|مثّل تذوق أكلة مالحة ومحاولة إصلاحها بالإشارات.|Act out tasting an overly salty dish and trying to fix it.
+عطر جديد|A new fragrance|مثّل تجربة عطر جديد ومقارنة ريحته بعطر تعرفه.|Mime trying a new fragrance and comparing it with a familiar one.
+بحث عن النظارة|Looking for glasses|مثّل شخصًا يدور نظارته وهي على رأسه.|Act out searching for glasses that are already on your head.
+رسالة تفرح|A happy message|مثّل قراءة رسالة فرّحتك ومحاولة تخبي ابتسامتك.|Mime reading a happy message and trying to hide your smile.
+أكلة كبيرة|A generous portion|مثّل وصول طلب أكلك واكتشاف إنه يكفي طاولة كاملة.|Act out receiving a meal that looks big enough for the whole table.
+مصعد بطيء|A slow lift|مثّل انتظار مصعد بطيء، ثم فتحه على الدور الغلط.|Mime waiting for a slow lift that opens on the wrong floor.
+موعد بالبداية|An early date|مثّل التجهيز لموعد وأنت متحمس وتراجع شكلك كل شوي.|Mime getting ready for an exciting date and repeatedly checking your appearance.
+سلك متشابك|A tangled cable|مثّل فك سلك متشابك ثم اكتشاف إنك لفيته أكثر.|Mime untangling a cable and realizing you have made it worse.
+صوت غريب|An unexpected noise|مثّل محاولة معرفة مصدر صوت خيالي بالبيت، بدون إصدار صوت.|Act out investigating an imaginary household noise without making any sound.
+مطعم مختلف|An unfamiliar menu|مثّل قراءة قائمة أكل ما تعرفها ثم الاختيار بثقة.|Mime reading an unfamiliar menu and then confidently choosing a dish.
+مقعد النافذة|The window seat|مثّل فرحتك بمقعد نافذة ثم انزعاجك من ضوء قوي خيالي.|Mime enjoying a window seat and then reacting to imaginary bright sunlight.
+كرت مفاجأة|A surprise note|مثّل العثور على كرت لطيف داخل كتاب، بدون قراءة كلام بصوت.|Mime finding a sweet note inside a book without reading aloud.
+شمعة خيالية|An imaginary candle|مثّل إشعال شمعة خيالية ثم حمايتها من نسمة هواء.|Mime lighting an imaginary candle and shielding it from a breeze.
+كنبة جديدة|A new sofa|مثّل تجربة كنبة خيالية مريحة جدًا لدرجة ما ودك تقوم.|Mime trying a wonderfully comfortable sofa and not wanting to get up.
+أكواب متشابهة|Similar cups|مثّل محاولة تعرف أي كوب خيالي لك وأي واحد لشريكك.|Mime trying to work out which of two imaginary cups belongs to you.
+تذكرة خاطئة|The wrong ticket|مثّل فرحة بوصولك لموعد ثم اكتشاف إن التذكرة لبكرة.|Mime arriving excitedly for an event and discovering your ticket is for tomorrow.
+@timed
+كلمة تستاهلها|Words you deserve|في ثلاثين ثانية، كل واحد يقول مجاملة محددة عن الثاني مع مثال حقيقي.|In thirty seconds, each give a specific compliment with a real example.
+دعوة من عندك|Your invitation|خذوا نصف دقيقة تخترعون دعوة لموعد بسيط، ثم قولوا دعوتكم لبعض.|Take half a minute to invent a simple date invitation, then share it.
+ثلاث نعم|Three good things|خلال المؤقت، اذكروا ثلاث أشياء صغيرة حلوة صارت لكم اليوم.|During the timer, name three small good things from your day.
+حكاية قصيرة|A short story|كل واحد عنده ثلاثون ثانية يحكي موقفًا مضحكًا من أسبوعه.|Each take thirty seconds to share a funny moment from your week.
+مدح بدون شكل|Beyond appearances|خلال نصف دقيقة، امدحوا صفة في شخصية الثاني بعيدًا عن شكله.|In half a minute, appreciate something about your partner’s character.
+رسالة سريعة|A quick note|خذوا ثلاثين ثانية تفكرون برسالة حب من سطر واحد ثم قولوها.|Take thirty seconds to compose a one-line loving message, then say it.
+صورة بخيالنا|An imagined photo|خلال المؤقت، اوصفوا صورة تتمنون تلتقطونها سوا قريب.|During the timer, describe a photo you would love to take together soon.
+موعد بثلاث تفاصيل|A three-detail date|خططوا خلال دقيقة لموعد فيه وقت ومكان ونشاط بسيط.|In a minute, plan a date with a time, a place, and a simple activity.
+ضحكة على السريع|A quick laugh|خذوا نصف دقيقة يحاول كل واحد يضحك الثاني بتعبير وجه لطيف.|Spend half a minute trying to make each other laugh with a kind, funny expression.
+شكرين|Two thank-yous|خلال ثلاثين ثانية، اشكروا بعض على شغلتين غالبًا تمر بدون انتباه.|In thirty seconds, thank each other for two things that often go unnoticed.
+قائمة راحة|A comfort list|اكتبوا ذهنيًا خلال المؤقت شيئين يريحونكم، ثم شاركوها مع بعض.|During the timer, think of two comforting things and share them.
+اسم لليلتنا|A name for tonight|اختاروا خلال نصف دقيقة اسمًا حلوًا لجلسة الليلة واتفقوا عليه.|Choose a lovely name for tonight’s time together in half a minute.
+من أول حرف|An initial challenge|كل واحد يذكر خلال المؤقت صفات لطيفة تبدأ بحرف اسم الثاني إن أمكن.|During the timer, think of kind qualities beginning with your partner’s initial if possible.
+ترشيحك لي|Your recommendation|في ثلاثين ثانية، رشحوا لبعض أغنية أو كتابًا أو أكلة تناسب ذوقه.|In thirty seconds, recommend a song, book, or dish that suits your partner.
+شي يحمسنا|Something to anticipate|اتفقوا خلال دقيقة على شيء بسيط تتحمسون له بكرة.|Agree within a minute on something small to look forward to tomorrow.
+تغيير تفصيل|Changing one detail|خلال المؤقت، اقترحوا تغييرًا واحدًا يخلي جلستكم أريح الليلة.|During the timer, suggest one change that would make tonight more comfortable.
+صوت هادي|Soft words|إذا ودكم، خذوا نصف دقيقة يقول كل واحد كلامًا لطيفًا بصوت هادي.|If you both like, spend half a minute exchanging soft, kind words.
+راحة اليد|Holding hands|اسألوا بعض عن مسك اليد. إذا وافقتوا، اجلسوا كذا خلال المؤقت بهدوء.|Ask about holding hands. If you both agree, sit quietly that way during the timer.
+وصف ابتسامة|Describing a smile|خلال ثلاثين ثانية، كل واحد يقول وش يحب في ابتسامة الثاني.|In thirty seconds, share what you love about each other’s smile.
+خطة مجانية|A free date plan|سوّوا خلال دقيقة خطة طلعة حلوة ما تحتاج صرف.|Plan an enjoyable outing that costs nothing within a minute.
+تقليد بلطف|A kind imitation|خذوا نصف دقيقة تقلدون حماس بعض لشي تحبونه، بدون تجريح.|Spend half a minute affectionately imitating each other’s excitement about a favorite thing.
+أمنية بسيطة|A small wish|خلال المؤقت، كل واحد يطلب طلبًا لطيفًا يمكن تنفيذه هالأسبوع.|During the timer, each make a kind request that could happen this week.
+يوم بكلمتين|A day in two words|اختاروا خلال عشرين ثانية كلمتين ليومكم، ثم اشرحوا سبب الاختيار.|Choose two words for your day in twenty seconds, then explain them.
+ذكريات الأكل|Food memories|خلال دقيقة، تذكروا ثلاث أكلات تربطونها بمناسبات لكم.|In a minute, recall three foods connected to shared occasions.
+دندنة مشتركة|Humming together|إذا ودكم، دندنوا لحنًا تعرفونه سوا لمدة قصيرة، ولا يهم ضبطه.|If you like, briefly hum a tune you both know. Getting it right does not matter.
+خطوة نبدأها|A first step|خلال المؤقت، اختاروا أول خطوة نحو فكرة لطيفة اتفقتوا عليها.|During the timer, choose a first step toward a lovely idea you discussed.
+جملة نفهمها|A phrase we understand|اخترعوا خلال نصف دقيقة عبارة بينكم معناها نحتاج وقتًا لنا.|Invent a phrase in half a minute that means you would like time together.
+أسمعك للآخر|Listening through|كل واحد يتكلم ثلاثين ثانية عن شي فرحه، والثاني يسمع بدون مقاطعة.|Each speak for thirty seconds about something happy while the other listens without interrupting.
+سؤال متابعة|A follow-up question|بعد كلام شريكك، خذ ثلاثين ثانية تختار سؤالًا يساعدك تفهمه أكثر.|After your partner speaks, take thirty seconds to choose a question that helps you understand more.
+رسمة بدون ورق|A drawing in the air|خلال المؤقت، ارسموا بالإصبع شكلًا بالهواء وخلو الثاني يخمّنه.|During the timer, draw a shape in the air with your finger and let your partner guess.
+تفصيل المكان|Noticing the room|خلال عشرين ثانية، لاحظوا تفصيلًا جميلًا حولكم، ثم شاركوه.|Take twenty seconds to notice a lovely detail nearby, then share it.
+رقصة قصيرة|A short dance|إذا كنتوا مرتاحين، ادعوا بعض لرقصة هادية لنصف دقيقة.|If comfortable, invite each other to a gentle half-minute dance.
+حضن اختياري|An optional hug|اسألوا بعض إذا ودكم بحضن قصير أثناء المؤقت. يقدر أي واحد يختار جلسة بدلًا منه.|Ask whether you would like a brief hug during the timer. Sitting together is also welcome.
+غزل بطريقتك|Flirting your way|خذوا ثلاثين ثانية كل واحد يفكر بجملة غزل على طبيعته ثم يقولها.|Take thirty seconds to think of a flirtatious line in your own style, then say it.
+خريطة طلعة|An outing map|حددوا خلال دقيقة ثلاث محطات لمشوار تتمنون تسوونه.|In a minute, choose three stops for an outing you would enjoy.
+فوزنا اليوم|Today’s small win|خلال المؤقت، قولوا شي تعاونتوا فيه اليوم حتى لو كان بسيطًا.|During the timer, share something you worked on together today, however small.
+وش لاحظت؟|What did you notice?|كل واحد عنده نصف دقيقة يقول تفصيلًا انتبه له في اهتمام الثاني.|Each take half a minute to describe a caring detail you noticed in your partner.
+مفاجأة بلا شراء|A surprise without shopping|اخترعوا خلال ثلاثين ثانية مفاجأة للثاني ما تحتاج شراء أي شيء.|Invent a surprise for your partner in thirty seconds without buying anything.
+تبادل اقتراح|Swapping suggestions|خلال دقيقة، كل واحد يقترح شي يريّح الثاني ويترك له الاختيار.|Within a minute, suggest something comforting for your partner and leave them free to choose.
+لحظة امتنان|A grateful moment|خذوا نصف دقيقة هدوء تتذكرون فيها شي تقدّرونه بالثاني، ثم قولوه.|Take half a minute to think of something you appreciate in your partner, then share it.
+قائمة مشروبات|Our drink menu|سوّوا خلال المؤقت قائمة مشروبات خيالية بأسماء تعبر عن مزاجكم.|During the timer, invent a drink menu with names that describe your moods.
+كلمة تصفنا|A word for us|اتفقوا خلال ثلاثين ثانية على كلمة تصف أفضل شي بينكم اليوم.|Agree in thirty seconds on a word for the best thing between you today.
+تحية جديدة|A new greeting|اخترعوا خلال نصف دقيقة تحية جديدة من حركة وكلمة.|Invent a new greeting in half a minute using a gesture and a word.
+سؤال نؤجله|A question for later|كل واحد يختار خلال المؤقت سؤالًا جميلًا وده يكمله بعد اللعبة.|During the timer, choose a lovely question you would like to continue after the game.
+توقيت مريح|A comfortable time|خلال دقيقة، اختاروا موعدًا مناسبًا لجلسة ثانية بدون ضغط.|Within a minute, choose a comfortable time for another session without pressure.
+تعريف من عندنا|Our own definition|قولوا خلال ثلاثين ثانية وش يعني لكم وقت حلو سوا.|In thirty seconds, describe what enjoyable time together means to you.
+أسماء للذكريات|Names for memories|خلال المؤقت، سمّوا ذكريتين بأسماء قصيرة يفهمها كل واحد منكم.|During the timer, give two memories short names that mean something to both of you.
+أكلتنا القادمة|Our next shared meal|اتفقوا خلال نصف دقيقة على أكلة تجهزونها سوا يوم ثاني.|Agree in half a minute on something to cook together another day.
+اختيار لون|A color for tonight|اختاروا خلال عشرين ثانية لونًا لكل واحد يعبّر عن شعوره بالليلة، ثم اشرحوه.|Choose a color each for how tonight feels in twenty seconds, then explain.
+وقت العفوية|A spontaneous moment|خلال نصف دقيقة، كل واحد يقترح نشاطًا خفيفًا تقدرون تسوونه الآن.|In half a minute, suggest a light activity you could do right now.
+رسالة شكر صوتية|A spoken thank-you|قولوا رسالة شكر قصيرة بصوتكم خلال المؤقت، بدون تسجيلها.|Say a brief thank-you message during the timer, without recording it.
+شعور واضح|Naming a feeling|كل واحد يسمي خلال ثلاثين ثانية شعورًا حلوًا جابه له وجود الثاني.|In thirty seconds, name a lovely feeling your partner’s presence brings.
+حركة من البدايات|A gesture from the beginning|خلال المؤقت، احكوا عن حركة لطيفة من بداياتكم وتتفقون إذا ترجعونها.|During the timer, recall an early affectionate gesture and decide whether to bring it back.
+بكرة أخف|An easier tomorrow|اختاروا خلال دقيقة مساعدة صغيرة تخلي بكرة أخف على كل واحد.|Within a minute, choose a small way to make tomorrow easier for each other.
+وعد في وقته|A promise in time|كل واحد عنده نصف دقيقة يصيغ وعدًا صغيرًا يقدر يوفي به قريب.|Each take half a minute to make a small promise you can keep soon.
+ختام على راحتنا|An unhurried ending|خذوا آخر ثلاثين ثانية تقولون وش ودكم تكملون فيه الليلة بعد المؤقت.|Use the last thirty seconds to share how you would like to spend the rest of tonight.
+@curtain
+باب الشكر|The thank-you door|كل واحد يذكر شغلة سواها الثاني مؤخرًا ويشكره عليها بكلمة محددة.|Each name something your partner did recently and offer a specific thank-you.|action
+باب سؤال فضولي|The curious door|وش شي شاغل حماسك هالأيام وما حكيت لي عنه كفاية؟|What are you excited about lately that we have not talked about much?|question
+باب الضحكة|The laughter door|سوّوا كأنكم تعلنون عن أفضل جلسة قهوة بالعالم، بجملة من كل واحد.|Pretend to advertise the world’s best coffee break, with a line from each of you.|action
+باب المدينة|The city door|لو فيه حي نكتشفه سوا بكرة، وش ودك ندور فيه؟|If we explored a neighborhood tomorrow, what would you enjoy looking for?|question
+باب كلمة سر|The code-word door|اخترعوا كلمة لطيفة معناها ودي أجلس معك شوي، واتفقوا متى تستخدمونها.|Invent a kind code word for wanting time together and agree when to use it.|action
+باب التذكار|The keepsake door|وش غرض بسيط عندنا تحسبه يستاهل نحفظ قصته؟|What little object of ours has a story worth keeping?|question
+باب العودة|The return door|تخيّلوا إنكم ترجعون لمكان تحبونه، وكل واحد يقول أول شي بيسويه هناك.|Imagine returning to a favorite place and each say what you would do first.|action
+باب الذوق|The taste door|وش اختيار لي فاجأك لأنه عجبك أكثر مما توقعت؟|Which choice of mine did you enjoy more than expected?|question
+باب السناك|The snack door|اختاروا ذهنيًا سناك لكل واحد، وبعدين شوفوا إذا عرفتوا ذوق بعض.|Mentally pick a snack for each other, then compare how well you guessed.|action
+باب الصباح|The morning door|وش تفصيل يخلّي بداية يومك أخف لو شاركتك فيه؟|What could we share that would make your morning easier?|question
+باب صوتك|The voice door|كل واحد يقول للثاني جملة ترحيب بصوت هادي يشبه طريقته الطبيعية.|Offer each other a quiet welcome in your natural voice.|action
+باب الصدفة|The chance door|وش صدفة بيننا فرّقت معك بطريقة حلوة؟|What chance moment between us made a lovely difference to you?|question
+باب اكتشاف|The discovery door|كل واحد يسأل الثاني سؤالًا جديدًا عن هواية يحبها، ثم يسمع جوابه.|Ask a fresh question about a hobby your partner enjoys, then listen.|action
+باب الهدية|The gift door|لو هديتك وقتًا بدل غرض، وش ودك نسوي فيه؟|If I gave you time instead of an object, how would you like to use it?|question
+باب المطبخ|The kitchen door|اختاروا طبقًا يمثل ذوق كل واحد، واخترعوا وجبة تجمع الطبقين.|Choose a dish for each person’s taste and invent a meal combining them.|action
+باب الحماس|The excitement door|وش فكرة بسيطة تتحمس نبدأ فيها قبل نهاية الشهر؟|What simple idea are you excited to start before the month ends?|question
+باب اللقطة|The snapshot door|خذوا وقفة لصورة خيالية اسمها رايقين مع بعض، بدون تصوير فعلي.|Pose for an imaginary photo called Relaxed Together, without actually taking one.|action
+باب المختلف|The unexpected door|وش شي في علاقتنا طلع غير توقعك بطريقة فرحتك؟|What about our relationship turned out happily different from your expectations?|question
+باب الدقيقة|The one-minute door|خصصوا دقيقة يسمع كل واحد فيها سالفة قصيرة للثاني بدون مقاطعة.|Give each other a minute to listen to a short story without interrupting.|action
+باب الاحتفال|The celebration door|وش مناسبة صغيرة ودك نخليها يوم احتفال بيننا؟|What little occasion would you like us to celebrate as our own?|question
+باب التوصية|The recommendation door|كل واحد يرشح للثاني شي يجربه هالأسبوع ويشرح ليه يناسبه.|Recommend something your partner could try this week and explain why it suits them.|action
+باب الامتنان|The appreciation door|وش جانب في صحبتنا تحس إنه صار من نعم يومك؟|What part of our companionship has become a welcome part of your day?|question
+باب الحكاية|The story door|سوّوا حكاية من أربع جمل عن رحلة خيالية، بالتناوب بينكم.|Take turns making a four-sentence story about an imaginary trip.|action
+باب المكان|The place door|وش زاوية قريبة منا تبي نحولها لمكان له ذكرى؟|What nearby spot would you like us to give a shared memory?|question
+باب التحدي الخفيف|The playful challenge door|كل واحد يمثّل هواية يحبها، والثاني يخمّن قبل يقول اسمها.|Mime a hobby you enjoy and let your partner guess before naming it.|action
+باب التغيير|The change door|وش تغيير لطيف صار فيك هالسنة وودك أنتبه له؟|What good change in you this year would you like me to notice?|question
+باب الاسم|The naming door|اخترعوا اسمًا لطيفًا لفريقكم يعكس شي تحبونه كلنا.|Invent a kind team name that reflects something you both enjoy.|action
+باب الخطوة|The next-step door|وش خطوة صغيرة تسهّل علينا فكرة أجلناها؟|What small step would help us try an idea we have postponed?|question
+باب الذكرى الناقصة|The missing-memory door|كل واحد يحكي بداية ذكرى، ويخلي الثاني يكمل تفصيلًا منها.|Begin a shared memory and let your partner add a detail.|action
+باب الراحة|The comfort door|وش شي أقدر أخففه عنك عشان تروق معي أكثر؟|What could I make easier for you so our time feels more relaxed?|question
+باب اللحن|The tune door|دندنوا لحنًا من ذكرى مشتركة، وإذا ما تذكرتوا اختاروا لحنًا جديدًا.|Hum a tune linked to a shared memory, or choose a new one.|action
+باب التركيز|The attention door|كيف تعرف إني حاضر معك فعلًا وقت السوالف؟|How can you tell I am fully present during our conversations?|question
+باب المديح|The compliment door|كل واحد يذكر صفة تحسنت عند الثاني ويقول له كيف لاحظها.|Name a quality that has grown in your partner and explain how you noticed.|action
+باب الاكتفاء|The enough door|وش يخلي الموعد بسيطًا لكنه كامل بنظرك؟|What makes a simple date feel complete to you?|question
+باب الأمنيات|The wishes door|تبادلوا أمنية صغيرة للشهر الجاي، واختاروا طريقة تساندون بعض فيها.|Exchange a little wish for next month and choose how to support each other.|action
+باب الليل|The evening door|وش جزء من السهرة تتمنى نطوّله عادة؟|Which part of our evenings would you usually like to last longer?|question
+باب تعاون|The teamwork door|اختاروا مهمة بسيطة تخفف يومكم بكرة وقسموها بينكم بالتراضي.|Choose a small task to ease tomorrow and agree how to share it.|action
+باب الاستقبال|The welcome door|وش أجمل استقبال تحب يجيك بعد انشغال؟|What kind of welcome would you enjoy after a busy spell?|question
+باب القرب|The closeness door|اسألوا بعض إذا تحبون تقربون الجلسة أو تخلونها مثل ما هي.|Ask whether you would like to sit closer or keep your current space.|action
+باب المفاجأة المريحة|The comfortable-surprise door|وش تفصيل لازم أعرفه قبل ما أرتب لك مفاجأة؟|What should I know before planning a surprise for you?|question
+باب الرسالة|The note door|قولوا لبعض رسالة من سطر واحد تبدأ بمعنى جديد لكلمة شكرًا.|Give each other a one-line note that makes your thank-you specific.|action
+باب الانشغال|The busy-day door|وش عادة بيننا تستاهل نحميها إذا زادت الأشغال؟|Which habit of ours deserves protecting when life gets busier?|question
+باب الموعد الصغير|The little-date door|خططوا لموعد من عشرين دقيقة، وحددوا له يومًا مناسبًا.|Plan a twenty-minute date and pick a suitable day.|action
+باب اختلافنا|The difference door|وش اختلاف بسيط بيننا تعلّمت تستمتع فيه؟|What small difference between us have you learned to enjoy?|question
+باب عفوية|The spontaneous door|كل واحد يقول أول مجاملة صادقة تجيه عن الثاني بدون تحضير.|Offer the first sincere compliment that comes to mind about your partner.|action
+باب الانتظار الحلو|The anticipation door|وش شي بسيط نقدر نتفق عليه ويصير عندنا شي ننتظره؟|What little plan could give us something enjoyable to look forward to?|question
+باب بلا شاشة|The screen-free door|اختاروا نشاطًا بدون شاشة تقدرون تبدؤون فيه بعد الجولة.|Choose a screen-free activity you could start after this round.|action
+باب تعارف جديد|The rediscovery door|وش شي عنك لو عرفتُه اليوم بتقول أخيرًا انتبهت؟|What could I discover about you today that would make you feel noticed?|question
+باب أغلى من السعر|The meaning door|كل واحد يذكر هدية كان معناها أكبر من قيمتها، بدون مقارنة بين الهدايا.|Share a gift whose meaning mattered more than its price, without comparing gifts.|action
+باب تجدد|The renewal door|وش فكرة قديمة بيننا ودك نعطيها فرصة جديدة؟|Which old idea of ours would you like to give another chance?|question
+باب ابتسامة|The smile door|تبادلوا ابتسامة إذا ودكم، ثم كل واحد يقول وش أعجبه بوقتكم اليوم.|Exchange a smile if you like, then share what you enjoyed about today together.|action
+باب حدود مريحة|The comfort-boundary door|كيف تحب أطلب منك تجربة جديدة مع مساحة كافية تقول لا؟|How would you like me to suggest something new while leaving you comfortable saying no?|question
+باب موعد للمستقبل|The future-date door|كل واحد يقترح موعدًا بسيطًا بعد شهر، واتفقوا على فكرة مبدئية.|Suggest a simple date for a month from now and agree on a starting idea.|action
+باب كلمة ناقصة|The unfinished-word door|وش كلمة حب ودك تسمعها مني أكثر هالفترة؟|What loving words would you enjoy hearing more from me right now?|question
+باب ختامنا|Our ending door|اختاروا اسمًا للذكرى اللي بتاخذونها من هالمسار، وقولوا سبب الاختيار.|Name the memory you will take from this path and explain your choice.|action
+باب اختيارك|Your-choice door|كيف ودك نكمل الجلسة إذا صار عندك الخيار بالكامل؟|How would you like us to continue if the choice were entirely yours?|question
+@afterhours
+وقتنا الحين|Our time now|وش يخليك تحس إن وقتنا الليلة مخصص لنا فعلًا؟|What helps tonight feel like time that truly belongs to us?
+الكلمة القريبة|Words that feel close|وش كلمة حب تبي تسمعها مني وأنا قريب منك؟|What loving words would you like to hear with me nearby?
+نظرة وابتسامة|A glance and a smile|إذا تطالعني وتبتسم، وش ودك أفهم من نظرتك؟|When you look at me and smile, what would you like me to understand?
+مجاملة مختلفة|A different compliment|وش مجاملة ودك تسمعها عن شخصيتك بدل مظهرك الليلة؟|What compliment about your character would you enjoy tonight?
+أقول إعجابي|Expressing admiration|كيف تحب أعبر عن إعجابي فيك بدون ما أخليك تستحي أكثر من راحتك؟|How would you like me to show admiration without making you uncomfortably shy?
+قرب بالاختيار|Closeness by choice|وش يساعدك تقول لي إذا ودك بقرب أكثر أو مساحة أكثر؟|What helps you tell me whether you would like more closeness or more space?
+طلبك مرحب فيه|Your request is welcome|وش طلب رومانسي بسيط ودك تقوله لي الحين؟|What simple romantic request would you like to make right now?
+غزل يعرفني|Flirting that knows me|وش فرق تحسّه بين غزل عام وغزل تشعر إنه لك أنت؟|What makes flirting feel personal to you rather than generic?
+همسة لطيفة|A gentle whisper|وش جملة ودك أهمسها لك بعيدًا عن الناس؟|What would you love me to whisper just for you?
+لقاء له معنى|A meaningful meeting|وش يخلي لقانا بعد غيبة له طعم مختلف؟|What makes seeing each other after time apart feel different?
+أمسك يدك؟|May I hold your hand?|كيف تحب أدعوك لمسك اليد بطريقة مريحة لك؟|How would you like me to offer to hold your hand comfortably?
+حضن يناسبك|A hug that suits you|وش علامة منك تساعدني أعرف إن الحضن مرحب فيه؟|What sign could help me know that a hug is welcome?
+موعد بلا استعجال|A date without rushing|أي جزء من موعدنا ودك نعطيه وقتًا أطول؟|Which part of our date would you like us to enjoy longer?
+أنت قدامي|Here with you|وش أول تفصيل يلفت انتباهك فيني وأنا قدامك بهدوء؟|What detail first catches your attention when I am quietly here with you?
+دعوة للقلب|A heartfelt invitation|وش الدعوة الرومانسية اللي تتمنى أبادر فيها قريب؟|What romantic invitation would you love me to initiate soon?
+الراحة أول|Comfort comes first|وش يريحك أكثر إذا اقترحت عليك لفتة عاطفية جديدة؟|What helps you feel at ease when I suggest a new affectionate gesture?
+تلميح واضح|A clear hint|كيف نلمح لبعض إننا ودنا بوقت خاص بدون تخمين متعب؟|How can we let each other know we want private time without difficult guessing?
+أحب طريقتك|Your own way|وش طريقتي في الغزل اللي تحسها تشبهني وتحبها؟|Which way I flirt feels like me and makes you happy?
+بداية السهرة|Starting the evening|وش بداية رومانسية بسيطة تحبها لسهرتنا الجاية؟|What simple romantic opening would you enjoy for our next evening?
+أغنية ورقصة|A song and a dance|لو دعوتك لرقصة هادية، وش أغنية تختار؟|If I invited you to a gentle dance, what song would you choose?
+قعدة قريبة|Sitting close|وش نوع الجلسة اللي تحسّسك بالقرب والراحة بنفس الوقت؟|What way of sitting together feels both close and comfortable?
+على طبيعتنا|Being ourselves|متى تحس إنك أكثر واحد على طبيعته معي؟|When do you feel most able to be yourself with me?
+غزل من البدايات|Early-day flirting|وش جملة من أول أيامنا ودك أقولها لك الليلة؟|What line from our early days would you love me to say tonight?
+اهتمام لليلة|Care for tonight|وش تفصيل أقدر أراعيه عشان تروق الليلة معي؟|What detail could I take care of to help you relax with me tonight?
+كلام أعمق|A deeper conversation|وش شعور حلو تجاه علاقتنا ودك تعبّر عنه أكثر؟|What lovely feeling about our relationship would you like to express more?
+إعجاب يتجدد|Renewed attraction|وش شي بسيط أسويه يرجع لك شعور الإعجاب من جديد؟|What small thing I do renews your sense of attraction?
+ابتسامة أخفيتها|A hidden smile|وش مرة غازلتك وفرحت أكثر مما بيّنت لي؟|When did my flirting delight you more than you let on?
+أمنية من عندك|A wish of your own|وش أمنية عاطفية صغيرة تتمنى نرتب لها وقتًا؟|What little affectionate wish would you like us to make time for?
+معنى الدلع|Feeling cherished|وش اللي يخليك تحس إنك مدلل ومهتم فيك مني؟|What makes you feel cherished and cared for by me?
+الوقت اللي أجيك|When I come to you|متى تكون أقرب لاستقبال مبادرة رومانسية مني خلال اليوم؟|When in your day are you most open to a romantic gesture from me?
+لو أكتب لك|If I wrote to you|وش معنى ودك توصله لك رسالة حب مني؟|What feeling would you love a note from me to convey?
+شوق بهدوء|Quietly missing you|كيف تحب أقول إني مشتاق لك إذا ما ودك بكلام كثير؟|How would you like me to show I miss you when you do not want many words?
+خطوة نختارها|A step we choose|وش لفتة حنان تحب نسأل بعض عنها قبل نسويها؟|Which affectionate gesture would you like us to ask about before trying?
+دفا الكلام|Warm words|وش جملة تطمنك إن قربنا على راحتنا الاثنين؟|What could I say to reassure you that closeness follows both our comfort levels?
+مجاملة بعيونك|A face-to-face compliment|وش تحب أقوله لك وأنا أطالعك بدون استعجال؟|What would you love me to say while looking at you without rushing?
+عالمنا الصغير|Our little world|وش تفصيل يخلي جلستنا تحسها عالمًا لنا؟|What detail makes time together feel like our own little world?
+نرجع للعفوية|Returning to spontaneity|وش عادة رومانسية بسيطة ودك ترجع عفوية بيننا؟|What simple romantic habit would you like to feel natural between us again?
+قبلة أم حضن|A kiss or a hug|إذا كنت مرتاحًا، وش تختار للحظة حنان الآن: قبلة أو حضن أو جلسة قريبة؟|If comfortable, would you choose a kiss, a hug, or sitting close right now?
+شي ما نستعجله|Something to linger over|وش لحظة بيننا تحب نبطئ فيها ونستمتع بالوقت؟|What moment between us would you like us to slow down and enjoy?
+دعوة لطيفة|A gentle offer|كيف تحب يكون ردي إذا اخترت تغيّر فكرتك عن نشاط رومانسي؟|How would you like me to respond if you change your mind about a romantic activity?
+بيننا ذكرى|A memory between us|وش ذكرى قرب هادية تذكّرك إننا نفهم بعض؟|Which gentle memory of closeness reminds you that we understand each other?
+على صوتك أحب|In your voice|كيف تحب تناديني إذا كانت الجلسة خاصة بيننا؟|How do you like to address me when it is just the two of us?
+اهتمام جديد|Fresh affection|وش طريقة اهتمام ما جرّبناها وودك نناقشها سوا؟|What new way of showing care would you like us to discuss?
+لك مني|From me to you|وش شيء عاطفي أقدر أقدمه لك وما يحتاج شراء أو تجهيز؟|What affectionate thing could I offer without buying or preparing anything?
+وقت أرتاح لك|Feeling at ease with you|وش يخليك تشعر إنك تقدر تقول رغبتك الرومانسية بدون حكم؟|What helps you feel comfortable sharing a romantic wish without judgment?
+لحظة نمدح فيها|A moment to appreciate|وش صفة في قربنا العاطفي ودك أقول لك إني أقدّرها؟|What part of our emotional closeness would you like me to appreciate aloud?
+نحفظ مزاجنا|Respecting our mood|كيف نعرف إن الليلة تناسبنا للغزل أو نكتفي بصحبة هادية؟|How can we tell whether tonight suits flirting or simply quiet company?
+إذا قلت أحبك|When I say I love you|وش تحب يجي مع كلمة أحبك عشان تحس معناها؟|What would you love to accompany I love you so you feel its meaning?
+مبادرة على ذوقنا|An invitation our way|وش فكرة رومانسية تحب نقسم ترتيبها بيننا؟|What romantic idea would you enjoy sharing the planning for?
+نهاية تطمّن|A reassuring ending|وش نهاية للسهرة تخليك تنام وأنت مرتاح لقربنا؟|What ending to the evening would leave you feeling comfortable and connected?
+خمس دقايق|Five minutes|لو لقينا خمس دقايق لنا قبل ننشغل، وش تختار نسوي فيها؟|If we found five minutes before life got busy, how would you like to spend them?
+تفصيل الليلة|Tonight’s little detail|وش تفصيل لطيف من هالليلة ودك نكرره بموعد ثاني؟|What lovely detail from tonight would you like to repeat on another date?
+أعترف بشوقي|Saying I miss you|وش أسهل عبارة عليك تقول فيها إنك تبي وقتًا قريبًا معي؟|What feels like an easy way to say you want time close to me?
+نبقى شوي|Staying a little longer|كيف تحب أدعوك نطوّل لحظتنا بدون ما تحس بضغط؟|How would you like me to invite you to linger without pressure?
+الليلة وبكرة|Tonight and tomorrow|وش لفتة من الليلة ودك يكون لها أثر حلو بكرة؟|What gesture tonight would you like to carry into tomorrow?
+ختامنا الليلة|Our ending tonight|وش ودك نختار سوا لبقية الليلة، مع راحة كل واحد فينا؟|What would you like us to choose for the rest of tonight while respecting both our comfort?

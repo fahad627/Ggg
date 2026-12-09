@@ -1,0 +1,18 @@
+{
+  "total": 1008,
+  "counts": {
+    "story": 504,
+    "mind": 56,
+    "lines": 56,
+    "moments": 56,
+    "unspoken": 56,
+    "sync": 56,
+    "timed": 56,
+    "curtain": 56,
+    "messages": 56,
+    "afterhours": 56
+  },
+  "errors": [],
+  "similarityCandidates": [],
+  "similarityMethod": "Informative-token Jaccard >=0.65 in either language, minimum five informative tokens. Candidates require editorial review. This heuristic cannot establish semantic uniqueness."
+}
