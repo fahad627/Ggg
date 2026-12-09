@@ -11,7 +11,7 @@ export const sync = {
       handoff(state, 'second-answer', opposite(state.role));
     } else {
       compareChoices(state);
-      state.adaptiveTags = state.result.match ? [...state.current.tags] : [];
+      state.adaptiveTags = state.result.match ? state.current.tags.filter(tag => !['preferences', 'plans'].includes(tag)) : [];
     }
     return true;
   },
