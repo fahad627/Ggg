@@ -24,6 +24,20 @@
   <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
   <div id="notifications" aria-live="polite" aria-atomic="true"></div>
   <noscript>فعّل JavaScript عشان تبدأ التجربة. Enable JavaScript to begin.</noscript>
+  <script>
+    if ('serviceWorker' in navigator) {
+      let replacing = false;
+      navigator.serviceWorker.addEventListener('message', event => {
+        if (event.data?.type !== 'BETWEEN_UPDATE' || replacing) return;
+        replacing = true;
+        const update = new Event('between-update', { cancelable: true });
+        if (window.dispatchEvent(update)) location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(registration => {
+        void registration.update().catch(() => {});
+      }).catch(() => {});
+    }
+  </script>
   <script type="module" src="./world.mjs"></script>
 </body>
 </html>

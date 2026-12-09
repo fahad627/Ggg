@@ -1,12 +1,15 @@
 import {createSession,transition,publicView,serializeSession,restoreSession} from '../core/game-engine.mjs';
 import {RoomClient} from '../core/room-client.mjs';
-import {createWorld} from './scenes.mjs';
+import {weeklyExperience,unlockedRewards,recommendGame} from '../core/retention.mjs';
+import {track,exportAnalytics} from '../core/analytics.mjs';
+import {paths,followups,endings} from './journey-copy.mjs';
 import {games,stageNames,achievementNames} from './catalog.mjs';
 import {translator,localized} from './i18n.mjs';
 import {element as h,button,field} from './dom.mjs';
 import {savePrivate,loadPrivate,erasePrivate} from './secure-store.mjs';
 
 const reviewBuild = typeof __REVIEW_BUILD__ !== 'undefined' && __REVIEW_BUILD__;
+const buildId = typeof __BUILD_ID__ !== 'undefined' ? __BUILD_ID__ : 'development';
 const main = document.querySelector('#main');
 const modal = document.querySelector('#modal');
 const canvas = document.querySelector('#world');
@@ -15,8 +18,9 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const initialLanguage = navigator.language.startsWith('ar') ? 'ar' : 'en';
 let data = {
   schemaVersion:2,
-  preferences:{language:initialLanguage,sound:false,music:false,haptics:true,reduceMotion:false,theme:'auto',players:{husband:'',wife:''},relationshipAge:1,rounds:10,durationMinutes:15,level:5,excludedTags:[],preferredTags:[],endpoint:''},
+  preferences:{language:initialLanguage,sound:false,music:false,haptics:true,reduceMotion:false,theme:'auto',players:{husband:'',wife:''},relationshipAge:1,rounds:5,durationMinutes:5,level:5,partnerLevels:{husband:5,wife:5},mood:'surprise',preferredKinds:[],analyticsEnabled:false,starlight:false,excludedTags:[],preferredTags:[],endpoint:''},
   sessions:{},history:[],achievements:[],customCards:[],completedSessions:0,completedGames:[],
+  keepsakes:[],events:[],eventMarks:[],
 };
 let library = [];
 let tab = 'discover';
@@ -36,6 +40,9 @@ let memoryOrder = [];
 let runtimePrivate = null;
 let storageAvailable = true;
 let soundContext;
+let launchOverrides = {};
+let privacyCovered = false;
+const openedAt = Date.now();
 const expiredSessionNotices = new Set();
 const soundtrack = h('audio',{id:'ambient-audio',src:'./assets/audio/a-world-for-two.mp3',loop:true,preload:'none',hidden:true,'aria-hidden':'true'});
 soundtrack.volume = 0.28;
@@ -45,11 +52,40 @@ const preferences = () => data.preferences;
 const language = () => preferences().language;
 const t = key => translator(language())(key);
 const loc = value => localized(value,language());
+const say = (ar,en) => language() === 'ar' ? ar : en;
 const selectedGame = () => games[selectedIndex];
 const gameById = id => games.find(game => game.id === id);
 const reducedMotion = () => preferences().reduceMotion || systemMotion.matches;
 const fullAccess = () => reviewBuild;
 const canPlay = game => fullAccess() || game.free === true || game.free === 'preview';
+
+function recordEvent(name, properties = {}, onceKey) {
+  if (!preferences().analyticsEnabled || onceKey && data.eventMarks.includes(onceKey)) return;
+  data.events = track(data.events, true, name, properties);
+  if (onceKey) data.eventMarks = [...data.eventMarks,onceKey].slice(-1000);
+}
+
+function downloadFile(name, body, type) {
+  const url = URL.createObjectURL(new Blob([body],{type}));
+  const link = h('a',{href:url,download:name});
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),1000);
+}
+
+function coverPrivate() {
+  if (!session && !roomSnapshot) return;
+  privacyCovered = true;
+  document.body.dataset.privacy = 'true';
+  modal.close();
+  document.querySelector('#app').inert = true;
+  let cover = document.querySelector('#privacy-cover');
+  if (!cover) { cover = h('section',{id:'privacy-cover',className:'privacy-cover',role:'dialog','aria-modal':'true'}); document.body.append(cover); }
+  cover.replaceChildren(h('img',{src:'./assets/brand-mark.svg',alt:'',width:64}),h('h1',{},say('وقتكم محفوظ','Your moment is private')),
+    h('p',{},say('ارجعوا للجلسة لما يكون الجوال عند صاحب الدور.','Continue when the phone is with the current player.')),
+    button(say('الجوال معي، نكمل','I have the phone — continue'),() => {
+      privacyCovered=false; document.body.dataset.privacy='false'; document.querySelector('#app').inert=false; cover.remove(); render();
+    },{className:'primary',id:'privacy-continue'}));
+}
 
 function toast(message) {
   const notifications = document.querySelector('#notifications');
@@ -115,6 +151,8 @@ function saveSession() {
       data.completedSessions++;
       data.completedGames.push(session.id);
       data.completedGames = data.completedGames.slice(-500);
+      const souvenir = publicView(session).keepsake;
+      if (souvenir?.earned) data.keepsakes = [...data.keepsakes,{...souvenir,at:new Date().toISOString()}].slice(-50);
     }
   }
   return persist();
@@ -144,6 +182,7 @@ function applyAppearance() {
   document.documentElement.dataset.reduceMotion = String(reducedMotion());
   const light = preferences().theme === 'light' || preferences().theme === 'auto' && !systemDark.matches;
   document.body.classList.toggle('light-mode',light);
+  document.body.classList.toggle('starlight',preferences().starlight && unlockedRewards(data.achievements).starlight);
   document.title = t('brand') + ' | ' + selectedGame().name.en;
   world?.setReducedMotion(reducedMotion());
 }
@@ -187,6 +226,7 @@ function navigate(nextTab) {
 
 function switchExperience(index) {
   selectedIndex = (index+games.length)%games.length;
+  recordEvent('game_selected',{game:selectedGame().id});
   feedback();
   render();
 }
@@ -206,8 +246,13 @@ function discoverView() {
       button(t('nextExperience'),() => switchExperience(selectedIndex+1),{className:'scene-switch'}),
     ),
   );
+  const weekly = weeklyExperience();
+  const lastSaved = Object.keys(data.sessions).at(-1);
   const section = h('section',{className:'discover','aria-label':loc(game.name)},
-    h('div',{className:'world-intro'},h('p',{className:'wordmark'},language() === 'ar' ? 'عالم خاص لشخصين' : 'A world for two'),h('p',{},t('slogan'))),copy,
+    h('div',{className:'world-intro'},h('p',{className:'wordmark'},language() === 'ar' ? 'عالم خاص لشخصين' : 'A world for two'),h('p',{},t('slogan')),
+      lastSaved ? button(say('نكمّل جلستنا المحفوظة','Continue our saved session'),() => resumeGame(lastSaved),{className:'resume-ribbon',id:'resume-last'}) : null),copy,
+    h('aside',{className:'weekly-invitation'},h('div',{},h('p',{className:'small muted'},say('دعوتكم هالأسبوع','Your invitation this week')),h('h2',{},loc(weekly.title))),
+      button(say('خمس دقايق لنا','Five minutes for us'),() => setupGame(gameById(weekly.game),{rounds:5,durationMinutes:5,preferredTags:weekly.tags}),{className:'secondary',id:'weekly-start'})),
   );
   let pointerStart = null;
   section.addEventListener('pointerdown',event => { if (!event.target.closest('button,a,input')) pointerStart = {x:event.clientX,y:event.clientY}; });
@@ -231,8 +276,10 @@ function checkbox(label,checked,onchange,attributes = {}) {
   return h('label',{className:'toggle'},h('span',{},label),h('input',{type:'checkbox',checked,onchange,...attributes}));
 }
 
-function setupGame(game) {
+function setupGame(game, overrides = {}) {
   if (roomSnapshot) return toast(t('leaveRoom'));
+  launchOverrides = overrides;
+  recordEvent('onboarding_started',{game:game.id});
   const husband = h('input',{value:preferences().players.husband,maxLength:40,placeholder:t('husband'),autocomplete:'off',id:'husband-name'});
   const wife = h('input',{value:preferences().players.wife,maxLength:40,placeholder:t('wife'),autocomplete:'off',id:'wife-name'});
   const age = selectInput(t('ages').map((label,index) => ({value:index+1,label})),preferences().relationshipAge,{id:'relationship-age'});
@@ -240,10 +287,16 @@ function setupGame(game) {
   const rounds = selectInput([5,10,15,20,30].map(value => ({value,label:String(value)})),preferences().rounds,{id:'round-count'});
   const level = selectInput([1,2,3,4,5].map(value => ({value,label:value+' · '+loc(stageNames[value-1])})),Math.max(game.id === 'afterhours' ? 3 : 1,preferences().level),{id:'comfort-level'});
   if (game.id === 'afterhours') [...level.options].filter(option => Number(option.value)<3).forEach(option => option.remove());
+  const partnerLevel = selectInput([1,2,3,4,5].map(value => ({value,label:value+' · '+loc(stageNames[value-1])})),preferences().partnerLevels?.wife ?? preferences().level,{id:'partner-comfort'});
+  const mood = selectInput([{value:'surprise',label:say('على ذوق اللحظة','Let the evening unfold')},{value:'playful',label:say('ضحك وتحديات','Laughter and activity')},{value:'calm',label:say('هدوء وسوالف','Quiet conversation')}],preferences().mood,{id:'session-mood'});
   const adults = h('input',{type:'checkbox',required:true,id:'adult-consent'});
   const form = h('form',{id:'setup-form'},
     h('div',{className:'two-cols'},field(t('husbandName'),husband),field(t('wifeName'),wife)),
-    h('div',{className:'settings-section'},field(t('length'),age),h('div',{className:'two-cols'},field(t('duration'),duration),field(t('rounds'),rounds)),game.id !== 'story' ? field(t('level'),level) : null),
+    h('p',{className:'quick-start-note'},say('بداية خفيفة من خمس جولات. الأسماء اختيارية، وتقدرون تتجاوزون أي تفاعل.','Start with five easy rounds. Names are optional, and you can skip any interaction.')),
+    h('details',{className:'setup-options'},h('summary',{},say('نضبط الجلسة على راحتنا','Make this session our own')),
+      h('div',{className:'settings-section'},field(t('length'),age),h('div',{className:'two-cols'},field(t('duration'),duration),field(t('rounds'),rounds)),
+        field(say('أعلى مستوى يناسب الزوج','Husband’s comfort ceiling'),level),field(say('أعلى مستوى يناسب الزوجة','Wife’s comfort ceiling'),partnerLevel),
+        h('p',{className:'small muted'},say('نمشي على المستوى الأقل بينكم، والتخطي متاح دائمًا.','We follow the lower of your two limits. Skipping is always available.')),field(say('جو الليلة','Tonight’s mood'),mood))),
     h('label',{className:'checkbox-line'},adults,h('span',{},t('adults'))),
     h('div',{className:'game-actions'},h('button',{type:'submit',className:'primary warm',id:'begin-game'},t('go'))),
     button(t('twoPhones'),() => { capturePreferences(); modal.close(); roomModal(game); },{className:'text-button',id:'setup-room'}),
@@ -255,11 +308,14 @@ function setupGame(game) {
     preferences().rounds = Number(rounds.value);
     preferences().level = Number(level.value);
     preferences().maxStage = Number(level.value);
+    preferences().partnerLevels = {husband:Number(level.value),wife:Number(partnerLevel.value)};
+    preferences().mood = mood.value;
   }
   form.addEventListener('submit',event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     capturePreferences();
+    recordEvent('onboarding_completed',{game:game.id,elapsedSeconds:(Date.now()-openedAt)/1000});
     modal.close();
     launchGame(game);
   });
@@ -269,6 +325,8 @@ function setupGame(game) {
 function sessionSettings(game) {
   return {
     ...preferences(),
+    ...launchOverrides,
+    journeyEnabled:true,
     players:{husband:preferences().players.husband || t('husband'),wife:preferences().players.wife || t('wife')},
     maxStage:!fullAccess() && game.id === 'story' ? 1 : game.id === 'afterhours' ? preferences().level : 5,
   };
@@ -279,6 +337,7 @@ function launchGame(game) {
     const available = fullAccess() ? library : library.filter(card => card.premium !== true);
     const custom = data.customCards.filter(card => card.game === game.id);
     session = createSession(game.id,sessionSettings(game),[...available,...custom],data.history);
+    recordEvent('session_started',{game:game.id,rounds:session.rounds});
     tab = 'play';
     selectedIndex = games.indexOf(game);
     memoryOrder = [];
@@ -302,6 +361,9 @@ function resumeGame(id) {
     runtimePrivate = null;
     memoryOrder = [];
     render();
+    recordEvent('session_resumed',{game:id});
+    if (!['hidden','doors','path-choice'].includes(session.phase)) coverPrivate();
+    void persist();
   } catch {
     delete data.sessions[id];
     void persist();
@@ -333,6 +395,19 @@ async function dispatch(event) {
       saveSession();
     }
     runtimePrivate = null;
+    const next = activeView();
+    const base = {game:view.gameId,stage:view.stage,elapsedSeconds:(Date.now()-view.startedAt)/1000};
+    if (event.type === 'reveal' || event.type === 'choose-door') recordEvent('first_reveal_completed',base,view.id+'-reveal');
+    if (event.type === 'skip') recordEvent('card_skipped',base);
+    if (['done','next'].includes(event.type)) {
+      recordEvent('first_interaction_completed',base,view.id+'-interaction');
+      if (view.current?.kind === 'action') recordEvent('challenge_completed',base);
+      if (next.stage !== view.stage || next.status === 'complete') recordEvent('stage_completed',base,view.id+'-stage-'+view.stage);
+    }
+    if (next.status === 'complete') recordEvent('session_completed',{...base,rounds:next.score.completed},view.id+'-complete');
+    if (next.status === 'ended') recordEvent('session_abandoned',base,view.id+'-ended');
+    for (const id of next.achievements) if (!view.achievements.includes(id)) recordEvent('achievement_unlocked',{game:view.gameId,achievement:id});
+    if (!roomClient) void persist();
     if (event.type === 'next' || event.type === 'done' || event.type === 'skip') memoryOrder = [];
     feedback(activeView()?.status === 'complete');
     render();
@@ -422,6 +497,10 @@ function resultView(view) {
       h('section',{className:'answer-result'},h('h3',{},roleName(role,view)),h('p',{},answerLabel(answers[role],view))),
     )) : null,
     ['mind','sync'].includes(view.gameId) ? h('p',{className:'game-note'},t('compatibility')) : null,
+    view.gameId === 'mind' ? h('p',{className:'streak-display'},say('نقاطكم','Your points')+' · '+view.points+' · '+say('متتالية','streak')+' '+view.streak) : null,
+    view.availableActions.includes('bonus') ? button(say('نفتح جولة إضافية؟','Add an encore round?'),() => dispatch({type:'bonus'}),{className:'secondary',id:'bonus-round'}) : null,
+    view.gameId === 'lines' ? h('div',{className:'followup-options'},h('p',{className:'small muted'},say('وين نأخذ السالفة؟ اختياري','Where shall this conversation go? Optional')),
+      ...Object.entries(followups).map(([path,copy]) => button(loc(copy.title),() => dispatch({type:'choose-followup',path}),{className:'secondary','data-followup':path,disabled:!view.availableActions.includes('choose-followup')}))) : null,
   );
 }
 
@@ -475,16 +554,20 @@ function gameView() {
   if (view.status !== 'active') return completionView(view,game);
   const actions = new Set(view.availableActions);
   const content = [];
-  if (view.phase === 'doors') {
+  if (view.phase === 'path-choice') {
+    content.push(h('div',{className:'path-choice'},h('p',{className:'small muted'},say('جسر للجزيرة الجاية','A bridge to the next island')),
+      h('h2',{},say('كيف نكمل حكايتنا؟','Where shall our story go?')),...Object.entries(paths).map(([path,copy]) =>
+        button([h('strong',{},loc(copy.title)),h('span',{},loc(copy.line))],() => dispatch({type:'choose-path',path}),{className:'path-option','data-path':path,disabled:!actions.has('choose-path')}))));
+  } else if (view.phase === 'doors') {
     content.push(h('p',{className:'turn-label'},roleName(view.role,view)+' · '+t('chooseDoor')),
-      h('div',{className:'door-choices'},...view.doors.map((door,index) => button(t('door')+' '+(index+1),() => dispatch({type:'choose-door',door:door.id}),{className:'door-choice',disabled:!actions.has('choose-door'),'data-door':door.id}))),
+      h('div',{className:'door-choices'},...view.doors.map((door,index) => button(door.rare ? say('باب النجمة','Starlight door') : loc(paths[door.path ?? ['play','heart','wonder'][index]].title),() => dispatch({type:'choose-door',door:door.id}),{className:'door-choice'+(door.rare?' rare':''),disabled:!actions.has('choose-door'),'data-door':door.id}))),
     );
   } else if (view.phase === 'hidden') content.push(hiddenView(view));
   else {
     content.push(h('p',{className:'turn-label'},t('turn')+' '+roleName(view.activeRole,view)));
     if (view.current && !(view.gameId === 'unspoken' && ['timer-running','timer-done'].includes(view.phase))) content.push(promptView(view));
     if (['answer','second-answer','guess'].includes(view.phase)) {
-      if (['mind','sync'].includes(view.gameId)) content.push(choiceView(view));
+      if (['mind','sync'].includes(view.gameId) || view.current?.kind === 'choice') content.push(choiceView(view));
       else if (['lines','moments','messages'].includes(view.gameId)) content.push(answerForm(view));
     }
     if (view.phase === 'ordering') content.push(orderView(view));
@@ -494,6 +577,7 @@ function gameView() {
       content.push(h('div',{className:'timer-ring'},h('p',{className:'timer-display','data-deadline':String(view.timer.deadline)},Math.max(0,Math.ceil((view.timer.deadline-Date.now())/1000)))));
     }
     if (view.phase === 'result') content.push(resultView(view));
+    if (view.phase === 'followup') content.push(h('div',{className:'followup-scene'},h('h2',{},loc(followups[view.followup].title)),h('p',{},loc(followups[view.followup].line))));
     if (view.phase === 'reveal-wait') content.push(messagesWaiting(view));
   }
   const actionButtons = [];
@@ -516,10 +600,17 @@ function gameView() {
 }
 
 function completionView(view,game) {
+  const souvenir = view.keepsake;
+  const suggested = gameById(recommendGame(data.keepsakes,games.filter(canPlay).map(game => game.id)));
   return h('section',{className:'page'},h('div',{className:'completion'},
     h('p',{className:'muted'},loc(game.name)),h('h1',{},t(view.status === 'complete' ? 'complete' : 'ended')),
     h('p',{className:'score-number'},String(view.score.completed)),h('p',{className:'muted'},language() === 'ar' ? 'لحظات عشتوها سوا' : 'moments shared together'),
+    souvenir?.earned ? h('div',{className:'keepsake'},h('div',{className:'constellation constellation-'+souvenir.constellation,'aria-hidden':'true'},...Array.from({length:5},() => h('i'))),
+      h('p',{className:'ending-copy'},loc(endings[souvenir.path])),h('p',{className:'small muted'},say('تذكاركم يحمل عدد اللحظات فقط؛ أسماءكم وإجاباتكم تبقى لكم.','Your keepsake records shared moments. It contains no names or private answers.')),
+      button(say('نحفظ تذكار الليلة','Save tonight’s keepsake'),() => downloadFile('between-us-keepsake.svg',`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1080" viewBox="0 0 1080 1080"><rect width="1080" height="1080" fill="#101c35"/><path d="M200 500L370 320L560 450L760 260L890 490" stroke="#91c9e8" stroke-width="2" fill="none"/>${[[200,500],[370,320],[560,450],[760,260],[890,490]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="12" fill="#ff9270"/>`).join('')}<text x="540" y="720" fill="#f8f4ea" text-anchor="middle" font-family="sans-serif" font-size="54">A World for Two</text><text x="540" y="810" fill="#91c9e8" text-anchor="middle" font-family="sans-serif" font-size="34">${souvenir.moments} shared moments</text></svg>`,'image/svg+xml'),{className:'secondary',id:'save-keepsake'})) : null,
+    view.status === 'complete' && view.score.completed > 0 ? h('p',{className:'reward-note'},say('فتحتوا إضاءة النجوم في إنجازاتنا.','You unlocked Starlight in Achievements.')) : null,
     h('div',{className:'game-actions'},button(t('again'),() => setupGame(game),{className:'primary warm'}),button(t('backDiscover'),() => { session = null; navigate('discover'); },{className:'secondary'})),
+    suggested ? button(say('المرة الجاية: ','Next time: ')+loc(suggested.name),() => { session=null; selectedIndex=games.indexOf(suggested);navigate('discover'); },{className:'text-button',id:'recommended-game'}) : null,
   ));
 }
 
@@ -531,9 +622,10 @@ function endModal() {
 }
 
 function purchaseModal() {
+  recordEvent('paywall_viewed',{game:selectedGame().id}); void persist();
   showModal(t('purchase'),h('div',{className:'purchase-art','aria-hidden':true},h('span'),h('span')),
     h('p',{className:'prompt-text'},t('purchaseLine')),
-    h('p',{className:'muted'},t('included')),
+    h('div',{className:'access-comparison'},h('section',{},h('h3',{},say('نبدأ مجانًا','Start for free')),h('p',{},say('على بالك، نظرة تكفي، والجزيرة الأولى من حكايتنا. جلسات تكملونها على راحتكم.','On Your Mind, Unspoken, and the first Our Story island. Real sessions you can finish.'))),h('section',{},h('h3',{},say('عالمكم كامل','Your whole world')),h('p',{},say('عشر تجارب، خمس جزر، ومسارات ونهايات تتغير معكم. شراء مرة واحدة، بدون اشتراك.','Ten experiences, five islands, and paths and endings shaped by your choices. One purchase, no subscription.')))),
     h('p',{className:'notice'},t('proposed')),
     h('p',{className:'muted'},t('noPurchaseWeb')),
     h('p',{className:'small muted'},t('futurePacks')),
@@ -587,7 +679,9 @@ function achievementsView() {
   return h('section',{className:'page'},
     h('div',{className:'page-top'},h('h1',{},t('achievements'))),
     h('div',{className:'page-surface'},
-      h('p',{className:'muted',style:'margin-bottom:24px'},t('noAchievements')),
+      h('p',{className:'muted',style:'margin-bottom:24px'},earned.size ? say('كل ليلة تترك أثرًا صغيرًا في عالمكم.','Each evening leaves a little mark on your world.') : t('noAchievements')),
+      unlockedRewards(data.achievements).starlight ? checkbox(say('إضاءة النجوم — مكافأتكم','Starlight — your reward'),preferences().starlight,event => {preferences().starlight=event.target.checked;void persist();render();},{id:'starlight-reward'}) : null,
+      unlockedRewards(data.achievements).hiddenPath ? h('p',{className:'reward-note'},say('تطابقاتكم فتحت دعوة لليلة اكتشاف جديدة.', 'Your shared choices unlocked a discovery invitation.'),button(say('نبدأ تحدي اكتشاف','Start a discovery challenge'),()=>setupGame(gameById('mind'),{preferredTags:['adventure'],rounds:5}),{className:'secondary'})) : null,
       h('div',{className:'achievement-list'},...badges),
     ),
   );
@@ -635,7 +729,11 @@ function settingsView() {
     }))),
     h('div',{className:'settings-section'},h('h2',{},t('room')),h('p',{className:'notice'},t('roomUnavailable')),field(t('endpoint'),endpoint),button(t('save'),saveEndpoint,{className:'secondary'}),button(t('joinRoom'),() => roomModal(selectedGame()),{className:'secondary'})),
     h('div',{className:'settings-section'},h('h2',{},t('privacy')),h('p',{className:'muted small'},t('privacyBody')),h('p',{className:'muted small'},t('offline')),button(t('clearHistory'),() => { data.history=[]; void persist(); toast(t('saved')); },{className:'secondary'}),button(t('clearData'),eraseModal,{className:'secondary'})),
+    h('div',{className:'settings-section'},checkbox(say('سجل تجربة اختياري على هذا الجهاز','Optional experience log on this device'),preferences().analyticsEnabled,event=>{preferences().analyticsEnabled=event.target.checked;if(!event.target.checked){data.events=[];data.eventMarks=[];}void persist();render();},{id:'analytics-consent'}),
+      h('p',{className:'small muted'},say('يسجل بدء الجلسات وإكمالها والتخطي فقط. بدون أسماء أو إجابات، ولا يرسل أي بيانات. تقدرون تصدّرونه للمشاركة باختياركم أو تحذفونه بإيقاف الخيار.','Records gameplay events such as starting, completing and skipping. No names or answers; nothing is sent. Export it only if you choose to share it, or turn this off to delete it.')),
+      preferences().analyticsEnabled ? button(say('تصدير سجل التجربة','Export experience log'),()=>downloadFile('between-us-experience.json',JSON.stringify(exportAnalytics(data.events),null,2),'application/json'),{className:'secondary',id:'export-analytics'}) : null),
     h('div',{className:'legal-links'},...['privacy','terms','support'].map(id => h('a',{href:'./'+id+'.html',target:'_blank',rel:'noopener'},t(id))),h('a',{href:'./about.html',target:'_blank',rel:'noopener'},t('landing'))),
+    h('p',{className:'build-identity',id:'build-identity'},'3.0.0 beta · '+buildId),
   ));
 }
 
@@ -767,26 +865,28 @@ async function boot() {
     }
   } catch { storageAvailable=false; }
   try {
-    const response=await fetch('./content/library.json');
+    const response=await fetch(typeof __CONTENT_URL__ !== 'undefined' ? __CONTENT_URL__ : './content/library.json');
     if(!response.ok) throw new Error('Content unavailable');
     library=await response.json();
     if(!Array.isArray(library) || library.length<1000) throw new Error('Incomplete content');
     // Graphics are optional: never let a mobile GPU failure block local play.
-    try { world=createWorld(canvas,{gameId:selectedGame().id,stage:1,reducedMotion:reducedMotion(),onSelect:selection => {
+    render();
+    recordEvent('app_opened');
+    void persist();
+    // Render the controls before importing optional 3D. One failed GPU never blocks play.
+    void import('./scenes.mjs').then(({createWorld}) => { world=createWorld(canvas,{gameId:selectedGame().id,stage:activeView()?.stage ?? 1,reducedMotion:reducedMotion(),onSelect:selection => {
       const view=activeView();
       if(tab==='play' && selection.id==='door' && view?.phase==='doors'){
         const door=view.doors[selection.index];
         if(door && view.availableActions.includes('choose-door')) void dispatch({type:'choose-door',door:door.id});
       }
-    }}); } catch (error) { canvas.dataset.renderer='unavailable'; world=undefined; console.warn('Optional graphics unavailable',error); }
-    render();
+    }}); lastScene=''; render(); }).catch(error => {canvas.dataset.renderer='unavailable';world=undefined;console.warn('Optional graphics unavailable',error);});
     temporalTimer=setInterval(updateTemporalDisplays,500);
     for(const query of [systemMotion,systemDark]) {
       if(typeof query.addEventListener==='function') query.addEventListener('change',render);
       else if(typeof query.addListener==='function') query.addListener(render);
     }
-    document.addEventListener('visibilitychange',() => { if(document.hidden && session) saveSession(); });
-    if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    document.addEventListener('visibilitychange',() => { if(document.hidden){coverPrivate();if(session)void saveSession();} });
   } catch (error) {
     console.error('Between Us could not start:',error);
     main.replaceChildren(h('section',{className:'page'},h('div',{className:'page-surface'},h('p',{className:'notice error',role:'alert'},t('loadError')),button(language()==='ar'?'تحديث':'Reload',() => location.reload(),{className:'primary'}))));
@@ -796,6 +896,11 @@ async function boot() {
 window.addEventListener('pointerdown',() => { void updateAmbience(); },{passive:true});
 window.addEventListener('keydown',() => { void updateAmbience(); });
 document.addEventListener('visibilitychange',() => { void updateAmbience(); });
-window.addEventListener('pagehide',() => { soundtrack.pause(); roomClient?.stopPolling(); if(session) saveSession(); });
+window.addEventListener('pagehide',() => { coverPrivate();soundtrack.pause(); roomClient?.stopPolling(); if(session) saveSession(); });
+window.addEventListener('popstate',coverPrivate);
+window.addEventListener('between-update',async event => {
+  event.preventDefault();
+  try {if(session)await saveSession();else await persist();} finally {location.reload();}
+});
 window.addEventListener('pageshow',event => { if(event.persisted && roomClient) roomClient.startPolling({onState:state => {roomSnapshot=state;roomConnection=state.room.joined?'connected':'waitingPartner';render();},onError:() => {roomConnection='reconnect';if(tab==='play')render();}}); });
 void boot();

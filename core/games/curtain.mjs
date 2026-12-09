@@ -15,7 +15,10 @@ export const curtain = {
       state.current = structuredClone(door.card);
       state.revealed = true;
       state.route.push({ door: door.id, cardId: door.card.id, stage: door.card.stage });
-      const step = DOOR_IDS.indexOf(door.id);
+      state.journey ??= { path: 'wonder', paths: [] };
+      state.journey.path = door.path ?? 'wonder';
+      state.journey.paths.push({ stage: door.card.stage, path: state.journey.path });
+      const step = Math.max(0, DOOR_IDS.indexOf(door.id));
       state.routeStage = Math.min(5, Math.max(1, door.card.stage + step));
       state.phase = state.current.kind === 'action' ? 'timer-ready' : 'answer';
       return true;

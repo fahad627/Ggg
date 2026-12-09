@@ -19,6 +19,7 @@ struct SetupSheet: View {
                 Section(t("جلستكم", "Your session")) {
                     TextField(t("اسم الزوج", "Husband’s name"), text: binding(\.husband)).textContentType(.nickname)
                     TextField(t("اسم الزوجة", "Wife’s name"), text: binding(\.wife)).textContentType(.nickname)
+                    DisclosureGroup(t("نضبط الجلسة على راحتنا", "Make this session our own")) {
                     Picker(t("مدة العلاقة", "Relationship length"), selection: binding(\.relationshipAge)) {
                         Text(t("أقل من سنة", "Under 1 year")).tag(1)
                         Text(t("١–٣ سنوات", "1–3 years")).tag(2)
@@ -40,8 +41,12 @@ struct SetupSheet: View {
                         Text(t("رومانسي", "Romantic")).tag(4)
                         Text(t("لحظتنا", "Our moment")).tag(5)
                     }
-                    Text(t("تتوقف الجلسة عند نهاية الدور بعد انقضاء الوقت. كل بطاقة تقدرون تتجاوزونها بدون خصم.", "When the time is up, the session ends after the current round. You can skip any card without losing points."))
+                    Picker(t("أعلى مستوى يناسب الطرف الثاني", "Your partner’s comfort ceiling"), selection: Binding(get: { model.archive.settings.partnerLevel ?? model.archive.settings.level }, set: { value in model.updateSettings { $0.partnerLevel = value } })) {
+                        ForEach(1...5, id: \.self) { value in Text(language.number(value)).tag(value) }
+                    }
+                    Text(t("نمشي على المستوى الأقل بينكم. الوقت إرشادي، والتخطي متاح بدون خصم.", "We follow your lower comfort limit. Time is a guide; every interaction can be skipped."))
                         .font(.footnote).foregroundStyle(.secondary)
+                    }
                 }
                 if game == .messages {
                     Section(t("وقت كشف الرسائل", "When to open messages")) {
@@ -90,6 +95,7 @@ struct SetupSheet: View {
     }
 
     private func begin() {
+        model.log("onboarding_completed", game: game)
         model.start(game, unlocked: unlocked)
         if model.showSession {
             model.showSession = false
@@ -111,6 +117,7 @@ struct NativeSessionView: View {
     @State private var draft = ""
     @State private var year = Calendar.current.component(.year, from: Date())
     @State private var endConfirmation = false
+    @State private var privacyPaused = false
     @AccessibilityFocusState private var revealFocused: Bool
 
     var body: some View {
@@ -137,6 +144,7 @@ struct NativeSessionView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 25))
                             if session.phase == "hidden" { hidden(session) }
                             else if session.phase == "doors" { doors(session) }
+                            else if session.phase == "path" { pathChoice(session) }
                             else { revealed(session) }
                             HStack {
                                 Text(t("مكتملة \(language.number(session.completed))", "\(session.completed) completed"))
@@ -154,7 +162,14 @@ struct NativeSessionView: View {
                     .frame(maxWidth: .infinity)
                 }
             }
-            if scenePhase != .active { Color.night.ignoresSafeArea() }
+            if scenePhase != .active || privacyPaused {
+                Color.night.ignoresSafeArea()
+                VStack(spacing: 24) {
+                    Image(systemName: "circle.grid.cross").font(.largeTitle)
+                    Text(t("وقتكم محفوظ", "Your moment is private")).font(.title2.bold())
+                    if scenePhase == .active { Button(t("الجوال معي، نكمل", "I have the phone — continue")) { privacyPaused = false }.buttonStyle(WorldButton()) }
+                }.padding(28).foregroundStyle(Color.cream)
+            }
         }
         .foregroundStyle(colorScheme == .dark ? Color.cream : Color.night)
         .tint(colorScheme == .dark ? .sky : .night)
@@ -165,7 +180,8 @@ struct NativeSessionView: View {
         .onChange(of: model.archive.session?.index) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.actor) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.phase) { _, phase in if phase == "hidden" { draft = ""; revealFocused = true } }
-        .onAppear { revealFocused = true }
+        .onAppear { revealFocused = true; if let session = model.archive.session, !["hidden", "path", "doors"].contains(session.phase) { privacyPaused = true } }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { privacyPaused = true; draft = "" } }
     }
 
     private func hidden(_ session: NativeSession) -> some View {
@@ -179,6 +195,16 @@ struct NativeSessionView: View {
                 .accessibilityFocused($revealFocused)
                 .accessibilityIdentifier("native-reveal-card")
         }.frame(maxWidth: .infinity).worldPanel()
+    }
+
+    private func pathChoice(_ session: NativeSession) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Text(t("كيف نكمل حكايتنا؟", "Where shall our story go?")).font(.title2.bold())
+            Button(t("نضحك ونجرب", "Laugh and try")) { model.choosePath("play") }.buttonStyle(WorldButton())
+            Button(t("نسمع بعض", "Make room to listen")) { model.choosePath("heart") }.buttonStyle(WorldButton(filled: false))
+            Button(t("خلّها مفاجأة", "Keep the surprise")) { model.choosePath("wonder") }.buttonStyle(WorldButton(filled: false))
+            Text(t("اختياركم يغيّر التفاعل الجاي، داخل حدود راحتكم.", "Your choice shapes the next interaction within your comfort limits.")).font(.footnote).foregroundStyle(.secondary)
+        }.worldPanel()
     }
 
     private func doors(_ session: NativeSession) -> some View {
@@ -236,6 +262,9 @@ struct NativeSessionView: View {
                         .buttonStyle(WorldButton())
                 case "sealed": sealed(session)
                 case "result": pairResult(session)
+                case "followup":
+                    Text(session.followup == "plan" ? t("اختاروا خطوة صغيرة من كلامكم واتفقوا متى تجربونها.", "Choose one small action from your answers and a time to try it.") : session.followup == "play" ? t("حوّلوا جملة من إجاباتكم لمشهد مدته عشرين ثانية. التمثيل اختياري.", "Turn a sentence from your answers into a twenty-second scene. Acting is optional.") : t("كل واحد يعيد بطريقته اللي فهمه من شريكه ويسأله إذا فهمه صح.", "Each reflect back what you heard and ask whether you understood."))
+                    Button(t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
                 case "consent":
                     Text(t("هاللحظة تحتاج موافقتكم الاثنين. كل واحد يفتح البطاقة ويختار بنفسه، وتقدرون تتجاوزونها بدون خصم.", "This moment needs both of you to agree. Each opens the card and chooses individually. You can skip without losing points."))
                         .font(.subheadline).foregroundStyle(.secondary)
@@ -304,6 +333,16 @@ struct NativeSessionView: View {
                     Text(answerText(session.answers[role] ?? "", card: session.card)).fixedSize(horizontal: false, vertical: true)
                 }
             }
+            if session.game == .mind {
+                Text(t("نقاطكم \(language.number(session.points ?? 0)) · متتالية \(language.number(session.streak ?? 0))", "Your points: \(session.points ?? 0) · Streak: \(session.streak ?? 0)")).font(.subheadline).foregroundStyle(Color.sunset)
+            }
+            if session.game == .lines {
+                HStack {
+                    Button(t("نسمع أكثر", "Listen")) { model.chooseFollowup("listen") }
+                    Button(t("خطوة صغيرة", "Plan")) { model.chooseFollowup("plan") }
+                    Button(t("نعطيها مشهد", "Act it out")) { model.chooseFollowup("play") }
+                }.buttonStyle(WorldButton(filled: false))
+            }
             if session.game == .messages {
                 Button(session.settings.deleteMessagesAfterSession ? t("احذفوا الرسائل وكمّلوا", "Delete messages and continue") : t("احفظوا الرسائل بالجهاز وكمّلوا", "Keep messages on this device and continue")) { model.next(done: true) }.buttonStyle(WorldButton())
             } else {
@@ -362,6 +401,10 @@ struct NativeSessionView: View {
             WorldScene(game: session.game, stage: 5).frame(height: 220).clipShape(RoundedRectangle(cornerRadius: 28))
             Text(t("هالحكاية صارت بينكم", "This story belongs to you")).font(.largeTitle.bold())
             Text(t("عشتوا \(language.number(session.completed)) لحظة سوا", "You shared \(session.completed) moments"))
+            if session.completed > 0 {
+                Text(session.journeyPath == "play" ? t("حكايتكم فيها مساحة للضحك. اختاروا اسمًا طريفًا لها وقولوه سوا.", "You made room for laughter. Give tonight a playful name and say it together.") : session.journeyPath == "heart" ? t("عطيتوا بعض وقتًا يسمع فيه كل واحد الثاني. اختموا بكلمة تقدير إذا ودكم.", "You gave each other time to be heard. Close with a word of appreciation if you like.") : t("اتركوا لليلة الجاية مساحة لمفاجأة صغيرة، وخلو الشاشة ترتاح.", "Leave room for a little surprise next time, and let the screen rest."))
+                ShareLink(item: "Between Us · A World for Two · \(session.completed) shared moments") { Label(t("تذكار بدون تفاصيل خاصة", "A keepsake without private details"), systemImage: "square.and.arrow.up") }
+            }
             if session.durationExpired { Text(t("خلص الوقت اللي اخترتوه.", "Your chosen session time is complete.")).foregroundStyle(.secondary) }
             if !session.savedLetters.isEmpty {
                 ForEach(session.savedLetters) { pair in

@@ -1,10 +1,22 @@
-import { requirePhase, requireRole, startTimer, expireTimer, textValue } from '../shared.mjs';
+import { requirePhase, requireRole, requireCondition, handoff, opposite, startTimer, expireTimer, textValue } from '../shared.mjs';
+import { sync } from './sync.mjs';
 
 export const story = {
   reveal(state) {
+    if (state.current.kind === 'choice') { sync.reveal(state); return; }
+    if (state.settings.journeyEnabled && state.current.kind === 'action' && state.current.stage >= 4) { state.phase = 'consent'; return; }
     state.phase = state.current.kind === 'action' ? 'timer-ready' : 'answer';
   },
   handle(state, event) {
+    if (state.current.kind === 'choice') return sync.handle(state, event);
+    if (event.type === 'consent') {
+      requirePhase(state, ['consent']); requireRole(state, event);
+      requireCondition(!state.consents[state.activeRole], 'ALREADY_ANSWERED', 'This player already agreed.');
+      state.consents[state.activeRole] = true;
+      if (state.consents.husband && state.consents.wife) { state.phase = 'timer-ready'; state.activeRole = state.role; }
+      else handoff(state, 'consent', opposite(state.activeRole));
+      return true;
+    }
     if (event.type === 'answer') {
       requirePhase(state, ['answer']);
       requireRole(state, event);
@@ -16,6 +28,7 @@ export const story = {
     return false;
   },
   canComplete(state) {
+    if (state.current.kind === 'choice') return state.phase === 'result';
     return ['answer', 'timer-ready', 'timer-done'].includes(state.phase);
   },
 };

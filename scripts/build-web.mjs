@@ -1,6 +1,7 @@
 import {build} from 'esbuild';
 import {readFile,writeFile,cp,mkdir,rm,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -11,9 +12,28 @@ await rm(destination,{recursive:true,force:true});
 await mkdir(path.join(destination,'assets/fonts'),{recursive:true});
 const library=JSON.parse(await readFile(path.join(root,'content/library.json'),'utf8'));
 if(library.length<1000) throw new Error('The release needs at least 1000 reviewed interactions.');
-await build({entryPoints:[path.join(root,'web/app.mjs')],bundle:true,format:'esm',target:['safari17','chrome120'],outfile:path.join(destination,'world.mjs'),minify:true,legalComments:'eof',define:{__REVIEW_BUILD__:JSON.stringify(review)}});
-await cp(path.join(root,'index.html'),path.join(destination,'index.html'));
-await cp(path.join(root,'web/world.css'),path.join(destination,'world.css'));
+const digest = value => createHash('sha256').update(value).digest('hex').slice(0,12);
+const libraryFile = 'content/library-'+digest(JSON.stringify(library))+'.json';
+async function sourceFiles(folder) {
+  const entries = await readdir(path.join(root,folder),{withFileTypes:true});
+  const nested = await Promise.all(entries.map(entry=>entry.isDirectory()?sourceFiles(path.join(folder,entry.name)):[path.join(folder,entry.name)]));
+  return nested.flat();
+}
+const inputHash=createHash('sha256').update(String(review));
+for(const name of [...await sourceFiles('web'),...await sourceFiles('core'),...await sourceFiles('content'),'index.html','scripts/build-web.mjs','package-lock.json'].sort()) inputHash.update(name).update(await readFile(path.join(root,name)));
+const buildId=inputHash.digest('hex').slice(0,12);
+const result=await build({entryPoints:{world:path.join(root,'web/app.mjs')},bundle:true,splitting:true,format:'esm',target:['safari17','chrome120'],outdir:destination,entryNames:'[name]-[hash]',chunkNames:'chunks/[name]-[hash]',outExtension:{'.js':'.mjs'},minify:true,metafile:true,legalComments:'eof',define:{__REVIEW_BUILD__:JSON.stringify(review),__BUILD_ID__:JSON.stringify(buildId),__CONTENT_URL__:JSON.stringify('./'+libraryFile)}});
+const entry=Object.entries(result.metafile.outputs).find(([,info])=>info.entryPoint?.endsWith('web/app.mjs'))[0];
+const scriptFile=path.relative(destination,path.resolve(entry));
+const css=await readFile(path.join(root,'web/world.css'));
+const styleFile='world-'+digest(css)+'.css';
+await writeFile(path.join(destination,styleFile),css);
+// Transitional aliases let an old document load while its service worker migrates.
+await cp(path.join(destination,scriptFile),path.join(destination,'world.mjs'));
+await writeFile(path.join(destination,'world.css'),css);
+let html=await readFile(path.join(root,'index.html'),'utf8');
+html=html.replace('./world.mjs','./'+scriptFile).replace('./world.css','./'+styleFile);
+await writeFile(path.join(destination,'index.html'),html);
 await cp(path.join(root,'assets'),path.join(destination,'assets'),{recursive:true});
 await cp(path.join(root,'content/library.json'),path.join(destination,'content/library.json'),{recursive:false,force:true}).catch(async error=>{
   if(error.code!=='ENOENT') throw error;
@@ -58,14 +78,44 @@ await writeFile(path.join(destination,'support.html'),page('الدعم | Support
 const {games}=await import('../web/catalog.mjs');
 const landing=`<div class="landing"><header><strong>بيننا | Between Us</strong><a href="./support.html">الدعم | Support</a></header><p class="subhead">عالم خاص لشخصين · A world for two</p><h1 class="hero-title">كل ليلة لها حكاية.</h1><p class="subhead">عشر تجارب مختلفة تفتح سوالفكم، تضحّككم، وتترك لكم وقتًا على راحتكم.</p><p lang="en">Ten distinct experiences for conversation, laughter, and time together at your own pace.</p><a class="primary warm" href="./">جرّبوا الألعاب المجانية · Play free</a><img class="hero-art" src="./marketing/world-for-two.webp" alt="جزر خيالية مضيئة متصلة بجسور فوق عالم ليلي" loading="eager"><p class="small muted">رسم ترويجي أصلي لعالم بيننا · Original campaign artwork</p><section><div class="facts"><span>١٠ تجارب · 10 experiences</span><span>${library.length} تفاعل أصلي · original interactions</span><span>عربي + English</span></div><h2>اختاروا حكايتكم</h2>${games.map(game=>`<div class="game-description"><h3>${escape(game.name.ar)} | ${escape(game.name.en)}</h3><p>${escape(game.line.ar)}</p><p lang="en">${escape(game.line.en)}</p></div>`).join('')}</section><section><h2>على جهازكم، وعلى راحتكم.</h2><p>اللعب المحلي بدون حسابات أو إعلانات، ويعمل دون نت بعد التحميل الأول. كل بطاقة تبقى مخفية لين يفتحها صاحب الدور. تقدرون تحفظون جلساتكم وتكملونها أو تحذفون بياناتها.</p><p lang="en">Local play needs no account or ads and works offline after the first download. Each prompt stays hidden until its player opens it. Save a session for later or erase its data.</p></section><section><h2>جرّبوا قبل ما تختارون النسخة الكاملة</h2><p>على بالك ونظرة تكفي متاحتان مجانًا، ومعهما بداية حكايتنا. النسخة الكاملة مخطط لها كشراء مرة واحدة داخل تطبيق iPhone. السعر المقترح ١٩٫٩٩ ريال ويعتمد بعد مراجعة الجدوى وإعداد المتجر.</p><p lang="en">On Your Mind and Unspoken are free, alongside the first Our Story island. The full iPhone edition is planned as a one-time purchase. The proposed SAR 19.99 price is subject to commercial review and store configuration.</p><p class="notice">نسخة iPhone قيد التجهيز للنشر. اللعب من جوالين يحتاج خدمة غرف مهيأة، وهو حاليًا متاح للاختبار على خادم يحدده الناشر. · The iPhone release is being prepared. Two-phone play needs a configured room service and is currently available for testing with a publisher-provided server.</p></section><footer><a href="./faq.html">الأسئلة الشائعة | FAQ</a> · <a href="./privacy.html">الخصوصية | Privacy</a> · <a href="./terms.html">الشروط | Terms</a> · <a href="./support.html">الدعم | Support</a></footer></div>`;
 await writeFile(path.join(destination,'about.html'),page('عالم خاص لشخصين | A World for Two',landing));
-// A distinct entry URL lets existing installations reach V2 even with a stale cached root.
+// Keep the old deep link working, but the root is the canonical updated experience.
 await cp(path.join(destination,'index.html'),path.join(destination,'v2.html'));
-const coreAssets=['./assets/audio/a-world-for-two.mp3','./assets/licenses/three-MIT.txt','./assets/fonts/LICENSE.txt','./','./index.html','./v2.html','./world.mjs','./world.css','./content/library.json','./manifest.webmanifest','./assets/brand-mark.svg','./assets/app-icon-192.png','./assets/app-icon-512.png','./assets/fonts/noto-sans-arabic-arabic-wght-normal.woff2','./assets/fonts/noto-sans-arabic-latin-wght-normal.woff2','./privacy.html','./terms.html','./support.html','./faq.html'];
-const hash=createHash('sha256');
-hash.update('network-first-navigation-v2');
+await cp(path.join(destination,'content/library.json'),path.join(destination,libraryFile));
+for(const name of ['privacy','terms','support','faq','about']) {
+  const file=path.join(destination,name+'.html');
+  await writeFile(file,(await readFile(file,'utf8')).replace('./world.css','./'+styleFile));
+}
+const chunks=Object.keys(result.metafile.outputs).map(file=>'./'+path.relative(destination,path.resolve(file)));
+const coreAssets=['./assets/audio/a-world-for-two.mp3','./assets/licenses/three-MIT.txt','./assets/fonts/LICENSE.txt','./','./index.html','./v2.html',...chunks,'./'+styleFile,'./'+libraryFile,'./manifest.webmanifest','./assets/brand-mark.svg','./assets/app-icon-192.png','./assets/app-icon-512.png','./assets/fonts/noto-sans-arabic-arabic-wght-normal.woff2','./assets/fonts/noto-sans-arabic-latin-wght-normal.woff2','./privacy.html','./terms.html','./support.html','./faq.html'];
+const hash=createHash('sha256').update('v3-hashed-migration');
 for(const asset of coreAssets.filter(asset=>asset!=='./')) hash.update(await readFile(path.join(destination,asset)));
-const cache='between-world-v2-'+hash.digest('hex').slice(0,12);
-const worker=`const CACHE=${JSON.stringify(cache)};const ASSETS=${JSON.stringify(coreAssets)};self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(p,{cache:'reload'})))).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>(k.startsWith('between-world-')||k.startsWith('baynana-'))&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;const url=new URL(e.request.url);url.search='';if(e.request.mode==='navigate'){e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Navigation unavailable');return r}).catch(()=>caches.open(CACHE).then(c=>c.match(url.href)).then(r=>r||caches.match('./index.html'))));return}e.respondWith(caches.match(url.href).then(c=>c||fetch(e.request)))});`;
+const cache='between-world-v3-'+hash.digest('hex').slice(0,12);
+const worker=`const CACHE=${JSON.stringify(cache)};const ASSETS=${JSON.stringify(coreAssets)};
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(p,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ const keys=await caches.keys();
+ const old=keys.filter(k=>(k.startsWith('between-world-')||k.startsWith('baynana-'))&&k!==CACHE);
+ const legacy=old.some(k=>!k.startsWith('between-world-v3-'));
+ await Promise.all(old.map(k=>caches.delete(k)));
+ await self.clients.claim();
+ if(old.length)for(const client of await self.clients.matchAll({type:'window'})){
+   if(!client.url.startsWith(self.registration.scope))continue;
+   if(legacy){await client.navigate(client.url);}else{client.postMessage({type:'BETWEEN_UPDATE'});}
+ }
+})()));
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
+ const url=new URL(e.request.url);
+ if(!url.href.startsWith(self.registration.scope))return;
+ if(e.request.mode==='navigate'){
+   e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Navigation unavailable');return r}).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return;
+ }
+ if(url.pathname.endsWith('/build-info.json')||url.pathname.endsWith('/sw.js'))return;
+ e.respondWith(caches.open(CACHE).then(c=>c.match(e.request)).then(r=>r||fetch(e.request)));
+});`;
 await writeFile(path.join(destination,'sw.js'),worker);
-await writeFile(path.join(destination,'build-info.json'),JSON.stringify({version:'2.0.0',reviewBuild:review,contentCount:library.length,cache},null,2)+'\n');
-console.log(`Built ${review?'review':'production'} web bundle with ${library.length} interactions.`);
+let sourceCommit='local';try{sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();}catch{}
+const info={version:'3.0.0-beta.1',buildId,sourceCommit,reviewBuild:review,contentCount:library.length,cache,script:scriptFile,style:styleFile,content:libraryFile,
+  assets: Object.fromEntries(await Promise.all([...chunks.map(file=>file.slice(2)),styleFile,libraryFile,'index.html','sw.js'].map(async file=>[file,{sha256:createHash('sha256').update(await readFile(path.join(destination,file))).digest('hex'),bytes:(await readFile(path.join(destination,file))).length}])))};
+await writeFile(path.join(destination,'build-info.json'),JSON.stringify(info,null,2)+'\n');
+console.log(`Built ${review?'review':'production'} ${info.version} (${buildId}), ${library.length} interactions; ${scriptFile}.`);

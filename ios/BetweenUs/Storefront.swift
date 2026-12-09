@@ -10,6 +10,7 @@ final class Storefront: ObservableObject {
     @Published private(set) var loaded = false
     @Published var status: String?
     private var observer: Task<Void, Never>?
+    var recordEvent: ((String) -> Void)?
 
     init() {
         observer = Task { [weak self] in
@@ -53,6 +54,7 @@ final class Storefront: ObservableObject {
     func purchase() async {
         guard !busy, let fullProduct else { return }
         busy = true
+        recordEvent?("purchase_started")
         defer { busy = false }
         do {
             switch try await fullProduct.purchase() {
@@ -64,8 +66,9 @@ final class Storefront: ObservableObject {
                 await refreshEntitlements()
                 await transaction.finish()
                 status = nil
+                recordEvent?("purchase_completed")
             case .pending: status = "pending"
-            case .userCancelled: status = "cancelled"
+            case .userCancelled: status = "cancelled"; recordEvent?("purchase_cancelled")
             @unknown default: status = "unavailable"
             }
         } catch {
@@ -81,6 +84,7 @@ final class Storefront: ObservableObject {
             try await AppStore.sync()
             await refreshEntitlements()
             status = unlocked ? "restored" : "noPurchase"
+            if unlocked { recordEvent?("purchase_restored") }
         } catch {
             status = "network"
         }

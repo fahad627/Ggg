@@ -70,7 +70,7 @@ export function auditLibrary(library) {
         else texts[lang].set(normalized, card.id);
       }
     }
-    if (card.game === 'mind' || card.game === 'sync') {
+    if (card.game === 'mind' || card.game === 'sync' || card.kind === 'choice') {
       if (card.kind !== 'choice') fail('Choice game needs choice kind');
       if (!Array.isArray(card.options) || card.options.length < 3 || card.options.length > 5) fail('Choice game needs 3–5 options');
       else {
