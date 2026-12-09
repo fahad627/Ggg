@@ -604,8 +604,8 @@ export function createWorld(canvas, options = {}) {
   }, { rootMargin: '60px' }) : null;
   resizeObserver?.observe(canvas);
   intersectionObserver?.observe(canvas);
-  canvas.addEventListener('pointermove', onPointerMove, { passive: true });
-  canvas.addEventListener('pointerleave', onPointerLeave);
+  window.addEventListener('pointermove', onPointerMove, { passive: true });
+  window.addEventListener('pointerleave', onPointerLeave);
   canvas.addEventListener('pointerdown', onPointerDown, { passive: true });
   canvas.addEventListener('pointerup', onPointerUp, { passive: true });
   document.addEventListener('visibilitychange', onVisibilityChange);
@@ -618,8 +618,8 @@ export function createWorld(canvas, options = {}) {
     if (frame) cancelAnimationFrame(frame);
     resizeObserver?.disconnect();
     intersectionObserver?.disconnect();
-    canvas.removeEventListener('pointermove', onPointerMove);
-    canvas.removeEventListener('pointerleave', onPointerLeave);
+    window.removeEventListener('pointermove', onPointerMove);
+    window.removeEventListener('pointerleave', onPointerLeave);
     canvas.removeEventListener('pointerdown', onPointerDown);
     canvas.removeEventListener('pointerup', onPointerUp);
     document.removeEventListener('visibilitychange', onVisibilityChange);

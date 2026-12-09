@@ -674,9 +674,10 @@ function roomModal(game) {
       selectedIndex=games.findIndex(item => item.id === response.state.gameId);
       render();
       client.startPolling({onState:state => {
-        const changed=JSON.stringify(roomSnapshot)!==JSON.stringify(state);
+        const nextConnection=state.room.joined?'connected':'waitingPartner';
+        const changed=JSON.stringify(roomSnapshot)!==JSON.stringify(state) || roomConnection!==nextConnection;
         roomSnapshot=state;
-        roomConnection=state.room.joined?'connected':'waitingPartner';
+        roomConnection=nextConnection;
         if(changed && tab==='play') render();
       },onError:error => {
         roomConnection='reconnect';
@@ -764,5 +765,5 @@ async function boot() {
 }
 
 window.addEventListener('pagehide',() => { roomClient?.stopPolling(); if(session) saveSession(); });
-window.addEventListener('pageshow',event => { if(event.persisted && roomClient) roomClient.startPolling({onState:state => {roomSnapshot=state;render();},onError:() => {roomConnection='reconnect';}}); });
+window.addEventListener('pageshow',event => { if(event.persisted && roomClient) roomClient.startPolling({onState:state => {roomSnapshot=state;roomConnection=state.room.joined?'connected':'waitingPartner';render();},onError:() => {roomConnection='reconnect';if(tab==='play')render();}}); });
 void boot();

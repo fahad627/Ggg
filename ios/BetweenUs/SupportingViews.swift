@@ -107,6 +107,7 @@ struct CustomCardSheet: View {
     let language: Language
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
+    @State private var englishTitle = ""
     @State private var arabic = ""
     @State private var english = ""
     @State private var game = NativeGame.story
@@ -116,6 +117,7 @@ struct CustomCardSheet: View {
             Form {
                 Section(language.text("بطاقة منكم لكم", "A card from you, for you")) {
                     TextField(language.text("عنوان البطاقة", "Card title"), text: $title)
+                    TextField(language.text("عنوان البطاقة بالإنجليزي", "Card title in English"), text: $englishTitle)
                     Picker(language.text("اللعبة", "Game"), selection: $game) {
                         Text(NativeGame.story.title.text(language)).tag(NativeGame.story)
                         Text(NativeGame.afterhours.title.text(language)).tag(NativeGame.afterhours)
@@ -127,10 +129,10 @@ struct CustomCardSheet: View {
                     Text(language.text("تبقى بطاقتكم على هالجهاز، وتظهر ضمن الجلسات المناسبة. تقدرون تحذفونها من تجاربنا.", "Your card stays on this device and appears in suitable local sessions. Delete it from Our experiences whenever you like."))
                         .font(.footnote).foregroundStyle(.secondary)
                     Button(language.text("احفظوا بطاقتنا", "Save our card")) {
-                        model.addCustom(title: title, text: arabic, english: english, game: game)
+                        model.addCustom(title: title, englishTitle: englishTitle, text: arabic, english: english, game: game)
                         dismiss()
                     }.buttonStyle(WorldButton())
-                        .disabled(arabic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || english.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || arabic.count > 600 || english.count > 600)
+                        .disabled(arabic.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || english.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || arabic.count > 600 || english.count > 600 || title.count > 80 || englishTitle.count > 80)
                 }
             }
             .navigationTitle(language.text("بطاقتكم الخاصة", "Your custom card"))

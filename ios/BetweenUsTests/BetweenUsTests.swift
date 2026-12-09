@@ -95,4 +95,72 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertNil(NativeRules.makeSession(game: .afterhours, settings: PlayerSettings(), library: [custom], history: [], unlocked: false))
     }
 
+    func testProgressiveGamesHonorRequestedRoundCount() throws {
+        let cards = try NativeRules.library()
+        for game in [NativeGame.story, .afterhours] {
+            for count in [5, 10, 15, 20] {
+                var settings = PlayerSettings()
+                settings.rounds = count
+                let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: cards, history: [], unlocked: true))
+                XCTAssertEqual(session.cards.count, count, "\(game): \(count) rounds")
+                XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+            }
+        }
+    }
+
+    @MainActor
+    func testAllTenNativeMechanicsCompleteRealRounds() throws {
+        for game in NativeGame.allCases {
+            let model = AppModel(persistLocally: false)
+            model.archive.settings.rounds = 5
+            model.archive.settings.durationMinutes = 0
+            model.archive.settings.sound = false
+            model.archive.settings.haptics = false
+            model.start(game, unlocked: true)
+            let count = try XCTUnwrap(model.archive.session).cards.count
+            var steps = 0
+            while let session = model.archive.session, !session.isFinished, steps < 150 {
+                steps += 1
+                switch session.phase {
+                case "hidden": model.reveal()
+                case "doors": model.door(1)
+                case "answer", "guess":
+                    model.answer(try XCTUnwrap(session.card?.options?.first?.id))
+                case "write": model.answer("A private thought from \(session.actor)")
+                case "memory": model.answer("Our memory \(session.index)", year: session.actor == "husband" ? 2020 : 2021)
+                case "timeline":
+                    let sorted = session.memories.sorted { $0.year < $1.year }.map(\.id)
+                    for (target, id) in sorted.enumerated() {
+                        while let index = model.archive.session?.timelineOrder.firstIndex(of: id), index > target {
+                            model.moveMemory(id, offset: -1)
+                        }
+                    }
+                    model.checkTimeline()
+                    model.next(done: true)
+                case "consent": model.consentToActivity()
+                case "timerReady":
+                    model.timer()
+                    if game != .unspoken {
+                        model.next(done: true)
+                        XCTAssertEqual(model.archive.session?.index, session.index, "A timed challenge cannot finish early")
+                    }
+                    model.archive.session?.deadline = Date().addingTimeInterval(-1)
+                case "running", "prompt", "result": model.next(done: true)
+                case "schedule": model.agreeToRevealTime()
+                case "sealed":
+                    model.revealMessages()
+                    XCTAssertEqual(model.archive.session?.phase, "sealed")
+                    model.archive.session?.revealAt = Date().addingTimeInterval(-1)
+                    model.revealMessages()
+                default: XCTFail("Unhandled \(game) phase: \(session.phase)"); return
+                }
+            }
+            let finished = try XCTUnwrap(model.archive.session)
+            XCTAssertTrue(finished.isFinished, "\(game) did not finish")
+            XCTAssertEqual(finished.completed, count)
+            XCTAssertEqual(model.archive.completedSessions, 1)
+            XCTAssertTrue(finished.answers.isEmpty)
+        }
+    }
+
 }

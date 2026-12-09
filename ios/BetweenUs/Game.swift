@@ -196,9 +196,15 @@ enum NativeRules {
         if game == .story || game == .afterhours {
             let stages = Set(ordered.map(\.stage)).sorted()
             guard !stages.isEmpty else { return nil }
-            let target = max(settings.rounds, stages.count)
-            let perStage = max(1, target / stages.count)
-            selected = stages.flatMap { stage in Array(ordered.filter { $0.stage == stage }.prefix(perStage)) }
+            let target = min(ordered.count, max(settings.rounds, stages.count))
+            var buckets = stages.map { stage in ordered.filter { $0.stage == stage } }
+            var chosen: [LibraryCard] = []
+            while chosen.count < target {
+                for index in buckets.indices where !buckets[index].isEmpty && chosen.count < target {
+                    chosen.append(buckets[index].removeFirst())
+                }
+            }
+            selected = chosen.sorted { $0.stage < $1.stage }
         } else {
             selected = Array(ordered.prefix(max(1, settings.rounds)))
         }

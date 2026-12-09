@@ -203,6 +203,9 @@ final class AppModel: ObservableObject {
         if done {
             guard ["prompt", "result", "running", "timeline"].contains(session.phase) else { return }
             if session.phase == "timeline" && !session.timelineChecked { return }
+            if session.phase == "running" && session.game != .unspoken {
+                guard let deadline = session.deadline, deadline <= Date() else { return }
+            }
             session.completed += 1
             if session.game == .unspoken { session.score += 1 }
             archive.completedMoments += 1
@@ -269,14 +272,17 @@ final class AppModel: ObservableObject {
         } catch { issue = "save" }
     }
 
-    func addCustom(title: String, text: String, english: String, game: NativeGame) {
+    func addCustom(title: String, englishTitle: String, text: String, english: String, game: NativeGame) {
+        guard [.story, .afterhours].contains(game) else { return }
         let clean = text.trimmingCharacters(in: .whitespacesAndNewlines)
         let translated = english.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !clean.isEmpty, clean.count <= 600, !translated.isEmpty, translated.count <= 600 else { return }
         let name = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        let translatedTitle = englishTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard name.count <= 80, translatedTitle.count <= 80 else { return }
         archive.customCards.append(.init(id: "custom-" + UUID().uuidString, game: game.rawValue,
             stage: game == .afterhours ? 3 : 1, age: 0, kind: "question",
-            title: .init(ar: name.isEmpty ? "بطاقتكم" : name, en: name.isEmpty ? "Your card" : name),
+            title: .init(ar: name.isEmpty ? "بطاقتكم" : name, en: translatedTitle.isEmpty ? "Your card" : translatedTitle),
             text: .init(ar: clean, en: translated), tags: ["custom"],
             role: "either", premium: false))
         persist()

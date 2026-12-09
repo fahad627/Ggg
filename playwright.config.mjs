@@ -33,10 +33,16 @@ export default defineConfig({
     },
     { name: 'webkit', use: { browserName: 'webkit' } },
   ],
-  webServer: {
+  webServer: [{
     command: 'node scripts/serve-web.mjs --port 3100',
     url: 'http://127.0.0.1:3100',
     reuseExistingServer: !process.env.CI,
     timeout: 30_000,
-  },
+  }, {
+    command: 'node server/rooms.mjs',
+    url: 'http://127.0.0.1:8787/health',
+    env: { PORT: '8787', ALLOWED_ORIGINS: 'http://127.0.0.1:3100' },
+    reuseExistingServer: !process.env.CI,
+    timeout: 30_000,
+  }],
 });

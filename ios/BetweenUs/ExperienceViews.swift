@@ -204,7 +204,7 @@ struct NativeSessionView: View {
     private func revealed(_ session: NativeSession) -> some View {
         if let card = session.card {
             VStack(alignment: .leading, spacing: 16) {
-                if !["result", "sealed", "schedule", "timeline"].contains(session.phase) {
+                if !["result", "sealed", "schedule", "timeline"].contains(session.phase) && !(session.game == .unspoken && session.phase == "running") {
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
                     Text(card.text.text(language)).font(.title3).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("native-card-prompt")
@@ -255,21 +255,22 @@ struct NativeSessionView: View {
     }
 
     private func running(_ session: NativeSession) -> some View {
-        VStack(spacing: 16) {
-            TimelineView(.periodic(from: .now, by: 0.25)) { timeline in
-                let remaining = max(0, Int(ceil(session.deadline?.timeIntervalSince(timeline.date) ?? 0)))
+        TimelineView(.periodic(from: .now, by: 0.25)) { timeline in
+            let remaining = max(0, Int(ceil(session.deadline?.timeIntervalSince(timeline.date) ?? 0)))
+            VStack(spacing: 16) {
                 Text(remaining == 0 ? t("انتهى الوقت", "Time is up") : language.number(remaining))
                     .font(.system(.largeTitle, design: .rounded, weight: .medium)).monospacedDigit()
                     .foregroundStyle(Color.sunset)
-            }
-            if session.game == .unspoken {
-                Text(t("الطرف الثاني يخمّن بصوت عالٍ. أكّدوا إذا عرف التمثيل.", "Your partner guesses aloud. Confirm whether they got it."))
-                    .font(.subheadline).foregroundStyle(.secondary)
-                Button(t("عرفناها", "We guessed it")) { model.next(done: true) }.buttonStyle(WorldButton())
-            } else {
-                Button(t("تم التحدي", "Challenge complete")) { model.next(done: true) }.buttonStyle(WorldButton())
-            }
-        }.frame(maxWidth: .infinity)
+                if session.game == .unspoken {
+                    Text(t("الطرف الثاني يخمّن بصوت عالٍ. أكّدوا إذا عرف التمثيل.", "Your partner guesses aloud. Confirm whether they got it."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Button(t("عرفناها", "We guessed it")) { model.next(done: true) }.buttonStyle(WorldButton())
+                } else {
+                    Button(t("تم التحدي", "Challenge complete")) { model.next(done: true) }
+                        .buttonStyle(WorldButton()).disabled(remaining > 0)
+                }
+            }.frame(maxWidth: .infinity)
+        }
     }
 
     private func sealed(_ session: NativeSession) -> some View {
