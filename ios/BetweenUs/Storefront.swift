@@ -47,6 +47,7 @@ final class Storefront: ObservableObject {
             }
         }
         unlocked = entitlement
+        if entitlement && status == "pending" { status = nil }
     }
 
     func purchase() async {

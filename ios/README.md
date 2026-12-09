@@ -18,6 +18,8 @@ The shared scheme includes native unit and UI test targets. Choose an available 
 
 Create `com.fahad627.betweenus.fullunlock` as a non-consumable in App Store Connect and configure its localized metadata, agreements, taxes, and price. The production UI displays Apple's returned `displayPrice`; it does not assume the proposed price is available. Purchases remain unavailable when Apple returns no configured product.
 
+The unit-test bundle includes the local configuration and initializes Apple `SKTestSession` directly for automated purchase, restore, refund and pending-approval cases. The app and release archive exclude this test configuration. These tests exercise the Xcode test environment; App Store Connect and real Sandbox verification remain separate release requirements. [Apple StoreKit Test](https://developer.apple.com/documentation/storekittest/sktestsession).
+
 For local Xcode StoreKit tests, choose `BetweenUs.storekit` in the Run scheme's StoreKit Configuration. This file is a local test configuration. Keep it disabled for Sandbox and distribution. Test purchase, cancellation, Ask to Buy/pending, verification failure, restore, refund/revocation, and offline behavior using StoreKit Transaction Manager and an actual Sandbox account. The code unlocks only verified current entitlements and observes transaction updates. Local StoreKit simulation does not verify App Store Connect configuration.
 
 ## Privacy and storage
@@ -35,3 +37,7 @@ The native client polls, reconnects with the saved token, resynchronizes after a
 ## Release checks still requiring the owner
 
 Run native tests and capture screenshots from the built iPhone app in both languages. Test VoiceOver, Dynamic Type, Reduce Motion, light/dark appearance, app lock, app-switcher cover, background/resume timers and protected-file errors on a real iPhone. Complete Sandbox purchases, signing, TestFlight, App Privacy, content age questionnaire and App Review after the App Store Connect record is configured.
+
+## Unsigned release artifact
+
+After native tests pass, GitHub Actions also archives the Release configuration for `generic/platform=iOS` and uploads `unsigned-ios-release`. This `.xcarchive` is not signed and cannot be installed or submitted as delivered. The publisher must select their Apple Developer team, create a signed archive and export/upload it through Xcode.

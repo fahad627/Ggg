@@ -1,4 +1,5 @@
 import XCTest
+import StoreKitTest
 @testable import BetweenUs
 
 final class BetweenUsTests: XCTestCase {
@@ -163,6 +164,62 @@ final class BetweenUsTests: XCTestCase {
             XCTAssertEqual(model.archive.completedSessions, 1)
             XCTAssertTrue(finished.answers.isEmpty)
         }
+    }
+
+    @MainActor
+    private func purchaseSession() throws -> SKTestSession {
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "BetweenUs", withExtension: "storekit"))
+        let session = try SKTestSession(contentsOf: url)
+        session.resetToDefaultState()
+        session.clearTransactions()
+        session.disableDialogs = true
+        return session
+    }
+
+    @MainActor
+    private func waitForStore(_ condition: @MainActor () -> Bool) async throws {
+        for _ in 0..<100 {
+            if condition() { return }
+            try await Task.sleep(for: .milliseconds(100))
+        }
+        XCTAssertTrue(condition(), "The StoreKit update did not arrive within ten seconds")
+    }
+
+    @MainActor
+    func testLocalStoreKitPurchaseRestoreAndRefund() async throws {
+        let session = try purchaseSession()
+        defer { session.clearTransactions(); session.resetToDefaultState() }
+        let store = Storefront()
+        await store.load()
+        XCTAssertNotNil(store.fullProduct)
+        XCTAssertFalse(store.unlocked)
+        await store.purchase()
+        XCTAssertTrue(store.unlocked)
+        XCTAssertNil(store.status)
+        let restored = Storefront()
+        await restored.load()
+        XCTAssertTrue(restored.unlocked)
+        await restored.restore()
+        XCTAssertEqual(restored.status, "restored")
+        let transaction = try XCTUnwrap(session.allTransactions().first)
+        try session.refundTransaction(identifier: transaction.identifier)
+        try await waitForStore { !store.unlocked && !restored.unlocked }
+    }
+
+    @MainActor
+    func testLocalStoreKitPendingApprovalClearsPendingMessage() async throws {
+        let session = try purchaseSession()
+        defer { session.clearTransactions(); session.resetToDefaultState() }
+        session.askToBuyEnabled = true
+        let store = Storefront()
+        await store.load()
+        XCTAssertNotNil(store.fullProduct)
+        await store.purchase()
+        XCTAssertFalse(store.unlocked)
+        XCTAssertEqual(store.status, "pending")
+        let pending = try XCTUnwrap(session.allTransactions().first)
+        try session.approveAskToBuyTransaction(identifier: pending.identifier)
+        try await waitForStore { store.unlocked && store.status == nil }
     }
 
 }
