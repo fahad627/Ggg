@@ -84,7 +84,10 @@ jobs:
           set -euo pipefail
           app="$RUNNER_TEMP/between-us-build/Build/Products/Debug-iphonesimulator/BetweenUs.app"
           test -f "$app/library.json"
+          test -f "$app/privacy.md"
+          test -f "$app/terms.md"
           test -f "$app/chime.wav"
+          test -f "$app/a-world-for-two.mp3"
           test -f "$app/finish.wav"
           plutil -lint "$app/PrivacyInfo.xcprivacy"
           test -f "$app/Assets.car"
@@ -105,7 +108,9 @@ jobs:
             -configuration Debug -destination "platform=iOS Simulator,id=$device" \
             -derivedDataPath "$RUNNER_TEMP/between-us-build" \
             -resultBundlePath "$RUNNER_TEMP/native-tests.xcresult" \
-            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
+            -parallel-testing-enabled NO -test-timeouts-enabled YES \
+            -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 120 \
+            CODE_SIGNING_ALLOWED=NO test
           mkdir -p "$RUNNER_TEMP/between-us-screenshots"
           xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
           for lang in ar en; do

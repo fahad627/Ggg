@@ -1,5 +1,6 @@
 import XCTest
 import StoreKitTest
+import AVFoundation
 @testable import BetweenUs
 
 final class BetweenUsTests: XCTestCase {
@@ -187,11 +188,12 @@ final class BetweenUsTests: XCTestCase {
 
     @MainActor
     func testLocalStoreKitPurchaseRestoreAndRefund() async throws {
+        executionTimeAllowance = 60
         let session = try purchaseSession()
         defer { session.clearTransactions(); session.resetToDefaultState() }
         let store = Storefront()
         await store.load()
-        XCTAssertNotNil(store.fullProduct)
+        _ = try XCTUnwrap(store.fullProduct, "The local StoreKit product must load before this test continues")
         XCTAssertFalse(store.unlocked)
         await store.purchase()
         XCTAssertTrue(store.unlocked)
@@ -208,18 +210,45 @@ final class BetweenUsTests: XCTestCase {
 
     @MainActor
     func testLocalStoreKitPendingApprovalClearsPendingMessage() async throws {
+        executionTimeAllowance = 60
         let session = try purchaseSession()
         defer { session.clearTransactions(); session.resetToDefaultState() }
         session.askToBuyEnabled = true
         let store = Storefront()
         await store.load()
-        XCTAssertNotNil(store.fullProduct)
+        _ = try XCTUnwrap(store.fullProduct, "The local StoreKit product must load before this test continues")
         await store.purchase()
         XCTAssertFalse(store.unlocked)
         XCTAssertEqual(store.status, "pending")
         let pending = try XCTUnwrap(session.allTransactions().first)
         try session.approveAskToBuyTransaction(identifier: pending.identifier)
         try await waitForStore { store.unlocked && store.status == nil }
+    }
+
+    func testBundledLegalDocumentsOpenOfflineInBothLanguages() throws {
+        for document in NativeLegalDocument.allCases {
+            let arabic = try document.text(.ar)
+            let english = try document.text(.en)
+            XCTAssertFalse(arabic.isEmpty)
+            XCTAssertFalse(english.isEmpty)
+            XCTAssertTrue(arabic.contains("بيننا"))
+            XCTAssertTrue(english.contains("Between Us"))
+            XCTAssertFalse(arabic.contains("Between Us is"))
+            XCTAssertFalse(english.contains("مراجعة اعتماد الناشر"))
+            XCTAssertFalse(english.contains("مراجع إجراءات الشراء"))
+        }
+    }
+
+    func testOptionalMusicDefaultsOffAndItsOriginalTrackIsBundled() throws {
+        XCTAssertFalse(PlayerSettings().music == true)
+        let url = try XCTUnwrap(Bundle.main.url(forResource: "a-world-for-two", withExtension: "mp3"))
+        let player = try AVAudioPlayer(contentsOf: url)
+        XCTAssertEqual(player.duration, 48, accuracy: 1)
+        let encoded = try JSONEncoder().encode(PlayerSettings())
+        var old = try XCTUnwrap(JSONSerialization.jsonObject(with: encoded) as? [String: Any])
+        old.removeValue(forKey: "music")
+        let restored = try JSONDecoder().decode(PlayerSettings.self, from: JSONSerialization.data(withJSONObject: old))
+        XCTAssertNil(restored.music)
     }
 
 }

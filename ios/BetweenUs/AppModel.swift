@@ -13,6 +13,7 @@ final class AppModel: ObservableObject {
     private let persistLocally: Bool
     private var canSave = true
     private var soundPlayer: AVAudioPlayer?
+    private var ambiencePlayer: AVAudioPlayer?
 
     init(persistLocally: Bool = true) {
         self.persistLocally = persistLocally
@@ -286,6 +287,27 @@ final class AppModel: ObservableObject {
             text: .init(ar: clean, en: translated), tags: ["custom"],
             role: "either", premium: false))
         persist()
+    }
+
+    func setAmbience(active: Bool) {
+        guard active, archive.settings.music == true else { ambiencePlayer?.pause(); return }
+        do {
+            try AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [.mixWithOthers])
+            if ambiencePlayer == nil {
+                guard let url = Bundle.main.url(forResource: "a-world-for-two", withExtension: "mp3") else { throw CocoaError(.fileNoSuchFile) }
+                let player = try AVAudioPlayer(contentsOf: url)
+                player.numberOfLoops = -1
+                player.volume = 0.28
+                player.prepareToPlay()
+                ambiencePlayer = player
+            }
+            if let player = ambiencePlayer, !player.isPlaying, !player.play() { throw CocoaError(.fileReadCorruptFile) }
+        } catch {
+            archive.settings.music = false
+            ambiencePlayer = nil
+            issue = "music"
+            persist()
+        }
     }
 
     func feedback(finish: Bool = false) {

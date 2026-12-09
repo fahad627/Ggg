@@ -15,7 +15,7 @@ const systemDark = matchMedia('(prefers-color-scheme: dark)');
 const initialLanguage = navigator.language.startsWith('ar') ? 'ar' : 'en';
 let data = {
   schemaVersion:2,
-  preferences:{language:initialLanguage,sound:false,haptics:true,reduceMotion:false,theme:'auto',players:{husband:'',wife:''},relationshipAge:1,rounds:10,durationMinutes:15,level:5,excludedTags:[],preferredTags:[],endpoint:''},
+  preferences:{language:initialLanguage,sound:false,music:false,haptics:true,reduceMotion:false,theme:'auto',players:{husband:'',wife:''},relationshipAge:1,rounds:10,durationMinutes:15,level:5,excludedTags:[],preferredTags:[],endpoint:''},
   sessions:{},history:[],achievements:[],customCards:[],completedSessions:0,completedGames:[],
 };
 let library = [];
@@ -37,6 +37,9 @@ let runtimePrivate = null;
 let storageAvailable = true;
 let soundContext;
 const expiredSessionNotices = new Set();
+const soundtrack = h('audio',{id:'ambient-audio',src:'./assets/audio/a-world-for-two.mp3',loop:true,preload:'none',hidden:true,'aria-hidden':'true'});
+soundtrack.volume = 0.28;
+document.body.append(soundtrack);
 
 const preferences = () => data.preferences;
 const language = () => preferences().language;
@@ -75,6 +78,20 @@ function feedback(finish = false) {
       oscillator.stop(start+0.36);
     });
   } catch { /* Optional audio is unavailable in some browsers. */ }
+}
+
+async function updateAmbience(explicit = false) {
+  if (!preferences().music || document.hidden) { soundtrack.pause(); return; }
+  if (!soundtrack.paused) return;
+  try { await soundtrack.play(); }
+  catch {
+    if (explicit && preferences().music && !document.hidden) {
+      preferences().music = false;
+      void persist();
+      render();
+      toast(t('musicUnavailable'));
+    }
+  }
 }
 
 function persist() {
@@ -602,7 +619,7 @@ function settingsView() {
     } catch (error) { showError(error); }
   };
   return h('section',{className:'page'},h('div',{className:'page-top'},h('h1',{},t('settings'))),h('div',{className:'page-surface'},
-    h('div',{className:'settings-section'},field(t('language'),languageSelect),field(t('theme'),themeSelect),checkbox(t('sound'),preferences().sound,event => change('sound',event.target.checked)),checkbox(t('haptics'),preferences().haptics,event => change('haptics',event.target.checked)),checkbox(t('motion'),preferences().reduceMotion,event => change('reduceMotion',event.target.checked))),
+    h('div',{className:'settings-section'},field(t('language'),languageSelect),field(t('theme'),themeSelect),checkbox(t('sound'),preferences().sound,event => change('sound',event.target.checked)),checkbox(t('music'),preferences().music,event => { change('music',event.target.checked); void updateAmbience(true); }),checkbox(t('haptics'),preferences().haptics,event => change('haptics',event.target.checked)),checkbox(t('motion'),preferences().reduceMotion,event => change('reduceMotion',event.target.checked))),
     h('div',{className:'settings-section'},h('h2',{},t('topics')),...['travel','memories','closeness','dreams'].map(tag => checkbox(t(tag),preferences().excludedTags.includes(tag),event => {
       const tags = new Set(preferences().excludedTags);
       event.target.checked ? tags.add(tag) : tags.delete(tag);
@@ -765,6 +782,9 @@ async function boot() {
   }
 }
 
-window.addEventListener('pagehide',() => { roomClient?.stopPolling(); if(session) saveSession(); });
+window.addEventListener('pointerdown',() => { void updateAmbience(); },{passive:true});
+window.addEventListener('keydown',() => { void updateAmbience(); });
+document.addEventListener('visibilitychange',() => { void updateAmbience(); });
+window.addEventListener('pagehide',() => { soundtrack.pause(); roomClient?.stopPolling(); if(session) saveSession(); });
 window.addEventListener('pageshow',event => { if(event.persisted && roomClient) roomClient.startPolling({onState:state => {roomSnapshot=state;roomConnection=state.room.joined?'connected':'waitingPartner';render();},onError:() => {roomConnection='reconnect';if(tab==='play')render();}}); });
 void boot();

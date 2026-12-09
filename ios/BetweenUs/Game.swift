@@ -95,6 +95,7 @@ struct PlayerSettings: Codable, Equatable {
     var excludedTags: [String] = []
     var preferredTags: [String] = []
     var sound = false
+    var music: Bool? = nil
     var haptics = true
     var messageDelaySeconds = 30
     var deleteMessagesAfterSession = true
@@ -218,5 +219,22 @@ enum NativeRules {
         ["husband", "wife"].contains(session.actor) &&
         ["husband", "wife"].contains(session.firstRole) &&
         session.cards.allSatisfy { $0.game == session.game.rawValue && (1...5).contains($0.stage) }
+    }
+}
+
+enum NativeLegalDocument: String, Identifiable, CaseIterable {
+    case privacy, terms
+    var id: String { rawValue }
+    func title(_ language: Language) -> String {
+        self == .privacy ? language.text("سياسة الخصوصية", "Privacy policy") : language.text("شروط الاستخدام", "Terms of use")
+    }
+    func text(_ language: Language, bundle: Bundle = .main) throws -> String {
+        guard let url = bundle.url(forResource: rawValue, withExtension: "md") else { throw CocoaError(.fileNoSuchFile) }
+        let source = try String(contentsOf: url, encoding: .utf8)
+        let marker = language == .ar ? "## العربية" : "## English"
+        guard let start = source.range(of: marker)?.upperBound else { throw CocoaError(.fileReadCorruptFile) }
+        let remainder = source[start...]
+        let end = remainder.range(of: "\n## ")?.lowerBound ?? source.endIndex
+        return source[start..<end].trimmingCharacters(in: .whitespacesAndNewlines)
     }
 }

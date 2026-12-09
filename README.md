@@ -86,3 +86,9 @@ BETWEEN_UI_MODE=production npx playwright test
 الخطة Freemium، مع سعر مبدئي مقترح 19.99 ريال دفعة واحدة. يلزم اعتماد الجدوى وتوفر النقطة السعرية قبل تثبيته. المنتج `com.fahad627.betweenus.fullunlock` من نوع non-consumable. الكود يتعامل مع المعاملات الموثقة والاستعادة والانتظار والإلغاء وسحب الاستحقاق. التحقق الفعلي من App Store Connect وSandbox والتوقيع وTestFlight يحتاج حساب الناشر.
 
 [دراسة السوق](docs/market.md) · [خطة ٣٠ و٩٠ يومًا](docs/launch.md) · [تجهيز App Store](docs/release-readiness.md) · [الخصوصية](docs/privacy.md) · [الشروط](docs/terms.md)
+
+## نشر الويب على GitHub Pages
+
+من إعدادات المستودع `Settings → Pages → Source` اختاروا `GitHub Actions` قبل اعتماد الفرع في `main`. ملف `pages.yml` ينشر ملف `production-web` الناتج من تشغيل ناجح لجميع فحوص `Verify World for Two` على `main` فقط. لا تُنشر نسخة المراجعة أو ملفات المصدر الخام. فرع التطوير وPull Request لا يشغّلان نشرًا عامًا. إعداد Pages نفسه يحتاج صلاحية المالك، ولم يُغيَّر في هذه المراجعة.
+
+[إعداد GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).

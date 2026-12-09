@@ -36,6 +36,7 @@ struct BetweenUsRoot: View {
     @State private var paywall = false
     @State private var custom = false
     @State private var rooms = false
+    @State private var legalDocument: NativeLegalDocument?
     @State private var eraseConfirmation = false
     private var language: Language { Language(rawValue: languageCode) ?? .ar }
     private var tint: Color { colorScheme == .dark ? .sky : .night }
@@ -71,6 +72,7 @@ struct BetweenUsRoot: View {
         .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language) }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
         .sheet(isPresented: $rooms) { RoomsView(language: language, settings: model.archive.settings) }
+        .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
         .fullScreenCover(isPresented: $model.showSession) {
             ZStack {
                 NativeSessionView(model: model, language: language)
@@ -82,11 +84,18 @@ struct BetweenUsRoot: View {
             Button(t("احذف البيانات", "Delete data"), role: .destructive) { model.eraseAll() }
             Button(t("خلّها", "Keep it"), role: .cancel) {}
         } message: { Text(t("تنحذف الجلسة والرسائل والأسماء والبطاقات الخاصة والإنجازات من الجهاز.", "This deletes the session, messages, names, custom cards, and achievements from this device.")) }
-        .task { if appLock { await gate.unlock(language: language) } }
+        .task { if appLock { await gate.unlock(language: language) }; syncAmbience() }
+        .onChange(of: model.archive.settings.music) { _, _ in syncAmbience() }
+        .onChange(of: gate.unlocked) { _, _ in syncAmbience() }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { gate.unlocked = false; model.persist() }
             if phase == .active && appLock { Task { await gate.unlock(language: language) } }
+            syncAmbience()
         }
+    }
+
+    private func syncAmbience() {
+        model.setAmbience(active: scenePhase == .active && (!appLock || gate.unlocked))
     }
 
     private var header: some View {
@@ -224,6 +233,7 @@ struct BetweenUsRoot: View {
                 TextField(t("اسم الزوجة", "Wife’s name"), text: setting(\.wife))
                     .textContentType(.nickname).autocorrectionDisabled()
                 Toggle(t("المؤثرات الصوتية", "Sound effects"), isOn: setting(\.sound))
+                Toggle(t("موسيقى هادية", "Ambient music"), isOn: Binding(get: { model.archive.settings.music == true }, set: { value in model.updateSettings { $0.music = value } }))
                 Toggle(t("المؤثرات اللمسية", "Haptics"), isOn: setting(\.haptics))
                 Picker(t("المظهر", "Appearance"), selection: $appearance) {
                     Text(t("حسب الجهاز", "System")).tag(0)
@@ -255,9 +265,9 @@ struct BetweenUsRoot: View {
                 if let message = storefront.message(language) { Text(message).font(.footnote) }
             }
             Section(t("نساعدكم", "Here to help")) {
-                Link(t("سياسة الخصوصية", "Privacy policy"), destination: URL(string: "https://fahad627.github.io/Ggg/privacy.html")!)
-                Link(t("الشروط", "Terms"), destination: URL(string: "https://fahad627.github.io/Ggg/terms.html")!)
-                Link(t("الدعم", "Support"), destination: URL(string: "https://fahad627.github.io/Ggg/support.html")!)
+                Button(t("سياسة الخصوصية", "Privacy policy")) { legalDocument = .privacy }
+                Button(t("الشروط", "Terms")) { legalDocument = .terms }
+                Link(t("الدعم", "Support"), destination: URL(string: "https://github.com/fahad627/Ggg/issues")!)
                 Text("Between Us 2.0").font(.footnote).foregroundStyle(.secondary)
             }
             if let issue = model.issue {
@@ -314,6 +324,7 @@ struct BetweenUsRoot: View {
     }
     private func issueText(_ issue: String) -> String {
         switch issue {
+        case "music": return t("ما قدرنا نشغّل الموسيقى. جرّبوا مرة ثانية.", "The music could not play. Please try again.")
         case "content": return t("تعذّر فتح مكتبة المحتوى. تواصلوا مع الدعم.", "The content library could not be opened. Please contact support.")
         case "filtered": return t("اختياراتكم ما فيها بطاقات كافية. جرّبوا مستوى آخر أو خففوا استبعاد المواضيع.", "No cards match these settings. Try another level or fewer excluded topics.")
         case "lockUnavailable": return t("فعّلوا رمز قفل للجهاز أولًا عشان تستخدمون قفل التطبيق.", "Set a device passcode first to use app locking.")

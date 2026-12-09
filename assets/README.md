@@ -9,3 +9,7 @@ Rebuild the icon assets with `python scripts/build-brand.py` using Pillow. No st
 The renderer and the geometric assets were authored specifically for this project and follow the repository’s licensing terms. Three.js is a separate MIT-licensed dependency. Record the installed package version and license with the application’s dependency notices when shipping.
 
 Game artwork is a visual part of the interface. Controls and all game information must remain available in accessible HTML or native UI. WebGL absence is reported through `canvas.dataset.renderer = 'unavailable'` and does not disable gameplay.
+
+## Third-party notices
+
+The web renderer uses Three.js under the [MIT license](licenses/three-MIT.txt). The build also distributes the Noto Sans Arabic font license at `assets/fonts/LICENSE.txt`. The procedural artwork and app mark are separate original project assets.

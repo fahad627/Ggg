@@ -268,6 +268,17 @@ test.describe('development review experience', () => {
     });
   }
 
+  test('the original ambient score stays off until chosen and can be paused', async ({ page }) => {
+    await openApp(page);
+    await expect(page.locator('#ambient-audio')).toHaveJSProperty('paused', true);
+    await page.locator('#nav-settings').click();
+    await page.getByLabel('Ambient music', { exact: true }).check();
+    await expect(page.locator('#ambient-audio')).toHaveJSProperty('paused', false);
+    await expect(page.locator('#ambient-audio')).toHaveJSProperty('loop', true);
+    await page.getByLabel('Ambient music', { exact: true }).uncheck();
+    await expect(page.locator('#ambient-audio')).toHaveJSProperty('paused', true);
+  });
+
   test('two independent phones keep choices private, reconnect, and end the same room', async ({ browser }) => {
     const firstContext = await browser.newContext({ locale: 'en-US', serviceWorkers: 'block' });
     const secondContext = await browser.newContext({ locale: 'en-US', serviceWorkers: 'block' });

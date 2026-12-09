@@ -41,3 +41,5 @@ Run native tests and capture screenshots from the built iPhone app in both langu
 ## Unsigned release artifact
 
 After native tests pass, GitHub Actions also archives the Release configuration for `generic/platform=iOS` and uploads `unsigned-ios-release`. This `.xcarchive` is not signed and cannot be installed or submitted as delivered. The publisher must select their Apple Developer team, create a signed archive and export/upload it through Xcode.
+
+Privacy and terms are bundled from `docs/privacy.md` and `docs/terms.md` and open in native, localized sheets without a network connection. The support button opens the repository issue page; do not include private answers or room credentials in public support reports.

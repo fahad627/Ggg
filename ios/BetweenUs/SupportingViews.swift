@@ -5,6 +5,7 @@ struct PurchaseSheet: View {
     let count: Int
     let language: Language
     @Environment(\.dismiss) private var dismiss
+    @State private var legalDocument: NativeLegalDocument?
 
     var body: some View {
         NavigationStack {
@@ -46,9 +47,9 @@ struct PurchaseSheet: View {
                     Button(t("استعادة المشتريات", "Restore purchases")) { Task { await storefront.restore() } }
                         .frame(maxWidth: .infinity, minHeight: 46).disabled(storefront.busy)
                     HStack {
-                        Link(t("الخصوصية", "Privacy"), destination: URL(string: "https://fahad627.github.io/Ggg/privacy.html")!)
+                        Button(t("الخصوصية", "Privacy")) { legalDocument = .privacy }
                         Spacer()
-                        Link(t("شروط الشراء", "Purchase terms"), destination: URL(string: "https://fahad627.github.io/Ggg/terms.html")!)
+                        Button(t("شروط الشراء", "Purchase terms")) { legalDocument = .terms }
                     }.font(.footnote)
                 }.padding(24)
             }
@@ -56,6 +57,7 @@ struct PurchaseSheet: View {
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(t("سكّر", "Close")) { dismiss() } } }
         }
         .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+        .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
     }
     private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
 }
@@ -136,6 +138,42 @@ struct CustomCardSheet: View {
                 }
             }
             .navigationTitle(language.text("بطاقتكم الخاصة", "Your custom card"))
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(language.text("سكّر", "Close")) { dismiss() } } }
+        }
+        .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+    }
+}
+
+struct LegalDocumentSheet: View {
+    let document: NativeLegalDocument
+    let language: Language
+    @Environment(\.dismiss) private var dismiss
+    private var content: String? { try? document.text(language) }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 18) {
+                    if let content {
+                        let paragraphs = content.components(separatedBy: "\n\n")
+                        ForEach(paragraphs.indices, id: \.self) { index in
+                            let paragraph = paragraphs[index]
+                            if paragraph.hasPrefix("#") {
+                                Text(paragraph.trimmingCharacters(in: CharacterSet(charactersIn: "# ")))
+                                    .font(.title3.bold()).padding(.top, 8)
+                            } else {
+                                Text((try? AttributedString(markdown: paragraph)) ?? AttributedString(paragraph))
+                                    .font(.body).lineSpacing(5)
+                            }
+                        }
+                    } else {
+                        Text(language.text("ما قدرنا نفتح الوثيقة. تواصلوا مع الدعم.", "This document could not be opened. Please contact support."))
+                    }
+                    Link(language.text("صفحة الدعم", "Support page"), destination: URL(string: "https://github.com/fahad627/Ggg/issues")!)
+                        .frame(minHeight: 44)
+                }.frame(maxWidth: .infinity, alignment: .leading).padding(22).textSelection(.enabled)
+            }
+            .navigationTitle(document.title(language))
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(language.text("سكّر", "Close")) { dismiss() } } }
         }
         .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
