@@ -759,7 +759,8 @@ async function boot() {
     systemDark.addEventListener('change',render);
     document.addEventListener('visibilitychange',() => { if(document.hidden && session) saveSession(); });
     if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-  } catch {
+  } catch (error) {
+    console.error('Between Us could not start:',error);
     main.replaceChildren(h('section',{className:'page'},h('div',{className:'page-surface'},h('p',{className:'notice error',role:'alert'},t('loadError')),button(language()==='ar'?'تحديث':'Reload',() => location.reload(),{className:'primary'}))));
   }
 }

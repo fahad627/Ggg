@@ -9,7 +9,15 @@ final class BetweenUsUITests: XCTestCase {
         XCTAssertTrue(startExperience.waitForExistence(timeout: 15))
         startExperience.tap()
         let adult = app.switches["native-adult-confirmation"]
-        XCTAssertTrue(adult.waitForExistence(timeout: 5))
+        // Form rows are created lazily; reach the consent before querying it.
+        for _ in 0..<6 {
+            if adult.exists && adult.isHittable { break }
+            app.swipeUp()
+        }
+        guard adult.waitForExistence(timeout: 5), adult.isHittable else {
+            XCTFail("Adult confirmation was not reachable in the session form")
+            return
+        }
         adult.tap()
         app.buttons["start-native-session"].tap()
         let reveal = app.buttons["native-reveal-card"]

@@ -15,8 +15,17 @@ const experiences = [
 ];
 
 async function openApp(page) {
-  await page.goto('http://127.0.0.1:3100/');
-  await expect(page.locator('#start-experience')).toBeVisible();
+  const errors=[];
+  page.on('pageerror',error=>errors.push(error.message));
+  page.on('console',message=>{if(message.type()==='error')errors.push(message.text());});
+  const response=await page.goto('http://127.0.0.1:3100/');
+  expect(response.status()).toBe(200);
+  try {
+    await expect(page.locator('#start-experience')).toBeVisible();
+  } catch (error) {
+    console.error('Startup diagnostics:',JSON.stringify({errors,main:await page.locator('#main').innerText()}));
+    throw error;
+  }
   await expect(page.locator('#app')).toHaveAttribute('aria-busy', 'false');
 }
 

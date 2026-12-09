@@ -2,7 +2,7 @@ name: Verify World for Two
 
 on:
   push:
-    branches: [main, 'develop/**']
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -104,7 +104,7 @@ jobs:
             -configuration Debug -destination "platform=iOS Simulator,id=$device" \
             -derivedDataPath "$RUNNER_TEMP/between-us-build" \
             -resultBundlePath "$RUNNER_TEMP/native-tests.xcresult" \
-            CODE_SIGNING_ALLOWED=NO test
+            -parallel-testing-enabled NO CODE_SIGNING_ALLOWED=NO test
           mkdir -p "$RUNNER_TEMP/between-us-screenshots"
           xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
           for lang in ar en; do
