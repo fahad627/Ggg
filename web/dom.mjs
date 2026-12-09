@@ -17,5 +17,6 @@ export function button(label, action, attributes = {}) {
 }
 
 export function field(label, input, hint) {
+  input.setAttribute('aria-label', label);
   return element('label',{className:'field'},element('span',{},label),input,hint ? element('small',{},hint) : null);
 }

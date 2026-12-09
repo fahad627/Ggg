@@ -131,10 +131,12 @@ final class BetweenUsTests: XCTestCase {
                 case "timeline":
                     let sorted = session.memories.sorted { $0.year < $1.year }.map(\.id)
                     for (target, id) in sorted.enumerated() {
-                        while let index = model.archive.session?.timelineOrder.firstIndex(of: id), index > target {
+                        for _ in 0..<sorted.count {
+                            guard let index = model.archive.session?.timelineOrder.firstIndex(of: id), index > target else { break }
                             model.moveMemory(id, offset: -1)
                         }
                     }
+                    XCTAssertEqual(model.archive.session?.timelineOrder, sorted)
                     model.checkTimeline()
                     model.next(done: true)
                 case "consent": model.consentToActivity()

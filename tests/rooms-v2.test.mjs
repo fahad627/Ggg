@@ -9,6 +9,24 @@ import { test } from 'node:test';
 import { createRoomServer } from '../server/rooms.mjs';
 import { RoomClient, RoomError } from '../core/room-client.mjs';
 
+test('default room transport preserves the browser global fetch receiver', async () => {
+  const original = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async function () {
+    assert.equal(this, globalThis);
+    calls += 1;
+    return { ok: true, json: async () => ({ token: 'test-token', room: { version: 0 }, state: { version: 0 } }) };
+  };
+  try {
+    const client = new RoomClient('https://rooms.example.com');
+    await client.create({ gameId: 'mind', role: 'husband', name: 'Player', privateAnswersConsent: true });
+    assert.equal(calls, 1);
+    client.disconnect();
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
 const choices = [
   { id: 'coffee', label: { ar: 'قهوة', en: 'Coffee' } },
   { id: 'walk', label: { ar: 'تمشية', en: 'A walk' } },

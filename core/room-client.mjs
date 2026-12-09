@@ -13,7 +13,7 @@ export class RoomClient {
   #timer = null;
   #generation = 0;
 
-  constructor(endpoint, { fetchImpl = globalThis.fetch } = {}) {
+  constructor(endpoint, { fetchImpl = (...args) => globalThis.fetch(...args) } = {}) {
     if (!endpoint) throw new RoomError('ENDPOINT_REQUIRED', 'Add the publisher’s HTTPS room-server address in settings to play on two phones.');
     let parsed;
     try { parsed = new URL(endpoint); }
