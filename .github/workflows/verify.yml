@@ -104,13 +104,16 @@ jobs:
           preferred = next((phone for phone in phones if phone["name"] in ("iPhone 17 Pro", "iPhone 16 Pro")), None)
           print((preferred or phones[0])["udid"])
           ')"
+          # StoreKitTest needs a fully booted simulator and a locally signed app/test host.
+          xcrun simctl boot "$device" || true
+          xcrun simctl bootstatus "$device" -b
           xcodebuild -project ios/BetweenUs.xcodeproj -scheme BetweenUs \
             -configuration Debug -destination "platform=iOS Simulator,id=$device" \
             -derivedDataPath "$RUNNER_TEMP/between-us-build" \
             -resultBundlePath "$RUNNER_TEMP/native-tests.xcresult" \
             -parallel-testing-enabled NO -test-timeouts-enabled YES \
             -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 120 \
-            CODE_SIGNING_ALLOWED=NO test
+            CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" test
           mkdir -p "$RUNNER_TEMP/between-us-screenshots"
           xcrun simctl status_bar "$device" override --time '9:41' --dataNetwork wifi --wifiMode active --wifiBars 3 --cellularMode active --cellularBars 4 --batteryState discharging --batteryLevel 100
           for lang in ar en; do
