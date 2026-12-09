@@ -7,8 +7,10 @@ export default defineConfig({
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   maxFailures: process.env.CI ? 5 : undefined,
-  workers: process.env.CI ? 2 : undefined,
-  timeout: 45_000,
+  // Serial CI prevents Chromium software rendering competing with WebKit for CPU.
+  workers: process.env.CI ? 1 : undefined,
+  // Five-round 3D flows take longer on software-rendered CI runners.
+  timeout: process.env.CI ? 120_000 : 45_000,
   expect: { timeout: 10_000 },
   outputDir: 'test-results/ui',
   reporter: [['list'], ['html', { outputFolder: 'playwright-report', open: 'never' }]],
