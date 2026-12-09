@@ -10,14 +10,17 @@ final class AppModel: ObservableObject {
     @Published var issue: String?
     @Published var showSession = false
     private let store = SecureStore()
+    private let persistLocally: Bool
     private var canSave = true
     private var soundPlayer: AVAudioPlayer?
 
-    init() {
+    init(persistLocally: Bool = true) {
+        self.persistLocally = persistLocally
         do {
             let existed = store.exists
-            archive = try store.read()
-            if !existed {
+            if persistLocally { archive = try store.read() }
+            else { archive = UserArchive() }
+            if persistLocally && !existed {
                 archive.history = UserDefaults.standard.stringArray(forKey: "baynana.history.v2") ?? []
                 archive.settings.sound = UserDefaults.standard.bool(forKey: "baynana-sound")
                 try store.write(archive)
@@ -30,7 +33,7 @@ final class AppModel: ObservableObject {
     }
 
     func persist() {
-        guard canSave else { return }
+        guard canSave && persistLocally else { return }
         do { try store.write(archive) }
         catch { issue = "save" }
     }
@@ -66,6 +69,7 @@ final class AppModel: ObservableObject {
         else if session.game == .lines || session.game == .messages { session.phase = "write" }
         else if session.game == .moments { session.phase = "memory" }
         else if session.game == .unspoken || session.game == .timed { session.phase = "timerReady" }
+        else if session.game == .afterhours && session.card?.kind == "action" { session.phase = "consent" }
         else { session.phase = session.card?.kind == "action" ? "timerReady" : "prompt" }
         if session.phase != "doors" { remember(session.card) }
         session.updatedAt = Date()
@@ -169,8 +173,24 @@ final class AppModel: ObservableObject {
         feedback()
     }
 
+    func consentToActivity() {
+        guard var session = archive.session, session.game == .afterhours,
+              session.phase == "consent", !session.activityConsents.contains(session.actor) else { return }
+        session.activityConsents.append(session.actor)
+        if session.activityConsents.count == 2 {
+            session.actor = session.firstRole
+            session.phase = "timerReady"
+        } else {
+            session.actor = session.otherRole
+            session.phase = "hidden"
+        }
+        archive.session = session
+        persist()
+    }
+
     func timer() {
         guard var session = archive.session, session.phase == "timerReady" else { return }
+        if session.game == .afterhours && session.card?.kind == "action" && session.activityConsents.count != 2 { return }
         session.deadline = Date().addingTimeInterval(TimeInterval(session.card?.duration ?? 30))
         session.phase = "running"
         archive.session = session
@@ -203,6 +223,7 @@ final class AppModel: ObservableObject {
         session.deadline = nil
         session.revealAt = nil
         session.revealConsents = []
+        session.activityConsents = []
         session.updatedAt = Date()
         if session.isFinished {
             archive.completedSessions += 1

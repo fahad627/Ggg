@@ -22,6 +22,30 @@ const config = {
   afterhours: { stage: 4, kind: 'question', tags: ['romance', 'closeness'], role: 'either', premium: true },
 };
 
+// These recurring subtopics are editorial assignments to the authored order.
+// They give adaptive choice engines meaningful groups beyond their broad tags.
+const choiceSubtopics = {
+  mind: [
+    'food','leisure','time-together','care','home','food','leisure','home',
+    'travel','care','leisure','leisure','food','time-together','care','memories',
+    'food','leisure','adventure','care','play','food','time-together','care',
+    'leisure','home','time-together','care','conversation','food','travel','play',
+    'adventure','care','home','conversation','memories','care','care','leisure',
+    'adventure','conversation','food','conversation','travel','adventure','leisure','care',
+    'conversation','travel','conversation','food','travel','travel','conversation','conversation',
+  ],
+  sync: [
+    'time-together','care','home','time-together','care','leisure','time-together','adventure',
+    'conversation','care','memories','conversation','adventure','time-together','home','leisure',
+    'time-together','conversation','conversation','care','travel','time-together','conversation','romance',
+    'conversation','dreams','adventure','romance','care','memories','travel','home',
+    'conversation','conversation','care','leisure','home','dreams','travel','romance',
+    'leisure','leisure','care','home','care','care','appreciation','adventure',
+    'appreciation','adventure','time-together','time-together','care','home','care','memories',
+  ],
+};
+for (const subtopics of Object.values(choiceSubtopics)) assert.equal(subtopics.length, 56);
+
 const library = existing.flatMap((round, roundIndex) => {
   const stage = storyStages[roundIndex];
   return round.cards.map(card => ({
@@ -76,6 +100,7 @@ for (const [lineIndex, raw] of source.split(/\r?\n/).entries()) {
     premium: settings.premium,
   };
   if (game === 'mind' || game === 'sync') {
+    card.tags.push(choiceSubtopics[game][index]);
     assert.ok(extra, 'Missing options on line ' + (lineIndex + 1));
     card.options = extra.split(';').map((pair, option) => {
       const labels = pair.split('~');
@@ -89,6 +114,10 @@ for (const [lineIndex, raw] of source.split(/\r?\n/).entries()) {
     card.kind = extra;
     card.role = extra === 'action' ? 'together' : 'either';
     card.stage = Math.min(4, 1 + Math.floor(index / 14));
+  } else if (game === 'afterhours' && extra === 'action') {
+    card.kind = 'action';
+    card.role = 'together';
+    card.duration = 30;
   } else {
     assert.equal(extra, undefined, 'Unexpected field on line ' + (lineIndex + 1));
   }
@@ -103,6 +132,16 @@ for (const [lineIndex, raw] of source.split(/\r?\n/).entries()) {
 }
 
 for (const gameId of Object.keys(config)) assert.equal(counts[gameId], 56, gameId + ' needs 56 authored prompts');
+// Use narrow, explicit topic words so optional filters describe real subject matter.
+for (const card of library) {
+  const english = card.title.en + ' ' + card.text.en;
+  const arabic = card.title.ar + ' ' + card.text.ar;
+  if (/\b(travel\w*|trips?|journeys?|flights?|airport|suitcase)\b/i.test(english)
+      || /سفر|سفرة|سفرات|رحلة|رحلات/.test(arabic)) card.tags.push('travel');
+  if (/\b(dreams?|ambitions?|aspirations?|goals?)\b/i.test(english)
+      || /أحلام|أحلم|حلم|طموح|هدف/.test(arabic)) card.tags.push('dreams');
+  card.tags = [...new Set(card.tags)];
+}
 assert.equal(library.length, 1008);
 const serialized = JSON.stringify(library) + '\n';
 const destination = new URL('content/library.json', root);

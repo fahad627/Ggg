@@ -95,3 +95,27 @@ test('invalid catalog containers and entries produce diagnostics', () => {
   changed[0] = null;
   assert.ok(auditLibrary(changed).errors.some(error => /Invalid entry/.test(error)));
 });
+
+test('choice modes expose recurring informative subtopics for adaptation and optional topic filters', () => {
+  for (const game of ['mind', 'sync']) {
+    const cards = library.filter(card => card.game === game);
+    const groups = new Map();
+    for (const card of cards) {
+      const informative = card.tags.filter(tag => !['preferences', 'plans'].includes(tag));
+      assert.ok(informative.length, card.id);
+      for (const tag of informative) groups.set(tag, (groups.get(tag) ?? 0) + 1);
+    }
+    assert.ok(groups.size >= 6);
+    assert.ok([...groups.values()].filter(count => count >= 2).length >= 6);
+  }
+  for (const tag of ['travel', 'dreams']) {
+    assert.ok(library.filter(card => card.tags.includes(tag)).length >= 2);
+  }
+});
+
+test('the romantic finale includes genuine optional activities alongside questions', () => {
+  const cards = library.filter(card => card.game === 'afterhours');
+  assert.equal(cards.filter(card => card.kind === 'action').length, 12);
+  assert.equal(cards.filter(card => card.kind === 'question').length, 44);
+  assert.ok(cards.filter(card => card.kind === 'action').every(card => card.role === 'together' && card.duration === 30));
+});

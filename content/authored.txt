@@ -456,18 +456,18 @@
 باب ختامنا|Our ending door|اختاروا اسمًا للذكرى اللي بتاخذونها من هالمسار، وقولوا سبب الاختيار.|Name the memory you will take from this path and explain your choice.|action
 باب اختيارك|Your-choice door|كيف ودك نكمل الجلسة إذا صار عندك الخيار بالكامل؟|How would you like us to continue if the choice were entirely yours?|question
 @afterhours
-وقتنا الحين|Our time now|وش يخليك تحس إن وقتنا الليلة مخصص لنا فعلًا؟|What helps tonight feel like time that truly belongs to us?
+وقتنا الحين|Our time now|اتفقوا على شيء واحد تبعدونه عن جلستكم عشان يكون انتباهكم لبعض، وابدأوا بكلمة ترحيب.|Agree on one distraction to put aside so you can focus on each other, then offer a warm welcome.|action
 الكلمة القريبة|Words that feel close|وش كلمة حب تبي تسمعها مني وأنا قريب منك؟|What loving words would you like to hear with me nearby?
-نظرة وابتسامة|A glance and a smile|إذا تطالعني وتبتسم، وش ودك أفهم من نظرتك؟|When you look at me and smile, what would you like me to understand?
+نظرة وابتسامة|A glance and a smile|إذا كان مريحًا لكم، تبادلوا نظرة وابتسامة، وكل واحد يقول وش فهم من ابتسامة الثاني.|If comfortable, exchange a look and a smile, then each share what you read in the other’s smile.|action
 مجاملة مختلفة|A different compliment|وش مجاملة ودك تسمعها عن شخصيتك بدل مظهرك الليلة؟|What compliment about your character would you enjoy tonight?
 أقول إعجابي|Expressing admiration|كيف تحب أعبر عن إعجابي فيك بدون ما أخليك تستحي أكثر من راحتك؟|How would you like me to show admiration without making you uncomfortably shy?
 قرب بالاختيار|Closeness by choice|وش يساعدك تقول لي إذا ودك بقرب أكثر أو مساحة أكثر؟|What helps you tell me whether you would like more closeness or more space?
 طلبك مرحب فيه|Your request is welcome|وش طلب رومانسي بسيط ودك تقوله لي الحين؟|What simple romantic request would you like to make right now?
 غزل يعرفني|Flirting that knows me|وش فرق تحسّه بين غزل عام وغزل تشعر إنه لك أنت؟|What makes flirting feel personal to you rather than generic?
-همسة لطيفة|A gentle whisper|وش جملة ودك أهمسها لك بعيدًا عن الناس؟|What would you love me to whisper just for you?
+همسة لطيفة|A gentle whisper|كل واحد يختار جملة حب بسيطة ويقولها للثاني بهمس، إذا كان هذا مريحًا لكم.|Each choose a simple loving sentence and whisper it to your partner, if that feels comfortable.|action
 لقاء له معنى|A meaningful meeting|وش يخلي لقانا بعد غيبة له طعم مختلف؟|What makes seeing each other after time apart feel different?
-أمسك يدك؟|May I hold your hand?|كيف تحب أدعوك لمسك اليد بطريقة مريحة لك؟|How would you like me to offer to hold your hand comfortably?
-حضن يناسبك|A hug that suits you|وش علامة منك تساعدني أعرف إن الحضن مرحب فيه؟|What sign could help me know that a hug is welcome?
+أمسك يدك؟|May I hold your hand?|كل واحد يسأل الثاني إذا ودّه يمسك يده. إذا اتفقتوا، اقعدوا لحظة كذا وقولوا شي لطيف.|Ask each other whether you would like to hold hands. If you agree, sit that way briefly and share something kind.|action
+حضن يناسبك|A hug that suits you|اعرضوا على بعض حضنًا قصيرًا أو جلسة قريبة، وخلو كل واحد يختار اللي يناسبه بدون تبرير.|Offer each other a brief hug or sitting close, letting each choose what feels right without needing to explain.|action
 موعد بلا استعجال|A date without rushing|أي جزء من موعدنا ودك نعطيه وقتًا أطول؟|Which part of our date would you like us to enjoy longer?
 أنت قدامي|Here with you|وش أول تفصيل يلفت انتباهك فيني وأنا قدامك بهدوء؟|What detail first catches your attention when I am quietly here with you?
 دعوة للقلب|A heartfelt invitation|وش الدعوة الرومانسية اللي تتمنى أبادر فيها قريب؟|What romantic invitation would you love me to initiate soon?
@@ -475,12 +475,12 @@
 تلميح واضح|A clear hint|كيف نلمح لبعض إننا ودنا بوقت خاص بدون تخمين متعب؟|How can we let each other know we want private time without difficult guessing?
 أحب طريقتك|Your own way|وش طريقتي في الغزل اللي تحسها تشبهني وتحبها؟|Which way I flirt feels like me and makes you happy?
 بداية السهرة|Starting the evening|وش بداية رومانسية بسيطة تحبها لسهرتنا الجاية؟|What simple romantic opening would you enjoy for our next evening?
-أغنية ورقصة|A song and a dance|لو دعوتك لرقصة هادية، وش أغنية تختار؟|If I invited you to a gentle dance, what song would you choose?
+أغنية ورقصة|A song and a dance|إذا ودكم برقصة، اختاروا لحنًا تعرفونه وابدأوا حركة هادية سوا. وتقدرون تختارون الدندنة بدلها.|If you would enjoy a dance, choose a familiar tune and gently move together. Humming together is also an option.|action
 قعدة قريبة|Sitting close|وش نوع الجلسة اللي تحسّسك بالقرب والراحة بنفس الوقت؟|What way of sitting together feels both close and comfortable?
 على طبيعتنا|Being ourselves|متى تحس إنك أكثر واحد على طبيعته معي؟|When do you feel most able to be yourself with me?
 غزل من البدايات|Early-day flirting|وش جملة من أول أيامنا ودك أقولها لك الليلة؟|What line from our early days would you love me to say tonight?
 اهتمام لليلة|Care for tonight|وش تفصيل أقدر أراعيه عشان تروق الليلة معي؟|What detail could I take care of to help you relax with me tonight?
-كلام أعمق|A deeper conversation|وش شعور حلو تجاه علاقتنا ودك تعبّر عنه أكثر؟|What lovely feeling about our relationship would you like to express more?
+كلام أعمق|A deeper conversation|كل واحد يقول شعورًا حلوًا تجاه علاقتكم، والثاني يعيد معناه بكلماته عشان يتأكد إنه فهمه.|Each share a lovely feeling about your relationship, then let your partner reflect its meaning in their own words.|action
 إعجاب يتجدد|Renewed attraction|وش شي بسيط أسويه يرجع لك شعور الإعجاب من جديد؟|What small thing I do renews your sense of attraction?
 ابتسامة أخفيتها|A hidden smile|وش مرة غازلتك وفرحت أكثر مما بيّنت لي؟|When did my flirting delight you more than you let on?
 أمنية من عندك|A wish of your own|وش أمنية عاطفية صغيرة تتمنى نرتب لها وقتًا؟|What little affectionate wish would you like us to make time for?
@@ -490,25 +490,25 @@
 شوق بهدوء|Quietly missing you|كيف تحب أقول إني مشتاق لك إذا ما ودك بكلام كثير؟|How would you like me to show I miss you when you do not want many words?
 خطوة نختارها|A step we choose|وش لفتة حنان تحب نسأل بعض عنها قبل نسويها؟|Which affectionate gesture would you like us to ask about before trying?
 دفا الكلام|Warm words|وش جملة تطمنك إن قربنا على راحتنا الاثنين؟|What could I say to reassure you that closeness follows both our comfort levels?
-مجاملة بعيونك|A face-to-face compliment|وش تحب أقوله لك وأنا أطالعك بدون استعجال؟|What would you love me to say while looking at you without rushing?
+مجاملة بعيونك|A face-to-face compliment|إذا كان مريحًا، طالعوا بعض وقولوا مجاملة محددة عن شيء تحبونه في الثاني الآن.|If comfortable, look at each other and offer a specific compliment about something you love right now.|action
 عالمنا الصغير|Our little world|وش تفصيل يخلي جلستنا تحسها عالمًا لنا؟|What detail makes time together feel like our own little world?
 نرجع للعفوية|Returning to spontaneity|وش عادة رومانسية بسيطة ودك ترجع عفوية بيننا؟|What simple romantic habit would you like to feel natural between us again?
-قبلة أم حضن|A kiss or a hug|إذا كنت مرتاحًا، وش تختار للحظة حنان الآن: قبلة أو حضن أو جلسة قريبة؟|If comfortable, would you choose a kiss, a hug, or sitting close right now?
+قبلة أم حضن|A kiss or a hug|اسألوا بعض عن اختيار مريح للحظة حنان: قبلة أو حضن أو جلسة قريبة. نفذوا الاختيار فقط إذا اتفقتوا.|Ask what would feel comfortable: a kiss, a hug, or sitting close. Share the gesture only if you both choose it.|action
 شي ما نستعجله|Something to linger over|وش لحظة بيننا تحب نبطئ فيها ونستمتع بالوقت؟|What moment between us would you like us to slow down and enjoy?
 دعوة لطيفة|A gentle offer|كيف تحب يكون ردي إذا اخترت تغيّر فكرتك عن نشاط رومانسي؟|How would you like me to respond if you change your mind about a romantic activity?
 بيننا ذكرى|A memory between us|وش ذكرى قرب هادية تذكّرك إننا نفهم بعض؟|Which gentle memory of closeness reminds you that we understand each other?
 على صوتك أحب|In your voice|كيف تحب تناديني إذا كانت الجلسة خاصة بيننا؟|How do you like to address me when it is just the two of us?
 اهتمام جديد|Fresh affection|وش طريقة اهتمام ما جرّبناها وودك نناقشها سوا؟|What new way of showing care would you like us to discuss?
-لك مني|From me to you|وش شيء عاطفي أقدر أقدمه لك وما يحتاج شراء أو تجهيز؟|What affectionate thing could I offer without buying or preparing anything?
+لك مني|From me to you|كل واحد يعرض لفتة اهتمام بسيطة يقدر يسويها الآن، وشريكه يختار يقبلها أو يقترح لفتة ثانية.|Each offer a small caring gesture you could do now, leaving your partner free to accept or suggest another.|action
 وقت أرتاح لك|Feeling at ease with you|وش يخليك تشعر إنك تقدر تقول رغبتك الرومانسية بدون حكم؟|What helps you feel comfortable sharing a romantic wish without judgment?
 لحظة نمدح فيها|A moment to appreciate|وش صفة في قربنا العاطفي ودك أقول لك إني أقدّرها؟|What part of our emotional closeness would you like me to appreciate aloud?
 نحفظ مزاجنا|Respecting our mood|كيف نعرف إن الليلة تناسبنا للغزل أو نكتفي بصحبة هادية؟|How can we tell whether tonight suits flirting or simply quiet company?
 إذا قلت أحبك|When I say I love you|وش تحب يجي مع كلمة أحبك عشان تحس معناها؟|What would you love to accompany I love you so you feel its meaning?
 مبادرة على ذوقنا|An invitation our way|وش فكرة رومانسية تحب نقسم ترتيبها بيننا؟|What romantic idea would you enjoy sharing the planning for?
-نهاية تطمّن|A reassuring ending|وش نهاية للسهرة تخليك تنام وأنت مرتاح لقربنا؟|What ending to the evening would leave you feeling comfortable and connected?
+نهاية تطمّن|A reassuring ending|كل واحد يقترح ختامًا هاديًا لسهرتكم، وبعدين اتفقوا على فكرة تحترم راحة الاثنين.|Each suggest a peaceful ending to your evening, then agree on an idea that respects both your comfort.|action
 خمس دقايق|Five minutes|لو لقينا خمس دقايق لنا قبل ننشغل، وش تختار نسوي فيها؟|If we found five minutes before life got busy, how would you like to spend them?
 تفصيل الليلة|Tonight’s little detail|وش تفصيل لطيف من هالليلة ودك نكرره بموعد ثاني؟|What lovely detail from tonight would you like to repeat on another date?
 أعترف بشوقي|Saying I miss you|وش أسهل عبارة عليك تقول فيها إنك تبي وقتًا قريبًا معي؟|What feels like an easy way to say you want time close to me?
 نبقى شوي|Staying a little longer|كيف تحب أدعوك نطوّل لحظتنا بدون ما تحس بضغط؟|How would you like me to invite you to linger without pressure?
 الليلة وبكرة|Tonight and tomorrow|وش لفتة من الليلة ودك يكون لها أثر حلو بكرة؟|What gesture tonight would you like to carry into tomorrow?
-ختامنا الليلة|Our ending tonight|وش ودك نختار سوا لبقية الليلة، مع راحة كل واحد فينا؟|What would you like us to choose for the rest of tonight while respecting both our comfort?
+ختامنا الليلة|Our ending tonight|اختموا اللعبة بطلب رومانسي واضح من كل واحد. اسمعوا الطلبين واختاروا سوا كيف تكملون الليلة براحتكم.|End the game with one clear romantic request each. Listen to both and choose together how to continue comfortably.|action

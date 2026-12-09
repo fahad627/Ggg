@@ -172,7 +172,7 @@ struct NativeSessionView: View {
         VStack(spacing: 18) {
             Image(systemName: session.game.symbol).font(.system(size: 44, weight: .ultraLight)).foregroundStyle(Color.sky)
             Text(roleName(session.actor, session: session)).font(.title2.bold())
-            Text(session.answers.isEmpty ? t("صاحب الدور يفتح البطاقة ويبدأ بالإجابة أو تنفيذ التحدي. شريكك يسمع، وتقدرون تشاركون بعدها.", "The player whose turn it is opens the card and answers or performs first. Your partner listens and may share afterwards.") : t("سلّموا الجوال للطرف الثاني. جوابه أو تخمينه هو المطلوب الحين، والجواب الأول مخفي.", "Pass the phone. Your partner answers or guesses now, while the first answer stays hidden."))
+            Text(session.game == .afterhours && !session.activityConsents.isEmpty ? t("سلّموا الجوال للطرف الثاني. يفتح بطاقته ويختار إذا ودّه يشارك.", "Pass the phone. Your partner opens the card and chooses whether to join.") : session.answers.isEmpty ? t("صاحب الدور يفتح البطاقة ويبدأ بالإجابة أو تنفيذ التحدي. شريكك يسمع، وتقدرون تشاركون بعدها.", "The player whose turn it is opens the card and answers or performs first. Your partner listens and may share afterwards.") : t("سلّموا الجوال للطرف الثاني. جوابه أو تخمينه هو المطلوب الحين، والجواب الأول مخفي.", "Pass the phone. Your partner answers or guesses now, while the first answer stays hidden."))
                 .multilineTextAlignment(.center).foregroundStyle(.secondary)
             Button(roleName(session.actor, session: session)) { model.reveal() }
                 .buttonStyle(WorldButton())
@@ -236,6 +236,11 @@ struct NativeSessionView: View {
                         .buttonStyle(WorldButton())
                 case "sealed": sealed(session)
                 case "result": pairResult(session)
+                case "consent":
+                    Text(t("هاللحظة تحتاج موافقتكم الاثنين. كل واحد يفتح البطاقة ويختار بنفسه، وتقدرون تتجاوزونها بدون خصم.", "This moment needs both of you to agree. Each opens the card and chooses individually. You can skip without losing points."))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                    Button(t("\(roleName(session.actor, session: session)) · موافق", "\(roleName(session.actor, session: session)) · I agree")) { model.consentToActivity() }
+                        .buttonStyle(WorldButton())
                 case "timerReady":
                     Text(t("المؤقت يبدأ إذا وافقتوا على التحدي.", "The timer starts when you choose to take the challenge."))
                         .font(.subheadline).foregroundStyle(.secondary)

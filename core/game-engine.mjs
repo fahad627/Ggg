@@ -171,7 +171,9 @@ function loadRound(state) {
   } else {
     if (state.gameId === 'sync' && state.adaptiveTags.length) {
       const nextIndex = state.deck.findIndex((card, index) => index >= state.roundIndex &&
-        roleEligible(card, state.role) && card.tags.some(tag => state.adaptiveTags.includes(tag)));
+        roleEligible(card, state.role) && (state.adaptiveMode === 'different'
+          ? !card.tags.some(tag => state.adaptiveTags.includes(tag))
+          : card.tags.some(tag => state.adaptiveTags.includes(tag))));
       if (nextIndex > state.roundIndex) {
         const selected = state.deck[nextIndex];
         const nextRole = nextIndex % 2 === 0 ? 'husband' : 'wife';
@@ -280,6 +282,7 @@ export function createSession(gameId, settings, library, history = [], random = 
     route: [],
     routeStage: 1,
     adaptiveTags: [],
+    adaptiveMode: 'related',
     answers: {},
     result: null,
     guess: null,

@@ -603,10 +603,17 @@ function settingsView() {
   };
   return h('section',{className:'page'},h('div',{className:'page-top'},h('h1',{},t('settings'))),h('div',{className:'page-surface'},
     h('div',{className:'settings-section'},field(t('language'),languageSelect),field(t('theme'),themeSelect),checkbox(t('sound'),preferences().sound,event => change('sound',event.target.checked)),checkbox(t('haptics'),preferences().haptics,event => change('haptics',event.target.checked)),checkbox(t('motion'),preferences().reduceMotion,event => change('reduceMotion',event.target.checked))),
-    h('div',{className:'settings-section'},h('h2',{},t('topics')),...['travel','memories','affection','dreams'].map(tag => checkbox(t(tag),preferences().excludedTags.includes(tag),event => {
+    h('div',{className:'settings-section'},h('h2',{},t('topics')),...['travel','memories','closeness','dreams'].map(tag => checkbox(t(tag),preferences().excludedTags.includes(tag),event => {
       const tags = new Set(preferences().excludedTags);
       event.target.checked ? tags.add(tag) : tags.delete(tag);
       preferences().excludedTags = [...tags];
+      void persist();
+    }))),
+    h('div',{className:'settings-section'},h('h2',{},language() === 'ar' ? 'مواضيع نحبها أكثر' : 'Topics we enjoy most'),...['memories','romance','plans','support'].map(tag => checkbox(t(tag === 'support' ? 'careTopic' : tag),preferences().preferredTags.includes(tag),event => {
+      const tags = new Set(preferences().preferredTags);
+      if (event.target.checked) tags.add(tag);
+      else tags.delete(tag);
+      preferences().preferredTags = [...tags];
       void persist();
     }))),
     h('div',{className:'settings-section'},h('h2',{},t('room')),h('p',{className:'notice'},t('roomUnavailable')),field(t('endpoint'),endpoint),button(t('save'),saveEndpoint,{className:'secondary'}),button(t('joinRoom'),() => roomModal(selectedGame()),{className:'secondary'})),

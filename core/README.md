@@ -38,7 +38,7 @@ The content library is an array of `{id, game, stage, age, kind, title:{ar,en}, 
 
 The caller must pass content permitted by the actual purchase entitlement. A client-set `premium` field or `maxStage` value is a presentation choice. The engine does not authorize App Store purchases. Set `maxStage:1` and pass the free library for the free story preview. Full story sessions include all stages up to `maxStage`; short requested sessions are raised to one round per included stage. After Hours uses stages 3–5 up to the allowed level. If filters leave insufficient cards for all required stages, the engine rejects the session with `NO_CONTENT`.
 
-History is an array of previously displayed IDs, ordered oldest to newest. Selection favors unseen cards, then the oldest seen cards, with relationship-specific and preferred topics used as tie-breakers. Displayed cards enter history on explicit reveal. Skipping a closed card leaves it unseen. Every session has distinct displayed IDs. In Sync may move a later card with a shared topic into the next round after a matching answer.
+History is an array of previously displayed IDs, ordered oldest to newest. Selection favors unseen cards, then the oldest seen cards, with relationship-specific and preferred topics used as tie-breakers. Displayed cards enter history on explicit reveal. Skipping a closed card leaves it unseen. Every session has distinct displayed IDs. In Sync may move a later card with a shared subtopic into the next round after matching choices, or explore a different subtopic after different choices. Broad classification tags are excluded from this adaptation.
 
 ## Player handoff and private state
 

@@ -132,6 +132,7 @@ struct NativeSession: Codable, Identifiable {
     var deadline: Date?
     var revealAt: Date?
     var revealConsents: [String] = []
+    var activityConsents: [String] = []
     var route: [Int] = []
     var startedAt = Date()
     var updatedAt = Date()
@@ -174,6 +175,7 @@ enum NativeRules {
     }
 
     static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
+        guard unlocked || game.isFree || game == .story else { return nil }
         let age = settings.relationshipAge
         let cards = library.filter {
             $0.game == game.rawValue && ($0.age == 0 || $0.age == age) &&

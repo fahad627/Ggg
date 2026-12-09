@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 const GAME_IDS = ['story', 'mind', 'lines', 'moments', 'unspoken', 'sync', 'timed', 'curtain', 'messages', 'afterhours'];
 const KINDS = ['question', 'action', 'choice', 'prompt', 'memory', 'message'];
 const ROLES = ['either', 'husband', 'wife', 'together'];
-const TAGS = ['preferences', 'play', 'memories', 'appreciation', 'support', 'romance', 'closeness', 'plans', 'expression'];
+const TAGS = ['preferences', 'play', 'memories', 'appreciation', 'support', 'romance', 'closeness', 'plans', 'expression', 'leisure', 'food', 'home', 'care', 'adventure', 'conversation', 'time-together', 'travel', 'dreams'];
 const STOP_WORDS = new Set(('وش شي اذا إذا في من على عن فيه فيها لي لك لنا هو هي أو او ما كل واحد بعض الثاني هذا هذي the a an to of in on for with you your me my us our we and or is are it each other partner would what how which when if that this something one').split(/\s+/));
 
 export function normalizeText(text) {

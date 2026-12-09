@@ -384,3 +384,20 @@ test('the release content library starts every game for all five relationship le
     }
   }
 });
+
+
+test('sync ignores broad tags and explores another subtype after different choices', () => {
+  const cards = library('sync').map((card, index) => ({
+    ...card,
+    tags: ['preferences', 'plans', index === 2 ? 'adventure' : 'home'],
+  }));
+  let state = createSession('sync', { rounds: 5 }, cards, [], () => 0.5);
+  state = reveal(state);
+  state = act(state, 'answer', { value: 'a' });
+  state = reveal(state);
+  state = act(state, 'answer', { value: 'b' });
+  assert.deepEqual(state.adaptiveTags, ['home']);
+  assert.equal(state.adaptiveMode, 'different');
+  state = act(state, 'next', { role: state.role });
+  assert.ok(state.current.tags.includes('adventure'));
+});

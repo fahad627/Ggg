@@ -58,4 +58,41 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(restored.answers["husband"], "a")
         XCTAssertTrue(NativeRules.valid(restored))
     }
+    @MainActor
+    func testAfterHoursActivityRequiresTwoSeparateRevealsAndConsents() throws {
+        let library = try NativeRules.library()
+        let action = try XCTUnwrap(library.first { $0.game == "afterhours" && $0.kind == "action" })
+        let model = AppModel(persistLocally: false)
+        model.archive.settings.sound = false
+        model.archive.settings.haptics = false
+        model.archive.session = NativeSession(game: .afterhours, settings: model.archive.settings, cards: [action])
+        model.timer()
+        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        model.reveal()
+        XCTAssertEqual(model.archive.session?.phase, "consent")
+        model.consentToActivity()
+        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        XCTAssertEqual(model.archive.session?.actor, "wife")
+        model.consentToActivity()
+        XCTAssertEqual(model.archive.session?.activityConsents.count, 1)
+        model.timer()
+        XCTAssertNil(model.archive.session?.deadline)
+        model.reveal()
+        XCTAssertEqual(model.archive.session?.phase, "consent")
+        model.consentToActivity()
+        XCTAssertEqual(model.archive.session?.phase, "timerReady")
+        XCTAssertEqual(model.archive.session?.activityConsents.count, 2)
+        model.timer()
+        XCTAssertEqual(model.archive.session?.phase, "running")
+        XCTAssertNotNil(model.archive.session?.deadline)
+    }
+
+    func testCustomCardCannotBypassPaidGameAccess() throws {
+        let library = try NativeRules.library()
+        var custom = try XCTUnwrap(library.first { $0.game == "afterhours" })
+        custom.id = "custom-unpaid-test"
+        custom.premium = false
+        XCTAssertNil(NativeRules.makeSession(game: .afterhours, settings: PlayerSettings(), library: [custom], history: [], unlocked: false))
+    }
+
 }

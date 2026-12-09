@@ -49,9 +49,16 @@ jobs:
       - run: npm run build:review
       - name: Exercise all ten games in the review build
         run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-browser-evidence
+          path: |
+            test-results
+            playwright-report
       - run: npm run build
       - name: Verify free and paid presentation in production build
-        run: BETWEEN_UI_MODE=production npx playwright test
+        run: BETWEEN_UI_MODE=production npx playwright test --output=test-results/production
       - uses: actions/upload-artifact@v4
         if: always()
         with:
