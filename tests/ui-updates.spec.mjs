@@ -64,7 +64,7 @@ test('a restored old document checks for a newer release on pageshow without man
   }finally{await context.close();await site.close()}
 });
 test('focus and pageshow keep a current private handoff intact',async({page})=>{
-  await page.goto('/');await page.locator('#start-experience').click();await page.locator('#adult-consent').check();await page.locator('#begin-game').click();
+  await page.goto('/');await page.locator('#start-experience').click();
   await page.locator('#reveal-card').click();await page.locator('.option').first().click();
   await page.route('**/build-info.json',route=>route.fulfill({json:{...build,buildId:'stale-cdn-metadata'}}));
   const checkedShell=page.waitForResponse(response=>new URL(response.url()).pathname==='/index.html');
@@ -80,14 +80,14 @@ test('a cached V2 document loading the fixed-name module enters the current shel
     await expect(page.locator('#start-experience')).toBeVisible();await expect(page).toHaveURL(site.base);
   }finally{await context.close();await site.close()}
 });
-test('an update does not interrupt an unsubmitted private draft',async({page})=>{
+test('an update does not interrupt a revealed private card',async({page})=>{
   test.skip(process.env.BETWEEN_UI_MODE==='production','Private writing is exercised with paid access in the review build.');
-  await page.goto('/');await page.locator('.scene-pagination').getByRole('button',{name:'Between the Lines',exact:true}).click();
-  await page.locator('#start-experience').click();await page.locator('#adult-consent').check();await page.locator('#begin-game').click();await page.locator('#reveal-card').click();
-  await page.locator('#answer-text').fill('UNSUBMITTED PRIVATE DRAFT');
+  await page.goto('/');await page.locator('.scene-pagination').getByRole('button',{name:'On Your Mind',exact:true}).click();
+  await page.locator('#start-experience').click();await page.locator('#reveal-card').click();
+  const revealed=await page.locator('#prompt-text').innerText();
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('between-update',{cancelable:true,detail:{recover:false}})));
   await expect(page.getByText('An update is ready. It will apply when you return to the menu.',{exact:true})).toBeVisible();
-  await expect(page.locator('#answer-text')).toHaveValue('UNSUBMITTED PRIVATE DRAFT');
+  await expect(page.locator('#prompt-text')).toHaveText(revealed);
   const reloaded=page.waitForEvent('framenavigated',{predicate:frame=>frame===page.mainFrame()});
   await page.locator('#nav-discover').click();await reloaded;
   await expect(page.locator('#start-experience')).toBeVisible();await expect(page.locator('#resume-last')).toBeVisible();
