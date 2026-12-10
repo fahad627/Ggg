@@ -157,6 +157,8 @@ struct NativeSession: Codable, Identifiable {
     var guessAttempts: [String: Int]? = nil
     var dailyKey: String? = nil
     var openedGiftCount: Int? = nil
+    var roundBridge: Localized? = nil
+    var weeklyKey: String? = nil
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -182,6 +184,7 @@ struct UserArchive: Codable {
     var playedGames: [String] = []
     var events: [ProductEvent]? = nil
     var completedDailyKey: String? = nil
+    var completedWeeklyKey: String? = nil
 }
 
 struct ProductEvent: Codable {
@@ -199,6 +202,10 @@ enum WeeklyInvitation {
         return ((week % 5) + 5) % 5
     }
     static var game: NativeGame { [.timed, .mind, .story, .afterhours, .story][index()] }
+    static func key(at date: Date = Date()) -> String {
+        let monday = Date(timeIntervalSince1970: 4 * 86400)
+        return String(Int(floor((date.timeIntervalSince(monday) + 3 * 3600) / (7 * 86400))))
+    }
     static func title(_ language: Language) -> String {
         let ar = ["ليلة الضحك", "تحدي معرفة الشريك", "حكاية من أول وجديد", "ليلة المفاجآت الصغيرة", "خمس لحظات لنا"]
         let en = ["A night for laughter", "How well do you know each other?", "A story worth returning to", "Little surprises tonight", "Five moments for us"]
@@ -872,6 +879,46 @@ enum NativeRules {
     }
 
     // Story variants belong to the same editorial idea, even when their words differ.
+    // These pairs are editorially authored, not generated from the couple's answers.
+    private static let storyLinks: [String: (String, Localized)] = [
+        "story-r1-t1-v1": ("story-r2-t2-v3", .init(ar: "حوّلوا اختياركم قبل شوي إلى إعلان للسهرة.", en: "Turn your previous choice into an advert for tonight.")),
+        "story-r1-t2-v1": ("story-r2-t1-v1", .init(ar: "خلّوا لغة العيون تصير لقطة مضحكة.", en: "Turn that look into a funny snapshot.")),
+        "story-r1-t3-v1": ("story-r2-t2-v1", .init(ar: "بعد الجائزة، حان وقت تقديم صاحبها!", en: "After the award, introduce its winner!")),
+        "story-r3-t1-v1": ("story-r4-t3-v1", .init(ar: "قبل ما تختارون المشوار، شوفوا إذا تعرفون وين يروق الثاني.", en: "Before picking an outing, see if you know where your partner unwinds.")),
+        "story-r6-t2-v1": ("story-r5-t2-v1", .init(ar: "الحين خلوا التقدير يصير موقفًا حقيقيًا تتذكرونه.", en: "Now bring that appreciation to life with a real memory.")),
+        "story-r9-t4-v1": ("story-r10-t3-v1", .init(ar: "حوّلوا الكلام إلى طريقة استقبال تعجبكم الاثنين.", en: "Turn those words into a welcome you both enjoy.")),
+        "story-r11-t1-v1": ("story-r12-t3-v1", .init(ar: "من الكلام عن الحب إلى كلمة تقولونها لبعض.", en: "From talking about love to saying it to each other."))
+    ]
+
+    static func linkNextRound(_ session: inout NativeSession, previous: LibraryCard, history: [String]) {
+        guard session.game == .story, session.dailyKey == nil, session.weeklyKey == nil,
+              let current = session.card, let link = storyLinks[previous.id],
+              let linked = session.reserve?.first(where: { $0.id == link.0 }),
+              linked.stage == current.stage, linked.kind == current.kind,
+              ["together", "either"].contains(linked.role),
+              !history.suffix(20).contains(linked.id),
+              !session.cards.enumerated().contains(where: { $0.offset != session.index && ideaFamily($0.element) == ideaFamily(linked) }) else { return }
+        session.cards[session.index] = linked
+        session.roundBridge = link.1
+    }
+
+    static func weeklySession(settings: PlayerSettings, library: [LibraryCard], history: [String], date: Date = Date()) -> NativeSession? {
+        var short = settings
+        short.rounds = 3
+        let rotation: [NativeGame] = [.timed, .mind, .story, .afterhours, .story]
+        let index = WeeklyInvitation.index(at: date)
+        for offset in 0..<rotation.count {
+            let game = rotation[(index + offset) % rotation.count]
+            // A short free session: keep the weekly spotlight within the user's chosen ceiling.
+            // At most three stages can be represented in the free pool.
+            if var session = makeSession(game: game, settings: short, library: library, history: history, unlocked: false) {
+                session.weeklyKey = WeeklyInvitation.key(at: date)
+                return session
+            }
+        }
+        return nil
+    }
+
     static func ideaFamily(_ card: LibraryCard) -> String {
         if card.game == "story" && card.id.hasPrefix("story-r") {
             return card.id.split(separator: "-").dropLast().joined(separator: "-")
