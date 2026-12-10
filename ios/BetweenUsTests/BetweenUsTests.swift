@@ -59,9 +59,9 @@ final class BetweenUsTests: XCTestCase {
         let cards = try NativeRules.library().filter { card in
             NativeGame.activeGames.contains { $0.rawValue == card.game }
         }
-        XCTAssertEqual(cards.count, 672)
+        XCTAssertEqual(cards.count, 726)
         XCTAssertEqual(Set(cards.map(\.id)).count, cards.count)
-        XCTAssertEqual(cards.filter(NativeRules.isPreviewCard).count, 140)
+        XCTAssertEqual(cards.filter(NativeRules.isPreviewCard).count, 158)
         for card in cards {
             XCTAssertFalse(card.title.ar.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, card.id)
             XCTAssertFalse(card.title.en.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, card.id)
@@ -81,6 +81,87 @@ final class BetweenUsTests: XCTestCase {
             if card.text.ar.hasPrefix("يا زوج،") { XCTAssertEqual(card.role, "husband", card.id) }
             if card.text.ar.hasPrefix("يا زوجة،") { XCTAssertEqual(card.role, "wife", card.id) }
         }
+    }
+
+    func testLightLevelSupportsAllFourGamesWithoutRaisingCeiling() throws {
+        let library = try NativeRules.library()
+        var settings = PlayerSettings()
+        settings.level = 1
+        settings.partnerLevel = 1
+        for game in NativeGame.activeGames {
+            for unlocked in [false, true] {
+                let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: library, history: [], unlocked: unlocked))
+                XCTAssertTrue(session.cards.allSatisfy { $0.stage == 1 })
+                if !unlocked { XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard)) }
+            }
+        }
+    }
+
+    func testDailyRotationVisitsEachFreeMindCardBeforeRepeating() throws {
+        let library = try NativeRules.library()
+        let start = Date(timeIntervalSince1970: 1_800_000_000)
+        let settings = PlayerSettings()
+        let count = library.filter { $0.game == "mind" && NativeRules.isPreviewCard($0) }.count
+        let results = try (0..<(count * 4)).compactMap { offset -> String? in
+            let day = start.addingTimeInterval(Double(offset) * 86400)
+            let session = try XCTUnwrap(NativeRules.dailySession(settings: settings, library: library, date: day))
+            return session.game == .mind ? session.card?.id : nil
+        }
+        XCTAssertEqual(results.count, count)
+        XCTAssertEqual(Set(results).count, count)
+    }
+
+    @MainActor
+    func testEntirelySkippedSessionIsNotCountedAsCompletion() throws {
+        let model = AppModel(persistLocally: false)
+        model.start(.story, unlocked: false)
+        let total = try XCTUnwrap(model.archive.session?.cards.count)
+        for _ in 0..<total { model.next(done: false) }
+        XCTAssertTrue(model.archive.session?.isFinished == true)
+        XCTAssertEqual(model.archive.completedSessions, 0)
+        XCTAssertEqual(model.archive.completedMoments, 0)
+    }
+
+    @MainActor
+    func testRefreshSavedCardUsesLatestTextWithoutReusingChoice() throws {
+        let model = AppModel(persistLocally: false)
+        model.start(.mind, unlocked: false)
+        let expected = try XCTUnwrap(model.archive.session?.card)
+        let index = try XCTUnwrap(model.archive.session?.index)
+        model.archive.session?.cards[index].text.ar = "صياغة قديمة"
+        model.answer(try XCTUnwrap(expected.options?.first?.id))
+        model.refreshSavedContent()
+        XCTAssertEqual(model.archive.session?.card, expected)
+        XCTAssertEqual(model.archive.session?.phase, "answer")
+        XCTAssertTrue(model.archive.session?.answers.isEmpty == true)
+    }
+
+    @MainActor
+    func testBonusOffersTwoAdditionalTurnsOnlyOnce() throws {
+        let model = AppModel(persistLocally: false)
+        model.archive.settings.rounds = 4
+        model.start(.mind, unlocked: false)
+        for _ in 0..<4 {
+            let option = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
+            model.answer(option)
+            model.revealMindChoice()
+            model.judgeMind(correct: true)
+        }
+        XCTAssertEqual(model.archive.session?.phase, "mindBonus")
+        XCTAssertEqual(model.archive.completedSessions, 0)
+        model.bonus()
+        XCTAssertEqual(model.archive.session?.cards.count, 6)
+        XCTAssertEqual(model.archive.session?.phase, "answer")
+        for _ in 0..<2 {
+            let option = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
+            model.answer(option)
+            model.revealMindChoice()
+            model.judgeMind(correct: true)
+        }
+        XCTAssertTrue(model.archive.session?.isFinished == true)
+        XCTAssertEqual(model.archive.completedSessions, 1)
+        XCTAssertEqual(model.archive.session?.guessAttempts?["husband"], 3)
+        XCTAssertEqual(model.archive.session?.guessAttempts?["wife"], 3)
     }
 
     func testStoryRhythmMixesInteractionsWithoutBreakingProgression() throws {
@@ -366,6 +447,7 @@ final class BetweenUsTests: XCTestCase {
                     if game == .mind { model.revealMindChoice() }
                     else { model.answer(try XCTUnwrap(session.card?.options?.first?.id)) }
                 case "mindReveal": model.judgeMind(correct: true)
+                case "mindBonus": model.finishMindBonus()
                 case "write": model.answer("A private thought from \(session.actor)")
                 case "memory": model.answer("Our memory \(session.index)", year: session.actor == "husband" ? 2020 : 2021)
                 case "timeline":
