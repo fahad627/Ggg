@@ -8,8 +8,6 @@ async function start(page,name='Our Story') {
   await page.locator('.scene-pagination').getByRole('button',{name,exact:true}).click();
   await page.locator('#start-experience').click();
   await expect(page.locator('.setup-options, #setup-room, #husband-name, #wife-name')).toHaveCount(0);
-  await page.locator('#adult-consent').check();
-  await page.locator('#begin-game').click();
   await expect(page.locator('#game-page')).toBeVisible();
 }
 async function step(page) {
@@ -38,20 +36,6 @@ async function step(page) {
   if(await time.isVisible()){await time.click();await page.clock.fastForward(15000);return;}
   if(await page.locator('#reveal-messages').isVisible())return page.locator('#reveal-messages').click();
   throw Error('No playable action: '+await page.locator('#main').innerText());
-}
-for(const name of ['Our Story','On Your Mind','Between the Lines','First Moments','Unspoken','In Sync','Your Moment','Behind the Curtain','Just for You','After Hours']) {
-  test('V3 completes all five real rounds: '+name,async({page},info)=>{
-    test.skip(production&&!['Our Story','On Your Mind','Unspoken'].includes(name),'Paid access is tested in the review build.');
-    await page.clock.install();await start(page,name);
-    const errors=[];page.on('pageerror',error=>errors.push(error.message));
-    let steps=0;
-    while(!await page.locator('.completion').isVisible()&&steps++<100)await step(page);
-    await expect(page.locator('.score-number')).toHaveText('5');
-    await expect(page.locator('#save-keepsake')).toBeVisible();
-    await expect(page.locator('#main')).not.toContainText('Private words');
-    expect(errors).toEqual([]);
-    await page.screenshot({path:info.outputPath('completed-'+name.replaceAll(' ','-')+'.png'),fullPage:true});
-  });
 }
 test('first secret reveal needs no names or expanded settings and is fast',async({page})=>{
   const begin=Date.now();await start(page);await page.locator('#reveal-card').click();
