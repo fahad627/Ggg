@@ -1,80 +1,5 @@
 import SwiftUI
 
-struct SetupSheet: View {
-    let game: NativeGame
-    @ObservedObject var model: AppModel
-    let language: Language
-    let unlocked: Bool
-    let dismiss: () -> Void
-    @State private var replacing = false
-
-    var body: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    WorldScene(game: game).frame(height: 150).listRowInsets(EdgeInsets())
-                    Text(game.summary.text(language))
-                }
-                if game == .messages {
-                    Section(t("وقت كشف الرسائل", "When to open messages")) {
-                        Picker(t("نفتح بعد", "Open after"), selection: binding(\.messageDelaySeconds)) {
-                            Text(t("٣٠ ثانية", "30 seconds")).tag(30)
-                            Text(t("دقيقة", "1 minute")).tag(60)
-                            Text(t("٥ دقايق", "5 minutes")).tag(300)
-                        }
-                        Toggle(t("حذف الرسائل بنهاية الجلسة", "Delete messages at the end"), isOn: binding(\.deleteMessagesAfterSession))
-                    }
-                }
-                Section {
-                    if !unlocked {
-                        Text(game == .story ? t("تجربون الجزيرة الأولى مجانًا. باقي الجزر ضمن النسخة الكاملة.", "The first island is free. The remaining islands are included with full access.") : t("جربوا مجموعة مختارة من البطاقات مجانًا. النسخة الكاملة تفتح كل البطاقات.", "Enjoy a curated selection for free. Full access unlocks every card."))
-                            .font(.footnote).foregroundStyle(.secondary)
-                    }
-                    if model.library.isEmpty {
-                        Text(t("المحتوى ما انفتح. تواصلوا مع الدعم قبل البدء.", "The content could not be loaded. Contact support before starting."))
-                            .foregroundStyle(.red)
-                    }
-                    Button(t("يلا نبدأ", "Let’s begin")) {
-                        if let current = model.archive.session, !current.isFinished { replacing = true }
-                        else { begin() }
-                    }
-                    .buttonStyle(WorldButton())
-                    .disabled(model.library.isEmpty)
-                    .accessibilityIdentifier("start-native-session")
-                    if model.issue == "filtered" {
-                        Text(t("ما لقينا بطاقات تناسب اختياراتكم. تقدرون تعدلون تفضيلات المحتوى من الإعدادات.", "No cards match your preferences. You can update your content preferences in Settings."))
-                            .font(.footnote).foregroundStyle(.red)
-                    }
-                }
-            }
-            .navigationTitle(game.title.text(language))
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(t("سكّر", "Close"), action: dismiss) } }
-            .confirmationDialog(t("نبدأ جلسة جديدة؟", "Start a new session?"), isPresented: $replacing, titleVisibility: .visible) {
-                Button(t("ابدأوا واحذفوا السابقة", "Start and delete the previous session"), role: .destructive, action: begin)
-                Button(t("نرجع", "Go back"), role: .cancel) {}
-            } message: {
-                Text(t("بداية جلسة جديدة تستبدل الجلسة المحفوظة ورسائلها.", "Starting a new session replaces the saved session and its messages."))
-            }
-        }
-        .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
-        .onAppear { model.log("onboarding_started", game: game) }
-    }
-
-    private func begin() {
-        model.log("onboarding_completed", game: game)
-        model.start(game, unlocked: unlocked)
-        if model.showSession {
-            model.showSession = false
-            dismiss()
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { model.showSession = true }
-        }
-    }
-    private func binding<Value>(_ path: WritableKeyPath<PlayerSettings, Value>) -> Binding<Value> {
-        Binding(get: { model.archive.settings[keyPath: path] }, set: { value in model.updateSettings { $0[keyPath: path] = value } })
-    }
-    private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
-}
-
 struct NativeSessionView: View {
     @ObservedObject var model: AppModel
     @ObservedObject var storefront: Storefront
@@ -109,7 +34,7 @@ struct NativeSessionView: View {
                                 Text("\(language.number(session.index + 1)) / \(language.number(session.cards.count))").monospacedDigit().foregroundStyle(.secondary)
                             }
                             if session.game == .story { islandMap(session) }
-                            WorldScene(game: session.game, stage: session.stage)
+                            WorldScene(game: session.game, stage: session.stage, giftChoice: session.game == .timed && !["hidden", "doors"].contains(session.phase) ? (session.route.last ?? 0) : nil)
                                 .frame(height: session.game == .story ? 125 : 165)
                                 .clipShape(RoundedRectangle(cornerRadius: 25))
                             if session.phase == "hidden" { hidden(session) }
@@ -321,6 +246,9 @@ struct NativeSessionView: View {
                         .font(.footnote).foregroundStyle(.secondary)
                 }
             } else { Text(t("اختياراتكم سوا", "Your choices together")).font(.title2.bold()) }
+            if session.card?.kind == "choice", let card = session.card {
+                Text(card.text.text(language)).font(.subheadline).foregroundStyle(.secondary)
+            }
             ForEach(["husband", "wife"], id: \.self) { role in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(roleName(role, session: session)).font(.headline)
@@ -331,6 +259,9 @@ struct NativeSessionView: View {
                 }.frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
                     .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+            }
+            if session.card?.kind == "choice" {
+                Text(t("قولوا لبعض وش خلاكم تختارون هالإجابة.", "Tell each other what made you choose that answer.")).font(.subheadline).foregroundStyle(.secondary)
             }
             if session.game == .mind {
                 individualScores(session)
@@ -402,7 +333,7 @@ struct NativeSessionView: View {
     private func ending(_ session: NativeSession) -> some View {
         VStack(spacing: 20) {
             WorldScene(game: session.game, stage: 5).frame(height: 220).clipShape(RoundedRectangle(cornerRadius: 28))
-            Text(t("هالحكاية صارت بينكم", "This story belongs to you")).font(.largeTitle.bold())
+            Text(session.completed == 0 ? t("نجربها بوقت ثاني؟", "Try again another time?") : t("لحظات حلوة بينكم", "Moments worth sharing")).font(.largeTitle.bold())
             Text(t("عشتوا \(language.number(session.completed)) لحظة سوا", "You shared \(session.completed) moments"))
             if session.completed > 0 {
                 Text(session.journeyPath == "play" ? t("حكايتكم فيها مساحة للضحك. اختاروا اسمًا طريفًا لها وقولوه سوا.", "You made room for laughter. Give tonight a playful name and say it together.") : session.journeyPath == "heart" ? t("عطيتوا بعض وقتًا يسمع فيه كل واحد الثاني. اختموا بكلمة تقدير إذا ودكم.", "You gave each other time to be heard. Close with a word of appreciation if you like.") : t("اتركوا لليلة الجاية مساحة لمفاجأة صغيرة، وخلو الشاشة ترتاح.", "Leave room for a little surprise next time, and let the screen rest."))
