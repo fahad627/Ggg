@@ -673,21 +673,29 @@ function customCardModal() {
 function achievementsView() {
   const aliases = {'same-wave':'in-sync','discover-us':'discovery'};
   const earned = new Set(data.achievements.map(id => aliases[id] ?? id));
+  const badgeSymbols = {'first-story':'✧','in-sync':'⇄','different-night':'☾','ten-moments':'10','discovery':'◇','new-story':'↗'};
+  const earnedCount = Object.keys(achievementNames).filter(id => earned.has(id)).length;
+  const total = Object.keys(achievementNames).length;
   const badges = Object.entries(achievementNames).map(([id,name]) => {
     const completed = earned.has(id);
     const description = completed
       ? (language() === 'ar' ? 'عشتوها سوا' : 'Shared together')
       : achievementHint(id);
     return h('section',{className:'achievement '+(completed ? '' : 'locked')},
-      h('div',{className:'achievement-orb','aria-hidden':true}),
+      h('div',{className:'achievement-orb','aria-hidden':true},badgeSymbols[id] ?? '✧'),
       h('h2',{},loc(name)),
       h('p',{className:'small muted'},description),
+      h('span',{className:'achievement-status'},completed ? say('✓ تم الإنجاز','✓ Unlocked') : say('لم يُفتح بعد','Not yet unlocked')),
     );
   });
   return h('section',{className:'page'},
     h('div',{className:'page-top'},h('h1',{},t('achievements'))),
     h('div',{className:'page-surface'},
-      h('p',{className:'muted',style:'margin-bottom:24px'},earned.size ? say('كل ليلة تترك أثرًا صغيرًا في عالمكم.','Each evening leaves a little mark on your world.') : t('noAchievements')),
+      h('div',{className:'achievement-summary'},
+        h('p',{className:'muted'},say('ذكرياتكم وإنجازاتكم تتجمع هنا.','Your shared milestones live here.')),
+        h('p',{className:'achievement-count'},say('الإنجازات المفتوحة','Unlocked achievements')+' · '+earnedCount+' / '+total),
+        h('div',{className:'achievement-progress',role:'progressbar','aria-label':say('الإنجازات المفتوحة','Unlocked achievements'),'aria-valuemin':'0','aria-valuemax':String(total),'aria-valuenow':String(earnedCount)},h('span',{style:'width:'+(earnedCount/total*100)+'%'})),
+      ),
       unlockedRewards(data.achievements).starlight ? checkbox(say('إضاءة النجوم — مكافأتكم','Starlight — your reward'),preferences().starlight,event => {preferences().starlight=event.target.checked;void persist();render();},{id:'starlight-reward'}) : null,
       unlockedRewards(data.achievements).hiddenPath ? h('p',{className:'reward-note'},say('تطابقاتكم فتحت دعوة لليلة اكتشاف جديدة.', 'Your shared choices unlocked a discovery invitation.'),button(say('نبدأ تحدي اكتشاف','Start a discovery challenge'),()=>setupGame(gameById('mind'),{preferredTags:['adventure'],rounds:5}),{className:'secondary'})) : null,
       h('div',{className:'achievement-list'},...badges),
@@ -700,8 +708,8 @@ function achievementHint(id) {
     'first-story':['أكملوا أول رحلة في حكايتنا','Complete your first story journey'],
     'in-sync':['تطابقوا في ثلاث اختيارات بجلسة واحدة','Match three choices in one session'],
     'different-night':['أكملوا أول تجربة','Complete your first experience'],
-    'ten-moments':['أكملوا عشر تفاعلات في جلسة','Complete ten interactions in a session'],
-    'discovery':['أكملوا تجربة معرفة أو حوار','Complete a discovery or conversation game'],
+    'ten-moments':['أكملوا عشر بطاقات في جلسة واحدة','Complete ten cards in one session'],
+    'discovery':['أكملوا جلسة على بالك','Complete an On Your Mind session'],
     'new-story':['ختموا حكايتكم واختاروا وقتًا لحكاية ثانية','Finish a story and make room for another'],
   };
   return hints[id][language() === 'ar' ? 0 : 1];
