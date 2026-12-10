@@ -323,7 +323,7 @@ enum NativeRules {
         "afterhours-030": .init(ar: "متى تحب أغازلك أكثر خلال اليوم؟", en: "When in your day do you most enjoy my flirting?"),
         "afterhours-031": .init(ar: "وش ودك تحس فيه إذا وصلتك رسالة حب مني؟", en: "How would you like a love note from me to make you feel?"),
         "afterhours-035": .init(ar: "إذا ودكم، طالعوا بعض وقولوا شي محدد تحبونه في الثاني.", en: "If you both like, look at each other and name something specific you love about your partner."),
-        "afterhours-036": .init(ar: "وش التفصيل اللي يخلي جلستنا تحسسك إن الدنيا لنا لحالنا؟", en: "What little detail makes our time feel like the world belongs just to us?"),
+        "afterhours-036": .init(ar: "لو نصمم مكان لنا من الخيال، وش ثلاث تفاصيل تخليه عالمنا الخاص؟", en: "If we designed an imaginary place just for us, what three details would make it our own little world?"),
         "afterhours-043": .init(ar: "وش طريقة جديدة ودك نجربها عشان ندلع بعض؟", en: "What new way of spoiling each other would you like to try?"),
         "afterhours-046": .init(ar: "وش شي حلو في قربنا من بعض ودك تسمعني أقول إني أقدّره؟", en: "What do you love about our closeness that you would like to hear me appreciate?"),
         "afterhours-049": .init(ar: "وش فكرة رومانسية ودك نرتبها سوا، كل واحد عليه جزء؟", en: "What romantic idea would you like us to plan together, each taking a part?"),
@@ -382,7 +382,24 @@ enum NativeRules {
         "mind-049": .init(ar: "وش أكثر طريقة تخليني أحس إن شكرك من القلب؟", en: "Which way of saying thank you feels most heartfelt to me?"),
         "mind-050": .init(ar: "إذا سولفنا عن يومنا، وش أكثر شي أحب نتكلم عنه؟", en: "When we talk about our day, what do I most like to discuss?"),
         "mind-054": .init(ar: "لو قدامنا أكثر من طريق، وش الطريق اللي بختاره؟", en: "If we had several routes to choose from, which would I pick?"),
-        "mind-055": .init(ar: "كيف أحب نبدأ يوم السفر؟", en: "How do I like to start a travel day?")
+        "mind-055": .init(ar: "كيف أحب نبدأ يوم السفر؟", en: "How do I like to start a travel day?"),
+        "afterhours-002": .init(ar: "لو هالليلة آخر مشهد في فيلم عنكم، وش الجملة اللي ودك تختمه فيها؟", en: "If tonight were the final scene in a film about you two, what line would you want to end it with?"),
+        "afterhours-004": .init(ar: "لو لي حق أعطيك وسام عن صفة حلوة فيك، وش الصفة اللي تبي أختارها؟", en: "If I could give you a medal for one of your best qualities, which quality would you want me to choose?"),
+        "afterhours-006": .init(ar: "لو باقي سهرتنا فصل واحد، وش عنوانه اللي بتختاره: سوالف، ضحك، أو هدوء؟ قول لي ليه.", en: "If tonight had one chapter left, what would you call it: conversation, laughter or quiet? Tell me why."),
+        "afterhours-007": .init(ar: "لو معك قسيمة لمبادرة رومانسية بسيطة مني، وش بتطلب؟", en: "If you had a voucher for a little romantic gesture from me, what would you ask for?"),
+        "afterhours-010": .init(ar: "لو رجعت لك بعد غيبة، وش التفصيل اللي تتمنى يصير بأول لحظة نتقابل فيها؟", en: "After some time apart, what would you love to happen in the first moment we see each other?"),
+        "afterhours-014": .init(ar: "لو ترسم هاللحظة في بالك، وش أول تفصيل فيني بتحطه في الصورة؟", en: "If you pictured this moment in your mind, what detail about me would you put in the picture first?"),
+        "afterhours-015": .init(ar: "لو بيدك تكتب لي بطاقة دعوة لموعد رومانسي، وش بتخليني أرتب لك؟", en: "If you could write me instructions for a romantic date, what would you have me plan for you?"),
+        "afterhours-018": .init(ar: "وش جملة غزل أقولها بطريقتي وتخليك تبتسم كل مرة؟", en: "What flirty line in my own style makes you smile every time?"),
+        "afterhours-019": .init(ar: "لو سهرتنا الجاية تبدأ بمفاجأة صغيرة، وش ودك تكون؟", en: "If our next evening began with a small surprise, what would you want it to be?"),
+        "afterhours-023": .init(ar: "وش كلمة من بداياتنا لو قلتها لك الحين بترجع لك ذكرى حلوة؟", en: "Which word from our early days would bring back a lovely memory if I said it now?"),
+        "afterhours-027": .init(ar: "متى آخر مرة غازلتك وحاولت تخبي ابتسامتك؟ وش قلت لك وقتها؟", en: "When did I last flirt with you and make you hide a smile? What did I say?"),
+        "afterhours-028": .init(ar: "لو عندك أمنية رومانسية صغيرة لهالأسبوع، وش هي وكيف تتخيلها؟", en: "If you had one small romantic wish for this week, what would it be and how do you imagine it?"),
+        "afterhours-038": .init(ar: "اخترعوا اسم لنجمة خيالية تذكركم بهالليلة، وكل واحد يقول وش خلاه يختار الاسم.", en: "Invent a name for an imaginary star that reminds you of tonight, and each explain your choice."),
+        "afterhours-042": .init(ar: "وش لقب دلع يضحكك ويعجبك بنفس الوقت، وتحب أناديك فيه إذا كنا لحالنا؟", en: "What affectionate nickname makes you laugh and smile, and would you like me to use when it's just us?"),
+        "afterhours-048": .init(ar: "لو ما قدرت أقول أحبك بالكلام، وش الحركة اللي بتفهم منها نفس المعنى؟", en: "If I couldn't say I love you in words, what gesture would communicate the same feeling to you?"),
+        "afterhours-050": .init(ar: "كل واحد يقترح نهاية لسهرتكم كأنه مخرج فيلم. اختاروا النهاية اللي تروق لكم الاثنين.", en: "Each pitch an ending to tonight as if directing a film. Choose one you both enjoy."),
+        "afterhours-052": .init(ar: "وش لقطة من الليلة تستاهل نسميها ذكرى ونرجع لها بموعد ثاني؟", en: "Which moment tonight deserves a name of its own and a repeat on another date?")
     ]
 
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
