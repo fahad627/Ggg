@@ -413,6 +413,168 @@ enum NativeRules {
         "afterhours-052": .init(ar: "وش لقطة من الليلة تستاهل نسميها ذكرى ونرجع لها بموعد ثاني؟", en: "Which moment tonight deserves a name of its own and a repeat on another date?")
     ]
 
+    // Only age-neutral prompts were promoted; long-marriage memories stay age-specific.
+    private static let universalStoryIDs: Set<String> = [
+        "story-r1-t7-v3",
+        "story-r1-t8-v2",
+        "story-r1-t8-v3",
+        "story-r1-t9-v1",
+        "story-r1-t9-v3",
+        "story-r1-t10-v1",
+        "story-r1-t10-v3",
+        "story-r1-t11-v1",
+        "story-r1-t11-v2",
+        "story-r1-t11-v3",
+        "story-r1-t12-v1",
+        "story-r1-t12-v2",
+        "story-r1-t14-v1",
+        "story-r1-t14-v2",
+        "story-r1-t14-v3",
+        "story-r2-t7-v1",
+        "story-r2-t7-v2",
+        "story-r2-t7-v3",
+        "story-r2-t8-v1",
+        "story-r2-t8-v2",
+        "story-r2-t8-v3",
+        "story-r2-t9-v1",
+        "story-r2-t9-v2",
+        "story-r2-t9-v3",
+        "story-r2-t10-v1",
+        "story-r2-t10-v2",
+        "story-r2-t10-v3",
+        "story-r2-t11-v1",
+        "story-r2-t11-v2",
+        "story-r2-t11-v3",
+        "story-r2-t12-v1",
+        "story-r2-t12-v2",
+        "story-r2-t12-v3",
+        "story-r2-t14-v3",
+        "story-r3-t10-v1",
+        "story-r3-t10-v2",
+        "story-r3-t10-v3",
+        "story-r3-t11-v1",
+        "story-r3-t11-v3",
+        "story-r3-t12-v1",
+        "story-r3-t12-v2",
+        "story-r4-t7-v1",
+        "story-r4-t7-v2",
+        "story-r4-t7-v3",
+        "story-r4-t10-v1",
+        "story-r4-t10-v2",
+        "story-r4-t10-v3",
+        "story-r4-t11-v1",
+        "story-r4-t11-v2",
+        "story-r4-t12-v1",
+        "story-r4-t12-v2",
+        "story-r4-t12-v3",
+        "story-r4-t14-v3",
+        "story-r5-t7-v1",
+        "story-r5-t7-v2",
+        "story-r5-t7-v3",
+        "story-r5-t8-v3",
+        "story-r5-t9-v1",
+        "story-r5-t9-v2",
+        "story-r5-t10-v1",
+        "story-r5-t10-v2",
+        "story-r5-t10-v3",
+        "story-r5-t11-v1",
+        "story-r5-t11-v3",
+        "story-r5-t12-v1",
+        "story-r5-t12-v2",
+        "story-r5-t12-v3",
+        "story-r5-t14-v2",
+        "story-r5-t14-v3",
+        "story-r6-t7-v1",
+        "story-r6-t7-v2",
+        "story-r6-t7-v3",
+        "story-r6-t8-v1",
+        "story-r6-t8-v2",
+        "story-r6-t8-v3",
+        "story-r6-t9-v2",
+        "story-r6-t9-v3",
+        "story-r6-t10-v1",
+        "story-r6-t10-v2",
+        "story-r6-t10-v3",
+        "story-r6-t11-v1",
+        "story-r6-t11-v2",
+        "story-r6-t11-v3",
+        "story-r6-t12-v1",
+        "story-r6-t12-v2",
+        "story-r6-t12-v3",
+        "story-r7-t9-v1",
+        "story-r7-t9-v3",
+        "story-r7-t10-v1",
+        "story-r7-t10-v2",
+        "story-r7-t10-v3",
+        "story-r7-t11-v1",
+        "story-r7-t11-v2",
+        "story-r7-t11-v3",
+        "story-r7-t12-v1",
+        "story-r7-t12-v2",
+        "story-r7-t12-v3",
+        "story-r8-t8-v1",
+        "story-r8-t8-v2",
+        "story-r8-t8-v3",
+        "story-r8-t10-v1",
+        "story-r8-t10-v2",
+        "story-r8-t10-v3",
+        "story-r8-t11-v1",
+        "story-r8-t11-v2",
+        "story-r8-t11-v3",
+        "story-r9-t9-v1",
+        "story-r9-t9-v2",
+        "story-r9-t9-v3",
+        "story-r9-t11-v1",
+        "story-r9-t11-v2",
+        "story-r9-t11-v3",
+        "story-r9-t12-v1",
+        "story-r9-t12-v2",
+        "story-r9-t12-v3",
+        "story-r10-t9-v1",
+        "story-r10-t9-v2",
+        "story-r10-t9-v3",
+        "story-r10-t10-v2",
+        "story-r10-t10-v3",
+        "story-r10-t11-v2",
+        "story-r10-t11-v3",
+        "story-r10-t12-v1",
+        "story-r10-t12-v2",
+        "story-r10-t12-v3",
+        "story-r11-t10-v1",
+        "story-r11-t10-v2",
+        "story-r11-t10-v3",
+        "story-r11-t11-v1",
+        "story-r11-t11-v2",
+        "story-r11-t11-v3",
+        "story-r11-t12-v1",
+        "story-r11-t12-v2",
+        "story-r11-t12-v3",
+        "story-r12-t10-v1",
+        "story-r12-t10-v2",
+        "story-r12-t10-v3",
+        "story-r12-t11-v1",
+        "story-r12-t11-v2",
+        "story-r12-t11-v3",
+        "story-r12-t12-v1",
+        "story-r12-t12-v2",
+        "story-r12-t12-v3"
+    ]
+
+    private static let playfulMind: [String: (Localized, Localized, [Localized])] = [
+        "mind-005": (.init(ar: "جو السهرة", en: "Tonight’s vibe"), .init(ar: "لو بيدي أختار أجواء جلستنا الليلة، وش أختار؟", en: "If I could set the mood for tonight, what would I pick?"), [.init(ar: "جلسة كأنها مقهى", en: "A café vibe"), .init(ar: "سينما بالبيت", en: "A home cinema"), .init(ar: "جلسة تحت النجوم", en: "A night under the stars")]),
+        "mind-007": (.init(ar: "إجازة مفاجئة", en: "Surprise day off"), .init(ar: "لو صحيت بكرة ولقيت اليوم كله فاضي، وش أول شي غالبًا بسوي؟", en: "If I woke up tomorrow with the whole day free, what would I do first?"), [.init(ar: "أرجع أنام", en: "Go back to sleep"), .init(ar: "أقول لك يلا نطلع", en: "Suggest an outing"), .init(ar: "أرتب لنا فطور", en: "Plan breakfast for us")]),
+        "mind-016": (.init(ar: "صورة مضحكة", en: "Funny wallpaper"), .init(ar: "لو جوالي ما يقبل إلا صورة مضحكة لنا، وش بختار؟", en: "If my phone could only use a funny picture of us, which would I choose?"), [.init(ar: "وجه متفاجئ", en: "A surprised face"), .init(ar: "وقفة رسمية بزيادة", en: "An overly formal pose"), .init(ar: "صورة عفوية من طلعة", en: "A candid photo from an outing")]),
+        "mind-026": (.init(ar: "اختراع للبيت", en: "Home invention"), .init(ar: "لو أقدر أخترع جهاز واحد للبيت، وش غالبًا بخليه يسوي؟", en: "If I could invent one gadget for our home, what would it do?"), [.init(ar: "يلقى أغراضي الضايعة", en: "Find my lost things"), .init(ar: "يجهز مشروبي المفضل", en: "Make my favorite drink"), .init(ar: "يذكرني باللي نسيته", en: "Remind me what I forgot")]),
+        "mind-029": (.init(ar: "منبه بطريقتي", en: "My alarm"), .init(ar: "لو أنت تسجل لي منبه الصباح بصوتك، وش الأسلوب اللي بختاره؟", en: "If you recorded my morning alarm, which style would I choose?"), [.init(ar: "صوت حنون", en: "A gentle voice"), .init(ar: "إعلان أخبار عاجلة", en: "A breaking-news voice"), .init(ar: "نداء باسم دلع", en: "An affectionate nickname")]),
+        "mind-035": (.init(ar: "ركن خيالي", en: "Dream corner"), .init(ar: "لو فيه ركن بالبيت على مزاجي تمامًا، وش أول شي بحط فيه؟", en: "If I had a corner at home entirely to my taste, what would I put in it first?"), [.init(ar: "كرسي ما أبي أقوم منه", en: "An impossibly comfy chair"), .init(ar: "ركن سناكات", en: "A snack station"), .init(ar: "إضاءة ومكان أروق فيه", en: "Lighting and a place to unwind")]),
+        "mind-036": (.init(ar: "زيارة مفاجئة", en: "Unexpected guest"), .init(ar: "إذا جتنا زيارة فجأة، وش غالبًا أول شي بسويه؟", en: "If a guest arrived unexpectedly, what would I do first?"), [.init(ar: "أرتب بسرعة", en: "Tidy up quickly"), .init(ar: "أجهز القهوة", en: "Make coffee"), .init(ar: "أسألك كم عندنا وقت", en: "Ask how much time we have")]),
+        "mind-041": (.init(ar: "موهبة سرية", en: "Secret talent"), .init(ar: "لو بكرة أصير محترف بشي بدون ما أتعلم، وش غالبًا بختار؟", en: "If I woke up tomorrow with an instant talent, which would I choose?"), [.init(ar: "أطبخ أي أكلة", en: "Cook anything"), .init(ar: "أصور مثل المحترفين", en: "Take amazing photos"), .init(ar: "أصلح أي شي بالبيت", en: "Fix anything at home")]),
+        "mind-046": (.init(ar: "يلا نطلع", en: "Let’s go"), .init(ar: "إذا قلت لي نطلع الحين بدون ما تحدد وين، وش أول شي بسألك؟", en: "If you said we were going out right now without telling me where, what would I ask first?"), [.init(ar: "وين؟", en: "Where?"), .init(ar: "كم بنطول؟", en: "How long?"), .init(ar: "وش ألبس؟", en: "What should I wear?")]),
+        "mind-047": (.init(ar: "تحدي على مزاجي", en: "My kind of challenge"), .init(ar: "لو عندي اختيار تحدي واحد لك، وش غالبًا بختار؟", en: "If I could pick one challenge for you, what would I choose?"), [.init(ar: "لا تضحك", en: "Don't laugh"), .init(ar: "خمن وش أفكر فيه", en: "Guess what I'm thinking"), .init(ar: "مثّل شخصية خيالية", en: "Act out a fictional character")]),
+        "mind-050": (.init(ar: "جائزة اليوم", en: "Award of the day"), .init(ar: "لو فيه حفل جوائز عن يومي، وش الجائزة اللي غالبًا بستلمها؟", en: "If there were an awards ceremony for my day, which prize would I probably get?"), [.init(ar: "أسرع حل لمشكلة", en: "Quickest problem solver"), .init(ar: "أطول سالفة", en: "Longest story"), .init(ar: "أكثر شخص يستاهل راحة", en: "Most deserving of a break")]),
+        "mind-055": (.init(ar: "بداية المغامرة", en: "Adventure begins"), .init(ar: "لو بنسافر بكرة، وش غالبًا أول شي أفكر فيه؟", en: "If we were traveling tomorrow, what would I think about first?"), [.init(ar: "الفطور قبل الطريق", en: "Breakfast before leaving"), .init(ar: "أتأكد ما نسيت شي", en: "Making sure I forgot nothing"), .init(ar: "وش بنسوي إذا وصلنا", en: "What we'll do when we arrive")])
+    ]
+
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
         var card = original
         if let edit = playfulEdits[card.id] {
@@ -439,7 +601,22 @@ enum NativeRules {
             }
             card.options = options
         }
-        if card.game == "timed" { card.duration = nil }
+        if universalStoryIDs.contains(card.id) { card.age = 0 }
+        if let edit = playfulMind[card.id], var options = card.options, options.count == edit.2.count {
+            card.title = edit.0
+            card.text = edit.1
+            for index in options.indices { options[index].label = edit.2[index] }
+            card.options = options
+            if !card.tags.contains("play") { card.tags.append("play") }
+        }
+        if NativeGame.activeGames.contains(where: { $0.rawValue == card.game }) { card.duration = nil }
+        if card.game == "timed" {
+            let number = Int(card.id.suffix(3)) ?? 0
+            let acting = [1, 2, 3, 5, 7, 9, 14, 15, 17, 22, 28, 29, 30, 31, 32, 39, 40, 43, 48, 50, 51, 55, 56]
+            let inventing = [4, 8, 11, 13, 16, 18, 20, 26, 27, 34, 35, 38, 41, 45, 46, 49, 52]
+            let tag = acting.contains(number) ? "acting" : inventing.contains(number) ? "invention" : "conversation"
+            if !card.tags.contains(tag) { card.tags.append(tag) }
+        }
         if card.id == "story-r3-t12-v1" {
             card.text = .init(ar: "متى حسّيت إني فهمت وش تحتاج قبل ما تقوله؟", en: "When did you feel I understood what you needed before you asked?")
         }
