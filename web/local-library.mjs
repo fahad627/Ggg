@@ -6325,6 +6325,426 @@ const patches = {
       "ar": "قولوا لبعض شعور حلو من الليلة. وإذا ودكم الاثنين، اختموا البطاقة بحضن أو كلمة حب.",
       "en": "Share a lovely feeling from tonight. If you both want to, finish with a hug or loving words."
     }
+  },
+  "story-r11-t1-v1": {
+    "title": {
+      "ar": "أحبك على ذوقك",
+      "en": "Love in Your Language"
+    },
+    "text": {
+      "ar": "وش الطريقة اللي تحب أقول لك فيها أحبك وتحس بمعناها من جد؟",
+      "en": "How do you most like to hear me say I love you so that the words really mean something to you?"
+    }
+  },
+  "story-r11-t1-v2": {
+    "title": {
+      "ar": "كلمة عفوية أو رسالة؟",
+      "en": "Spoken or Written?"
+    },
+    "text": {
+      "ar": "تحب كلام الحب يجي بعفوية وسط يومنا أو في رسالة أكتبها لك من القلب؟ وليه؟",
+      "en": "Do you prefer spontaneous loving words or a heartfelt written note? Why?"
+    }
+  },
+  "story-r11-t1-v3": {
+    "title": {
+      "ar": "كلمتنا الخاصة",
+      "en": "Our Special Words"
+    },
+    "text": {
+      "ar": "وش عبارة خاصة بيننا ودك تسمعها مني أكثر؟",
+      "en": "What little expression that belongs to us would you love to hear me use more often?"
+    }
+  },
+  "story-r11-t2-v1": {
+    "title": {
+      "ar": "كيف أعزمك؟",
+      "en": "Your Kind of Invitation"
+    },
+    "text": {
+      "ar": "إذا ودك بموعد رومانسي، وش الطريقة اللي تحب أعزمك فيها؟",
+      "en": "When you're in the mood for a romantic date, how would you like me to invite you?"
+    }
+  },
+  "story-r11-t2-v2": {
+    "title": {
+      "ar": "شوق من غير كلام",
+      "en": "A Little Sign I Miss You"
+    },
+    "text": {
+      "ar": "وش لفتة بسيطة مني توصل لك إني مشتاق لك، حتى لو ما قلتها؟",
+      "en": "What little gesture from me would tell you I miss you, even without the words?"
+    }
+  },
+  "story-r11-t2-v3": {
+    "title": {
+      "ar": "مفاجأة أو تخطيط سوا؟",
+      "en": "A Surprise or a Shared Plan?"
+    },
+    "text": {
+      "ar": "إذا بنرتب موعد، تحب أفاجئك فيه أو نخطط له سوا؟ قل لي وش يناسبك.",
+      "en": "Would you prefer a surprise date or planning it together? Tell me what feels right."
+    }
+  },
+  "story-r11-t3-v1": {
+    "title": {
+      "ar": "متى تحب الحضن؟",
+      "en": "When a Hug Feels Right"
+    },
+    "text": {
+      "ar": "في أي موقف تحب أعرض عليك حضن، إذا كنت مرتاح له؟",
+      "en": "When would you most appreciate being offered a hug, if you're comfortable with one?"
+    }
+  },
+  "story-r11-t3-v2": {
+    "title": {
+      "ar": "أسألك أول",
+      "en": "Before I Offer a Hug"
+    },
+    "text": {
+      "ar": "إذا ما عرفت وش مزاجك، كيف تحب أسألك إذا ودك بحضن؟",
+      "en": "When I'm not sure how you're feeling, how would you like me to ask whether you want a hug?"
+    }
+  },
+  "story-r11-t3-v3": {
+    "title": {
+      "ar": "حضن له معنى",
+      "en": "A Hug That Feels Caring"
+    },
+    "text": {
+      "ar": "إذا كنت تحب الحضن، وش اللي يخليه بالنسبة لك لفتة اهتمام؟",
+      "en": "If you enjoy hugs, what makes one feel especially caring to you?"
+    }
+  },
+  "story-r11-t4-v1": {
+    "title": {
+      "ar": "لاحظ اختياري",
+      "en": "Notice My Choice"
+    },
+    "text": {
+      "ar": "وش قرار أو اختيار سويته اليوم وودك ألاحظ الشي الحلو فيه؟",
+      "en": "What choice you made today would you love me to notice and appreciate?"
+    }
+  },
+  "story-r11-t4-v2": {
+    "title": {
+      "ar": "صفة تستاهل كلمة",
+      "en": "Something Worth Saying Out Loud"
+    },
+    "text": {
+      "ar": "وش صفة فيك ودك تسمع مني كلام تقدير عنها أكثر؟",
+      "en": "Which quality of yours would you love me to appreciate aloud more often?"
+    }
+  },
+  "story-r11-t4-v3": {
+    "title": {
+      "ar": "ابتسامة ما تنخبى",
+      "en": "That Smile You Can't Hide"
+    },
+    "text": {
+      "ar": "وش نوع الغزل اللي يخليك تبتسم حتى لو حاولت تخبي ابتسامتك؟",
+      "en": "What kind of flirting makes you smile even when you try to hide it?"
+    }
+  },
+  "story-r11-t5-v1": {
+    "title": {
+      "ar": "كلمة نتشجع نقولها",
+      "en": "Words We Can Try"
+    },
+    "text": {
+      "ar": "وش عبارة حب ودك نجرب نقولها لبعض على راحتنا، إذا ناسبتنا الاثنين؟",
+      "en": "What affectionate phrase would you like us to try saying when we both feel comfortable?"
+    }
+  },
+  "story-r11-t5-v2": {
+    "title": {
+      "ar": "إذا خجلت",
+      "en": "When I Get Shy"
+    },
+    "text": {
+      "ar": "لو ارتبكت وأنا أعبر لك عن إعجابي، كيف تحب نتعامل مع هاللحظة؟",
+      "en": "If I get shy while expressing my admiration, how would you like us to handle that moment?"
+    }
+  },
+  "story-r11-t5-v3": {
+    "title": {
+      "ar": "أطلب وقت لنا",
+      "en": "Ask for a Little Romance"
+    },
+    "text": {
+      "ar": "وش يساعدك ترتاح وأنت تقول لي إنك ودك بوقت رومانسي سوا؟",
+      "en": "What would help you feel comfortable telling me you'd like some romantic time together?"
+    }
+  },
+  "story-r11-t6-v1": {
+    "title": {
+      "ar": "نفهم إشارات بعض",
+      "en": "Understand Each Other's Signals"
+    },
+    "text": {
+      "ar": "كيف نقول لبعض بوضوح إذا ودنا نتقرب أو نحتاج مساحة لحالنا؟",
+      "en": "How can we clearly tell each other when we'd welcome closeness or need some space?"
+    }
+  },
+  "story-r11-t6-v2": {
+    "title": {
+      "ar": "نسأل بدل ما نفترض",
+      "en": "Ask, Don't Assume"
+    },
+    "text": {
+      "ar": "وش لفتة رومانسية تفضل نسأل بعض عنها قبل ما نبادر فيها؟",
+      "en": "Which romantic gesture would you prefer us to ask about rather than assume is welcome?"
+    }
+  },
+  "story-r11-t6-v3": {
+    "title": {
+      "ar": "نغير الخطة براحتنا",
+      "en": "Free to Change the Plan"
+    },
+    "text": {
+      "ar": "إذا أحدنا ما ارتاح لفكرة أو نشاط، كيف نقدر نغيره بطريقة تريحنا الاثنين؟",
+      "en": "If either of us feels uncomfortable with an idea or activity, how can we change it in a way that works for both?"
+    }
+  },
+  "story-r11-t7-v1": {
+    "title": {
+      "ar": "مفاجأة قريبة",
+      "en": "A Little Surprise to Look Forward To"
+    },
+    "text": {
+      "ar": "وش فكرة رومانسية بسيطة ودك أفاجئك فيها يوم من الأيام؟",
+      "en": "What's a simple romantic surprise you'd love me to plan someday?"
+    }
+  },
+  "story-r11-t7-v2": {
+    "title": {
+      "ar": "تفاصيل تفرق",
+      "en": "The Details That Make It Special"
+    },
+    "text": {
+      "ar": "وش الأشياء اللي لازم أراعيها عشان تكون مفاجأتي مناسبة لذوقك ووقتك؟",
+      "en": "What should I consider to make a surprise fit your tastes and your schedule?"
+    }
+  },
+  "story-r11-t7-v3": {
+    "title": {
+      "ar": "في البيت أو برا؟",
+      "en": "At Home or Out?"
+    },
+    "text": {
+      "ar": "لو بنرتب مفاجأة رومانسية، تفضل تكون في البيت أو برا؟ وليه؟",
+      "en": "Would you prefer a romantic surprise at home or somewhere out? Why?"
+    }
+  },
+  "story-r11-t8-v1": {
+    "title": {
+      "ar": "أول لحظة بعد الغياب",
+      "en": "The First Moment Back"
+    },
+    "text": {
+      "ar": "إذا رجعت لك بعد غياب، وش تحب أبدأ فيه لما نتقابل؟",
+      "en": "When we see each other after time apart, how would you love me to greet you?"
+    }
+  },
+  "story-r11-t8-v2": {
+    "title": {
+      "ar": "استقبال يبين اهتمامي",
+      "en": "A Welcome That Shows You Matter"
+    },
+    "text": {
+      "ar": "كيف تحب أستقبلك عشان تحس إني مهتم بوقتنا سوا؟",
+      "en": "How could I welcome you in a way that shows I value our time together?"
+    }
+  },
+  "story-r11-t8-v3": {
+    "title": {
+      "ar": "تحية بدون استعجال",
+      "en": "An Unhurried Hello"
+    },
+    "text": {
+      "ar": "وش تفصيل في استقبالنا لبعض ودك نستمتع فيه أكثر بدل الاستعجال؟",
+      "en": "What little part of our greeting would you love to enjoy without rushing?"
+    }
+  },
+  "story-r11-t9-v1": {
+    "title": {
+      "ar": "لفتة اختفت مع الزحمة",
+      "en": "An Affectionate Gesture We Miss"
+    },
+    "text": {
+      "ar": "فيه حركة حب صارت أقل مع انشغالنا وودك ترجع بيننا؟",
+      "en": "Is there a loving little gesture that's become less frequent and that you'd like us to bring back?"
+    }
+  },
+  "story-r11-t9-v2": {
+    "title": {
+      "ar": "نبادر بعفوية",
+      "en": "Bring Back the Spontaneity"
+    },
+    "text": {
+      "ar": "وش شي حلو كنا نسويه بعفوية وودك نرجع نسويه إذا جا على بالنا؟",
+      "en": "What's something sweet we used to do naturally that you'd love us to do again?"
+    }
+  },
+  "story-r11-t9-v3": {
+    "title": {
+      "ar": "عادة نرجع لها هالأسبوع",
+      "en": "One Little Habit to Bring Back"
+    },
+    "text": {
+      "ar": "لو اخترنا عادة رومانسية وحدة نرجع لها هالأسبوع، وش بتختار؟",
+      "en": "If we brought back one romantic habit this week, which would you choose?"
+    }
+  },
+  "story-r11-t10-v1": {
+    "title": {
+      "ar": "أنسى الوقت معك",
+      "en": "Lose Track of Time Together"
+    },
+    "text": {
+      "ar": "وش الشي اللي يخلينا نندمج في جلستنا وننسى الوقت وإحنا سوا؟",
+      "en": "What makes us so absorbed in being together that we lose track of time?"
+    }
+  },
+  "story-r11-t10-v2": {
+    "title": {
+      "ar": "ليلة بدون قائمة مهام",
+      "en": "An Evening With No To-Do List"
+    },
+    "text": {
+      "ar": "لو ما عندنا أشغال نناقشها، كيف ودك تكون سهرتنا؟",
+      "en": "If we had no chores or responsibilities to discuss, how would you love to spend the evening?"
+    }
+  },
+  "story-r11-t10-v3": {
+    "title": {
+      "ar": "مبادرة تخلي الليلة غير",
+      "en": "Make Tonight Feel Special"
+    },
+    "text": {
+      "ar": "وش لفتة بسيطة تتمنى أبادر فيها عشان يكون لهالليلة طعم خاص؟",
+      "en": "What little gesture from me would help make tonight feel special?"
+    }
+  },
+  "story-r11-t11-v1": {
+    "title": {
+      "ar": "متى يناسبك الموعد؟",
+      "en": "Find the Right Time"
+    },
+    "text": {
+      "ar": "متى تحب أفتح معك فكرة موعد لنا هالأسبوع، عشان يكون الوقت مناسب لك؟",
+      "en": "When would be a good time this week to talk about planning a date together?"
+    }
+  },
+  "story-r11-t11-v2": {
+    "title": {
+      "ar": "رسالة وسط الزحمة",
+      "en": "A Sweet Message on a Busy Day"
+    },
+    "text": {
+      "ar": "وش رسالة رومانسية بسيطة تفرحك لو وصلتك مني وسط انشغالك؟",
+      "en": "What sweet romantic message would brighten your day when you're busy?"
+    }
+  },
+  "story-r11-t11-v3": {
+    "title": {
+      "ar": "دعوة فيها حماس وراحة",
+      "en": "An Invitation Without Expectations"
+    },
+    "text": {
+      "ar": "كيف نخلي دعوتنا لبعض للموعد فيها حماس، وبنفس الوقت عادي نأجل إذا احتجنا؟",
+      "en": "How can we make a date invitation exciting while leaving room to postpone if needed?"
+    }
+  },
+  "story-r11-t12-v1": {
+    "title": {
+      "ar": "وقت نحافظ عليه",
+      "en": "Make Space Each Week"
+    },
+    "text": {
+      "ar": "وش وقت يناسب ظروفنا ونقدر نخصصه لبعض كل أسبوع، بدون ما يصير عبء علينا؟",
+      "en": "When could we realistically make space for each other every week without turning it into an obligation?"
+    }
+  },
+  "story-r11-t12-v2": {
+    "title": {
+      "ar": "انتباهي لك",
+      "en": "My Attention Is Yours"
+    },
+    "text": {
+      "ar": "وش تصرف مني يخليك تحس إن وقتنا سوا له الأولوية وقت الجلسة؟",
+      "en": "What would show you that our time together has my full attention?"
+    }
+  },
+  "story-r11-t12-v3": {
+    "title": {
+      "ar": "ما ننتظر مناسبة",
+      "en": "No Occasion Needed"
+    },
+    "text": {
+      "ar": "كيف نقول لبعض إننا ودنا بموعد قريب بدل ما ننتظر مناسبة خاصة؟",
+      "en": "How can we tell each other we'd like a date soon without waiting for a special occasion?"
+    }
+  },
+  "story-r11-t13-v1": {
+    "title": {
+      "ar": "كمل كلامي إذا ودك",
+      "en": "Finish My Sentence If You Like"
+    },
+    "text": {
+      "ar": "ابدأ بجملة حب من اختيارك، وخل شريكك يكملها إذا وده أو يكتفي بابتسامة.",
+      "en": "Start a loving sentence of your own and let your partner finish it if they'd like, or simply smile."
+    }
+  },
+  "story-r11-t13-v2": {
+    "title": {
+      "ar": "شي يبقى مهما كبرنا",
+      "en": "Something to Keep Through the Years"
+    },
+    "text": {
+      "ar": "وش عادة رومانسية بيننا ودك نحافظ عليها مهما تغيرت أعمارنا وظروفنا؟",
+      "en": "What romantic habit of ours would you love to keep as we grow older and life changes?"
+    }
+  },
+  "story-r11-t13-v3": {
+    "title": {
+      "ar": "مجاملة تناسبني اليوم",
+      "en": "A Compliment for Who I Am Now"
+    },
+    "text": {
+      "ar": "وش مجاملة عن شخصيتك اليوم تحب تسمعها مني أكثر من مجاملات البدايات؟",
+      "en": "What compliment about who you are today would mean more to you than the ones from our early days?"
+    }
+  },
+  "story-r11-t14-v1": {
+    "title": {
+      "ar": "أسماء من لغتنا",
+      "en": "A Language Just for Us"
+    },
+    "text": {
+      "ar": "لو بنخترع اسمين خاصين فينا لبداية موعدنا وختامه، وش بتسمي كل لحظة؟",
+      "en": "If we invented our own names for the beginning and end of a date, what would you call each moment?"
+    }
+  },
+  "story-r11-t14-v2": {
+    "title": {
+      "ar": "فكرة موعد جديدة",
+      "en": "A Date Idea I Haven't Shared"
+    },
+    "text": {
+      "ar": "وش فكرة لموعد للحين ما قد اقترحتها علي وودك نجربها؟",
+      "en": "What's a date idea you haven't suggested to me yet that you'd love us to try?"
+    }
+  },
+  "story-r11-t14-v3": {
+    "title": {
+      "ar": "لسه نعرف بعض",
+      "en": "Still More to Discover"
+    },
+    "text": {
+      "ar": "وش جانب جديد في شخصيتك أو اهتماماتك ودك أتعرف عليه بهالمرحلة من علاقتنا؟",
+      "en": "What new side of you or your interests would you love me to discover at this stage of our relationship?"
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
