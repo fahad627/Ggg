@@ -24,13 +24,20 @@ struct WorldButton: ButtonStyle {
 struct BetweenUsRoot: View {
     @StateObject private var model = AppModel()
     @StateObject private var storefront = Storefront()
+    @StateObject private var gate = AppGate()
+    @AppStorage("baynana-lock") private var appLock = false
     @AppStorage("baynana-language") private var languageCode = Language.initial.rawValue
     @AppStorage("baynana-appearance") private var appearance = 0
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
     @State private var tab = 0
     @State private var selected: NativeGame = .story
-    @State private var setupGame: NativeGame?
+    @State private var pendingGame: NativeGame?
+    @State private var pendingDaily = false
+    @State private var replaceSession = false
+    @State private var eraseConfirmation = false
+    @State private var historyConfirmation = false
+    @State private var resumeMessage = false
     @State private var paywall = false
     @State private var custom = false
     @State private var about = false
@@ -54,7 +61,8 @@ struct BetweenUsRoot: View {
                     }
                 }
                 bottomBar
-            }
+            }.accessibilityHidden(appLock && !gate.unlocked).allowsHitTesting(!appLock || gate.unlocked)
+            if appLock && !gate.unlocked && scenePhase == .active { lockScreen }
             if scenePhase != .active {
                 Color.night.ignoresSafeArea()
                 Image(systemName: "circle.grid.cross").font(.system(size: 50)).foregroundStyle(Color.sky)
@@ -64,8 +72,25 @@ struct BetweenUsRoot: View {
         .tint(tint)
         .preferredColorScheme(appearance == 1 ? .dark : appearance == 2 ? .light : nil)
         .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
-        .sheet(item: $setupGame) { game in
-            SetupSheet(game: game, model: model, language: language, unlocked: storefront.unlocked) { setupGame = nil }
+        .confirmationDialog(t("نبدأ جلسة جديدة؟", "Start a new session?"), isPresented: $replaceSession, titleVisibility: .visible) {
+            Button(t("نبدأ ونستبدل الجلسة السابقة", "Start and replace the previous session"), role: .destructive) { startPending() }
+            Button(t("نكمل السابقة", "Continue saved session")) { resumeSaved() }
+            Button(t("إلغاء", "Cancel"), role: .cancel) {}
+        }
+        .alert(t("ما قدرنا نفتح الجلسة", "Could not open the session"), isPresented: $resumeMessage) {
+            Button(t("تمام", "OK"), role: .cancel) {}
+        } message: {
+            Text(t("تأكدوا من تفضيلات المحتوى أو من استحقاق النسخة الكاملة. الجلسة المحفوظة ما انحذفت.", "Check your content preferences or full-access entitlement. Your saved session has not been deleted."))
+        }
+        .confirmationDialog(t("حذف بيانات اللعب من هذا الجهاز؟", "Delete all play data on this device?"), isPresented: $eraseConfirmation, titleVisibility: .visible) {
+            Button(t("حذف جميع بيانات اللعب", "Delete all play data"), role: .destructive) { model.eraseAll() }
+            Button(t("إلغاء", "Cancel"), role: .cancel) {}
+        } message: {
+            Text(t("تنحذف الجلسة والأسماء والبطاقات الخاصة والسجل. مشتريات Apple تبقى قابلة للاستعادة.", "This deletes the session, names, custom cards and history. Apple purchases remain restorable."))
+        }
+        .confirmationDialog(t("مسح سجل البطاقات؟", "Clear card history?"), isPresented: $historyConfirmation) {
+            Button(t("مسح السجل", "Clear history"), role: .destructive) { model.clearHistory() }
+            Button(t("إلغاء", "Cancel"), role: .cancel) {}
         }
         .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, library: model.library, language: language).onAppear { model.log("paywall_viewed") } }
         .sheet(isPresented: $about) { AboutBetweenUs(language: language) }
@@ -73,7 +98,7 @@ struct BetweenUsRoot: View {
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
         .fullScreenCover(isPresented: $model.showSession) {
             ZStack {
-                NativeSessionView(model: model, language: language)
+                NativeSessionView(model: model, storefront: storefront, language: language)
                     .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
             }
         }
@@ -83,14 +108,37 @@ struct BetweenUsRoot: View {
             syncAmbience()
         }
         .onChange(of: model.archive.settings.music) { _, _ in syncAmbience() }
+        .onChange(of: gate.unlocked) { _, _ in syncAmbience() }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { model.persist() }
+            if phase == .background && appLock {
+                model.pause()
+                paywall = false; about = false; custom = false; legalDocument = nil
+                gate.unlocked = false
+            }
             syncAmbience()
+        }
+        .onChange(of: storefront.unlocked) { _, unlocked in
+            if storefront.loaded && model.showSession, let session = model.archive.session,
+               !NativeRules.canResume(session, unlocked: unlocked) { model.pause() }
+        }
+    }
+
+    private var lockScreen: some View {
+        ZStack {
+            Color.night.ignoresSafeArea()
+            VStack(spacing: 20) {
+                Image(systemName: "lock.shield").font(.system(size: 48)).foregroundStyle(Color.sky)
+                Text(t("عالمكم الخاص", "Your private world")).font(.largeTitle.bold())
+                Button(t("افتحوا بيننا", "Unlock Between Us")) { Task { await gate.unlock(language: language) } }
+                    .buttonStyle(WorldButton()).disabled(gate.checking)
+                if let message = gate.message { Text(message).font(.footnote) }
+            }.padding(24).foregroundStyle(Color.cream)
         }
     }
 
     private func syncAmbience() {
-        model.setAmbience(active: scenePhase == .active)
+        model.setAmbience(active: scenePhase == .active && (!appLock || gate.unlocked))
     }
 
     private var header: some View {
@@ -139,7 +187,7 @@ struct BetweenUsRoot: View {
                             Spacer()
                             Text(t("جهاز واحد", "One phone"))
                         }.font(.caption).foregroundStyle(.secondary)
-                        Button(t("يلا نلعب", "Let’s play")) { open(game) }.buttonStyle(WorldButton())
+                        Button(t("يلا نلعب", "Let’s play")) { open(game) }.buttonStyle(WorldButton()).accessibilityIdentifier("start-native-session")
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 18)
@@ -150,12 +198,14 @@ struct BetweenUsRoot: View {
             .tabViewStyle(.page(indexDisplayMode: .always))
             .indexViewStyle(.page(backgroundDisplayMode: .always))
             if let saved = model.archive.session, NativeGame.activeGames.contains(saved.game), !saved.isFinished {
-                Button(t("نكمّل جلستنا المحفوظة", "Continue our saved session")) { model.log("session_resumed", game: saved.game); model.showSession = true }.padding(.horizontal, 22).frame(minHeight: 44)
+                Button(t("نكمّل جلستنا المحفوظة", "Continue our saved session")) { resumeSaved() }.padding(.horizontal, 22).frame(minHeight: 44)
             }
-            Button(WeeklyInvitation.title(language)) {
-                model.updateSettings { $0.rounds = 5; $0.durationMinutes = 5 }
-                open(WeeklyInvitation.game)
-            }.font(.subheadline).padding(.horizontal, 22).frame(minHeight: 44)
+            Button {
+                pendingDaily = true; pendingGame = nil
+                requestStart()
+            } label: {
+                Label(model.archive.completedDailyKey == DailyInvitation.key() ? t("تحدي اليوم · تم", "Today’s challenge · Done") : t("مفاجأة اليوم · مجانية", "Today’s surprise · Free"), systemImage: "gift")
+            }.font(.subheadline.weight(.semibold)).padding(.horizontal, 22).frame(minHeight: 44)
         }
     }
 
@@ -167,7 +217,7 @@ struct BetweenUsRoot: View {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(session.game.title.text(language)).font(.title2.bold())
                         Text(t("وصلتوا للدور \(language.number(min(session.index + 1, session.cards.count))) من \(language.number(session.cards.count))", "Round \(min(session.index + 1, session.cards.count)) of \(session.cards.count)"))
-                        Button(t(session.isFinished ? "شوفوا ختام الجلسة" : "نكمّل من مكاننا", session.isFinished ? "View the ending" : "Continue where we left off")) { model.showSession = true }
+                        Button(t(session.isFinished ? "شوفوا ختام الجلسة" : "نكمّل من مكاننا", session.isFinished ? "View the ending" : "Continue where we left off")) { resumeSaved() }
                             .buttonStyle(WorldButton())
                     }.worldPanel()
                 } else {
@@ -230,6 +280,18 @@ struct BetweenUsRoot: View {
                 Button(t("استعادة المشتريات", "Restore purchases")) { Task { await storefront.restore() } }.disabled(storefront.busy)
                 if let message = storefront.message(language) { Text(message).font(.footnote) }
             }
+            Section(t("الخصوصية", "Privacy")) {
+                Toggle(t("قفل التطبيق بتحقق الجهاز", "Lock app with device authentication"), isOn: Binding(get: { appLock }, set: { enabled in
+                    if enabled && gate.available {
+                        appLock = true
+                        gate.unlocked = false
+                        Task { await gate.unlock(language: language) }
+                    } else if !enabled { appLock = false; gate.unlocked = false }
+                })).disabled(!gate.available)
+                Button(t("مسح سجل البطاقات", "Clear card history")) { historyConfirmation = true }
+                Button(t("حذف جميع بيانات اللعب", "Delete all play data"), role: .destructive) { eraseConfirmation = true }
+                Text(t("البيانات محفوظة على جهازكم. لا ترسلون تفاصيل خاصة في بلاغات الدعم العامة.", "Play data stays on your device. Do not include private details in public support reports.")).font(.footnote).foregroundStyle(.secondary)
+            }
             Section(t("عن بيننا", "About Between Us")) {
                 Button(t("فكرة اللعبة ومصادرها", "Our approach and references")) { about = true }
             }
@@ -271,7 +333,29 @@ struct BetweenUsRoot: View {
 
     private func open(_ game: NativeGame) {
         guard NativeGame.activeGames.contains(game) else { return }
-        setupGame = game
+        pendingGame = game
+        pendingDaily = false
+        requestStart()
+    }
+
+    private func requestStart() {
+        if let session = model.archive.session, !session.isFinished { replaceSession = true }
+        else { startPending() }
+    }
+
+    private func startPending() {
+        if pendingDaily { model.startDaily() }
+        else if let game = pendingGame { model.start(game, unlocked: storefront.unlocked) }
+        pendingDaily = false
+        pendingGame = nil
+        if !model.showSession { resumeMessage = true }
+    }
+
+    private func resumeSaved() {
+        guard let session = model.archive.session else { return }
+        if model.resume(unlocked: storefront.unlocked) { return }
+        if storefront.loaded && !storefront.unlocked && NativeGame.activeGames.contains(session.game) { paywall = true }
+        else { resumeMessage = true }
     }
     private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
     private func setting<Value>(_ keyPath: WritableKeyPath<PlayerSettings, Value>) -> Binding<Value> {
