@@ -14,21 +14,15 @@ final class BetweenUsTests: XCTestCase {
     }
 
     @MainActor
-    func testStoryChoiceCannotBeCompletedBeforeBothPlayersAnswer() throws {
+    func testStoryChoiceIsSharedAndAdvancesWithoutHandoff() throws {
         let model = AppModel(persistLocally: false)
         model.start(.story, unlocked: true)
-        model.reveal()
-        XCTAssertEqual(model.archive.session?.phase, "answer")
-        model.answer("invalid-option")
-        XCTAssertTrue(model.archive.session?.answers.isEmpty == true)
+        XCTAssertEqual(model.archive.session?.phase, "prompt")
+        XCTAssertEqual(model.archive.session?.card?.kind, "choice")
         model.answer("a")
-        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        XCTAssertTrue(model.archive.session?.answers.isEmpty == true)
         model.next(done: true)
-        XCTAssertEqual(model.archive.session?.index, 0)
-        model.reveal(); model.answer("b")
-        XCTAssertEqual(model.archive.session?.phase, "result")
-        model.next(done: true)
-        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        XCTAssertEqual(model.archive.session?.phase, "prompt")
         XCTAssertEqual(model.archive.session?.index, 1)
         XCTAssertNil(model.archive.session?.journeyPath)
     }
@@ -41,7 +35,7 @@ final class BetweenUsTests: XCTestCase {
         let id = model.archive.session?.card?.id
         let index = model.archive.session?.index
         model.resumeLegacyStoryPath()
-        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        XCTAssertEqual(model.archive.session?.phase, "prompt")
         XCTAssertEqual(model.archive.session?.card?.id, id)
         XCTAssertEqual(model.archive.session?.index, index)
     }
@@ -182,20 +176,27 @@ final class BetweenUsTests: XCTestCase {
         model.archive.settings.haptics = false
         model.start(.mind, unlocked: false)
         XCTAssertEqual(model.archive.session?.firstRole, "husband")
-        model.reveal()
+        XCTAssertEqual(model.archive.session?.phase, "answer")
         let first = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
         model.answer(first)
-        model.reveal()
-        model.answer(first)
+        XCTAssertEqual(model.archive.session?.phase, "guess")
+        XCTAssertEqual(model.archive.session?.actor, "wife")
+        model.judgeMind(correct: true)
+        XCTAssertEqual(model.archive.session?.index, 0)
+        model.revealMindChoice()
+        XCTAssertEqual(model.archive.session?.phase, "mindReveal")
+        model.judgeMind(correct: true)
         XCTAssertEqual(model.archive.session?.guessPoints?["wife"], 1)
         XCTAssertEqual(model.archive.session?.guessAttempts?["wife"], 1)
         XCTAssertNil(model.archive.session?.guessPoints?["husband"])
-        model.next(done: true)
-        model.reveal()
+        XCTAssertEqual(model.archive.session?.index, 1)
+        XCTAssertEqual(model.archive.session?.phase, "answer")
+        model.judgeMind(correct: true)
+        XCTAssertEqual(model.archive.session?.index, 1)
         let options = try XCTUnwrap(model.archive.session?.card?.options)
         model.answer(options[0].id)
-        model.reveal()
-        model.answer(options[1].id)
+        model.revealMindChoice()
+        model.judgeMind(correct: false)
         XCTAssertEqual(model.archive.session?.guessAttempts?["husband"], 1)
         XCTAssertEqual(model.archive.session?.guessPoints?["husband"] ?? 0, 0)
         XCTAssertEqual(model.archive.session?.guessPoints?["wife"], 1)
@@ -289,34 +290,36 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertTrue(NativeRules.valid(restored))
     }
     @MainActor
-    func testAfterHoursActivityRequiresTwoSeparateRevealsAndConsents() throws {
+    func testAfterHoursActivityRequiresOneSharedConsentWithoutHandoff() throws {
         let library = try NativeRules.library()
         let action = try XCTUnwrap(library.first { $0.game == "afterhours" && $0.kind == "action" })
         let model = AppModel(persistLocally: false)
-        model.archive.settings.sound = false
         model.archive.settings.haptics = false
         model.archive.session = NativeSession(game: .afterhours, settings: model.archive.settings, cards: [action])
-        model.timer()
-        XCTAssertEqual(model.archive.session?.phase, "hidden")
         model.reveal()
         XCTAssertEqual(model.archive.session?.phase, "consent")
-        model.consentToActivity()
-        XCTAssertEqual(model.archive.session?.phase, "hidden")
-        XCTAssertEqual(model.archive.session?.actor, "wife")
-        model.consentToActivity()
-        XCTAssertEqual(model.archive.session?.activityConsents.count, 1)
-        model.timer()
-        XCTAssertNil(model.archive.session?.deadline)
-        model.reveal()
-        XCTAssertEqual(model.archive.session?.phase, "consent")
+        model.next(done: true)
+        XCTAssertEqual(model.archive.session?.index, 0)
         model.consentToActivity()
         XCTAssertEqual(model.archive.session?.phase, "prompt")
         XCTAssertEqual(model.archive.session?.activityConsents.count, 2)
         model.timer()
-        XCTAssertEqual(model.archive.session?.phase, "prompt")
         XCTAssertNil(model.archive.session?.deadline)
         model.next(done: true)
         XCTAssertTrue(model.archive.session?.isFinished == true)
+    }
+
+    @MainActor
+    func testActiveGamesStartWithoutPhoneHandoff() throws {
+        for unlocked in [false, true] {
+            for game in NativeGame.activeGames {
+                let model = AppModel(persistLocally: false)
+                model.start(game, unlocked: unlocked)
+                let session = try XCTUnwrap(model.archive.session)
+                XCTAssertNotEqual(session.phase, "hidden", game.rawValue)
+                XCTAssertTrue(["prompt", "consent", "answer", "doors"].contains(session.phase))
+            }
+        }
     }
 
     func testCustomCardCannotBypassPaidGameAccess() throws {
@@ -357,8 +360,12 @@ final class BetweenUsTests: XCTestCase {
                 case "hidden": model.reveal()
                 case "doors": model.door(0)
                 case "path": XCTFail("New sessions should not enter route selection"); model.resumeLegacyStoryPath()
-                case "answer", "guess":
+                case "answer":
                     model.answer(try XCTUnwrap(session.card?.options?.first?.id))
+                case "guess":
+                    if game == .mind { model.revealMindChoice() }
+                    else { model.answer(try XCTUnwrap(session.card?.options?.first?.id)) }
+                case "mindReveal": model.judgeMind(correct: true)
                 case "write": model.answer("A private thought from \(session.actor)")
                 case "memory": model.answer("Our memory \(session.index)", year: session.actor == "husband" ? 2020 : 2021)
                 case "timeline":
