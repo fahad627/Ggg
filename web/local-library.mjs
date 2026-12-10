@@ -961,7 +961,34 @@ const patches = {
     "title": {
       "ar": "ارتجال على المسرح",
       "en": "On the Spot"
-    }
+    },
+    "text": {
+      "ar": "لو طلبوا مني أقدم فقرة على المسرح فجأة، وش أول شي بسويه؟",
+      "en": "If I were suddenly asked to entertain an audience, what would I do first?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أحكي موقف صار لي",
+          "en": "Tell a story from my life"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أطلب أحد يساعدني",
+          "en": "Ask for a volunteer"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أسأل الجمهور سؤال",
+          "en": "Ask the audience a question"
+        }
+      }
+    ]
   },
   "mind-025": {
     "title": {
@@ -969,14 +996,14 @@ const patches = {
       "en": "Something Spontaneous"
     },
     "text": {
-      "ar": "لو ودنا نسوي شيء عفوي سوا، وش غالبًا أختار؟",
+      "ar": "لو ودنا نسوي شي عفوي سوا، وش غالبًا بختار؟",
       "en": "If we felt like doing something spontaneous together, what would I pick?"
     }
   },
   "mind-048": {
     "text": {
-      "ar": "لو أخذنا استراحة سوا، وش بتختار؟",
-      "en": "If we took a break together, what would you choose?"
+      "ar": "لو أخذنا استراحة سوا، وش غالبًا بختار نسوي؟",
+      "en": "If we took a break together, what would I choose to do?"
     }
   },
   "afterhours-003": {
@@ -998,6 +1025,548 @@ const patches = {
       "ar": "لو لقينا وقت لنا قبل ننشغل، وش ودك نسوي فيه سوا؟",
       "en": "If we had some time to ourselves before life got busy, how would you like to spend it?"
     }
+  },
+  "mind-002": {
+    "text": {
+      "ar": "لو عندنا ساعة نطلع فيها سوا، وين غالبًا بختار نروح؟",
+      "en": "If we had an hour to go out together, where would I choose to go?"
+    }
+  },
+  "mind-003": {
+    "text": {
+      "ar": "إذا صحيت في يوم إجازة وأنا مرتاح، وش أول شي ودي أسويه؟",
+      "en": "If I woke up feeling rested on a day off, what would I do first?"
+    }
+  },
+  "mind-004": {
+    "text": {
+      "ar": "وش المفاجأة البسيطة اللي بتفرحني أكثر اليوم؟",
+      "en": "Which little surprise would make me happiest today?"
+    }
+  },
+  "mind-005": {
+    "text": {
+      "ar": "وش الأجواء اللي غالبًا بختارها لجلستنا سوا؟",
+      "en": "What kind of setting would I choose for our time together?"
+    }
+  },
+  "mind-006": {
+    "text": {
+      "ar": "أي موقف محرج بسيط صار لي ممكن أضحك عليه حتى بعد فترة؟",
+      "en": "Which harmless embarrassing moment of mine would I still laugh about later?"
+    },
+    "title": {
+      "ar": "موقف نضحك عليه",
+      "en": "A Story to Laugh About"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "كلمة نطقتها غلط",
+          "en": "A word I mispronounced"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "خطة تحمست لها بزيادة",
+          "en": "A plan I got carried away with"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "توقع كنت واثق منه وطلع غلط",
+          "en": "A prediction I got completely wrong"
+        }
+      }
+    ]
+  },
+  "mind-007": {
+    "text": {
+      "ar": "وش الخطة اللي بتفرحني أكثر في نهاية الأسبوع الجاي؟",
+      "en": "Which plan would I enjoy most next weekend?"
+    }
+  },
+  "mind-008": {
+    "text": {
+      "ar": "وإحنا نرتب البيت سوا، وش أحب أسمع؟",
+      "en": "What would I enjoy listening to while we tidy up together?"
+    }
+  },
+  "mind-009": {
+    "text": {
+      "ar": "لو بنسافر عشان نروق، وش الوجهة اللي بختارها؟",
+      "en": "If we went away to unwind, where would I want to go?"
+    }
+  },
+  "mind-010": {
+    "text": {
+      "ar": "وش الطريقة اللي أحب شريكي يختار فيها هديتي؟",
+      "en": "How would I like my partner to choose my gift?"
+    }
+  },
+  "mind-011": {
+    "text": {
+      "ar": "لو كان علي ملصق تعليمات مضحك، وش العبارة اللي بختارها؟",
+      "en": "If I came with a funny instruction label, which line would I choose?"
+    },
+    "title": {
+      "ar": "ملصق تعليمات عني",
+      "en": "My Instruction Label"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "يحتاج وقت يصحصح",
+          "en": "Give me time to wake up"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "يغير السالفة إذا تحمس",
+          "en": "May change the subject when excited"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "يستوعب النكتة بعد شوي",
+          "en": "May get the joke a little late"
+        }
+      }
+    ]
+  },
+  "mind-012": {
+    "text": {
+      "ar": "إذا دخلنا مكان جديد، وش أول تفصيل غالبًا بلاحظه؟",
+      "en": "When we walk into a new place, what would I notice first?"
+    }
+  },
+  "mind-013": {
+    "text": {
+      "ar": "إذا جاني تحدي ما قد جربته، وش غالبًا بتكون أول ردة فعل لي؟",
+      "en": "If I faced a challenge I had never tried, how would I react first?"
+    }
+  },
+  "mind-014": {
+    "text": {
+      "ar": "وش الطريقة اللي أحب شريكي يعزمني فيها على موعد؟",
+      "en": "How would I like my partner to invite me on a date?"
+    }
+  },
+  "mind-015": {
+    "text": {
+      "ar": "إذا احتجت أروق، وش أكثر شي يناسبني؟",
+      "en": "When I need to unwind, what suits me best?"
+    }
+  },
+  "mind-016": {
+    "text": {
+      "ar": "وش الصورة اللي ودي نحطها خلفية لجوالاتنا؟",
+      "en": "What photo would I choose for our phone wallpapers?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "صورة لنا",
+          "en": "A photo of us"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "مكان نحبه",
+          "en": "A place we love"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "صورة من مناسبة حلوة",
+          "en": "A photo from a special occasion"
+        }
+      }
+    ]
+  },
+  "mind-017": {
+    "text": {
+      "ar": "أي إنجاز بسيط بستانس أكثر لو احتفلت فيه؟",
+      "en": "Which small achievement would I most enjoy celebrating?"
+    }
+  },
+  "mind-018": {
+    "text": {
+      "ar": "لو شريكي بيعلمني مهارة جديدة، وش الطريقة اللي تناسبني؟",
+      "en": "If my partner taught me a new skill, how would I prefer to learn?"
+    }
+  },
+  "mind-019": {
+    "text": {
+      "ar": "وش أكثر شي يشجعني أجرب هواية جديدة مع شريكي؟",
+      "en": "What would encourage me to try a new hobby with my partner?"
+    }
+  },
+  "mind-020": {
+    "text": {
+      "ar": "وش الرسالة اللي بتفرحني لو وصلتني من شريكي بنص اليوم؟",
+      "en": "Which message from my partner would brighten my day?"
+    }
+  },
+  "mind-021": {
+    "text": {
+      "ar": "إذا لعبنا لعبة جديدة، وش أسلوبي غالبًا؟",
+      "en": "How do I usually approach a new game?"
+    }
+  },
+  "mind-022": {
+    "text": {
+      "ar": "لو وصلتني رسالة من نفسي قبل خمس سنوات، وش أتمنى ألقى فيها؟",
+      "en": "If I received a note from my past self, written five years ago, what would I hope it said?"
+    }
+  },
+  "mind-023": {
+    "text": {
+      "ar": "لو صار عندي ساعة زيادة اليوم، وش بسوي فيها؟",
+      "en": "If I had an extra hour today, how would I spend it?"
+    },
+    "title": {
+      "ar": "ساعة زيادة",
+      "en": "An Extra Hour"
+    }
+  },
+  "mind-024": {
+    "text": {
+      "ar": "إذا رجعت البيت، وش أكثر شي يفرحني في استقبال شريكي لي؟",
+      "en": "When I come home, what kind of welcome would make me happiest?"
+    }
+  },
+  "mind-026": {
+    "text": {
+      "ar": "إذا احتجنا نشتري غرض للبيت، وش أحب نسوي أول؟",
+      "en": "If we needed to buy something for our home, what would I want to do first?"
+    }
+  },
+  "mind-027": {
+    "text": {
+      "ar": "وش العادة اللي ودي نضيفها لصباحنا؟",
+      "en": "Which habit would I love to add to our mornings?"
+    }
+  },
+  "mind-028": {
+    "text": {
+      "ar": "وش أكثر شي أتمناه هالأسبوع؟",
+      "en": "What would I most like this week?"
+    }
+  },
+  "mind-029": {
+    "text": {
+      "ar": "كيف أحب شريكي يذكرني بموعد مهم؟",
+      "en": "How would I like my partner to remind me about an important appointment?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "رسالة قبل الموعد",
+          "en": "A message ahead of time"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "تقويم مشترك",
+          "en": "A shared calendar"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تذكير لطيف في نفس اليوم",
+          "en": "A gentle reminder on the day"
+        }
+      }
+    ]
+  },
+  "mind-030": {
+    "text": {
+      "ar": "لو صار خطأ في حجز طلعتنا، وش غالبًا بسوي أول؟",
+      "en": "If something went wrong with our booking, what would I do first?"
+    },
+    "title": {
+      "ar": "إذا لخبطنا الحجز",
+      "en": "When Plans Go Wrong"
+    }
+  },
+  "mind-031": {
+    "text": {
+      "ar": "وش أكثر شي يونسني في السفر بالسيارة؟",
+      "en": "What do I enjoy most on a road trip?"
+    }
+  },
+  "mind-032": {
+    "text": {
+      "ar": "إذا صار لنا موقف يضحك، مين أتوقع بيحكي السالفة أول؟",
+      "en": "If something funny happened to us, who would I expect to tell the story first?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "الزوج",
+          "en": "The husband"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "الزوجة",
+          "en": "The wife"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نحكيها سوا",
+          "en": "We tell it together"
+        }
+      }
+    ]
+  },
+  "mind-033": {
+    "text": {
+      "ar": "وش أسلوب الطلعات اللي يناسبني أكثر؟",
+      "en": "What kind of outing suits me best?"
+    }
+  },
+  "mind-034": {
+    "text": {
+      "ar": "إذا تعبت على شغلة، وش الرد اللي يفرحني من شريكي؟",
+      "en": "After I've worked hard on something, what response from my partner would mean the most?"
+    }
+  },
+  "mind-035": {
+    "text": {
+      "ar": "وش ودي نضيف لركن جلستنا في البيت؟",
+      "en": "What would I add to our favorite spot at home?"
+    }
+  },
+  "mind-036": {
+    "text": {
+      "ar": "إذا عندنا زيارة مو مخططين لها، وش أهم شي بالنسبة لي قبلها؟",
+      "en": "Before an unexpected visit, what would matter most to me?"
+    }
+  },
+  "mind-037": {
+    "text": {
+      "ar": "كيف أحب نحتفظ بذكرى طلعة حلوة؟",
+      "en": "How would I like us to remember a lovely outing?"
+    }
+  },
+  "mind-038": {
+    "text": {
+      "ar": "إذا فاجأني شريكي بشي حلو، وش غالبًا أول ردة فعل لي؟",
+      "en": "How do I usually react first to a lovely surprise from my partner?"
+    }
+  },
+  "mind-039": {
+    "text": {
+      "ar": "إذا حققت إنجاز، كيف أحب نحتفل فيه؟",
+      "en": "How would I like us to celebrate one of my achievements?"
+    }
+  },
+  "mind-040": {
+    "text": {
+      "ar": "لو بنخترع كلمة سر مضحكة عشان نغير موضوع السالفة، وش غالبًا بختار؟",
+      "en": "If we invented a funny code word to change the subject, what would I choose?"
+    },
+    "title": {
+      "ar": "كلمة السر",
+      "en": "Our Code Word"
+    }
+  },
+  "mind-041": {
+    "text": {
+      "ar": "وش المهارة الجديدة اللي غالبًا بتحمس أتعلمها؟",
+      "en": "Which new skill would I be most excited to learn?"
+    }
+  },
+  "mind-042": {
+    "text": {
+      "ar": "إذا حكيت لشريكي عن يومي، وش أكثر شي أحتاجه منه؟",
+      "en": "When I tell my partner about my day, what do I need most from them?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "يسمعني",
+          "en": "Just listen"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "يعطيني رأيه",
+          "en": "Offer advice"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "يسألني أكثر",
+          "en": "Ask me more about it"
+        }
+      }
+    ]
+  },
+  "mind-043": {
+    "text": {
+      "ar": "متى يهمني أكثر إن شريكي يفهمني بدون ما أشرح كثير؟",
+      "en": "When would it matter most to me to feel understood without explaining much?"
+    },
+    "title": {
+      "ar": "تفهمني بدون شرح",
+      "en": "Understood Without Words"
+    }
+  },
+  "mind-044": {
+    "text": {
+      "ar": "لو صار لي خبر حلو، كيف غالبًا بوصله لشريكي؟",
+      "en": "If I got good news, how would I most likely tell my partner?"
+    }
+  },
+  "mind-045": {
+    "text": {
+      "ar": "وش أكثر شي يخليني أرتاح في السفر؟",
+      "en": "What makes traveling feel most relaxing to me?"
+    },
+    "title": {
+      "ar": "سفر على راحتي",
+      "en": "A Relaxing Trip"
+    }
+  },
+  "mind-046": {
+    "text": {
+      "ar": "لو اقترح شريكي نطلع الحين، وش أول سؤال غالبًا بسأله؟",
+      "en": "If my partner suggested going out right now, what would I ask first?"
+    }
+  },
+  "mind-047": {
+    "text": {
+      "ar": "وش نوع الألعاب اللي أستانس فيها أكثر مع شريكي؟",
+      "en": "Which kind of game do I enjoy most with my partner?"
+    }
+  },
+  "mind-049": {
+    "text": {
+      "ar": "وش أكثر طريقة أحس فيها إن شريكي يقدر اللي أسويه؟",
+      "en": "How do I most like my partner to show appreciation for what I do?"
+    }
+  },
+  "mind-050": {
+    "text": {
+      "ar": "إذا سولفنا عن يومنا، وش أحب نركز عليه؟",
+      "en": "When we talk about our day, what do I like us to focus on?"
+    }
+  },
+  "mind-051": {
+    "text": {
+      "ar": "لو بنسافر يومين، وش الشي اللي غالبًا بزيد منه في شنطتي؟",
+      "en": "If we packed for a two-day trip, what would I probably pack too much of?"
+    },
+    "title": {
+      "ar": "شنطتي للسفر",
+      "en": "What's in My Bag?"
+    }
+  },
+  "mind-052": {
+    "text": {
+      "ar": "وش الصوت اللي ممكن يرجع لي ذكرى حلوة بسرعة؟",
+      "en": "Which sound is most likely to bring back a happy memory for me?"
+    },
+    "title": {
+      "ar": "صوت يرجع الذكرى",
+      "en": "Sounds Like a Memory"
+    }
+  },
+  "mind-053": {
+    "text": {
+      "ar": "في ليلة باردة، وش العشاء اللي غالبًا بختاره؟",
+      "en": "On a cold evening, what would I most likely choose for dinner?"
+    }
+  },
+  "mind-054": {
+    "text": {
+      "ar": "إذا عندنا أكثر من طريق لنفس المكان، وش الطريق اللي بختاره؟",
+      "en": "If there were several routes to the same place, which would I choose?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "الأسرع",
+          "en": "The quickest"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "الأحلى مناظر",
+          "en": "The most scenic"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "الأقل زحمة",
+          "en": "The least traffic"
+        }
+      }
+    ]
+  },
+  "mind-055": {
+    "text": {
+      "ar": "كيف أحب نبدأ يوم السفر؟",
+      "en": "How do I like us to start a travel day?"
+    }
+  },
+  "mind-056": {
+    "text": {
+      "ar": "إذا شريكي بيختار شي يخصه، متى أحب يسألني عن رأيي؟",
+      "en": "When my partner is making a personal choice, when would I like them to ask my opinion?"
+    },
+    "title": {
+      "ar": "متى تسألني؟",
+      "en": "When to Ask Me"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "من البداية",
+          "en": "Right from the start"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "إذا احتار بين خيارين",
+          "en": "When deciding between two options"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "بعد ما يقرر",
+          "en": "After making the decision"
+        }
+      }
+    ]
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
