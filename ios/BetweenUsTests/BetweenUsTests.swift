@@ -34,6 +34,11 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(model.archive.session?.journeyPath, "heart")
     }
 
+    func testActiveCatalogMatchesFourExperiences() {
+        XCTAssertEqual(NativeGame.activeGames, [.story, .mind, .timed, .afterhours])
+        XCTAssertTrue(NativeGame.activeGames.contains(WeeklyInvitation.game))
+    }
+
     func testBundledLibraryIsCompleteAndBilingual() throws {
         let cards = try NativeRules.library()
         XCTAssertGreaterThanOrEqual(cards.count, 1000)
