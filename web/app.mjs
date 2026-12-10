@@ -283,27 +283,30 @@ function setupGame(game, overrides = {}) {
   if (roomSnapshot) return toast(t('leaveRoom'));
   launchOverrides = overrides;
   recordEvent('onboarding_started',{game:game.id});
+  const adults = h('input',{type:'checkbox',required:true,id:'adult-consent'});
+  const form = h('form',{id:'setup-form'},
+    h('label',{className:'checkbox-line'},adults,h('span',{},t('adults'))),
+    h('div',{className:'game-actions'},h('button',{type:'submit',className:'primary warm',id:'begin-game'},t('go'))),
+  );
+  form.addEventListener('submit',event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    recordEvent('onboarding_completed',{game:game.id,elapsedSeconds:(Date.now()-openedAt)/1000});
+    modal.close();
+    launchGame(game);
+  });
+  showModal(loc(game.name),form);
+}
+
+function sessionPreferencesPanel() {
   const husband = h('input',{value:preferences().players.husband,maxLength:40,placeholder:t('husband'),autocomplete:'off',id:'husband-name'});
   const wife = h('input',{value:preferences().players.wife,maxLength:40,placeholder:t('wife'),autocomplete:'off',id:'wife-name'});
   const age = selectInput(t('ages').map((label,index) => ({value:index+1,label})),preferences().relationshipAge,{id:'relationship-age'});
   const duration = selectInput([5,15,30,60,0].map(value => ({value,label:value ? value+' '+t('minutes') : t('open')})),preferences().durationMinutes,{id:'session-duration'});
   const rounds = selectInput([5,10,15,20,30].map(value => ({value,label:String(value)})),preferences().rounds,{id:'round-count'});
-  const level = selectInput([1,2,3,4,5].map(value => ({value,label:value+' · '+loc(stageNames[value-1])})),Math.max(game.id === 'afterhours' ? 3 : 1,preferences().level),{id:'comfort-level'});
-  if (game.id === 'afterhours') [...level.options].filter(option => Number(option.value)<3).forEach(option => option.remove());
+  const level = selectInput([1,2,3,4,5].map(value => ({value,label:value+' · '+loc(stageNames[value-1])})),preferences().level,{id:'comfort-level'});
   const partnerLevel = selectInput([1,2,3,4,5].map(value => ({value,label:value+' · '+loc(stageNames[value-1])})),preferences().partnerLevels?.wife ?? preferences().level,{id:'partner-comfort'});
   const mood = selectInput([{value:'surprise',label:say('على ذوق اللحظة','Let the evening unfold')},{value:'playful',label:say('ضحك وتحديات','Laughter and activity')},{value:'calm',label:say('هدوء وسوالف','Quiet conversation')}],preferences().mood,{id:'session-mood'});
-  const adults = h('input',{type:'checkbox',required:true,id:'adult-consent'});
-  const form = h('form',{id:'setup-form'},
-    h('div',{className:'two-cols'},field(t('husbandName'),husband),field(t('wifeName'),wife)),
-    h('p',{className:'quick-start-note'},say('بداية خفيفة من خمس جولات. الأسماء اختيارية، وتقدرون تتجاوزون أي تفاعل.','Start with five easy rounds. Names are optional, and you can skip any interaction.')),
-    h('details',{className:'setup-options'},h('summary',{},say('نضبط الجلسة على راحتنا','Make this session our own')),
-      h('div',{className:'settings-section'},field(t('length'),age),h('div',{className:'two-cols'},field(t('duration'),duration),field(t('rounds'),rounds)),
-        field(say('أعلى مستوى يناسب الزوج','Husband’s comfort ceiling'),level),field(say('أعلى مستوى يناسب الزوجة','Wife’s comfort ceiling'),partnerLevel),
-        h('p',{className:'small muted'},say('نمشي على المستوى الأقل بينكم، والتخطي متاح دائمًا.','We follow the lower of your two limits. Skipping is always available.')),field(say('جو الليلة','Tonight’s mood'),mood))),
-    h('label',{className:'checkbox-line'},adults,h('span',{},t('adults'))),
-    h('div',{className:'game-actions'},h('button',{type:'submit',className:'primary warm',id:'begin-game'},t('go'))),
-    button(t('twoPhones'),() => { capturePreferences(); modal.close(); roomModal(game); },{className:'text-button',id:'setup-room'}),
-  );
   function capturePreferences() {
     preferences().players = {husband:husband.value.trim(),wife:wife.value.trim()};
     preferences().relationshipAge = Number(age.value);
@@ -314,15 +317,23 @@ function setupGame(game, overrides = {}) {
     preferences().partnerLevels = {husband:Number(level.value),wife:Number(partnerLevel.value)};
     preferences().mood = mood.value;
   }
+  const form = h('form',{id:'session-preferences'},
+    h('div',{className:'two-cols'},field(t('husbandName'),husband),field(t('wifeName'),wife)),
+    field(t('length'),age),
+    h('div',{className:'two-cols'},field(t('duration'),duration),field(t('rounds'),rounds)),
+    field(say('أعلى مستوى يناسب الزوج','Husband’s comfort ceiling'),level),
+    field(say('أعلى مستوى يناسب الزوجة','Wife’s comfort ceiling'),partnerLevel),
+    h('p',{className:'small muted'},say('نمشي على المستوى الأقل بينكم، والتخطي متاح دائمًا.','We follow the lower of your two limits. Skipping is always available.')),
+    field(say('جو الليلة','Tonight’s mood'),mood),
+    h('button',{type:'submit',className:'secondary',id:'save-session-preferences'},t('save'))
+  );
   form.addEventListener('submit',event => {
     event.preventDefault();
-    if (!form.reportValidity()) return;
     capturePreferences();
-    recordEvent('onboarding_completed',{game:game.id,elapsedSeconds:(Date.now()-openedAt)/1000});
-    modal.close();
-    launchGame(game);
+    void persist();
+    toast(t('saved'));
   });
-  showModal(loc(game.name),h('p',{className:'muted'},t('names')),form);
+  return h('div',{className:'settings-section'},h('h2',{},say('تخصيص الجلسة','Session preferences')),form);
 }
 
 function sessionSettings(game) {
@@ -706,15 +717,6 @@ function settingsView() {
   const change = (key,value) => { preferences()[key]=value; void persist(); render(); };
   const languageSelect = selectInput([{value:'ar',label:'العربية'},{value:'en',label:'English'}],language(),{onchange:event => change('language',event.target.value)});
   const themeSelect = selectInput(['auto','dark','light'].map(value => ({value,label:t(value)})),preferences().theme,{onchange:event => change('theme',event.target.value)});
-  const endpoint = h('input',{type:'url',value:preferences().endpoint,placeholder:'https://rooms.example.com',dir:'ltr',autocomplete:'off'});
-  const saveEndpoint = () => {
-    try {
-      if (endpoint.value.trim()) new RoomClient(endpoint.value.trim());
-      preferences().endpoint = endpoint.value.trim();
-      void persist();
-      toast(t('saved'));
-    } catch (error) { showError(error); }
-  };
   return h('section',{className:'page'},h('div',{className:'page-top'},h('h1',{},t('settings'))),h('div',{className:'page-surface'},
     h('div',{className:'settings-section'},field(t('language'),languageSelect),field(t('theme'),themeSelect),checkbox(t('sound'),preferences().sound,event => change('sound',event.target.checked)),checkbox(t('music'),preferences().music,event => { change('music',event.target.checked); void updateAmbience(true); }),checkbox(t('haptics'),preferences().haptics,event => change('haptics',event.target.checked)),checkbox(t('motion'),preferences().reduceMotion,event => change('reduceMotion',event.target.checked))),
     h('div',{className:'settings-section'},h('h2',{},t('topics')),...['travel','memories','closeness','dreams'].map(tag => checkbox(t(tag),preferences().excludedTags.includes(tag),event => {
@@ -730,7 +732,7 @@ function settingsView() {
       preferences().preferredTags = [...tags];
       void persist();
     }))),
-    h('div',{className:'settings-section'},h('h2',{},t('room')),h('p',{className:'notice'},t('roomUnavailable')),field(t('endpoint'),endpoint),button(t('save'),saveEndpoint,{className:'secondary'}),button(t('joinRoom'),() => roomModal(selectedGame()),{className:'secondary'})),
+    sessionPreferencesPanel(),
     h('div',{className:'settings-section'},h('h2',{},t('privacy')),h('p',{className:'muted small'},t('privacyBody')),h('p',{className:'muted small'},t('offline')),button(t('clearHistory'),() => { data.history=[]; void persist(); toast(t('saved')); },{className:'secondary'}),button(t('clearData'),eraseModal,{className:'secondary'})),
     h('div',{className:'settings-section'},checkbox(say('سجل تجربة اختياري على هذا الجهاز','Optional experience log on this device'),preferences().analyticsEnabled,event=>{preferences().analyticsEnabled=event.target.checked;if(!event.target.checked){data.events=[];data.eventMarks=[];}void persist();render();},{id:'analytics-consent'}),
       h('p',{className:'small muted'},say('يسجل بدء الجلسات وإكمالها والتخطي فقط. بدون أسماء أو إجابات، ولا يرسل أي بيانات. تقدرون تصدّرونه للمشاركة باختياركم أو تحذفونه بإيقاف الخيار.','Records gameplay events such as starting, completing and skipping. No names or answers; nothing is sent. Export it only if you choose to share it, or turn this off to delete it.')),

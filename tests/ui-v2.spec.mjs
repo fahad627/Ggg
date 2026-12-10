@@ -35,15 +35,18 @@ async function chooseExperience(page, experience) {
 }
 
 async function beginExperience(page, experience, options = {}) {
-  await chooseExperience(page, experience);
-  await page.locator('#start-experience').click();
-  await expect(page.locator('#setup-form')).toBeVisible();
+  await page.locator('#nav-settings').click();
   await page.locator('#husband-name').fill('Fahad');
   await page.locator('#wife-name').fill('Sara');
-  await page.locator('.setup-options summary').click();
   await page.locator('#relationship-age').selectOption('3');
   await page.locator('#round-count').selectOption(options.rounds ?? '5');
   await page.locator('#session-duration').selectOption('5');
+  await page.locator('#save-session-preferences').click();
+  await page.locator('#nav-discover').click();
+  await chooseExperience(page, experience);
+  await page.locator('#start-experience').click();
+  await expect(page.locator('#setup-form')).toBeVisible();
+  await expect(page.locator('#setup-form input:not(#adult-consent), #setup-form select, #setup-room')).toHaveCount(0);
   await page.locator('#adult-consent').check();
   await page.locator('#begin-game').click();
   await expect(page.locator('#game-page')).toBeVisible();
@@ -281,55 +284,19 @@ test.describe('development review experience', () => {
     await expect(page.locator('#ambient-audio')).toHaveJSProperty('paused', true);
   });
 
-  test('two independent phones keep choices private, reconnect, and end the same room', async ({ browser }) => {
-    const firstContext = await browser.newContext({ locale: 'en-US', serviceWorkers: 'block' });
-    const secondContext = await browser.newContext({ locale: 'en-US', serviceWorkers: 'block' });
-    const husband = await firstContext.newPage();
-    const wife = await secondContext.newPage();
-    const experience = experiences.find(item => item.id === 'mind');
-    async function prepareRoom(page, role, name) {
-      await openApp(page);
-      await chooseExperience(page, experience);
-      await page.locator('#start-experience').click();
-      await page.locator('#setup-room').click();
-      await page.locator('#room-endpoint').fill('http://127.0.0.1:8787');
-      await page.locator('#room-role').selectOption(role);
-      await page.locator('#room-name').fill(name);
-      await page.locator('#room-consent').check();
-    }
-    try {
-      await prepareRoom(husband, 'husband', 'Fahad');
-      await husband.getByRole('button', { name: 'Create a room · On Your Mind', exact: true }).click();
-      await expect(husband.locator('.room-code')).toBeVisible();
-      const code = await husband.locator('.room-code').innerText();
-      expect(code).toMatch(/^[A-Z2-9]{8}$/);
-      await prepareRoom(wife, 'wife', 'Sara');
-      await wife.locator('#room-code').fill(code);
-      await wife.getByRole('button', { name: 'Join with a code', exact: true }).click();
-      await expect(wife.locator('#game-page')).toBeVisible();
-      await expect(wife.locator('#reveal-card')).toBeDisabled();
-      await husband.locator('#reveal-card').click();
-      await expect(husband.locator('#prompt-text')).toBeVisible();
-      await expect(wife.locator('#prompt-text')).toHaveCount(0);
-      const answer = await husband.locator('.option').first().innerText();
-      await husband.locator('.option').first().click();
-      await expect(wife.locator('#reveal-card')).toBeEnabled();
-      await expect(wife.locator('.answer-result')).toHaveCount(0);
-      await wife.locator('#reveal-card').click();
-      await wife.getByRole('button', { name: answer, exact: true }).click();
-      await expect(husband.locator('.match-title')).toHaveText('A match');
-      await expect(wife.locator('.match-title')).toHaveText('A match');
-      await secondContext.setOffline(true);
-      await expect(wife.locator('.room-state')).toContainText('Reconnecting');
-      await secondContext.setOffline(false);
-      await expect(wife.locator('.room-state')).toContainText('Connected to the room');
-      await husband.getByRole('button', { name: 'Leave the room', exact: true }).click();
-      await expect(husband.locator('#start-experience')).toBeVisible();
-      await expect(wife.locator('#start-experience')).toBeVisible();
-    } finally {
-      await firstContext.close();
-      await secondContext.close();
-    }
+  test('quick start exposes no two-phone entry or setup fields', async ({ page }) => {
+    await openApp(page);
+    await page.locator('#start-experience').click();
+    await expect(page.locator('#setup-form input')).toHaveCount(1);
+    await expect(page.locator('#setup-form select, #setup-room')).toHaveCount(0);
+    await page.locator('#begin-game').click();
+    await expect(page.locator('#setup-form')).toBeVisible();
+    await page.locator('#adult-consent').check();
+    await page.locator('#begin-game').click();
+    await expect(page.locator('#game-page')).toBeVisible();
+    await page.locator('#nav-settings').click();
+    await expect(page.locator('#session-preferences')).toBeVisible();
+    await expect(page.locator('#room-endpoint, #setup-room')).toHaveCount(0);
   });
 
   test('cached local play remains usable when the browser goes offline', async ({ browser, browserName }) => {

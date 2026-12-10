@@ -7,7 +7,7 @@ async function start(page,name='Our Story') {
   else await page.goto('/');
   await page.locator('.scene-pagination').getByRole('button',{name,exact:true}).click();
   await page.locator('#start-experience').click();
-  await expect(page.locator('.setup-options')).not.toHaveAttribute('open','');
+  await expect(page.locator('.setup-options, #setup-room, #husband-name, #wife-name')).toHaveCount(0);
   await page.locator('#adult-consent').check();
   await page.locator('#begin-game').click();
   await expect(page.locator('#game-page')).toBeVisible();
