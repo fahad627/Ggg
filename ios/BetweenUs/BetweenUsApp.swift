@@ -32,6 +32,7 @@ struct BetweenUsRoot: View {
     @State private var selected: NativeGame = .story
     @State private var pendingGame: NativeGame?
     @State private var pendingDaily = false
+    @State private var pendingWeekly = false
     @State private var replaceSession = false
     @State private var eraseConfirmation = false
     @State private var historyConfirmation = false
@@ -180,11 +181,17 @@ struct BetweenUsRoot: View {
                 Button(t("نكمّل جلستنا المحفوظة", "Continue our saved session")) { resumeSaved() }.padding(.horizontal, 22).frame(minHeight: 44)
             }
             Button {
-                pendingDaily = true; pendingGame = nil
+                pendingDaily = true; pendingWeekly = false; pendingGame = nil
                 requestStart()
             } label: {
                 Label(model.archive.completedDailyKey == DailyInvitation.key() ? t("تحدي اليوم · تم", "Today’s challenge · Done") : t("مفاجأة اليوم · مجانية", "Today’s surprise · Free"), systemImage: "gift")
             }.font(.subheadline.weight(.semibold)).padding(.horizontal, 22).frame(minHeight: 44)
+            Button {
+                pendingWeekly = true; pendingDaily = false; pendingGame = nil
+                requestStart()
+            } label: {
+                Label(model.archive.completedWeeklyKey == WeeklyInvitation.key() ? t("جلسة الأسبوع · تم", "Weekly session · Done") : t("جلسة الأسبوع · ٣ جولات مجانية", "Weekly session · 3 free rounds"), systemImage: "sparkles")
+            }.font(.subheadline).padding(.horizontal, 22).frame(minHeight: 44)
         }
     }
 
@@ -307,6 +314,7 @@ struct BetweenUsRoot: View {
         guard NativeGame.activeGames.contains(game) else { return }
         pendingGame = game
         pendingDaily = false
+        pendingWeekly = false
         requestStart()
     }
 
@@ -319,10 +327,15 @@ struct BetweenUsRoot: View {
     private func startPending() {
         guard !starting else { return }
         let daily = pendingDaily
+        let weekly = pendingWeekly
         let game = pendingGame
         pendingDaily = false
+        pendingWeekly = false
         pendingGame = nil
-        if daily {
+        if weekly {
+            model.startWeekly()
+            if !model.showSession { resumeMessage = true }
+        } else if daily {
             model.startDaily()
             if !model.showSession { resumeMessage = true }
         } else if let game {
