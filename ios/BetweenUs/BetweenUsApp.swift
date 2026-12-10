@@ -66,7 +66,7 @@ struct BetweenUsRoot: View {
         .sheet(item: $setupGame) { game in
             SetupSheet(game: game, model: model, language: language, unlocked: storefront.unlocked) { setupGame = nil }
         }
-        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language).onAppear { model.log("paywall_viewed") } }
+        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.filter { card in NativeGame.activeGames.contains { $0.rawValue == card.game } }.count, language: language).onAppear { model.log("paywall_viewed") } }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
         .fullScreenCover(isPresented: $model.showSession) {
@@ -121,7 +121,7 @@ struct BetweenUsRoot: View {
                             .frame(minHeight: 180)
                             .clipShape(RoundedRectangle(cornerRadius: 34))
                             .overlay(alignment: .bottomLeading) {
-                                Text(game.isFree ? t("مجانية كاملة", "Free to play") : game == .story ? t("بداية مجانية", "Free first island") : t("ضمن النسخة الكاملة", "Included with full access"))
+                                Text(storefront.unlocked ? t("مفتوحة بالكامل", "Full access") : t("تجربة مجانية", "Free to try"))
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(Color.cream)
                                     .padding(14)
@@ -262,8 +262,7 @@ struct BetweenUsRoot: View {
 
     private func open(_ game: NativeGame) {
         guard NativeGame.activeGames.contains(game) else { return }
-        if !game.isFree && game != .story && !storefront.unlocked { paywall = true }
-        else { setupGame = game }
+        setupGame = game
     }
     private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
     private func setting<Value>(_ keyPath: WritableKeyPath<PlayerSettings, Value>) -> Binding<Value> {
