@@ -33,7 +33,7 @@ struct NativeSessionView: View {
                                 Text("\(language.number(session.index + 1)) / \(language.number(session.cards.count))").monospacedDigit().foregroundStyle(.secondary)
                             }
                             if session.game == .story { islandMap(session) }
-                            WorldScene(game: session.game, stage: session.stage, giftChoice: session.game == .timed && !["hidden", "doors"].contains(session.phase) ? (session.route.last ?? 0) : nil, giftCount: session.game == .timed ? max(1, NativeRules.doorCards(session, history: model.archive.history).count) : 3)
+                            WorldScene(game: session.game, stage: session.stage, giftChoice: session.game == .timed && session.openedGiftCount != nil && session.phase != "doors" ? session.route.last : nil, giftCount: session.game == .timed ? (session.openedGiftCount ?? max(1, NativeRules.doorCards(session, history: model.archive.history).count)) : 3)
                                 .frame(height: session.phase == "doors" ? 125 : 80)
                                 .clipShape(RoundedRectangle(cornerRadius: 25))
                             if session.phase == "hidden" { hidden(session) }
@@ -100,22 +100,32 @@ struct NativeSessionView: View {
     }
 
     private func doors(_ session: NativeSession) -> some View {
-        VStack(alignment: .leading, spacing: 14) {
+        let choices = NativeRules.doorCards(session, history: model.archive.history)
+        return VStack(alignment: .leading, spacing: 14) {
             Text(session.game == .timed ? t("اختاروا هديتكم", "Pick your mystery gift") : t("أي باب نفتح؟", "Which door shall we open?")).font(.title2.bold())
-            Text(session.game == .timed ? t("كل صندوق يخفي تحديًا مختلفًا. اختاروا واحد وخلّوا الباقي مفاجأة.", "Each box hides a different challenge. Pick one and leave the rest a mystery.") : t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
+            Text(session.game == .timed ? t("اختاروا الجو اللي يناسبكم، ومحتوى الهدية يظل مفاجأة.", "Choose the kind of fun you feel like. The challenge inside is still a surprise.") : t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
                 .foregroundStyle(.secondary)
             HStack {
-                ForEach(0..<NativeRules.doorCards(session, history: model.archive.history).count, id: \.self) { choice in
+                ForEach(choices.indices, id: \.self) { choice in
                     Button { withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.8)) { model.door(choice) } } label: {
                         VStack(spacing: 14) {
                             Image(systemName: session.game == .timed ? "gift.fill" : "door.left.hand.closed").font(.system(size: 45, weight: .ultraLight))
-                            Text(session.game == .timed ? language.number(choice + 1) : [t("نلعب", "Play"), t("نسمع", "Listen"), session.completed >= 2 && session.index % 3 == 2 ? t("ضوء نادر", "Starlight") : t("نكتشف", "Discover")][choice])
+                            Text(session.game == .timed ? giftLabel(choices[choice]) : [t("نلعب", "Play"), t("نسمع", "Listen"), session.completed >= 2 && session.index % 3 == 2 ? t("ضوء نادر", "Starlight") : t("نكتشف", "Discover")][choice])
+                                .font(.subheadline.weight(.semibold)).multilineTextAlignment(.center)
                         }.frame(maxWidth: .infinity, minHeight: 130)
                     }.buttonStyle(WorldButton(filled: false))
                 }
             }
             if session.game != .timed && !session.route.isEmpty { Text(t("طريقكم تغيّر \(language.number(session.route.count)) مرة", "Your route has changed \(session.route.count) times")).font(.footnote).foregroundStyle(.secondary) }
         }.worldPanel()
+    }
+
+    private func giftLabel(_ card: LibraryCard) -> String {
+        switch NativeRules.giftStyle(card) {
+        case "acting": return t("تمثيل", "Act it out")
+        case "invention": return t("خيال", "Invent")
+        default: return t("سوالف", "Share")
+        }
     }
 
     @ViewBuilder
@@ -370,6 +380,11 @@ struct NativeSessionView: View {
                 }
             }
             Text(names[max(0, min(4, session.stage - 1))]).font(.headline).foregroundStyle(Color.sunset)
+            if session.index > 0 && session.cards[session.index - 1].stage != session.stage {
+                let ar = ["نبدأها بخفة", "نكتشف شي جديد عن بعض", "نسترجع لحظاتنا ونقدّرها", "نخلي الكلام أقرب للقلب", "نختمها بطريقتنا"]
+                let en = ["Start light", "Discover something new about each other", "Recall and appreciate your moments", "Bring the conversation closer to your hearts", "Close in your own way"]
+                Text(t(ar[session.stage - 1], en[session.stage - 1])).font(.caption).foregroundStyle(.secondary)
+            }
         }
         .accessibilityElement(children: .combine)
         .accessibilityLabel(t("الجزيرة \(language.number(session.stage)) من خمس، \(names[session.stage - 1])", "Island \(session.stage) of five, \(names[session.stage - 1])"))
@@ -411,6 +426,20 @@ struct NativeSessionView: View {
                     model.start(session.game, unlocked: storefront.unlocked)
                     if model.issue == "filtered" { replayUnavailable = true }
                 }.buttonStyle(WorldButton())
+                if session.game != .afterhours {
+                    let next = NativeGame.activeGames.filter { $0 != session.game }.filter { game in
+                        NativeRules.hasPlayableCards(game: game, settings: model.archive.settings, library: model.library, unlocked: storefront.unlocked)
+                    }
+                    if !next.isEmpty {
+                        let suggested = next[model.archive.completedSessions % next.count]
+                        Button(t("نجرب \(suggested.title.ar)؟", "Try \(suggested.title.en)?")) {
+                            model.start(suggested, unlocked: storefront.unlocked)
+                            if model.issue == "filtered" { replayUnavailable = true }
+                        }.buttonStyle(WorldButton(filled: false))
+                    }
+                } else {
+                    Text(t("إذا اكتفيتوا، خلّوا الجوال على جنب واستمتعوا بباقي الليلة.", "If you've had enough, put the phone aside and enjoy the rest of your evening.")).font(.footnote).foregroundStyle(.secondary)
+                }
                 if !storefront.unlocked {
                     Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { model.log("paywall_viewed"); showPurchase = true }
                         .buttonStyle(WorldButton(filled: false))
