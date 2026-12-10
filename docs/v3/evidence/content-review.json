@@ -1,0 +1,118 @@
+{
+  "total": 1008,
+  "individuallyRevised": 89,
+  "primaryCategoryProxy": {
+    "discovery": 127,
+    "emotional": 276,
+    "play": 170,
+    "interaction": 100,
+    "romance": 335
+  },
+  "roles": {
+    "together": 360,
+    "either": 636,
+    "husband": 6,
+    "wife": 6
+  },
+  "method": "English TF-IDF bag-of-stemmed-words cosine >= 0.55. Candidate discovery only; does not certify semantic originality.",
+  "candidates": [
+    {
+      "first": "story-r6-t3-v3",
+      "second": "mind-044",
+      "similarity": 0.627,
+      "firstText": "When you get good news, how would you like us to celebrate?",
+      "secondText": "How would you share good news with me?"
+    },
+    {
+      "first": "story-r4-t14-v2",
+      "second": "story-r7-t13-v2",
+      "similarity": 0.614,
+      "firstText": "Guess which old dream of your partner’s has changed over the years.",
+      "secondText": "How has the kind of flirting you enjoy changed over the years?"
+    },
+    {
+      "first": "afterhours-021",
+      "second": "afterhours-038",
+      "similarity": 0.578,
+      "firstText": "What way of sitting together feels both close and comfortable?",
+      "secondText": "Ask what would feel comfortable: a kiss, a hug, or sitting close. Share the gesture only if you both choose it."
+    },
+    {
+      "first": "story-r11-t3-v3",
+      "second": "afterhours-029",
+      "similarity": 0.574,
+      "firstText": "What makes a hug feel caring to you?",
+      "secondText": "What makes you feel cherished and cared for by me?"
+    },
+    {
+      "first": "curtain-016",
+      "second": "curtain-053",
+      "similarity": 0.569,
+      "firstText": "What simple idea are you excited to start before the month ends?",
+      "secondText": "Suggest a simple date for a month from now and agree on a starting idea."
+    },
+    {
+      "first": "story-r11-t7-v3",
+      "second": "mind-026",
+      "similarity": 0.568,
+      "firstText": "Would you prefer a romantic surprise at home or out, and why?",
+      "secondText": "How would you prefer to choose something for our home?"
+    },
+    {
+      "first": "story-r7-t14-v1",
+      "second": "lines-054",
+      "similarity": 0.567,
+      "firstText": "What about me has become lovelier as you have known me better?",
+      "secondText": "I love that we have become better at…"
+    },
+    {
+      "first": "story-r1-t6-v1",
+      "second": "mind-018",
+      "similarity": 0.566,
+      "firstText": "What small skill would you like us to learn together this year?",
+      "secondText": "What would make learning a skill from you most comfortable for me?"
+    },
+    {
+      "first": "story-r7-t8-v2",
+      "second": "story-r10-t8-v2",
+      "similarity": 0.563,
+      "firstText": "Which song would you choose as a flirtatious message to me?",
+      "secondText": "Say how you would write your first flirtatious message to your partner today."
+    },
+    {
+      "first": "story-r1-t11-v1",
+      "second": "sync-031",
+      "similarity": 0.561,
+      "firstText": "What short outing feels like a little holiday to you?",
+      "secondText": "What would we arrange first for a short holiday?"
+    },
+    {
+      "first": "story-r6-t12-v3",
+      "second": "curtain-010",
+      "similarity": 0.558,
+      "firstText": "What would make it easier for you to tell me you need me?",
+      "secondText": "What could we share that would make your morning easier?"
+    },
+    {
+      "first": "story-r7-t12-v3",
+      "second": "story-r9-t12-v3",
+      "similarity": 0.558,
+      "firstText": "How would you ask me to flirt in a way you enjoy?",
+      "secondText": "How do you show me that you enjoyed my flirting?"
+    },
+    {
+      "first": "timed-015",
+      "second": "timed-054",
+      "similarity": 0.552,
+      "firstText": "Agree within a minute on something small to look forward to tomorrow.",
+      "secondText": "Within a minute, choose a small way to make tomorrow easier for each other."
+    },
+    {
+      "first": "story-r10-t12-v1",
+      "second": "afterhours-038",
+      "similarity": 0.55,
+      "firstText": "Ask whether sitting close or a hug would feel good now, then choose together.",
+      "secondText": "Ask what would feel comfortable: a kiss, a hug, or sitting close. Share the gesture only if you both choose it."
+    }
+  ]
+}

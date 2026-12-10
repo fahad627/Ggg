@@ -104,9 +104,12 @@ final class AppModel: ObservableObject {
 
     func door(_ choice: Int) {
         guard var session = archive.session, session.phase == "doors" else { return }
-        guard choice >= 0, choice < min(3, session.cards.count - session.index) else { return }
-        let target = session.index + choice
-        session.cards.swapAt(session.index, target)
+        let choices = NativeRules.doorCards(session)
+        guard choices.indices.contains(choice) else { return }
+        let chosen = choices[choice]
+        if let target = session.cards.indices.dropFirst(session.index).first(where: { session.cards[$0].id == chosen.id }) {
+            session.cards.swapAt(session.index, target)
+        } else { session.cards[session.index] = chosen }
         session.route.append(choice)
         session.journeyPath = ["play", "heart", "wonder"][choice]
         session.phase = session.card?.kind == "action" ? "timerReady" : "prompt"

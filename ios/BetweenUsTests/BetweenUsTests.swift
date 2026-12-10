@@ -263,7 +263,7 @@ final class BetweenUsTests: XCTestCase {
         let store = Storefront()
         await store.load()
         _ = try XCTUnwrap(store.fullProduct)
-        try await session.setSimulatedError(.generic(.networkError), forAPI: .purchase)
+        try await session.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
         await store.purchase()
         XCTAssertFalse(store.unlocked)
         XCTAssertFalse(store.busy)

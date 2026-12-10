@@ -214,11 +214,11 @@ struct NativeSessionView: View {
             Text(t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
                 .foregroundStyle(.secondary)
             HStack {
-                ForEach(0..<min(3, session.cards.count - session.index), id: \.self) { choice in
+                ForEach(0..<NativeRules.doorCards(session).count, id: \.self) { choice in
                     Button { model.door(choice) } label: {
                         VStack(spacing: 14) {
                             Image(systemName: "door.left.hand.closed").font(.system(size: 45, weight: .ultraLight))
-                            Text([t("فجر", "Dawn"), t("مدّ", "Tide"), t("سماء", "Sky")][choice])
+                            Text([t("نلعب", "Play"), t("نسمع", "Listen"), session.completed >= 2 && session.index % 3 == 2 ? t("ضوء نادر", "Starlight") : t("نكتشف", "Discover")][choice])
                         }.frame(maxWidth: .infinity, minHeight: 130)
                     }.buttonStyle(WorldButton(filled: false))
                 }

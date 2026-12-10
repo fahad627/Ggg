@@ -269,6 +269,19 @@ enum NativeRules {
         session.cards[session.index] = best
     }
 
+    static func doorCards(_ session: NativeSession) -> [LibraryCard] {
+        let used = Set(session.cards.prefix(session.index).map(\.id))
+        var available = (session.reserve ?? Array(session.cards.dropFirst(session.index))).filter {
+            !used.contains($0.id) && ["either", "together", session.actor].contains($0.role)
+        }
+        var result: [LibraryCard] = []
+        for kind in ["action", "question", "question"] {
+            guard let card = available.first(where: { $0.kind == kind }) ?? available.first else { break }
+            result.append(card); available.removeAll { $0.id == card.id }
+        }
+        return result
+    }
+
     static func valid(_ session: NativeSession) -> Bool {
         !session.cards.isEmpty && session.index >= 0 && session.index <= session.cards.count &&
         Set(session.cards.map(\.id)).count == session.cards.count &&
