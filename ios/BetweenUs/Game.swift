@@ -202,6 +202,37 @@ enum WeeklyInvitation {
 }
 
 enum NativeRules {
+    // Native-only editorial overrides; preserve card identity and entitlement.
+    private static let playfulEdits: [String: (Localized, Localized)] = [
+        "timed-001": (.init(ar: "إعلان فاخر", en: "Premium advert"), .init(ar: "سوّ إعلان لشريكك كأنه منتج فاخر. اذكر ثلاث صفات حلوة فيه وخله يختار أحلى عبارة.", en: "Make a luxury advert for your partner. Name three qualities you love and let them pick the best line.")),
+        "timed-002": (.init(ar: "موعد مستحيل", en: "Impossible date"), .init(ar: "كل واحد يخترع دعوة لموعد بأغرب مكان خيالي، والثاني يرد كأنه عميل VIP.", en: "Invent a date invitation for the strangest imaginary location. Your partner replies like a VIP guest.")),
+        "timed-003": (.init(ar: "نشرة الأخبار", en: "Breaking news"), .init(ar: "قدموا نشرة أخبار عن ثلاث شغلات حلوة صارت اليوم، بأسلوب مذيعين جادين جدًا.", en: "Report three good things from today as extremely serious news anchors.")),
+        "timed-004": (.init(ar: "ستاند أب", en: "Stand-up"), .init(ar: "كل واحد يحكي أطرف موقف صار له هالأسبوع، كأنه على مسرح كوميدي.", en: "Each retell your funniest moment this week like a stand-up comedian.")),
+        "timed-005": (.init(ar: "جائزة السنة", en: "Award of the year"), .init(ar: "اخترع جائزة لشريكك عن صفة تحبها فيه، وقدّمها بخطاب رسمي مبالغ فيه.", en: "Invent an award for a quality you love in your partner and present it with an exaggerated formal speech.")),
+        "timed-006": (.init(ar: "رسالة من المستقبل", en: "Message from the future"), .init(ar: "تخيلوا إنكم بعد خمسين سنة. كل واحد يقول للثاني جملة حب من ذاك الزمن.", en: "Imagine yourselves fifty years from now. Each say a loving line from that future.")),
+        "timed-009": (.init(ar: "ممنوع الضحك", en: "Try not to laugh"), .init(ar: "طالعوا بعض، وكل واحد يسوي أغرب تعبير وجه يقدر عليه. أول واحد يضحك يخترع لقبًا مضحكًا لنفسه.", en: "Look at each other and make your funniest faces. The first to laugh invents a silly nickname for themselves.")),
+        "timed-012": (.init(ar: "عنوان الفيلم", en: "Movie title"), .init(ar: "لو جلستكم الليلة فيلم كوميدي، كل واحد يقترح عنوان والثاني يسوي صوت الإعلان.", en: "If tonight were a comedy film, each pitch a title and let the other voice its trailer.")),
+        "timed-013": (.init(ar: "حروف الغزل", en: "Alphabet affection"), .init(ar: "اختاروا حرفًا من اسم كل واحد، واخترعوا مجاملة طريفة تبدأ فيه.", en: "Pick a letter from each of your names and invent a playful compliment beginning with it.")),
+        "timed-019": (.init(ar: "نداء المطار", en: "Airport announcement"), .init(ar: "واحد يصير مذيع مطار يعلن رحلة خيالية، والثاني يعطي تعليمات ركاب غريبة. بدّلوا الأدوار.", en: "One makes an imaginary flight announcement; the other gives absurd passenger instructions. Swap roles.")),
+        "timed-021": (.init(ar: "تقليد الحماس", en: "Excitement impression"), .init(ar: "قلّدوا حماس بعض لشي تحبونه، بلطف ومن غير تجريح. خمنوا وش الشي.", en: "Kindly imitate each other's excitement about something you love. Guess what it is.")),
+        "timed-030": (.init(ar: "رسمة بالهواء", en: "Air drawing"), .init(ar: "ارسم بإصبعك شكلًا بالهواء، وخل شريكك يخمّن. بدّلوا الأدوار.", en: "Draw a shape in the air and let your partner guess. Swap roles.")),
+        "timed-040": (.init(ar: "حكاية بالمقلوب", en: "Backward story"), .init(ar: "ابدؤوا بنهاية رحلة خيالية، وكل واحد يضيف جملة ترجعكم خطوة للوراء لين توصلون للبداية.", en: "Start at the end of an imaginary trip and take turns adding sentences backward until you reach the beginning.")),
+        "timed-049": (.init(ar: "كلمتين وبس", en: "Two words only"), .init(ar: "ألفوا قصة سوا، كل واحد يضيف كلمتين فقط في دوره. شوفوا وين توديكم السالفة.", en: "Build a story together, adding only two words per turn. See where it takes you.")),
+        "timed-055": (.init(ar: "ثلاثة أصوات", en: "Three sounds"), .init(ar: "مثّل قصة قصيرة بثلاثة أصوات بدون كلام، وخل شريكك يفسّرها. بعدين بدّلوا.", en: "Tell a tiny story using three sounds and no words. Let your partner interpret it, then swap."))
+    ]
+
+    static func editedCard(_ original: LibraryCard) -> LibraryCard {
+        var card = original
+        if let edit = playfulEdits[card.id] {
+            card.title = edit.0
+            card.text = edit.1
+        }
+        if card.id == "story-r3-t12-v1" {
+            card.text = .init(ar: "متى حسّيت إني فهمت وش تحتاج قبل ما تقوله؟", en: "When did you feel I understood what you needed before you asked?")
+        }
+        return card
+    }
+
     static func library(bundle: Bundle = .main) throws -> [LibraryCard] {
         guard let url = bundle.url(forResource: "library", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
@@ -210,7 +241,7 @@ enum NativeRules {
         guard cards.count >= 1_000, Set(cards.map(\.id)).count == cards.count else {
             throw CocoaError(.fileReadCorruptFile)
         }
-        return cards
+        return cards.map(editedCard)
     }
 
     private static let previewIDs: Set<String> = [
