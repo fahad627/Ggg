@@ -664,6 +664,25 @@ enum NativeRules {
         "timed-056": (.init(ar: "آخر لقطة", en: "Last little scene"), .init(ar: "كل واحد يختار أكثر لحظة ضحكته في الجلسة ويعيد منها حركة أو جملة. إذا ما فيه لحظة، اخترعوا لقطة ختام بسيطة.", en: "Each pick the moment that made you laugh most in this session and replay a gesture or line. If none comes to mind, invent a simple closing scene."), "conversation")
     ]
 
+    private static let naturalPlayEdits: [String: (Localized, Localized)] = [
+        "story-r6-t4-v2": (.init(ar: "قبل النوم", en: "Before bed"), .init(ar: "إذا كنا بنسولف شوي قبل النوم، وش سالفة تروق لك وتخليك تنسى زحمة اليوم؟", en: "If we had a little time to talk before bed, what would help you unwind after a busy day?")),
+        "story-r6-t9-v3": (.init(ar: "سوالفنا", en: "Our conversations"), .init(ar: "إذا انشغلنا وما لحقنا نسولف، وش أول سالفة تحب ترجع لها معي؟", en: "When we've been too busy to talk, what conversation would you like us to pick up again?")),
+        "story-r7-t3-v1": (.init(ar: "أول موعد", en: "First date"), .init(ar: "لو أنا قدامك اليوم كأننا بأول موعد، وش أول شي بتقوله لي؟", en: "If we were sitting together as if it were our first date, what would you say to me first?")),
+        "story-r8-t3-v3": (.init(ar: "فطور على كيفنا", en: "Breakfast our way"), .init(ar: "لو بكرة بنفطر سوا على راحتنا، كل واحد يختار أكلة يحبها الثاني ويشوف إذا اختياره صح.", en: "Imagine a leisurely breakfast together tomorrow. Each pick a dish your partner likes and see whether you got it right.")),
+        "story-r8-t4-v2": (.init(ar: "جلسة برا", en: "An evening outdoors"), .init(ar: "لو الجو حلو وطلعنا نقعد برا، كل واحد يختار مكان وسالفة ودّه يفتحها مع الثاني.", en: "If the weather is nice and we sit outside, each choose a spot and something you'd like to talk about.")),
+        "story-r8-t10-v2": (.init(ar: "طلبك المعروف", en: "Your usual order"), .init(ar: "كل واحد يتوقع طلب الثاني من مطعم تحبونه، حتى الإضافات. بعدين شوفوا مين عرف الطلب كامل.", en: "Each guess your partner's order at a restaurant you like, including the extras. See who got the whole order right.")),
+        "story-r9-t12-v1": (.init(ar: "كلمة بوقتها", en: "The right words"), .init(ar: "وش مجاملة مني لو سمعتها وأنت مشغول بنص يومك بتخليك تبتسم؟", en: "What compliment from me would make you smile in the middle of a busy day?")),
+        "story-r11-t13-v1": (.init(ar: "كلمة تكملها", en: "Finish the thought"), .init(ar: "ابدأ جملة حلوة عنكم بكلمتين، وخل شريكك يكملها إذا ودّه.", en: "Start a sweet thought about the two of you with a couple of words, and let your partner finish it if they like.")),
+        "story-r12-t5-v2": (.init(ar: "شي ما ننساه", en: "Something to remember"), .init(ar: "كل واحد يقول تفصيلًا من هالجلسة ودّه يتذكره بعد فترة. لو ما جاء ببالكم شي، قولوا وش ودكم تجربون المرة الجاية.", en: "Each share one detail from this session you'd like to remember. If nothing comes to mind, say what you'd like to try next time.")),
+        "timed-001": (.init(ar: "إعلان الطلعة", en: "Outing advert"), .init(ar: "سوّ إعلان لطلعة بسيطة مع شريكك كأنها فرصة ما تتفوّت، وخله يضيف شرطًا طريفًا للعرض.", en: "Pitch a simple outing with your partner as an unmissable offer and let them add a funny condition.")),
+        "timed-010": (.init(ar: "مين لاحظ؟", en: "Who noticed?"), .init(ar: "كل واحد يقول شي صغير لاحظه في الثاني اليوم، والثاني يخمّن متى انتبه له. إذا غلط قولوا السالفة.", en: "Each name something small you noticed about your partner today. Let them guess when you noticed it, then tell the story.")),
+        "timed-034": (.init(ar: "رد غير متوقع", en: "Unexpected reply"), .init(ar: "واحد يقول عبارة عادية عن يومه، والثاني يرد كأنه فهمها بطريقة ثانية ومضحكة. بدّلوا.", en: "One says an everyday sentence; the other replies with a funny, completely different interpretation. Switch roles.")),
+        "afterhours-004": (.init(ar: "صفة أحبها", en: "A quality I love"), .init(ar: "كل واحد يقول للثاني صفة فيه تعجبه، ويذكر موقفًا صغيرًا خلاه ينتبه لها.", en: "Each tell your partner one quality you love and a small moment that made you notice it.")),
+        "afterhours-018": (.init(ar: "غزل على السريع", en: "A little flirt"), .init(ar: "قولوا لبعض جملة غزل عفوية كأنكم تودّعون بعض قبل الدوام. خلّوها من كلامكم المعتاد.", en: "Give each other a spontaneous flirty line as if saying goodbye before work. Use your everyday words.")),
+        "afterhours-027": (.init(ar: "ابتسامة", en: "That smile"), .init(ar: "كل واحد يذكر كلمة أو حركة بسيطة من الثاني خلته يبتسم مؤخرًا. إذا ما تذكر، يقول له كلمة حلوة الحين.", en: "Each recall a small word or gesture from your partner that made you smile recently. If nothing comes to mind, say something sweet now.")),
+        "afterhours-052": (.init(ar: "من الليلة", en: "From tonight"), .init(ar: "كل واحد يقول للثاني وش تفصيل حلو في جلستهم الليلة وده يتكرر. مو لازم يكون شي كبير.", en: "Each tell your partner one lovely little detail from tonight you'd like to repeat. It doesn't have to be anything big."))
+    ]
+
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
         var card = original
         if let edit = playfulEdits[card.id] {
@@ -741,6 +760,10 @@ enum NativeRules {
             card.role = "together"
             card.tags.removeAll { ["acting", "invention", "conversation"].contains($0) }
             card.tags.append(edit.2)
+        }
+        if let edit = naturalPlayEdits[card.id] {
+            card.title = edit.0
+            card.text = edit.1
         }
         // The guessing prompts are light preferences, not escalation levels.
         if card.game == "mind" { card.stage = 1 }
@@ -924,6 +947,24 @@ enum NativeRules {
             return card.id.split(separator: "-").dropLast().joined(separator: "-")
         }
         return card.id
+    }
+
+    // Optional twists add a second beat to selected everyday challenges, without another screen.
+    static func giftTwist(_ session: NativeSession) -> Localized? {
+        guard session.game == .timed, session.phase == "prompt", session.dailyKey == nil,
+              session.weeklyKey == nil, session.index % 3 == 2, session.completed >= 1,
+              let card = session.card else { return nil }
+        switch card.id {
+        case "timed-003": return .init(ar: "لفة مفاجئة: آخر اقتراح يكون أكلة من اختراعكم.", en: "Plot twist: make the last suggestion a dish you invent.")
+        case "timed-015": return .init(ar: "لفة مفاجئة: آخر محطة لازم تكون بالبيت.", en: "Plot twist: the final stop has to be at home.")
+        case "timed-022": return .init(ar: "لفة مفاجئة: العميل يشكر الموظف بتقييم مضحك.", en: "Plot twist: give the customer-service agent a funny review.")
+        case "timed-031": return .init(ar: "لفة مفاجئة: مثّلوا ردة الفعل بعد ما تلقون الغرض.", en: "Plot twist: act out finding the missing item.")
+        case "timed-039": return .init(ar: "لفة مفاجئة: اخترعوا اسم حلى يناسب هالمنيو.", en: "Plot twist: invent a dessert name for your menu.")
+        case "timed-042": return .init(ar: "لفة مفاجئة: قولوا وش كان أغرب توقع قبل النهاية.", en: "Plot twist: share the strangest ending you imagined.")
+        case "timed-extra-002": return .init(ar: "لفة مفاجئة: الترجمة تكون عن طلب قهوة.", en: "Plot twist: the translation is about ordering coffee.")
+        case "timed-extra-004": return .init(ar: "لفة مفاجئة: أعلنوا عن الفائز بالجولة.", en: "Plot twist: announce the winner of the round.")
+        default: return nil
+        }
     }
 
     static func giftStyle(_ card: LibraryCard) -> String {
