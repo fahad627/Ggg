@@ -141,6 +141,9 @@ struct NativeSessionView: View {
                         Text(card.role == "together" ? t("لكم الاثنين", "For both of you") : card.kind == "question" ? t("يُوجّه السؤال إلى \(roleName(session.actor, session: session))", "Question for \(roleName(session.actor, session: session))") : t("دور \(roleName(session.actor, session: session))", "\(roleName(session.actor, session: session))’s turn"))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Color.sunset)
                     }
+                    if let bridge = session.roundBridge {
+                        Text(bridge.text(language)).font(.subheadline).foregroundStyle(.secondary)
+                    }
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
                     if session.game != .mind && card.kind == "question" && card.role == "either" {
                         Text(t("الشريك يسأل وصاحب الدور يجاوب.", "One partner asks; the other answers.")).font(.caption).foregroundStyle(.secondary)
@@ -440,7 +443,7 @@ struct NativeSessionView: View {
                 } else {
                     Text(t("إذا اكتفيتوا، خلّوا الجوال على جنب واستمتعوا بباقي الليلة.", "If you've had enough, put the phone aside and enjoy the rest of your evening.")).font(.footnote).foregroundStyle(.secondary)
                 }
-                if !storefront.unlocked {
+                if !storefront.unlocked && session.weeklyKey == nil && session.dailyKey == nil {
                     Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { model.log("paywall_viewed"); showPurchase = true }
                         .buttonStyle(WorldButton(filled: false))
                 }
