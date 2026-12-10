@@ -77,6 +77,7 @@ final class AppModel: ObservableObject {
             prepared.firstRole = role
         }
         archive.session = prepared
+        if issue == "filtered" { issue = nil }
         log("game_selected", game: game)
         log("session_started", game: game)
         showSession = true
@@ -256,7 +257,7 @@ final class AppModel: ObservableObject {
         // Time is an invitation, not a reason to cut a private conversation short.
         session.durationExpired = session.settings.durationMinutes > 0 && Date().timeIntervalSince(session.startedAt) >= Double(session.settings.durationMinutes * 60)
         session.index += 1
-        if session.settings.journeyEnabled == true { NativeRules.prioritize(&session) }
+        if session.settings.journeyEnabled == true { NativeRules.prioritize(&session, history: archive.history) }
         session.firstRole = session.firstRole == "husband" ? "wife" : "husband"
         session.actor = session.firstRole
         if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
