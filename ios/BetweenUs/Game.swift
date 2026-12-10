@@ -853,6 +853,11 @@ enum NativeLegalDocument: String, Identifiable, CaseIterable {
         guard let start = source.range(of: marker)?.upperBound else { throw CocoaError(.fileReadCorruptFile) }
         let remainder = source[start...]
         let end = remainder.range(of: "\n## ")?.lowerBound ?? source.endIndex
-        return source[start..<end].trimmingCharacters(in: .whitespacesAndNewlines)
+        let body = source[start..<end].trimmingCharacters(in: .whitespacesAndNewlines)
+        guard self == .privacy else { return body }
+        // Keep shared web documentation unchanged; iOS no longer offers an app lock.
+        return body
+            .replacingOccurrences(of: " قفل التطبيق يستخدم تحقق الجهاز، وقد يعرض Face ID أو رمز الجهاز بحسب المتاح. التطبيق ما يستلم صورة وجهك أو بياناته الحيوية.", with: " لا يطلب تطبيق iOS بصمة الوجه أو رمز الجهاز لبدء اللعب.")
+            .replacingOccurrences(of: " The optional app lock uses device authentication, which may offer Face ID or the device passcode. The app does not receive facial images or biometric templates.", with: " The iOS app does not require biometric or passcode authentication to play.")
     }
 }
