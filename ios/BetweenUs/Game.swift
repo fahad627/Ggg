@@ -18,6 +18,7 @@ enum Language: String, Codable {
 
 enum NativeGame: String, CaseIterable, Codable, Identifiable {
     case story, mind, lines, moments, unspoken, sync, timed, curtain, messages, afterhours
+    static let playable: [NativeGame] = [.story, .mind, .timed, .afterhours]
     var id: String { rawValue }
     var title: Localized {
         switch self {
@@ -55,7 +56,7 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
         case .moments: return "clock.arrow.circlepath"
         case .unspoken: return "theatermasks"
         case .sync: return "waveform.path"
-        case .timed: return "hourglass"
+        case .timed: return "sparkles"
         case .curtain: return "door.left.hand.open"
         case .messages: return "capsule.portrait"
         case .afterhours: return "moon.stars"
@@ -192,7 +193,7 @@ enum WeeklyInvitation {
         let week = Int(floor((date.timeIntervalSince(monday) + 3 * 3600) / (7 * 86400)))
         return ((week % 5) + 5) % 5
     }
-    static var game: NativeGame { [.unspoken, .mind, .story, .mind, .story][index()] }
+    static var game: NativeGame { [.timed, .mind, .story, .timed, .story][index()] }
     static func title(_ language: Language) -> String {
         let ar = ["ليلة الضحك", "تحدي معرفة الشريك", "حكاية من أول وجديد", "ليلة المفاجآت الصغيرة", "خمس لحظات لنا"]
         let en = ["A night for laughter", "How well do you know each other?", "A story worth returning to", "Little surprises tonight", "Five moments for us"]
@@ -213,7 +214,7 @@ enum NativeRules {
     }
 
     static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
-        guard unlocked || game.isFree || game == .story else { return nil }
+        guard NativeGame.playable.contains(game) else { return nil }
         let age = settings.relationshipAge
         let cards = library.filter {
             $0.game == game.rawValue && ($0.age == 0 || $0.age == age) &&
@@ -231,22 +232,10 @@ enum NativeRules {
             if left.age != right.age { return left.age == age }
             return (seen[left.id] ?? -1) < (seen[right.id] ?? -1)
         }
-        let selected: [LibraryCard]
-        if game == .story || game == .afterhours {
-            let stages = Set(ordered.map(\.stage)).sorted()
-            guard !stages.isEmpty else { return nil }
-            let target = min(ordered.count, max(settings.rounds, stages.count))
-            var buckets = stages.map { stage in ordered.filter { $0.stage == stage } }
-            var chosen: [LibraryCard] = []
-            while chosen.count < target {
-                for index in buckets.indices where !buckets[index].isEmpty && chosen.count < target {
-                    chosen.append(buckets[index].removeFirst())
-                }
-            }
-            selected = chosen.sorted { $0.stage < $1.stage }
-        } else {
-            selected = Array(ordered.prefix(max(1, settings.rounds)))
-        }
+        // Use the entire eligible deck; players can stop whenever they like.
+        let selected = (game == .story || game == .afterhours)
+            ? ordered.sorted { $0.stage < $1.stage }
+            : ordered
         guard !selected.isEmpty else { return nil }
         var session = NativeSession(game: game, settings: settings, cards: selected)
         session.reserve = ordered
