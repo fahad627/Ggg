@@ -32,10 +32,9 @@ struct BetweenUsRoot: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var tab = 0
     @State private var selected: NativeGame = .story
-    @State private var setupGame: NativeGame?
+    @State private var pendingGame: NativeGame?
     @State private var paywall = false
     @State private var custom = false
-    @State private var rooms = false
     @State private var legalDocument: NativeLegalDocument?
     @State private var eraseConfirmation = false
     private var language: Language { Language(rawValue: languageCode) ?? .ar }
@@ -69,12 +68,17 @@ struct BetweenUsRoot: View {
         .tint(tint)
         .preferredColorScheme(appearance == 1 ? .dark : appearance == 2 ? .light : nil)
         .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
-        .sheet(item: $setupGame) { game in
-            SetupSheet(game: game, model: model, language: language, unlocked: storefront.unlocked) { setupGame = nil }
+        .confirmationDialog(t("نبدأ جلسة جديدة؟", "Start a new session?"), isPresented: Binding(get: { pendingGame != nil }, set: { if !$0 { pendingGame = nil } }), titleVisibility: .visible) {
+            Button(t("ابدأ اللعب", "Start playing"), role: .destructive) {
+                if let game = pendingGame { model.start(game, unlocked: storefront.unlocked) }
+                pendingGame = nil
+            }
+            Button(t("إلغاء", "Cancel"), role: .cancel) { pendingGame = nil }
+        } message: {
+            Text(t("بتستبدلون الجلسة المحفوظة.", "This replaces your saved session."))
         }
         .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language).onAppear { model.log("paywall_viewed") } }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
-        .sheet(isPresented: $rooms) { RoomsView(language: language, settings: model.archive.settings) }
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
         .fullScreenCover(isPresented: $model.showSession) {
             ZStack {
@@ -129,14 +133,14 @@ struct BetweenUsRoot: View {
             Text(t("كل ليلة لها حكاية.", "Every night, a new story."))
                 .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 24)
             TabView(selection: $selected) {
-                ForEach(NativeGame.allCases) { game in
+                ForEach(NativeGame.playable) { game in
                     VStack(alignment: .leading, spacing: 14) {
                         WorldScene(game: game)
                             .frame(maxHeight: .infinity)
                             .frame(minHeight: 180)
                             .clipShape(RoundedRectangle(cornerRadius: 34))
                             .overlay(alignment: .bottomLeading) {
-                                Text(game.isFree ? t("مجانية كاملة", "Free to play") : game == .story ? t("بداية مجانية", "Free first island") : t("ضمن النسخة الكاملة", "Included with full access"))
+                                Text(model.library.contains(where: { $0.game == game.rawValue && !$0.premium }) ? t("تجربة مجانية", "Free preview") : t("ضمن النسخة الكاملة", "Included with full access"))
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(Color.cream)
                                     .padding(14)
@@ -146,9 +150,9 @@ struct BetweenUsRoot: View {
                         HStack {
                             Label(t("على وقتكم", "At your pace"), systemImage: "clock")
                             Spacer()
-                            Text(t("جهاز واحد أو غرفة خاصة", "One phone or a private room"))
+                            Text(t("جهاز واحد", "One phone"))
                         }.font(.caption).foregroundStyle(.secondary)
-                        Button(t("نبدأ التجربة", "Start this experience")) { open(game) }.buttonStyle(WorldButton())
+                        Button(t("ابدأ اللعب", "Start playing")) { open(game) }.buttonStyle(WorldButton())
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 18)
@@ -162,7 +166,6 @@ struct BetweenUsRoot: View {
                 Button(t("نكمّل جلستنا المحفوظة", "Continue our saved session")) { model.log("session_resumed", game: saved.game); model.showSession = true }.padding(.horizontal, 22).frame(minHeight: 44)
             }
             Button(WeeklyInvitation.title(language)) {
-                model.updateSettings { $0.rounds = 5; $0.durationMinutes = 5 }
                 open(WeeklyInvitation.game)
             }.font(.subheadline).padding(.horizontal, 22).frame(minHeight: 44)
         }
@@ -183,8 +186,6 @@ struct BetweenUsRoot: View {
                     Text(t("أول تجربة تنتظركم. اختاروا عالمكم من اكتشف.", "Your first experience is waiting. Choose a world in Discover."))
                         .foregroundStyle(.secondary)
                 }
-                Button { rooms = true } label: { Label(t("غرفة على جهازين", "A room for two phones"), systemImage: "iphone.gen3.radiowaves.left.and.right") }
-                    .buttonStyle(WorldButton(filled: false))
                 Button { custom = true } label: { Label(t("نكتب بطاقة لنا", "Create a card for us"), systemImage: "square.and.pencil") }
                     .buttonStyle(WorldButton(filled: false))
                 if !model.archive.customCards.isEmpty {
@@ -246,9 +247,9 @@ struct BetweenUsRoot: View {
     private var settings: some View {
         Form {
             Section(t("على راحتكم", "Make it yours")) {
-                TextField(t("اسم الزوج", "Husband’s name"), text: setting(\.husband))
+                TextField(t("اسم الزوج (اختياري)", "Husband’s name (optional)"), text: setting(\.husband))
                     .textContentType(.nickname).autocorrectionDisabled()
-                TextField(t("اسم الزوجة", "Wife’s name"), text: setting(\.wife))
+                TextField(t("اسم الزوجة (اختياري)", "Wife’s name (optional)"), text: setting(\.wife))
                     .textContentType(.nickname).autocorrectionDisabled()
                 Toggle(t("المؤثرات الصوتية", "Sound effects"), isOn: setting(\.sound))
                 Toggle(t("موسيقى هادية", "Ambient music"), isOn: Binding(get: { model.archive.settings.music == true }, set: { value in model.updateSettings { $0.music = value } }))
@@ -263,7 +264,6 @@ struct BetweenUsRoot: View {
                 NavigationLink(t("المواضيع اللي نفضّل نتجاوزها", "Topics we prefer to skip")) {
                     TopicSettings(model: model, language: language)
                 }
-                Toggle(t("حذف الرسائل عند نهاية الجلسة", "Delete messages when the session ends"), isOn: setting(\.deleteMessagesAfterSession))
             }
             Section(t("خصوصيتكم", "Your privacy")) {
                 Toggle(t("قفل الجهاز / Face ID", "Device lock / Face ID"), isOn: Binding(get: { appLock }, set: { enabled in
@@ -274,7 +274,7 @@ struct BetweenUsRoot: View {
                 }))
                 Button(t("مسح سجل البطاقات", "Clear card history")) { model.archive.history = []; model.persist() }
                 Button(t("حذف كل بيانات الجهاز", "Delete all local data"), role: .destructive) { eraseConfirmation = true }
-                Text(t("الرسائل والجلسة محفوظة محليًا بملف مشفّر، ومفتاحه في Keychain. اللعب بالغرف يحتاج موافقة منفصلة.", "Messages and the session are stored locally in an encrypted file with a Keychain key. Room play requires separate consent."))
+                Text(t("الجلسة محفوظة محليًا بملف مشفّر، ومفتاحه في Keychain.", "Your session is stored locally in an encrypted file with a Keychain key."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Section(t("سجل تجربة اختياري", "Optional experience log")) {
@@ -340,8 +340,14 @@ struct BetweenUsRoot: View {
     }
 
     private func open(_ game: NativeGame) {
-        if !game.isFree && game != .story && !storefront.unlocked { paywall = true }
-        else { setupGame = game }
+        guard NativeGame.playable.contains(game) else { return }
+        if !storefront.unlocked && !model.library.contains(where: { $0.game == game.rawValue && !$0.premium }) {
+            paywall = true
+        } else if let saved = model.archive.session, !saved.isFinished {
+            pendingGame = game
+        } else {
+            model.start(game, unlocked: storefront.unlocked)
+        }
     }
     private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
     private func setting<Value>(_ keyPath: WritableKeyPath<PlayerSettings, Value>) -> Binding<Value> {
