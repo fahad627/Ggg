@@ -39,7 +39,7 @@ function normalizedSettings(settings = {}) {
     requireCondition(players[role] === undefined || (typeof players[role] === 'string' && players[role].trim().length > 0 && players[role].length <= 40),
       'INVALID_SETTINGS', 'Player names must be 1–40 characters.');
   }
-  const durationMinutes = settings.durationMinutes ?? 15;
+  const durationMinutes = settings.untimed === true ? 0 : (settings.durationMinutes ?? 15);
   requireCondition([0, 5, 15, 30, 60].includes(durationMinutes), 'INVALID_SETTINGS', 'Choose a supported session duration.');
   const level = Math.min(integer(settings.level, 5, 1, 5), integer(settings.partnerLevels?.husband, 5, 1, 5), integer(settings.partnerLevels?.wife, 5, 1, 5));
   const mood = settings.mood ?? 'surprise';
@@ -407,7 +407,7 @@ export function transition(previous, event) {
   } else {
     const attempts = state.score.attempts;
     requireCondition(engine.handle(state, event), 'INVALID_EVENT', 'This action does not belong to the current game.');
-    if (state.score.attempts > attempts && ['mind', 'sync', 'story'].includes(state.gameId)) {
+    if (state.score.attempts > attempts && (state.settings.untimed ? state.gameId === 'mind' : ['mind', 'sync', 'story'].includes(state.gameId))) {
       state.streak = state.result?.match ? (state.streak ?? 0) + 1 : 0;
       state.bestStreak = Math.max(state.bestStreak ?? 0, state.streak);
       state.points = (state.points ?? 0) + (state.result?.match ? 10 + Math.min(state.streak - 1, 3) * 5 : 0);
