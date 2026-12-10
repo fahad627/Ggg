@@ -596,6 +596,30 @@ enum NativeRules {
         "story-r3-t3-v2": .init(ar: "لقيتوا غرض من مغامرة لكم ما صارت للحين. اختاروا الغرض واخترعوا له حكاية قصيرة.", en: "You find an object from an adventure you haven't had yet. Pick one and invent a short story about it.")
     ]
 
+    // Shared-phone wording takes precedence over older editorial text.
+    private static let sharedPlayText: [String: Localized] = [
+        "mind-001": .init(ar: "لو طلبوا مني أقدم فقرة فجأة، وش غالبًا بسوي؟", en: "If I were suddenly asked to entertain an audience, what would I probably do?"),
+        "mind-007": .init(ar: "لو عندنا طلعة مفاجئة وأنا باختار أول محطة، وين بودّينا؟", en: "If we went on a spontaneous outing and I picked the first stop, where would we go?"),
+        "mind-018": .init(ar: "وش الطريقة اللي تناسبني أكثر إذا بتعلّمني مهارة جديدة؟", en: "What works best for me when you teach me a new skill?"),
+        "mind-029": .init(ar: "لو سجلت لي منبه الصباح بصوتك، وش الأسلوب اللي بختاره؟", en: "If you recorded my morning alarm, what style would I choose?"),
+        "mind-042": .init(ar: "إذا سولفت لك عن يومي، وش أكثر شي أبيه منك بالبداية؟", en: "When I tell you about my day, what do I want from you first?"),
+        "story-r3-t3-v3": .init(ar: "وش إنجاز بسيط احتفلنا فيه سوا وخلى يومنا أحلى؟", en: "What small achievement did we celebrate together that made our day sweeter?"),
+        "story-r6-t3-v2": .init(ar: "يا زوجة، احكي لزوجك عن اهتمام لك ودك يعرف عنه أكثر. وش أكثر شي تحبينه فيه؟", en: "Tell your husband about an interest you would love to share. What do you enjoy most about it?"),
+        "story-r10-t9-v1": .init(ar: "خلّوا الجوال على جنب شوي، وكل واحد يقول للثاني وش أكثر شي يريّحه في قربه.", en: "Put the phone aside for a moment. Each tell your partner what feels most comforting about being close."),
+        "story-r12-t1-v2": .init(ar: "خلّوا الجوال على جنب على قد ما ودكم، وافتحوا سالفة حلوة تختارونها سوا.", en: "Set the phone aside for as long as you like and start a conversation you both enjoy."),
+        "afterhours-003": .init(ar: "إذا ودكم، خذوا لحظة هدوء. بعدها كل واحد يقول وش ودّه في باقي الليلة: ضحك، سوالف أو هدوء.", en: "If you like, share a quiet moment. Then each say what you would enjoy next: laughter, conversation or quiet company."),
+        "afterhours-013": .init(ar: "كل واحد يقترح تغيير بسيط في أجواء الليلة يخليه يروق أكثر، واتفقوا على اللي يناسبكم.", en: "Each suggest one little change that would make tonight more comfortable. Choose what suits you both."),
+        "afterhours-022": .init(ar: "متى تحس إنك على طبيعتك معي تمامًا؟", en: "When do you feel most yourself with me?"),
+        "afterhours-051": .init(ar: "لو لقينا خمس دقايق لنا قبل ننشغل، وش ودك نسوي فيها؟", en: "If we found five minutes before life got busy, how would you like to spend them?"),
+        "afterhours-056": .init(ar: "قولوا لبعض وش الأمنية الرومانسية الصغيرة اللي ودكم تحققونها سوا، واتفقوا على اللي يناسبكم.", en: "Tell each other a little romantic wish you would love to share, and agree on what feels right for both of you.")
+    ]
+
+    private static let sharedPlayOptions: [String: [Localized]] = [
+        "mind-007": [.init(ar: "مكان فيه فطور حلو", en: "Somewhere with a great breakfast"), .init(ar: "مكان جديد ما زرناه", en: "Somewhere we have never visited"), .init(ar: "مكان فيه منظر يروّق", en: "Somewhere with a relaxing view")],
+        "mind-033": [.init(ar: "أخطط لكل شي من بدري", en: "Plan everything ahead"), .init(ar: "أطلع على البركة", en: "Head out spontaneously"), .init(ar: "أحط خطة بسيطة ونرتجل الباقي", en: "Make a loose plan and improvise")],
+        "mind-042": [.init(ar: "تسمعني لين أخلص", en: "Listen until I finish"), .init(ar: "تعطيني رأيك", en: "Share your advice"), .init(ar: "تسألني عن التفاصيل", en: "Ask me about the details")]
+    ]
+
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
         var card = original
         if let edit = playfulEdits[card.id] {
@@ -642,6 +666,19 @@ enum NativeRules {
         if card.id == "story-r3-t12-v1" {
             card.text = .init(ar: "متى حسّيت إني فهمت وش تحتاج قبل ما تقوله؟", en: "When did you feel I understood what you needed before you asked?")
         }
+        if let text = sharedPlayText[card.id] { card.text = text }
+        if let labels = sharedPlayOptions[card.id], var options = card.options, labels.count == options.count {
+            for index in options.indices { options[index].label = labels[index] }
+            card.options = options
+        }
+        // Label shared challenges by their actual interaction, not by the old phone handoff.
+        if card.game == "timed" && !["timed-001", "timed-005", "timed-014", "timed-029"].contains(card.id) {
+            card.role = "together"
+        }
+        if card.game == "story" && card.kind == "choice" && card.id != "story-r1-t3-v1" {
+            card.role = "together"
+        }
+        if card.id == "afterhours-013" { card.role = "together" }
         return card
     }
 
