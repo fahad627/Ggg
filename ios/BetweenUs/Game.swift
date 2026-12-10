@@ -620,6 +620,27 @@ enum NativeRules {
         "mind-042": [.init(ar: "تسمعني لين أخلص", en: "Listen until I finish"), .init(ar: "تعطيني رأيك", en: "Share your advice"), .init(ar: "تسألني عن التفاصيل", en: "Ask me about the details")]
     ]
 
+    private static let eveningActivities: [String: (Localized, Localized)] = [
+        "afterhours-002": (.init(ar: "عنوان الليلة", en: "Tonight's headline"), .init(ar: "كل واحد يكمل جملة «لو الليلة خبر حلو، بيكون عنوانه…». بعدين اختاروا عنوانكم سوا.", en: "Each finish: 'If tonight were good news, the headline would be…' Then choose your shared headline.")),
+        "afterhours-004": (.init(ar: "وسام من القلب", en: "A heartfelt medal"), .init(ar: "قدّموا لبعض وسامًا خياليًا عن صفة تحبونها في الثاني، وقولوا موقفًا صغيرًا يوضحها.", en: "Give each other an imaginary medal for a quality you love, and name a small moment that shows it.")),
+        "afterhours-005": (.init(ar: "غزل على طريقتكم", en: "Flirt your way"), .init(ar: "كل واحد يغازل الثاني بجملة من كلامه المعتاد، ويخلي شريكه يختار إذا يرد بكلمة أو ابتسامة.", en: "Each flirt with one line in your own voice. Your partner can reply with a word or a smile.")),
+        "afterhours-006": (.init(ar: "مقدمة السهرة", en: "Opening credits"), .init(ar: "اخترعوا مقدمة قصيرة لسهرتكم: واحد يقول «أهلًا بكم في ليلة…»، والثاني يكملها بطريقته.", en: "Invent an opening line for tonight: one says 'Welcome to a night of…' and the other finishes it.")),
+        "afterhours-008": (.init(ar: "مجاملة ما تتكرر", en: "One-of-a-kind compliment"), .init(ar: "كل واحد يقول للثاني مجاملة عن تفصيل خاص فيه، مو كلمة عامة. خلّوها طبيعية وعلى قد ما ودكم.", en: "Each compliment a detail unique to your partner, rather than a generic phrase. Keep it natural and comfortable.")),
+        "afterhours-010": (.init(ar: "لقاء من جديد", en: "Meeting again"), .init(ar: "تخيلوا إنكم تقابلتوا بعد غيبة طويلة. كل واحد يقول أول جملة ودّه يسمعها من الثاني، ثم قولوا الجملتين لبعض.", en: "Imagine meeting again after time apart. Each name the first line you would love to hear, then say those lines to each other.")),
+        "afterhours-014": (.init(ar: "صورة بالكلمات", en: "A portrait in words"), .init(ar: "كل واحد يصف شريكه بثلاث كلمات حلوة كأنه يرسم صورته بالكلام، والثاني يختار الكلمة الأقرب له.", en: "Describe each other in three affectionate words as if painting a portrait. Each choose the word that feels closest.")),
+        "afterhours-015": (.init(ar: "دعوة الليلة", en: "Tonight's invitation"), .init(ar: "كل واحد يقدّم للثاني دعوة خيالية لموعد بسيط، مع تفصيل واحد يخص ذوقه. ما يحتاج تحجزون أو تخططون الآن.", en: "Each offer an imaginary invitation to a simple date, with one detail suited to your partner. No planning or booking needed.")),
+        "afterhours-018": (.init(ar: "غزل من حرف", en: "Flirt with a letter"), .init(ar: "اختاروا حرفًا من اسم الثاني، وكل واحد يبدأ فيه جملة غزل قصيرة. إذا علقتوا خلّوها نكتة.", en: "Choose a letter from your partner's name and start a short romantic line with it. If you get stuck, make it a joke.")),
+        "afterhours-019": (.init(ar: "مفاجأة بالكلام", en: "Spoken surprise"), .init(ar: "كل واحد يختار مفاجأة ما تحتاج شراء: كلمة حلوة أو سالفة قديمة أو فكرة موعد. قدموها للثاني الحين.", en: "Each pick a surprise that costs nothing: a sweet word, an old story or a date idea. Offer it to your partner now.")),
+        "afterhours-023": (.init(ar: "جملة من البدايات", en: "A line from the beginning"), .init(ar: "كل واحد يقول جملة يتذكرها من أيام البدايات، أو يخترع جملة كان ودّه يقولها وقتها. اسمعوا قصة كل جملة.", en: "Each say a line you remember from your early days, or one you wish you had said then. Hear the story behind each line.")),
+        "afterhours-026": (.init(ar: "موعد الإعجاب", en: "A moment of admiration"), .init(ar: "قولوا لبعض «أعجبني فيك اليوم…»، وكل واحد يكمل الجملة بشي لاحظه فعلًا.", en: "Say 'Something I admired about you today was…' and finish with something you genuinely noticed.")),
+        "afterhours-027": (.init(ar: "ضحكة الغزل", en: "Flirty laugh"), .init(ar: "كل واحد يجرب جملة غزل خفيفة فيها مبالغة مضحكة، والثاني يرد بطريقته. لا تقارنون ولا تقيمون أحد.", en: "Each try a lighthearted, exaggerated flirtatious line. Respond in your own way, without comparing or rating one another.")),
+        "afterhours-031": (.init(ar: "رسالة بلا كتابة", en: "A message without typing"), .init(ar: "قولوا لبعض رسالة حب من جملة واحدة، كأنها وصلت فجأة في نص يوم عادي. ما يحتاج كتابة أو تسجيل.", en: "Say a one-sentence love message to each other as if it arrived unexpectedly in an ordinary day. No writing or recording.")),
+        "afterhours-037": (.init(ar: "طقس صغير", en: "A tiny ritual"), .init(ar: "اخترعوا تحية ليلية من كلمة واحدة تخصكم، وجربوا تقولونها لبعض إذا عجبتكم.", en: "Invent a one-word evening greeting just for you two, and try saying it if you like it.")),
+        "afterhours-042": (.init(ar: "اسم الدلع", en: "Pet name"), .init(ar: "كل واحد يقترح اسم دلع جديد للثاني، وخلو صاحب الاسم يختار إذا يحب يسمعه مرة ثانية.", en: "Each suggest a new affectionate nickname. Let the person receiving it decide whether they'd like to hear it again.")),
+        "afterhours-046": (.init(ar: "شي يستاهل الشكر", en: "Something worth thanking"), .init(ar: "قولوا لبعض «أقدّر فينا إننا…»، وكل واحد يكمل الجملة بتفصيل صادق، بدون ما يحولها إلى نصيحة.", en: "Tell each other 'One thing I appreciate about us is…' and finish with a sincere detail, without turning it into advice.")),
+        "afterhours-052": (.init(ar: "تذكرة ذكرى", en: "Memory ticket"), .init(ar: "تخيلوا تذكرة لذكرى حلوة من هالليلة. كل واحد يقول وش مكتوب عليها، ووين ودّه ترجعكم مرة ثانية.", en: "Imagine a ticket to a sweet memory from tonight. Each say what it reads and where you would love it to take you again."))
+    ]
+
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
         var card = original
         if let edit = playfulEdits[card.id] {
@@ -679,6 +700,18 @@ enum NativeRules {
             card.role = "together"
         }
         if card.id == "afterhours-013" { card.role = "together" }
+        if let activity = eveningActivities[card.id] {
+            card.title = activity.0
+            card.text = activity.1
+            card.kind = "action"
+            card.role = "together"
+            if !card.tags.contains("spoken") { card.tags.append("spoken") }
+        }
+        if card.id == "afterhours-050" {
+            card.title = .init(ar: "كلمة أخيرة", en: "One last word")
+            card.text = .init(ar: "كل واحد يقول للثاني كلمة واحدة يتمنى تظل معه بعد اللعبة. إذا ودكم، خلوها بداية سوالفكم بدون الجوال.", en: "Each give your partner one word you hope they carry away from the game. If you like, let it start your conversation without the phone.")
+            if !card.tags.contains("spoken") { card.tags.append("spoken") }
+        }
         // The guessing prompts are light preferences, not escalation levels.
         if card.game == "mind" { card.stage = 1 }
         return card
