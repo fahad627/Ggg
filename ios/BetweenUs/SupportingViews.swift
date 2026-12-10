@@ -12,12 +12,12 @@ struct PurchaseSheet: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 20) {
                     WorldScene(game: .story, stage: 5).frame(height: 230).clipShape(RoundedRectangle(cornerRadius: 28))
-                    Text(t("عالم كامل لشخصين", "A whole world for two")).font(.largeTitle.bold())
-                    Text(t("جربوا الألعاب الأربع مجانًا، وافتحوا جميع البطاقات والجزر الخمس بدفعة واحدة.", "Try all four games free, then unlock every card and all five islands with one purchase."))
+                    Text(t("ضحك أكثر، لحظات أكثر", "More laughs, more moments")).font(.largeTitle.bold())
+                    Text(t("الألعاب الأربع متاحة للتجربة مجانًا. النسخة الكاملة تضيف أسئلة وتحديات وذكريات جديدة، وتفتح الجزر الخمس. دفعة واحدة، بدون اشتراك.", "Try all four games for free. Full access adds more questions, challenges and shared memories, and opens all five islands. One payment, no subscription."))
                         .foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 14) {
-                        Label(t("\(language.number(count)) تفاعل مضمن بالنسخة الحالية", "\(count) interactions in the current library"), systemImage: "text.book.closed")
-                        Label(t("جلسات محلية بدون حد", "Unlimited local sessions"), systemImage: "infinity")
+                        Label(t("\(language.number(count)) بطاقة في المكتبة الكاملة، موزعة حسب اللعبة والمرحلة وتفضيلاتكم", "\(count) cards in the full library, organized by game, stage and preferences"), systemImage: "text.book.closed")
+                        Label(t("العبوا من جديد بتجارب متنوعة", "Play again with varied experiences"), systemImage: "infinity")
                         Label(t("تنويع الأسئلة والتحديات حسب تفضيلاتكم", "Varied prompts and challenges based on your preferences"), systemImage: "slider.horizontal.3")
                         Label(t("خصوصية محلية، بدون إعلانات أو اشتراك إجباري", "Local privacy, no ads or required subscription"), systemImage: "lock.shield")
                     }.worldPanel()
