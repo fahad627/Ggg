@@ -184,6 +184,53 @@ final class BetweenUsTests: XCTestCase {
         }
     }
 
+    func testStoryAvoidsSiblingVariantsWhenEnoughIdeasAreAvailable() throws {
+        let library = try NativeRules.library()
+        for unlocked in [false, true] {
+            for _ in 0..<20 {
+                let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: library, history: [], unlocked: unlocked))
+                XCTAssertEqual(Set(session.cards.map(NativeRules.ideaFamily)).count, session.cards.count)
+            }
+        }
+    }
+
+    func testGiftChoicesOfferDistinctRealStylesWhenAvailable() throws {
+        let library = try NativeRules.library()
+        for unlocked in [false, true] {
+            let session = try XCTUnwrap(NativeRules.makeSession(game: .timed, settings: PlayerSettings(), library: library, history: [], unlocked: unlocked))
+            let choices = NativeRules.doorCards(session)
+            XCTAssertEqual(choices.count, 3)
+            XCTAssertEqual(Set(choices.map(NativeRules.giftStyle)).count, 3)
+            XCTAssertTrue(choices.allSatisfy { $0.stage == session.stage })
+            if !unlocked { XCTAssertTrue(choices.allSatisfy(NativeRules.isPreviewCard)) }
+        }
+    }
+
+    @MainActor
+    func testOpenedGiftCountAndStyleRemainStableUntilNextRound() throws {
+        let model = AppModel(persistLocally: false)
+        model.archive.settings.haptics = false
+        model.start(.timed, unlocked: false)
+        let before = try XCTUnwrap(model.archive.session)
+        let offered = NativeRules.doorCards(before, history: model.archive.history)
+        let index = try XCTUnwrap(offered.indices.last)
+        model.door(index)
+        XCTAssertEqual(model.archive.session?.card?.id, offered[index].id)
+        XCTAssertEqual(model.archive.session?.openedGiftCount, offered.count)
+        XCTAssertEqual(model.archive.session?.route.last, index)
+        model.next(done: false)
+        XCTAssertNil(model.archive.session?.openedGiftCount)
+    }
+
+    func testRecommendationEligibilityRespectsExplicitExclusions() throws {
+        let library = try NativeRules.library()
+        var settings = PlayerSettings()
+        settings.level = 1
+        XCTAssertTrue(NativeRules.hasPlayableCards(game: .mind, settings: settings, library: library, unlocked: false))
+        settings.excludedTags = Array(Set(library.filter { $0.game == "mind" }.flatMap(\.tags)))
+        XCTAssertFalse(NativeRules.hasPlayableCards(game: .mind, settings: settings, library: library, unlocked: false))
+    }
+
     func testMysteryBoxesStayWithinCurrentStage() throws {
         let library = try NativeRules.library()
         for unlocked in [false, true] {
