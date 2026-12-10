@@ -123,6 +123,46 @@ final class BetweenUsTests: XCTestCase {
         }
     }
 
+    func testAllMarriageAgeGroupsCanPlayEveryActiveGame() throws {
+        let library = try NativeRules.library()
+        for age in 1...5 {
+            var settings = PlayerSettings()
+            settings.relationshipAge = age
+            for game in NativeGame.activeGames {
+                for unlocked in [false, true] {
+                    let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: library, history: [], unlocked: unlocked))
+                    XCTAssertFalse(session.cards.isEmpty)
+                    XCTAssertTrue(session.cards.allSatisfy { $0.age == 0 || $0.age == age })
+                    if !unlocked {
+                        XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard))
+                        XCTAssertTrue((session.reserve ?? []).allSatisfy(NativeRules.isPreviewCard))
+                    }
+                    if game == .story && unlocked {
+                        XCTAssertEqual(Set(session.cards.map(\.stage)), Set(1...5))
+                    }
+                }
+            }
+        }
+    }
+
+    func testAutomaticAdaptationPrefersAnUnseenEquivalentCard() throws {
+        let library = try NativeRules.library()
+        let source = try XCTUnwrap(library.first { $0.game == "story" && $0.stage == 1 && $0.kind == "action" && $0.role == "together" })
+        var previous = source
+        previous.id = "previous-test"
+        var repeated = source
+        repeated.id = "seen-test"
+        var fresh = source
+        fresh.id = "fresh-test"
+        var session = NativeSession(game: .story, settings: PlayerSettings(), cards: [previous, repeated])
+        session.index = 1
+        session.reserve = [previous, repeated, fresh]
+        NativeRules.prioritize(&session, history: [previous.id, repeated.id])
+        XCTAssertEqual(session.card?.id, fresh.id)
+        XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+        XCTAssertEqual(session.card?.stage, repeated.stage)
+    }
+
     func testEveryGameStartsHiddenWithoutRepeats() throws {
         let cards = try NativeRules.library()
         for game in NativeGame.allCases {
