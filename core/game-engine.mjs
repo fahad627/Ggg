@@ -51,6 +51,7 @@ function normalizedSettings(settings = {}) {
     relationshipAge: integer(settings.relationshipAge, 1, 1, 5),
     rounds: integer(settings.rounds, durationMinutes === 0 ? 15 : Math.max(5, Math.round(durationMinutes / 2)), 1, 60),
     durationMinutes,
+    untimed: settings.untimed === true,
     level,
     maxStage: Math.min(level, integer(settings.maxStage, 5, 1, 5)),
     partnerLevels: { husband: integer(settings.partnerLevels?.husband, level, 1, 5), wife: integer(settings.partnerLevels?.wife, level, 1, 5) },
@@ -278,7 +279,7 @@ export function createSession(gameId, settings, library, history = [], random = 
   const pool = rankCards(eligible, normalized, history, random);
   const progressive = gameId === 'story' || gameId === 'afterhours';
   const minimum = gameId === 'story' ? normalized.maxStage : gameId === 'afterhours' ? normalized.maxStage - 2 : 1;
-  const requested = Math.max(minimum, normalized.rounds);
+  const requested = normalized.untimed ? eligible.length : Math.max(minimum, normalized.rounds);
   let count = Math.min(requested, eligible.length);
   let deck = plannedDeck(pool, gameId, count, normalized.maxStage);
   while (progressive && deck.length < count && count > minimum) {
@@ -520,7 +521,7 @@ export function restoreSession(serialized) {
   state.journey ??= { path: 'wonder', paths: [] };
   if (!Array.isArray(state.revealedRoles)) state.revealedRoles = state.revealed ? [state.role] : [];
   requireCondition(state.revealedRoles.every(role => ROLES.includes(role)), 'INVALID_SESSION', 'Saved reveal permissions are invalid.');
-  requireCondition(Number.isInteger(state.version) && state.version >= 0 && Number.isInteger(state.rounds) && state.rounds >= 1 && state.rounds <= 60 &&
+  requireCondition(Number.isInteger(state.version) && state.version >= 0 && Number.isInteger(state.rounds) && state.rounds >= 1 && state.rounds <= (state.settings?.untimed ? MAX_CONTENT : 60) &&
     Number.isInteger(state.roundIndex) && state.roundIndex >= 0 && state.roundIndex <= state.rounds &&
     ROLES.includes(state.role) && ROLES.includes(state.activeRole) && typeof state.revealed === 'boolean', 'INVALID_SESSION', 'Saved session progress is invalid.');
   for (const field of ['deck', 'pool', 'history', 'shownIds', 'outcomes', 'achievements', 'doors', 'route', 'adaptiveTags']) {
