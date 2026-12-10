@@ -2,8 +2,11 @@ import SwiftUI
 
 struct PurchaseSheet: View {
     @ObservedObject var storefront: Storefront
-    let count: Int
+    let library: [LibraryCard]
     let language: Language
+    private var activeLibrary: [LibraryCard] { library.filter { card in NativeGame.activeGames.contains { $0.rawValue == card.game } } }
+    private var count: Int { activeLibrary.count }
+    private var freeCount: Int { activeLibrary.filter(NativeRules.isPreviewCard).count }
     @Environment(\.dismiss) private var dismiss
     @State private var legalDocument: NativeLegalDocument?
 
@@ -16,7 +19,11 @@ struct PurchaseSheet: View {
                     Text(t("الألعاب الأربع متاحة للتجربة مجانًا. النسخة الكاملة تضيف أسئلة وتحديات وذكريات جديدة، وتفتح الجزر الخمس. دفعة واحدة، بدون اشتراك.", "Try all four games for free. Full access adds more questions, challenges and shared memories, and opens all five islands. One payment, no subscription."))
                         .foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 14) {
-                        Label(t("\(language.number(count)) بطاقة في المكتبة الكاملة، موزعة حسب اللعبة والمرحلة وتفضيلاتكم", "\(count) cards in the full library, organized by game, stage and preferences"), systemImage: "text.book.closed")
+                        if count > 0 {
+                            Label(t("\(language.number(freeCount)) بطاقة مجانية من أصل \(language.number(count))", "\(freeCount) free cards out of \(count)"), systemImage: "gift")
+                            Label(t("\(language.number(count - freeCount)) بطاقة إضافية مع النسخة الكاملة", "\(count - freeCount) additional cards with full access"), systemImage: "text.book.closed")
+                            Text(t("هذه أعداد المكتبة كاملة. البطاقات اللي تظهر لكم تعتمد على اللعبة والمرحلة ومدة الزواج وتفضيلات المحتوى.", "These totals describe the entire library. Available cards depend on the game, stage, years married and content preferences.")).font(.footnote).foregroundStyle(.secondary)
+                        }
                         Label(t("العبوا من جديد بتجارب متنوعة", "Play again with varied experiences"), systemImage: "infinity")
                         Label(t("تنويع الأسئلة والتحديات حسب تفضيلاتكم", "Varied prompts and challenges based on your preferences"), systemImage: "slider.horizontal.3")
                         Label(t("خصوصية محلية، بدون إعلانات أو اشتراك إجباري", "Local privacy, no ads or required subscription"), systemImage: "lock.shield")
@@ -26,7 +33,11 @@ struct PurchaseSheet: View {
                             Image(systemName: game.symbol).frame(width: 30).foregroundStyle(Color.sunset)
                             Text(game.title.text(language))
                             Spacer()
-                            Text(t("كل البطاقات", "All cards")).font(.caption).foregroundStyle(.secondary)
+                            let cards = activeLibrary.filter { $0.game == game.rawValue }
+                            let free = cards.filter(NativeRules.isPreviewCard).count
+                            if !cards.isEmpty {
+                                Text(t("\(language.number(free)) مجاني / \(language.number(cards.count)) كامل", "\(free) free / \(cards.count) total")).font(.caption).foregroundStyle(.secondary)
+                            }
                         }
                     }
                     if storefront.unlocked {
