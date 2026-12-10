@@ -312,7 +312,7 @@ enum NativeRules {
         "mind-045": .init(ar: "وش أكثر شي يخليني أرتاح بالسفر؟", en: "What makes traveling most relaxing for me?"),
         "mind-051": .init(ar: "لو بسافر يومين، وش أكثر شي غالبًا بكثر منه بشنطتي؟", en: "If I were traveling for two days, what would I most likely overpack?"),
         "mind-053": .init(ar: "في ليلة باردة، وش أختار للعشاء؟", en: "On a cold evening, what would I choose for dinner?"),
-        "mind-056": .init(ar: "إذا بختار شي شخصي، متى أحب تسألني عن رأيي؟", en: "When choosing something personal, at what point do I like you to ask for my opinion?"),
+        "mind-056": .init(ar: "إذا بختار شي يخصني، متى أحب تشاركني برأيك؟", en: "When I choose something personal, when do I prefer you to share your opinion?"),
         "afterhours-005": .init(ar: "كيف تحب أغازلك بطريقة تفرحك وما تحرجك؟", en: "How would you like me to flirt in a way that delights you without embarrassing you?"),
         "afterhours-008": .init(ar: "وش الغزل اللي تحس إنه مخصوص لك أنت؟", en: "What kind of flirting feels like it was meant just for you?"),
         "afterhours-016": .init(ar: "إذا اقترحت عليك حركة رومانسية جديدة، وش يخليك ترتاح لها؟", en: "What helps you feel comfortable when I suggest a new romantic gesture?"),
@@ -347,7 +347,42 @@ enum NativeRules {
         "story-r11-t9-v3": .init(ar: "وش عادة رومانسية جديدة نقدر نخترعها بدل ما نكرر القديم؟", en: "What new romantic ritual could we invent rather than repeating an old one?"),
         "story-r12-t10-v2": .init(ar: "لو باقي الليلة عنوان فصل في رواية عنكم، وش بتسمونه؟", en: "If the rest of tonight were a chapter in a novel about you two, what would you call it?"),
         "story-r12-t11-v1": .init(ar: "اختاروا شي خفيف يريحكم من زحمة اليوم، من غير ما يصير مهمة جديدة عليكم.", en: "Choose something light that helps you unwind without turning it into another task."),
-        "story-r12-t12-v2": .init(ar: "كل واحد يقول كلمة شكر ويعرض فكرة حلوة لباقي الليلة، والثاني يختار اللي يناسبه.", en: "Each say thank you and offer a lovely idea for the rest of tonight. Your partner can choose what suits them.")
+        "story-r12-t12-v2": .init(ar: "كل واحد يقول كلمة شكر ويعرض فكرة حلوة لباقي الليلة، والثاني يختار اللي يناسبه.", en: "Each say thank you and offer a lovely idea for the rest of tonight. Your partner can choose what suits them."),
+        "mind-002": .init(ar: "لو عندنا ساعة برا البيت، وين ودي نروح؟", en: "If we had an hour to go out, where would I want to go?"),
+        "mind-003": .init(ar: "إذا صحيت بيوم إجازة وما عندي التزامات، وش أول شي بختار؟", en: "If I woke up on a day off with no commitments, what would I choose first?"),
+        "mind-004": .init(ar: "وش المفاجأة اللي بتفرحني أكثر اليوم؟", en: "Which little surprise would make me happiest today?"),
+        "mind-005": .init(ar: "وش الأجواء اللي أفضلها لجلستنا؟", en: "What atmosphere would I prefer for our time together?"),
+        "mind-007": .init(ar: "وش أكثر خطة تفرحني للويكند الجاي؟", en: "Which plan would I enjoy most next weekend?"),
+        "mind-008": .init(ar: "وش أحب أسمع وإحنا نرتب البيت سوا؟", en: "What would I enjoy hearing while we tidy up together?"),
+        "mind-009": .init(ar: "لو بنسافر عشان نروق، وش الوجهة اللي بختارها؟", en: "If we took a trip to unwind, which destination would I choose?"),
+        "mind-010": .init(ar: "كيف أحب تختار هديتي؟", en: "How do I like you to choose my gift?"),
+        "mind-014": .init(ar: "وش طريقة الدعوة للموعد اللي بتعجبني أكثر؟", en: "Which way of inviting me on a date would I enjoy most?"),
+        "mind-015": .init(ar: "إذا احتجت أروق، وش أفضل أسوي؟", en: "When I need to unwind, what do I prefer to do?"),
+        "mind-016": .init(ar: "وش الصورة اللي ودي نحطها خلفية للجوال؟", en: "Which photo would I like us to use as our phone wallpaper?"),
+        "mind-019": .init(ar: "وش أكثر شي يشجعني أجرب هواية جديدة معك؟", en: "What would most encourage me to try a new hobby with you?"),
+        "mind-020": .init(ar: "وش الرسالة اللي بتفرحني لو وصلتني منك بنص اليوم؟", en: "Which message from you would brighten my day?"),
+        "mind-021": .init(ar: "إذا لعبنا لعبة جديدة، وش أسلوبي غالبًا؟", en: "How do I usually approach a new game?"),
+        "mind-023": .init(ar: "لو زاد يومي ساعة، وش بسوي فيها؟", en: "If my day had an extra hour, how would I spend it?"),
+        "mind-024": .init(ar: "إذا رجعت البيت، وش الاستقبال اللي يفرحني أكثر؟", en: "When I get home, what kind of welcome makes me happiest?"),
+        "mind-026": .init(ar: "إذا احتجنا نشتري شي للبيت، وش أول خطوة أفضلها؟", en: "If we need to buy something for our home, which first step do I prefer?"),
+        "mind-027": .init(ar: "وش العادة اللي أحب نضيفها لصباحنا؟", en: "Which habit would I like us to add to our mornings?"),
+        "mind-029": .init(ar: "كيف أحب تذكرني بموعد مهم؟", en: "How do I like you to remind me about an important appointment?"),
+        "mind-031": .init(ar: "وش أكثر شي يخليني أستانس بمشوار سفر بالسيارة؟", en: "What makes a road trip most enjoyable for me?"),
+        "mind-033": .init(ar: "وش أسلوبي المفضل بتخطيط الطلعات؟", en: "What's my preferred way of planning outings?"),
+        "mind-034": .init(ar: "إذا تعبت على شغلة، وش أكثر رد منك يفرحني؟", en: "When I've worked hard on something, which response from you makes me happiest?"),
+        "mind-035": .init(ar: "وش ودي أضيف لركن جلستنا؟", en: "What would I add to our favorite spot at home?"),
+        "mind-036": .init(ar: "لو جتنا زيارة على غير موعد، وش أول شي يهمني؟", en: "If an unplanned visit comes up, what matters most to me?"),
+        "mind-037": .init(ar: "كيف أحب نحتفظ بذكرى طلعة حلوة؟", en: "How do I like us to preserve a memory of a fun outing?"),
+        "mind-038": .init(ar: "لو فاجأتني بشي حلو، وش غالبًا أول ردة فعل مني؟", en: "If you surprised me with something lovely, what would my first reaction be?"),
+        "mind-039": .init(ar: "إذا حققت إنجاز، كيف أحب نحتفل فيه؟", en: "When I achieve something, how do I like to celebrate?"),
+        "mind-042": .init(ar: "إذا سولفت لك عن يومي، وش أحتاج منك أول؟", en: "When I tell you about my day, what do I need from you first?"),
+        "mind-046": .init(ar: "إذا قلت لي نطلع الحين، وش أول سؤال بسألك؟", en: "If you suggest going out right now, what would I ask first?"),
+        "mind-047": .init(ar: "وش نوع الألعاب اللي أستانس ألعبها معك أكثر؟", en: "Which kind of game do I enjoy most with you?"),
+        "mind-048": .init(ar: "لو عندنا استراحة عشرين دقيقة، وش بختار نسوي؟", en: "If we had a twenty-minute break, what would I choose to do?"),
+        "mind-049": .init(ar: "وش أكثر طريقة تخليني أحس إن شكرك من القلب؟", en: "Which way of saying thank you feels most heartfelt to me?"),
+        "mind-050": .init(ar: "إذا سولفنا عن يومنا، وش أكثر شي أحب نتكلم عنه؟", en: "When we talk about our day, what do I most like to discuss?"),
+        "mind-054": .init(ar: "لو قدامنا أكثر من طريق، وش الطريق اللي بختاره؟", en: "If we had several routes to choose from, which would I pick?"),
+        "mind-055": .init(ar: "كيف أحب نبدأ يوم السفر؟", en: "How do I like to start a travel day?")
     ]
 
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
@@ -357,6 +392,25 @@ enum NativeRules {
             card.text = edit.1
         }
         if let edit = languageEdits[card.id] { card.text = edit }
+        if card.game == "mind", var options = card.options {
+            for index in options.indices {
+                let ar = options[index].label.ar
+                switch (card.id, ar) {
+                case ("mind-011", "تعمل النكتة بعد ثانيتين"):
+                    options[index].label = .init(ar: "يستوعب النكتة بعد ثانيتين", en: "May take two seconds to get the joke")
+                case ("mind-006", "توقع واثق وطلع غلط"):
+                    options[index].label = .init(ar: "توقع قلته بثقة وطلع غلط", en: "A confidently wrong prediction")
+                case ("mind-001", "أحكي موقف صار لي"):
+                    options[index].label = .init(ar: "أحكي موقف صار لي", en: "Tell a story from my life")
+                case ("mind-032", "كل واحد يكمله"):
+                    options[index].label = .init(ar: "نحكيه سوا", en: "We tell it together")
+                case ("mind-054", "الأهدى زحمة"):
+                    options[index].label = .init(ar: "الأقل زحمة", en: "The least congested")
+                default: break
+                }
+            }
+            card.options = options
+        }
         if card.game == "timed" { card.duration = nil }
         if card.id == "story-r3-t12-v1" {
             card.text = .init(ar: "متى حسّيت إني فهمت وش تحتاج قبل ما تقوله؟", en: "When did you feel I understood what you needed before you asked?")
