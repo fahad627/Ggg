@@ -11,7 +11,6 @@ struct NativeSessionView: View {
     @State private var draft = ""
     @State private var year = Calendar.current.component(.year, from: Date())
     @State private var endConfirmation = false
-    @State private var privacyPaused = false
     @AccessibilityFocusState private var revealFocused: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -58,15 +57,14 @@ struct NativeSessionView: View {
                     .frame(maxWidth: .infinity)
                 }
                 .id(session.id + "-" + String(session.index))
-                .accessibilityHidden(scenePhase != .active || privacyPaused)
-                .allowsHitTesting(scenePhase == .active && !privacyPaused)
+                .accessibilityHidden(scenePhase != .active)
+                .allowsHitTesting(scenePhase == .active)
             }
-            if scenePhase != .active || privacyPaused {
+            if scenePhase != .active {
                 Color.night.ignoresSafeArea()
                 VStack(spacing: 24) {
                     Image(systemName: "circle.grid.cross").font(.largeTitle)
                     Text(t("وقتكم محفوظ", "Your moment is private")).font(.title2.bold())
-                    if scenePhase == .active { Button(t("الجوال معي، نكمل", "I have the phone — continue")) { privacyPaused = false }.buttonStyle(WorldButton()) }
                 }.padding(28).foregroundStyle(Color.cream)
             }
         }
@@ -78,12 +76,12 @@ struct NativeSessionView: View {
         }
         .sheet(isPresented: $showPurchase) { PurchaseSheet(storefront: storefront, library: model.library, language: language) }
         .alert(t("ما لقينا بطاقات مناسبة", "No matching cards"), isPresented: $replayUnavailable) { Button(t("تمام", "OK"), role: .cancel) {} }
-        .onChange(of: model.archive.session?.id) { _, _ in draft = ""; revealFocused = true; privacyPaused = false }
+        .onChange(of: model.archive.session?.id) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.index) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.actor) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.phase) { _, phase in if phase == "hidden" { draft = ""; revealFocused = true } }
-        .onAppear { model.resumeLegacyStoryPath(); revealFocused = true; if let session = model.archive.session, !["hidden", "doors"].contains(session.phase) { privacyPaused = true } }
-        .onChange(of: scenePhase) { _, phase in if phase != .active { privacyPaused = true; draft = "" } }
+        .onAppear { model.resumeLegacyStoryPath(); revealFocused = true }
+        .onChange(of: scenePhase) { _, phase in if phase != .active { draft = "" } }
     }
 
     private func hidden(_ session: NativeSession) -> some View {
