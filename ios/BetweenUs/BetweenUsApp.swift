@@ -49,7 +49,6 @@ struct BetweenUsRoot: View {
                     switch tab {
                     case 0: discover
                     case 1: experiences
-                    case 2: achievements
                     default: NavigationStack { settings }
                     }
                 }
@@ -199,34 +198,6 @@ struct BetweenUsRoot: View {
         }
     }
 
-    private var achievements: some View {
-        let items: [(String, String, String, String)] = [
-            ("first-story", "أول حكاية", "Our first story", "sparkle"),
-            ("same-wave", "على نفس الموجة", "On the same wave", "waveform.path"),
-            ("different-night", "ليلة مختلفة", "A different night", "moon.stars"),
-            ("ten-moments", "عشر لحظات", "Ten moments", "circle.grid.2x2"),
-            ("know-you", "اكتشفنا بعض", "Getting to know us", "binoculars"),
-            ("new-story", "حكاية جديدة", "A new story", "book.closed")]
-        return ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                Text(t("إنجازاتنا", "Our milestones")).font(.largeTitle.bold())
-                Text(t("لحظاتكم سوا هي المكسب.", "Time together is the reward.")).foregroundStyle(.secondary)
-                if model.archive.achievements.contains(where: { $0.id == "different-night" }) {
-                    Toggle(t("إضاءة النجوم — مكافأتكم", "Starlight — your reward"), isOn: Binding(get: { model.archive.settings.starlight == true }, set: { value in model.updateSettings { $0.starlight = value } }))
-                }
-                ForEach(items, id: \.0) { item in
-                    let earned = model.archive.achievements.contains { $0.id == item.0 }
-                    HStack(spacing: 18) {
-                        Image(systemName: item.3).font(.title).foregroundStyle(earned ? Color.sunset : .secondary).frame(width: 50)
-                        Text(t(item.1, item.2)).font(.headline)
-                        Spacer()
-                        Image(systemName: earned ? "checkmark.seal.fill" : "lock").foregroundStyle(.secondary)
-                    }.worldPanel().accessibilityElement(children: .combine)
-                }
-            }.padding(22)
-        }
-    }
-
     private var settings: some View {
         Form {
             Section(t("على راحتكم", "Make it yours")) {
@@ -272,8 +243,7 @@ struct BetweenUsRoot: View {
         HStack(spacing: 0) {
             tabButton(0, ar: "اكتشف", en: "Discover", icon: "safari")
             tabButton(1, ar: "تجاربنا", en: "Our experiences", icon: "square.stack.3d.up")
-            tabButton(2, ar: "إنجازاتنا", en: "Milestones", icon: "sparkles")
-            tabButton(3, ar: "الإعدادات", en: "Settings", icon: "slider.horizontal.3")
+            tabButton(2, ar: "الإعدادات", en: "Settings", icon: "slider.horizontal.3")
         }
         .padding(.top, 8)
         .background(.ultraThinMaterial)
