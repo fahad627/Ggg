@@ -1,0 +1,482 @@
+[
+  {
+    "id": "story-r1-t1-v1",
+    "title": {
+      "ar": "نغيّر الجو",
+      "en": "Shake Things Up"
+    },
+    "text": {
+      "ar": "لو سهرتنا صارت مملة، كيف نغيّر الجو؟ كل واحد يختار بالسر، وبعد الكشف جرّبوا فكرة تعجبكم الاثنين.",
+      "en": "If the evening starts to drag, how would you liven it up? Choose in secret, then try an idea you both like."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "نقلّد مذيع أخبار",
+          "en": "Pretend we're news anchors"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نخترع اسم لسهرتنا",
+          "en": "Give tonight a funny name"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نتفاهم بالإشارات",
+          "en": "Talk using only gestures"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t1-v2",
+    "title": {
+      "ar": "روبوت في بيتنا",
+      "en": "Our Robot Roommate"
+    },
+    "text": {
+      "ar": "لو عندنا روبوت يساعدنا في البيت، وش أغرب مهمة بتعطيه؟ اختاروا بالسر واكشفوا إجاباتكم.",
+      "en": "If we had a robot at home, what funny job would you give it? Pick in secret, then compare."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "يلقى أغراضنا الضايعة",
+          "en": "Find everything we lose"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "يختصر لنا السوالف الطويلة",
+          "en": "Give us the short version of every story"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "يضحك على كل نكتة",
+          "en": "Laugh at all our jokes"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t1-v3",
+    "title": {
+      "ar": "اسم فريقنا",
+      "en": "Name Our Team"
+    },
+    "text": {
+      "ar": "لو دخلنا مسابقة سوا، وش بتسمي فريقنا؟ اختاروا بالسر، وبعد الكشف قولوا الاسم بصوت مذيع.",
+      "en": "Imagine we're entering a contest together. What would you call our team? Pick secretly, then announce your name like a game-show host."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "نجرب ونشوف",
+          "en": "We'll Figure It Out"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "آخر لحظة",
+          "en": "Last-Minute Legends"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "عندنا خطة تقريبًا",
+          "en": "Sort of a Plan"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t2-v1",
+    "title": {
+      "ar": "نظرة وتكفي",
+      "en": "That Look"
+    },
+    "text": {
+      "ar": "إذا كنا في زيارة، وش أكثر رسالة ممكن توصلها لشريكك بنظرة؟ اختاروا بالسر وبعد الكشف مثّلوا النظرة.",
+      "en": "When we're visiting someone, what are you most likely to tell your partner with just a look? Pick in secret, then act it out."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "يلا نمشي",
+          "en": "Ready to leave?"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "لا تفتح هالسالفة",
+          "en": "Not that story!"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "ذكّرني أقولك بعدين",
+          "en": "Remind me to tell you later"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t2-v2",
+    "title": {
+      "ar": "قوة خارقة على قدنا",
+      "en": "Everyday Superpowers"
+    },
+    "text": {
+      "ar": "لو تقدر تختار قوة خارقة تسهّل يومك، وش بتختار؟ خل إجابتك سر لين يختار شريكك.",
+      "en": "If you could have one superpower to make everyday life easier, what would it be? Keep your choice secret until your partner picks."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "ألقى المفاتيح على طول",
+          "en": "Never lose my keys"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أتذكر ليه دخلت الغرفة",
+          "en": "Always remember why I walked into a room"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أعرف الساعة بدون جوال",
+          "en": "Know the time without checking my phone"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t2-v3",
+    "title": {
+      "ar": "حنا في المستقبل",
+      "en": "Meet Our Future Selves"
+    },
+    "text": {
+      "ar": "تخيلوا قابلنا نفسنا بعد عشرين سنة. وش أول سؤال بتسألونه؟ اختاروا كل واحد لحاله.",
+      "en": "Imagine meeting yourselves twenty years from now. What would you ask first? Make your choices separately."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أي عادة للحين نسويها؟",
+          "en": "What habit have we kept?"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "وش مغامرة ما توقعناها؟",
+          "en": "What adventure surprised us most?"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "وش الشيء اللي للحين يضحكنا؟",
+          "en": "What still makes us laugh?"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t3-v1",
+    "title": {
+      "ar": "جائزة من بيتنا",
+      "en": "Our Own Awards"
+    },
+    "text": {
+      "ar": "لو بتعطي نفسك جائزة مرحة على شيء تسويه في البيت، وش بتكون؟ اختار بالسر وخل شريكك يصفق لك بعد الكشف.",
+      "en": "If you could give yourself a funny award for something you do at home, what would it be? Pick secretly and let your partner applaud after the reveal."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أفضل تصريفة للتأجيل",
+          "en": "Best Excuse to Put Things Off"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أفضل حل من راسي",
+          "en": "Best On-the-Spot Fix"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أفضل تعليق في وقته",
+          "en": "Best-Timed Comeback"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t3-v2",
+    "title": {
+      "ar": "قانون على مزاجنا",
+      "en": "Make Your Own Rule"
+    },
+    "text": {
+      "ar": "لو بنخترع قانون مضحك لسوالفنا، وش بتختارون؟ بعد الكشف جرّبوا فكرة إذا عجبتكم الاثنين.",
+      "en": "If we made up a silly rule for our conversation, what would it be? Reveal your picks and try one if you both like it."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "ننادي بعض يا حضرة",
+          "en": "Address each other as Your Honor"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نرد بثلاث كلمات بس",
+          "en": "Reply in just three words"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نسوي حركة مع كل جملة",
+          "en": "Add a gesture to every sentence"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t3-v3",
+    "title": {
+      "ar": "مغامرتنا",
+      "en": "Partners in Adventure"
+    },
+    "text": {
+      "ar": "لو صرنا أبطال مغامرة، وش الدور اللي يناسبك؟ اختار بدون ما يشوف شريكك.",
+      "en": "If we were the heroes of an adventure, what role would you take? Choose without showing your partner."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أحل اللغز",
+          "en": "Crack the puzzle"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أفاوض الحارس",
+          "en": "Talk our way past the guard"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "ألقى طريق ثاني",
+          "en": "Find another way in"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t4-v1",
+    "title": {
+      "ar": "بدون كلام",
+      "en": "No Words Needed"
+    },
+    "text": {
+      "ar": "كيف تقول لشريكك إنك مبسوط معه بدون كلام؟ اختاروا بالسر وبعد الكشف ورّوا بعض.",
+      "en": "How would you show your partner you're having a great time without saying a word? Pick in secret, then show each other."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "إشارة خاصة بيننا",
+          "en": "Our own little hand signal"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "تعابير وجه مضحكة",
+          "en": "A funny facial expression"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أرسم شيء في الهواء",
+          "en": "Draw something in the air"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t4-v2",
+    "title": {
+      "ar": "نجوم البرنامج",
+      "en": "Our Own Show"
+    },
+    "text": {
+      "ar": "لو قدمنا برنامج سوا، وش الفقرة اللي بتختارها؟ بعد الكشف اخترعوا لها اسم.",
+      "en": "If we hosted a show together, what segment would you choose? Reveal your picks and give the segment a name."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "نصيحة مضحكة من تجربتنا",
+          "en": "A funny lesson we've learned"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نكمل كلام بعض",
+          "en": "Finish each other's sentences"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نسوي إعلان لشيء عادي",
+          "en": "Make an ad for something ordinary"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  },
+  {
+    "id": "story-r1-t4-v3",
+    "title": {
+      "ar": "لقطة من يومنا",
+      "en": "The Missing Scene"
+    },
+    "text": {
+      "ar": "لو يومنا صار فيلم، وش اللقطة المضحكة اللي بتضيفها؟ اختاروا بالسر وبعدين احكوا اللقطة لبعض.",
+      "en": "If our day were a movie, what funny scene would you add? Pick in secret, then tell each other how it goes."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "بحث درامي عن غرض ضايع",
+          "en": "A dramatic search for something lost"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "خطة تغيّرت فجأة",
+          "en": "A plan that goes hilariously off track"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "سوء فهم انتهى بضحكة",
+          "en": "A misunderstanding we laughed about"
+        }
+      }
+    ],
+    "review": {
+      "status": "draft-reviewed",
+      "referenceTheme": "shared play and friendship",
+      "source": "Eight Dates — Fun and Adventure (thematic inspiration; not a quotation)",
+      "note": "Requires final independent bilingual editorial and semantic duplicate review"
+    }
+  }
+]
