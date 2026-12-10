@@ -4,8 +4,8 @@ import { sync } from './sync.mjs';
 export const story = {
   reveal(state) {
     if (state.current.kind === 'choice') { sync.reveal(state); return; }
-    if (state.settings.journeyEnabled && state.current.kind === 'action' && state.current.stage >= 4) { state.phase = 'consent'; return; }
-    state.phase = state.current.kind === 'action' ? 'timer-ready' : 'answer';
+    if ((state.settings.journeyEnabled || state.settings.untimed) && state.current.kind === 'action' && state.current.stage >= 4) { state.phase = 'consent'; return; }
+    state.phase = state.current.kind === 'action' && !state.settings.untimed ? 'timer-ready' : 'answer';
   },
   handle(state, event) {
     if (state.current.kind === 'choice') return sync.handle(state, event);
@@ -13,7 +13,7 @@ export const story = {
       requirePhase(state, ['consent']); requireRole(state, event);
       requireCondition(!state.consents[state.activeRole], 'ALREADY_ANSWERED', 'This player already agreed.');
       state.consents[state.activeRole] = true;
-      if (state.consents.husband && state.consents.wife) { state.phase = 'timer-ready'; state.activeRole = state.role; }
+      if (state.consents.husband && state.consents.wife) { state.phase = state.settings.untimed ? 'answer' : 'timer-ready'; state.activeRole = state.role; }
       else handoff(state, 'consent', opposite(state.activeRole));
       return true;
     }
