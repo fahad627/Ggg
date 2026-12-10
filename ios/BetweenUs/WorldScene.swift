@@ -13,6 +13,8 @@ struct WorldScene: View {
     let game: NativeGame
     var stage = 1
     var giftChoice: Int? = nil
+    var giftCount = 3
+    @Environment(\.layoutDirection) private var layoutDirection
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scene: SCNScene?
 
@@ -26,10 +28,16 @@ struct WorldScene: View {
             .onChange(of: game) { _, _ in rebuild() }
             .onChange(of: stage) { _, _ in rebuild() }
             .onChange(of: giftChoice) { _, _ in rebuild() }
+            .onChange(of: giftCount) { _, _ in rebuild() }
+            .onChange(of: layoutDirection) { _, _ in rebuild() }
             .onChange(of: reduceMotion) { _, _ in rebuild() }
     }
 
-    private func rebuild() { scene = WorldBuilder.make(game, stage: stage, animated: !reduceMotion, giftChoice: giftChoice) }
+    private func rebuild() {
+        let count = min(3, max(1, giftCount))
+        let choice = giftChoice.map { layoutDirection == .rightToLeft ? count - 1 - $0 : $0 }
+        scene = WorldBuilder.make(game, stage: stage, animated: !reduceMotion, giftChoice: choice, giftCount: count)
+    }
 }
 
 enum WorldBuilder {
@@ -38,7 +46,7 @@ enum WorldBuilder {
     private static let mint = UIColor(red: 168 / 255, green: 213 / 255, blue: 186 / 255, alpha: 1)
     private static let cream = UIColor(red: 248 / 255, green: 244 / 255, blue: 234 / 255, alpha: 1)
 
-    static func make(_ game: NativeGame, stage: Int, animated: Bool, giftChoice: Int? = nil) -> SCNScene {
+    static func make(_ game: NativeGame, stage: Int, animated: Bool, giftChoice: Int? = nil, giftCount: Int = 3) -> SCNScene {
         let scene = SCNScene()
         scene.background.contents = UIColor(red: 16 / 255, green: 28 / 255, blue: 53 / 255, alpha: 1)
         scene.fogColor = UIColor(red: 16 / 255, green: 28 / 255, blue: 53 / 255, alpha: 1)
@@ -142,8 +150,9 @@ enum WorldBuilder {
                 }
             }
         case .timed:
-            for index in 0..<3 {
-                let x = Float(index - 1) * 2.0
+            let count = min(3, max(1, giftCount))
+            for index in 0..<count {
+                let x = (Float(index) - Float(count - 1) / 2) * 2.0
                 let color = [blue, orange, mint][index]
                 let gift = node(SCNBox(width: 1.55, height: 1.1, length: 1.45, chamferRadius: 0.09), color: color)
                 gift.position = SCNVector3(x, 0, 0)
