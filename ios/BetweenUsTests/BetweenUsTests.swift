@@ -65,7 +65,15 @@ final class BetweenUsTests: XCTestCase {
         let cards = try NativeRules.library()
         let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: cards, history: [], unlocked: false))
         XCTAssertTrue(session.cards.allSatisfy { !$0.premium && $0.stage == 1 })
-        XCTAssertNil(NativeRules.makeSession(game: .afterhours, settings: PlayerSettings(), library: cards, history: [], unlocked: false))
+        for game in NativeGame.activeGames {
+            let preview = try XCTUnwrap(NativeRules.makeSession(game: game, settings: PlayerSettings(), library: cards, history: [], unlocked: false))
+            XCTAssertTrue(preview.cards.allSatisfy(NativeRules.isPreviewCard))
+            XCTAssertTrue((preview.reserve ?? []).allSatisfy(NativeRules.isPreviewCard))
+            let fullCount = cards.filter { $0.game == game.rawValue }.count
+            let freeCount = cards.filter { $0.game == game.rawValue && NativeRules.isPreviewCard($0) }.count
+            XCTAssertGreaterThanOrEqual(freeCount, 10)
+            XCTAssertGreaterThan(fullCount, freeCount)
+        }
     }
 
     func testStoryMovesThroughAllFiveIslands() throws {
