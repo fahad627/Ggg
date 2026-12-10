@@ -24,8 +24,6 @@ struct WorldButton: ButtonStyle {
 struct BetweenUsRoot: View {
     @StateObject private var model = AppModel()
     @StateObject private var storefront = Storefront()
-    @StateObject private var gate = AppGate()
-    @AppStorage("baynana-lock") private var appLock = false
     @AppStorage("baynana-language") private var languageCode = Language.initial.rawValue
     @AppStorage("baynana-appearance") private var appearance = 0
     @Environment(\.scenePhase) private var scenePhase
@@ -62,8 +60,7 @@ struct BetweenUsRoot: View {
                     }
                 }
                 bottomBar
-            }.accessibilityHidden(appLock && !gate.unlocked).allowsHitTesting(!appLock || gate.unlocked)
-            if appLock && !gate.unlocked && scenePhase == .active { lockScreen }
+            }
             if scenePhase != .active {
                 Color.night.ignoresSafeArea()
                 Image(systemName: "circle.grid.cross").font(.system(size: 50)).foregroundStyle(Color.sky)
@@ -109,14 +106,8 @@ struct BetweenUsRoot: View {
             syncAmbience()
         }
         .onChange(of: model.archive.settings.music) { _, _ in syncAmbience() }
-        .onChange(of: gate.unlocked) { _, _ in syncAmbience() }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { model.persist() }
-            if phase == .background && appLock {
-                model.pause()
-                paywall = false; about = false; custom = false; legalDocument = nil
-                gate.unlocked = false
-            }
             syncAmbience()
         }
         .onChange(of: storefront.unlocked) { _, unlocked in
@@ -125,21 +116,8 @@ struct BetweenUsRoot: View {
         }
     }
 
-    private var lockScreen: some View {
-        ZStack {
-            Color.night.ignoresSafeArea()
-            VStack(spacing: 20) {
-                Image(systemName: "lock.shield").font(.system(size: 48)).foregroundStyle(Color.sky)
-                Text(t("عالمكم الخاص", "Your private world")).font(.largeTitle.bold())
-                Button(t("افتحوا بيننا", "Unlock Between Us")) { Task { await gate.unlock(language: language) } }
-                    .buttonStyle(WorldButton()).disabled(gate.checking)
-                if let message = gate.message { Text(message).font(.footnote) }
-            }.padding(24).foregroundStyle(Color.cream)
-        }
-    }
-
     private func syncAmbience() {
-        model.setAmbience(active: scenePhase == .active && (!appLock || gate.unlocked))
+        model.setAmbience(active: scenePhase == .active)
     }
 
     private var header: some View {
@@ -282,15 +260,6 @@ struct BetweenUsRoot: View {
                 if let message = storefront.message(language) { Text(message).font(.footnote) }
             }
             Section(t("الخصوصية", "Privacy")) {
-                Toggle(t("قفل التطبيق بتحقق الجهاز", "Lock app with device authentication"), isOn: Binding(get: { appLock }, set: { enabled in
-                    if enabled && gate.available {
-                        gate.unlocked = false
-                        Task {
-                            await gate.unlock(language: language)
-                            if gate.unlocked { appLock = true }
-                        }
-                    } else if !enabled { appLock = false; gate.unlocked = false }
-                })).disabled(!gate.available)
                 Button(t("مسح سجل البطاقات", "Clear card history")) { historyConfirmation = true }
                 Button(t("حذف جميع بيانات اللعب", "Delete all play data"), role: .destructive) { eraseConfirmation = true }
                 Text(t("البيانات محفوظة على جهازكم. لا ترسلون تفاصيل خاصة في بلاغات الدعم العامة.", "Play data stays on your device. Do not include private details in public support reports.")).font(.footnote).foregroundStyle(.secondary)
@@ -361,7 +330,7 @@ struct BetweenUsRoot: View {
             Task {
                 if !storefront.entitlementsReady { await storefront.refreshEntitlements() }
                 defer { starting = false }
-                guard scenePhase == .active, !appLock || gate.unlocked else { return }
+                guard scenePhase == .active else { return }
                 model.start(game, unlocked: storefront.unlocked)
                 if !model.showSession { resumeMessage = true }
             }
@@ -376,7 +345,7 @@ struct BetweenUsRoot: View {
         Task {
             await storefront.refreshEntitlements()
             defer { starting = false }
-            guard scenePhase == .active, !appLock || gate.unlocked else { return }
+            guard scenePhase == .active else { return }
             if !model.resume(unlocked: storefront.unlocked) { paywall = true }
         }
     }
