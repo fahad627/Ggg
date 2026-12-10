@@ -92,9 +92,9 @@ final class AppModel: ObservableObject {
         else if session.game == .sync || session.card?.kind == "choice" { session.phase = "answer" }
         else if session.game == .lines || session.game == .messages { session.phase = "write" }
         else if session.game == .moments { session.phase = "memory" }
-        else if session.game == .unspoken || session.game == .timed { session.phase = "timerReady" }
+        else if session.game == .unspoken || session.game == .timed { session.phase = "prompt" }
         else if (session.game == .afterhours || session.game == .story && session.stage >= 4) && session.card?.kind == "action" { session.phase = "consent" }
-        else { session.phase = session.card?.kind == "action" ? "timerReady" : "prompt" }
+        else { session.phase = "prompt" }
         if session.phase != "doors" { remember(session.card) }
         session.updatedAt = Date()
         archive.session = session
@@ -112,7 +112,7 @@ final class AppModel: ObservableObject {
         } else { session.cards[session.index] = chosen }
         session.route.append(choice)
         session.journeyPath = ["play", "heart", "wonder"][choice]
-        session.phase = session.card?.kind == "action" ? "timerReady" : "prompt"
+        session.phase = "prompt"
         remember(session.card)
         archive.session = session
         persist()
@@ -140,7 +140,7 @@ final class AppModel: ObservableObject {
                 session.timelineChecked = false
                 session.phase = "timeline"
             } else {
-                if session.game == .mind || session.game == .sync || session.card?.kind == "choice" {
+                if session.game == .mind {
                     let matched = session.answers["husband"] == session.answers["wife"]
                     if matched { session.score += 1 }
                     session.streak = matched ? (session.streak ?? 0) + 1 : 0
@@ -212,7 +212,7 @@ final class AppModel: ObservableObject {
         session.activityConsents.append(session.actor)
         if session.activityConsents.count == 2 {
             session.actor = session.firstRole
-            session.phase = "timerReady"
+            session.phase = "prompt"
         } else {
             session.actor = session.otherRole
             session.phase = "hidden"
@@ -221,11 +221,12 @@ final class AppModel: ObservableObject {
         persist()
     }
 
+    // Compatibility for older saved sessions; completion is now manual.
     func timer() {
         guard var session = archive.session, session.phase == "timerReady" else { return }
         if (session.game == .afterhours || session.game == .story && session.stage >= 4) && session.card?.kind == "action" && session.activityConsents.count != 2 { return }
-        session.deadline = Date().addingTimeInterval(TimeInterval(session.card?.duration ?? 30))
-        session.phase = "running"
+        session.deadline = nil
+        session.phase = "prompt"
         archive.session = session
         persist()
         feedback()
@@ -236,9 +237,6 @@ final class AppModel: ObservableObject {
         if done {
             guard ["prompt", "result", "running", "timeline", "followup"].contains(session.phase) else { return }
             if session.phase == "timeline" && !session.timelineChecked { return }
-            if session.phase == "running" && session.game != .unspoken {
-                guard let deadline = session.deadline, deadline <= Date() else { return }
-            }
             session.completed += 1
             if session.game == .unspoken { session.score += 1 }
             archive.completedMoments += 1
@@ -254,7 +252,7 @@ final class AppModel: ObservableObject {
             session.skippedTags = skipped
         }
         // Time is an invitation, not a reason to cut a private conversation short.
-        session.durationExpired = session.settings.durationMinutes > 0 && Date().timeIntervalSince(session.startedAt) >= Double(session.settings.durationMinutes * 60)
+        session.durationExpired = false
         session.index += 1
         if session.settings.journeyEnabled == true { NativeRules.prioritize(&session) }
         session.firstRole = session.firstRole == "husband" ? "wife" : "husband"
