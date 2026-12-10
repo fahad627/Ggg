@@ -82,6 +82,14 @@ final class AppModel: ObservableObject {
         prepare(session)
     }
 
+    func startWeekly(date: Date = Date()) {
+        guard let session = NativeRules.weeklySession(settings: archive.settings, library: library, history: archive.history, date: date) else {
+            issue = "filtered"
+            return
+        }
+        prepare(session)
+    }
+
     func startDaily(date: Date = Date()) {
         guard let session = NativeRules.dailySession(settings: archive.settings, library: library, date: date) else {
             issue = "filtered"
@@ -114,6 +122,7 @@ final class AppModel: ObservableObject {
             // A changed question must not reuse a secret choice or consent from older wording.
             session.answers = [:]
             session.activityConsents = []
+            session.roundBridge = nil
             session.deadline = nil
             session.actor = session.firstRole
             session.phase = "hidden"
@@ -407,6 +416,7 @@ final class AppModel: ObservableObject {
             archive.completedMoments += 1
         }
         let previousStage = session.stage
+        let previousCard = session.card
         if done {
             if session.completed == 1 { log("first_interaction_completed", game: session.game, stage: session.stage) }
             if session.card?.kind == "action" { log("challenge_completed", game: session.game, stage: session.stage) }
@@ -420,7 +430,13 @@ final class AppModel: ObservableObject {
         session.durationExpired = session.settings.durationMinutes > 0 && Date().timeIntervalSince(session.startedAt) >= Double(session.settings.durationMinutes * 60)
         session.index += 1
         session.openedGiftCount = nil
-        if session.settings.journeyEnabled == true { NativeRules.prioritize(&session, history: archive.history) }
+        session.roundBridge = nil
+        if session.settings.journeyEnabled == true {
+            NativeRules.prioritize(&session, history: archive.history)
+            if done, let previousCard {
+                NativeRules.linkNextRound(&session, previous: previousCard, history: archive.history)
+            }
+        }
         session.firstRole = session.firstRole == "husband" ? "wife" : "husband"
         session.actor = session.firstRole
         if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
@@ -442,6 +458,7 @@ final class AppModel: ObservableObject {
         session.updatedAt = Date()
         if session.isFinished {
             if let dailyKey = session.dailyKey, session.completed > 0 { archive.completedDailyKey = dailyKey }
+            if let weeklyKey = session.weeklyKey, session.completed > 0 { archive.completedWeeklyKey = weeklyKey }
             if session.settings.deleteMessagesAfterSession { session.memories = []; session.savedLetters = [] }
             if session.completed > 0 {
                 archive.completedSessions += 1
@@ -499,7 +516,7 @@ final class AppModel: ObservableObject {
     }
 
     private func canOfferBonus(_ session: NativeSession) -> Bool {
-        session.game == .mind && session.dailyKey == nil && (session.bestStreak ?? 0) >= 3 &&
+        session.game == .mind && session.dailyKey == nil && session.weeklyKey == nil && (session.bestStreak ?? 0) >= 3 &&
         session.bonusAccepted != true && bonusChoices(session).count == 2
     }
 
