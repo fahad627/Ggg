@@ -38,6 +38,7 @@ struct BetweenUsRoot: View {
     @State private var eraseConfirmation = false
     @State private var historyConfirmation = false
     @State private var resumeMessage = false
+    @State private var starting = false
     @State private var paywall = false
     @State private var custom = false
     @State private var about = false
@@ -119,7 +120,7 @@ struct BetweenUsRoot: View {
             syncAmbience()
         }
         .onChange(of: storefront.unlocked) { _, unlocked in
-            if storefront.loaded && model.showSession, let session = model.archive.session,
+            if storefront.entitlementsReady && model.showSession, let session = model.archive.session,
                !NativeRules.canResume(session, unlocked: unlocked) { model.pause() }
         }
     }
@@ -187,7 +188,7 @@ struct BetweenUsRoot: View {
                             Spacer()
                             Text(t("جهاز واحد", "One phone"))
                         }.font(.caption).foregroundStyle(.secondary)
-                        Button(t("يلا نلعب", "Let’s play")) { open(game) }.buttonStyle(WorldButton()).accessibilityIdentifier("start-native-session")
+                        Button(starting ? t("لحظة...", "One moment…") : t("يلا نلعب", "Let’s play")) { open(game) }.buttonStyle(WorldButton()).disabled(starting).accessibilityIdentifier("start-native-session")
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 18)
@@ -341,23 +342,43 @@ struct BetweenUsRoot: View {
     }
 
     private func requestStart() {
+        guard !starting else { return }
         if let session = model.archive.session, !session.isFinished { replaceSession = true }
         else { startPending() }
     }
 
     private func startPending() {
-        if pendingDaily { model.startDaily() }
-        else if let game = pendingGame { model.start(game, unlocked: storefront.unlocked) }
+        guard !starting else { return }
+        let daily = pendingDaily
+        let game = pendingGame
         pendingDaily = false
         pendingGame = nil
-        if !model.showSession { resumeMessage = true }
+        if daily {
+            model.startDaily()
+            if !model.showSession { resumeMessage = true }
+        } else if let game {
+            starting = true
+            Task {
+                if !storefront.entitlementsReady { await storefront.refreshEntitlements() }
+                defer { starting = false }
+                guard scenePhase == .active, !appLock || gate.unlocked else { return }
+                model.start(game, unlocked: storefront.unlocked)
+                if !model.showSession { resumeMessage = true }
+            }
+        }
     }
 
     private func resumeSaved() {
-        guard let session = model.archive.session else { return }
+        guard !starting, let session = model.archive.session else { return }
         if model.resume(unlocked: storefront.unlocked) { return }
-        if storefront.loaded && !storefront.unlocked && NativeGame.activeGames.contains(session.game) { paywall = true }
-        else { resumeMessage = true }
+        guard NativeGame.activeGames.contains(session.game) else { resumeMessage = true; return }
+        starting = true
+        Task {
+            await storefront.refreshEntitlements()
+            defer { starting = false }
+            guard scenePhase == .active, !appLock || gate.unlocked else { return }
+            if !model.resume(unlocked: storefront.unlocked) { paywall = true }
+        }
     }
     private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
     private func setting<Value>(_ keyPath: WritableKeyPath<PlayerSettings, Value>) -> Binding<Value> {
