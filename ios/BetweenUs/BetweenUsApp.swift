@@ -190,7 +190,7 @@ struct BetweenUsRoot: View {
                 pendingWeekly = true; pendingDaily = false; pendingGame = nil
                 requestStart()
             } label: {
-                Label(model.archive.completedWeeklyKey == WeeklyInvitation.key() ? t("جلسة الأسبوع · تم", "Weekly session · Done") : t("جلسة الأسبوع · ٣ جولات مجانية", "Weekly session · 3 free rounds"), systemImage: "sparkles")
+                Label(model.archive.completedWeeklyKey == WeeklyInvitation.key() ? t("جلسة الأسبوع · تم", "Weekly session · Done") : t("جلسة الأسبوع · مجانية قصيرة", "Weekly session · Free and short"), systemImage: "sparkles")
             }.font(.subheadline).padding(.horizontal, 22).frame(minHeight: 44)
         }
     }
@@ -267,6 +267,11 @@ struct BetweenUsRoot: View {
                 if let message = storefront.message(language) { Text(message).font(.footnote) }
             }
             Section(t("الخصوصية", "Privacy")) {
+                Toggle(t("ملاحظات التجربة الاختيارية", "Optional playtest feedback"), isOn: Binding(get: { model.archive.settings.analyticsEnabled == true }, set: { model.analyticsConsent($0) }))
+                Text(t("عند التفعيل، نحفظ أوقات اللعب والتخطي وتقييم المتعة على جهازكم فقط، بدون الأسماء أو الإجابات. ما ينرسل شيء تلقائيًا.", "When enabled, play times, skips and fun ratings stay on this device, without names or answers. Nothing is sent automatically.")).font(.footnote).foregroundStyle(.secondary)
+                if model.archive.settings.analyticsEnabled == true {
+                    ShareLink(item: model.analyticsExport) { Label(t("تصدير تقرير التجربة بدون الإجابات", "Export playtest report without answers"), systemImage: "square.and.arrow.up") }
+                }
                 Button(t("مسح سجل البطاقات", "Clear card history")) { historyConfirmation = true }
                 Button(t("حذف جميع بيانات اللعب", "Delete all play data"), role: .destructive) { eraseConfirmation = true }
                 Text(t("البيانات محفوظة على جهازكم. لا ترسلون تفاصيل خاصة في بلاغات الدعم العامة.", "Play data stays on your device. Do not include private details in public support reports.")).font(.footnote).foregroundStyle(.secondary)

@@ -288,6 +288,39 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertNil(NativeRules.giftTwist(session))
     }
 
+    func testCrossGameConceptGroupsUseExistingCards() throws {
+        let library = try NativeRules.library()
+        let ids = Set(library.map(\.id))
+        let pairs = [("story-r2-t1-v1", "timed-009"), ("afterhours-005", "story-r12-t3-v1"), ("mind-006", "timed-042")]
+        for (first, second) in pairs {
+            XCTAssertTrue(ids.contains(first) && ids.contains(second))
+            XCTAssertEqual(NativeRules.conceptID(first), NativeRules.conceptID(second))
+        }
+        XCTAssertNotEqual(NativeRules.conceptID("timed-009"), NativeRules.conceptID("timed-042"))
+    }
+
+    @MainActor
+    func testFunFeedbackIsOptInAndRecordedOnlyOnce() throws {
+        let model = AppModel(persistLocally: false)
+        model.archive.settings.rounds = 1
+        model.start(.mind, unlocked: false)
+        let option = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
+        model.answer(option)
+        model.revealMindChoice()
+        model.judgeMind(correct: true)
+        XCTAssertTrue(model.archive.session?.isFinished == true)
+        model.rateFun(true)
+        XCTAssertNil(model.archive.session?.funFeedback)
+        model.analyticsConsent(true)
+        model.rateFun(true)
+        model.rateFun(false)
+        XCTAssertEqual(model.archive.session?.funFeedback, "high")
+        XCTAssertEqual(model.archive.events?.filter { $0.name.hasPrefix("session_fun_") }.count, 1)
+        model.analyticsConsent(false)
+        XCTAssertNil(model.archive.session?.funFeedback)
+        XCTAssertTrue(model.archive.events?.isEmpty == true)
+    }
+
     func testMysteryBoxesStayWithinCurrentStage() throws {
         let library = try NativeRules.library()
         for unlocked in [false, true] {

@@ -58,9 +58,18 @@ final class AppModel: ObservableObject {
         persist()
     }
 
+    func rateFun(_ enjoyable: Bool) {
+        guard archive.settings.analyticsEnabled == true, var session = archive.session,
+              session.isFinished, session.completed > 0, session.funFeedback == nil else { return }
+        session.funFeedback = enjoyable ? "high" : "low"
+        archive.session = session
+        log(enjoyable ? "session_fun_high" : "session_fun_low", game: session.game)
+        persist()
+    }
+
     func analyticsConsent(_ enabled: Bool) {
         archive.settings.analyticsEnabled = enabled
-        if !enabled { archive.events = [] }
+        if !enabled { archive.events = []; archive.session?.funFeedback = nil }
         persist()
     }
 

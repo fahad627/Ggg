@@ -9,6 +9,7 @@ struct NativeSessionView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     @State private var draft = ""
+    @State private var twistVisible = false
     @State private var year = Calendar.current.component(.year, from: Date())
     @State private var endConfirmation = false
     @AccessibilityFocusState private var revealFocused: Bool
@@ -78,8 +79,8 @@ struct NativeSessionView: View {
         }
         .sheet(isPresented: $showPurchase) { PurchaseSheet(storefront: storefront, library: model.library, language: language) }
         .alert(t("ما لقينا بطاقات مناسبة", "No matching cards"), isPresented: $replayUnavailable) { Button(t("تمام", "OK"), role: .cancel) {} }
-        .onChange(of: model.archive.session?.id) { _, _ in draft = ""; revealFocused = true }
-        .onChange(of: model.archive.session?.index) { _, _ in draft = ""; revealFocused = true }
+        .onChange(of: model.archive.session?.id) { _, _ in draft = ""; twistVisible = false; revealFocused = true }
+        .onChange(of: model.archive.session?.index) { _, _ in draft = ""; twistVisible = false; revealFocused = true }
         .onChange(of: model.archive.session?.actor) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.phase) { _, phase in if phase == "hidden" { draft = ""; revealFocused = true } }
         .onAppear { model.resumeLegacyStoryPath(); revealFocused = true }
@@ -224,9 +225,16 @@ struct NativeSessionView: View {
                     }
                     if let twist = NativeRules.giftTwist(session) {
                         VStack(alignment: .leading, spacing: 6) {
-                            Label(t("زيادة وناسة · اختياري", "Extra fun · Optional"), systemImage: "sparkles")
-                                .font(.caption.weight(.semibold)).foregroundStyle(Color.sunset)
-                            Text(twist.text(language)).font(.subheadline)
+                            if twistVisible {
+                                Label(t("زيادة وناسة · اختياري", "Extra fun · Optional"), systemImage: "sparkles")
+                                    .font(.caption.weight(.semibold)).foregroundStyle(Color.sunset)
+                                Text(twist.text(language)).font(.subheadline)
+                            } else {
+                                Button { twistVisible = true } label: {
+                                    Label(t("فيه مفاجأة زيادة إذا ودكم", "An optional extra surprise"), systemImage: "sparkles")
+                                        .font(.subheadline.weight(.semibold))
+                                }.frame(minHeight: 44).accessibilityIdentifier("native-extra-surprise")
+                            }
                         }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
                             .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                     }
@@ -454,6 +462,18 @@ struct NativeSessionView: View {
                 if !storefront.unlocked && session.weeklyKey == nil && session.dailyKey == nil {
                     Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { model.log("paywall_viewed"); showPurchase = true }
                         .buttonStyle(WorldButton(filled: false))
+                }
+            }
+            if model.archive.settings.analyticsEnabled == true && session.completed > 0 {
+                if session.funFeedback == nil {
+                    Text(t("كيف كانت الوناسة؟", "How much fun was it?")).font(.subheadline.weight(.semibold))
+                    HStack {
+                        Button(t("وناسة", "Fun")) { model.rateFun(true) }.buttonStyle(WorldButton(filled: false))
+                        Button(t("عادية", "Just okay")) { model.rateFun(false) }.buttonStyle(WorldButton(filled: false))
+                    }
+                    Text(t("اختياري · محفوظ على جهازكم فقط", "Optional · stays on this device")).font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text(t("شكرًا على ملاحظتكم", "Thanks for your feedback")).font(.caption).foregroundStyle(.secondary)
                 }
             }
             Button(t("نرجع لعالمنا", "Back to our world")) { model.pause() }.buttonStyle(WorldButton(filled: false))

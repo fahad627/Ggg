@@ -159,6 +159,7 @@ struct NativeSession: Codable, Identifiable {
     var openedGiftCount: Int? = nil
     var roundBridge: Localized? = nil
     var weeklyKey: String? = nil
+    var funFeedback: String? = nil
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -192,7 +193,7 @@ struct ProductEvent: Codable {
     var at: Date
     var game: NativeGame?
     var stage: Int?
-    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "achievement_unlocked", "paywall_viewed", "purchase_started", "purchase_completed", "purchase_cancelled", "purchase_restored"]
+    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "session_fun_high", "session_fun_low", "achievement_unlocked", "paywall_viewed", "purchase_started", "purchase_completed", "purchase_cancelled", "purchase_restored"]
 }
 
 enum WeeklyInvitation {
