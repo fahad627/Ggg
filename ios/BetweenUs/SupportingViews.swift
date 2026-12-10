@@ -18,7 +18,7 @@ struct PurchaseSheet: View {
                     VStack(alignment: .leading, spacing: 14) {
                         Label(t("\(language.number(count)) تفاعل مضمن بالنسخة الحالية", "\(count) interactions in the current library"), systemImage: "text.book.closed")
                         Label(t("جلسات محلية بدون حد", "Unlimited local sessions"), systemImage: "infinity")
-                        Label(t("تخصيص الجولات والمواضيع والوقت", "Personalized rounds, topics, and session time"), systemImage: "slider.horizontal.3")
+                        Label(t("تنويع الأسئلة والتحديات حسب تفضيلاتكم", "Varied prompts and challenges based on your preferences"), systemImage: "slider.horizontal.3")
                         Label(t("خصوصية محلية، بدون إعلانات أو اشتراك إجباري", "Local privacy, no ads or required subscription"), systemImage: "lock.shield")
                     }.worldPanel()
                     ForEach(NativeGame.activeGames) { game in
@@ -69,6 +69,22 @@ struct TopicSettings: View {
 
     var body: some View {
         Form {
+            Section(language.text("اختياري، لضبط المحتوى فقط", "Optional content preferences")) {
+                Picker(language.text("مدة الزواج", "Years married"), selection: Binding(get: { model.archive.settings.relationshipAge }, set: { value in model.updateSettings { $0.relationshipAge = value } })) {
+                    Text(language.text("أقل من سنة", "Under 1 year")).tag(1)
+                    Text(language.text("١–٣ سنوات", "1–3 years")).tag(2)
+                    Text(language.text("٤–٧ سنوات", "4–7 years")).tag(3)
+                    Text(language.text("٨–١٥ سنة", "8–15 years")).tag(4)
+                    Text(language.text("أكثر من ١٥ سنة", "Over 15 years")).tag(5)
+                }
+                Picker(language.text("أعلى مستوى يناسبكم", "Highest level you both prefer"), selection: Binding(get: { model.archive.settings.effectiveLevel }, set: { value in model.updateSettings { $0.level = value; $0.partnerLevel = value } })) {
+                    Text(language.text("خفيف", "Light")).tag(1)
+                    Text(language.text("تعارف", "Discovery")).tag(2)
+                    Text(language.text("من القلب", "From the heart")).tag(3)
+                    Text(language.text("رومانسي", "Romantic")).tag(4)
+                    Text(language.text("لحظتنا", "Our moment")).tag(5)
+                }
+            }
             Section(language.text("نتجاوز", "Skip these topics")) {
                 ForEach(tags, id: \.self) { tag in
                     Toggle(label(tag), isOn: Binding(get: { model.archive.settings.excludedTags.contains(tag) }, set: { value in
