@@ -4225,6 +4225,426 @@ const patches = {
       "ar": "تذكروا موقف قريب خلاكم تقدرون علاقتكم من جديد، وشاركوه مع بعض.",
       "en": "Recall a recent moment that renewed your appreciation for your relationship and share it."
     }
+  },
+  "story-r6-t1-v1": {
+    "title": {
+      "ar": "شي عرفته عن نفسي",
+      "en": "Something I Learned About Myself"
+    },
+    "text": {
+      "ar": "يا زوج، احك لزوجتك عن شي اكتشفته عن نفسك مؤخرًا. خليها تسمعك، وإذا ودك تقدر تسألك عنه.",
+      "en": "Husband, tell your wife something you've recently discovered about yourself. Let her listen first, and invite her to ask about it if you'd like."
+    }
+  },
+  "story-r6-t1-v2": {
+    "title": {
+      "ar": "قرار فخورة فيه",
+      "en": "A Decision I'm Proud Of"
+    },
+    "text": {
+      "ar": "يا زوجة، احكي لزوجك عن قرار بسيط افتخرتي فيه. خليه يقول لك وش لفت نظره في قصتك.",
+      "en": "Wife, tell your husband about a small decision you felt proud of. Let him share what stood out to him."
+    }
+  },
+  "story-r6-t1-v3": {
+    "title": {
+      "ar": "آخر يوم متعب",
+      "en": "At the End of a Long Day"
+    },
+    "text": {
+      "ar": "وش المساعدة البسيطة اللي تحب أعرضها عليك إذا رجعت من يوم متعب؟",
+      "en": "What little help would you welcome from me at the end of a tiring day?"
+    }
+  },
+  "story-r6-t2-v1": {
+    "title": {
+      "ar": "أرتاح أكون نفسي معك",
+      "en": "I Can Be Myself With You"
+    },
+    "text": {
+      "ar": "يا زوج، قل لزوجتك وش الصفة اللي تخليك ترتاح وتكون على طبيعتك معها. اذكر موقف يوضحها.",
+      "en": "Husband, tell your wife which quality makes you feel comfortable being yourself around her. Share a moment that illustrates it."
+    }
+  },
+  "story-r6-t2-v2": {
+    "title": {
+      "ar": "سمعت رأيي",
+      "en": "You Made Room for My Voice"
+    },
+    "text": {
+      "ar": "يا زوجة، تذكري موقف أعطاك فيه زوجك فرصة تعبرين عن رأيك. قولي له وش التصرف اللي ودك يستمر بينكم.",
+      "en": "Wife, recall a time your husband made room for your opinion. Tell him what you'd like to keep doing in your conversations."
+    }
+  },
+  "story-r6-t2-v3": {
+    "title": {
+      "ar": "بكرة أهون",
+      "en": "An Easier Tomorrow"
+    },
+    "text": {
+      "ar": "وش شغلة نقدر نجهزها سوا الليلة عشان تخف علينا مشاغل بكرة؟",
+      "en": "What could we get ready together tonight to make tomorrow easier?"
+    }
+  },
+  "story-r6-t3-v1": {
+    "title": {
+      "ar": "اكتشفت ذوقك",
+      "en": "Getting to Know Your Tastes"
+    },
+    "text": {
+      "ar": "يا زوج، وش شي اكتشفت مع الوقت إن زوجتك تحبه؟ احك لها كيف عرفت، واسمع منها إذا فيه تفاصيل جديدة.",
+      "en": "Husband, what have you gradually discovered your wife enjoys? Tell her how you learned it and let her add anything you'd missed."
+    }
+  },
+  "story-r6-t3-v2": {
+    "title": {
+      "ar": "اهتمام من عالمي",
+      "en": "A Little Part of My World"
+    },
+    "text": {
+      "ar": "يا زوجة، شاركي زوجك اهتمام تحبينه وقولي وش شدك له. مو لازم يكون من اهتماماته بعد.",
+      "en": "Wife, tell your husband about an interest of yours and what drew you to it. He doesn't have to share that interest."
+    }
+  },
+  "story-r6-t3-v3": {
+    "title": {
+      "ar": "كيف نحتفل؟",
+      "en": "Celebrate Your Way"
+    },
+    "text": {
+      "ar": "إذا جاك خبر يفرحك، وش الطريقة اللي ودك نحتفل فيها سوا؟",
+      "en": "When you get good news, how would you love us to celebrate it together?"
+    }
+  },
+  "story-r6-t4-v1": {
+    "title": {
+      "ar": "آخر سالفة",
+      "en": "One Last Conversation"
+    },
+    "text": {
+      "ar": "وش الموضوع اللي تحب نسولف عنه قبل ننام؟",
+      "en": "What would you enjoy talking about before we go to sleep?"
+    }
+  },
+  "story-r6-t4-v2": {
+    "title": {
+      "ar": "عادة قبل النوم",
+      "en": "A Little Bedtime Ritual"
+    },
+    "text": {
+      "ar": "وش عادة بسيطة قبل النوم تحس إنها تقربك مني؟",
+      "en": "What little bedtime routine helps you feel close to me?"
+    }
+  },
+  "story-r6-t4-v3": {
+    "title": {
+      "ar": "يومنا أو بكرة؟",
+      "en": "Today or Tomorrow?"
+    },
+    "text": {
+      "ar": "قبل النوم، تفضل نسولف عن أحلى شي صار اليوم أو نرتب شي حلو لبكرة؟",
+      "en": "Before bed, would you rather talk about today's best moment or make a lovely plan for tomorrow?"
+    }
+  },
+  "story-r6-t5-v1": {
+    "title": {
+      "ar": "أشجعك أو أشاركك؟",
+      "en": "Cheer You On or Join In?"
+    },
+    "text": {
+      "ar": "إذا بتجرب شي جديد، كيف تحب أساندك: أشجعك من بعيد أو أجربه معك؟",
+      "en": "When you're trying something new, would you prefer me to cheer you on or join you?"
+    }
+  },
+  "story-r6-t5-v2": {
+    "title": {
+      "ar": "نتعلم بدون ضغط",
+      "en": "Learning Without Pressure"
+    },
+    "text": {
+      "ar": "وش يساعدك ترتاح وإحنا نتعلم شي جديد سوا، حتى لو غلطنا في البداية؟",
+      "en": "What helps you feel at ease when we're learning something together, even if we make mistakes?"
+    }
+  },
+  "story-r6-t5-v3": {
+    "title": {
+      "ar": "إذا ارتبكت",
+      "en": "When You Feel Nervous"
+    },
+    "text": {
+      "ar": "لو ارتبكت وأنت تجرب شي قدامي، كيف تحب يكون تصرفي؟",
+      "en": "If you get nervous trying something in front of me, how would you like me to respond?"
+    }
+  },
+  "story-r6-t6-v1": {
+    "title": {
+      "ar": "خطوة لحلمك",
+      "en": "One Step Toward Your Dream"
+    },
+    "text": {
+      "ar": "وش خطوة صغيرة نحو حلمك تحب أساعدك فيها؟",
+      "en": "What's one small step toward your dream that you'd welcome my help with?"
+    }
+  },
+  "story-r6-t6-v2": {
+    "title": {
+      "ar": "وش ودك تسمع مني؟",
+      "en": "What You Need to Hear"
+    },
+    "text": {
+      "ar": "إذا شاركتني حلم من أحلامك، وش الكلام اللي تتمنى تسمعه مني؟",
+      "en": "When you tell me about a dream of yours, what would you love to hear from me?"
+    }
+  },
+  "story-r6-t6-v3": {
+    "title": {
+      "ar": "طموحاتنا لها وقت",
+      "en": "Room for Our Ambitions"
+    },
+    "text": {
+      "ar": "متى نقدر نجلس ونسولف عن طموحاتنا بهدوء ومن غير استعجال؟",
+      "en": "When could we make time to talk about our ambitions without feeling rushed?"
+    }
+  },
+  "story-r6-t7-v1": {
+    "title": {
+      "ar": "متى أساعدك؟",
+      "en": "Help or Space?"
+    },
+    "text": {
+      "ar": "إذا كنت تتعلم شي جديد، كيف أعرف متى تحتاج مساعدتي ومتى تفضل تجرب بطريقتك؟",
+      "en": "When you're learning something new, how can I tell when you'd welcome help and when you'd rather try on your own?"
+    }
+  },
+  "story-r6-t7-v2": {
+    "title": {
+      "ar": "إنجاز يهمك",
+      "en": "An Achievement Worth Noticing"
+    },
+    "text": {
+      "ar": "وش إنجاز لك هالفترة ودك أسمع قصته وأحتفل فيه معك؟",
+      "en": "What's a recent achievement you'd like me to hear about and celebrate with you?"
+    }
+  },
+  "story-r6-t7-v3": {
+    "title": {
+      "ar": "أمدحك وين؟",
+      "en": "Celebrate in Public or Private?"
+    },
+    "text": {
+      "ar": "إذا حققت إنجاز، تحب أمدحك قدام الناس أو يكون المدح بيننا؟ وليه؟",
+      "en": "When you accomplish something, would you prefer my praise in front of others or in private? Why?"
+    }
+  },
+  "story-r6-t8-v1": {
+    "title": {
+      "ar": "إجازة على راحتنا",
+      "en": "A Holiday That Suits Us"
+    },
+    "text": {
+      "ar": "إذا بنخطط لإجازة، وش أول شي ودك نتفق عليه عشان نستانس الاثنين؟",
+      "en": "When planning a holiday, what should we agree on first so we can both enjoy it?"
+    }
+  },
+  "story-r6-t8-v2": {
+    "title": {
+      "ar": "نقسم التخطيط",
+      "en": "Share the Planning"
+    },
+    "text": {
+      "ar": "كيف تحب نقسم ترتيب طلعتنا عشان يكون التخطيط مريح لنا الاثنين؟",
+      "en": "How would you like us to share the planning so neither of us feels overwhelmed?"
+    }
+  },
+  "story-r6-t8-v3": {
+    "title": {
+      "ar": "جدولك غير جدولي",
+      "en": "Different Daily Rhythms"
+    },
+    "text": {
+      "ar": "إذا اختلفت أوقات شغلنا أو راحتنا، وش تحب أراعيه في جدولك؟",
+      "en": "When our work or rest schedules differ, what would you like me to keep in mind about yours?"
+    }
+  },
+  "story-r6-t9-v1": {
+    "title": {
+      "ar": "نرجع لسوالفنا",
+      "en": "Reconnecting After Busy Days"
+    },
+    "text": {
+      "ar": "إذا مرت علينا أيام زحمة، وش أحلى طريقة تحب نرجع فيها لسوالفنا؟",
+      "en": "After a busy stretch, how would you love us to reconnect?"
+    }
+  },
+  "story-r6-t9-v2": {
+    "title": {
+      "ar": "تذكرتك وسط الزحمة",
+      "en": "Thinking of You on Busy Days"
+    },
+    "text": {
+      "ar": "وش اللفتة البسيطة اللي تحسسك إني متذكرك حتى وأنا مشغول؟",
+      "en": "What little gesture would remind you that I'm thinking of you even when I'm busy?"
+    }
+  },
+  "story-r6-t9-v3": {
+    "title": {
+      "ar": "جلسة مو اجتماع",
+      "en": "An Evening, Not a Meeting"
+    },
+    "text": {
+      "ar": "كيف نخلي جلستنا للوناسة والسوالف بدل ما تكون كلها ترتيب مسؤوليات ومواعيد؟",
+      "en": "How can we make our time together about enjoying each other instead of discussing chores and schedules?"
+    }
+  },
+  "story-r6-t10-v1": {
+    "title": {
+      "ar": "تغيير يفرق في يومنا",
+      "en": "One Small Change"
+    },
+    "text": {
+      "ar": "وش تغيير بسيط في روتين يومنا تتوقع يخلينا أروق؟",
+      "en": "What small change in our daily routine could help us feel more relaxed?"
+    }
+  },
+  "story-r6-t10-v2": {
+    "title": {
+      "ar": "شي يجدد طاقتك",
+      "en": "Something That Recharges You"
+    },
+    "text": {
+      "ar": "وش نشاط نسويه سوا تحس إنه يعطيك طاقة بدل ما يتعبك؟",
+      "en": "What activity together leaves you feeling recharged rather than drained?"
+    }
+  },
+  "story-r6-t10-v3": {
+    "title": {
+      "ar": "نجربها هالأسبوع",
+      "en": "Try It This Week"
+    },
+    "text": {
+      "ar": "وش عادة بسيطة ودك نجربها هالأسبوع، ونقرر بعدين إذا تناسبنا؟",
+      "en": "What little habit would you like us to try this week and decide afterward whether it suits us?"
+    }
+  },
+  "story-r6-t11-v1": {
+    "title": {
+      "ar": "أخفف عنك",
+      "en": "Lighten Your Load"
+    },
+    "text": {
+      "ar": "وش مسؤولية أقدر أساعدك فيها عشان نفضى لبعض أكثر؟",
+      "en": "What responsibility could I help with to free up more time for us?"
+    }
+  },
+  "story-r6-t11-v2": {
+    "title": {
+      "ar": "مساحة لكل واحد",
+      "en": "Space Without Distance"
+    },
+    "text": {
+      "ar": "كيف نقدر نطلب وقت لحالنا ونوضح لبعض إن هالشي ما يقلل من اهتمامنا؟",
+      "en": "How can we ask for time alone while reassuring each other that we still care?"
+    }
+  },
+  "story-r6-t11-v3": {
+    "title": {
+      "ar": "وقت نخصصه لنا",
+      "en": "Make Time for Us"
+    },
+    "text": {
+      "ar": "وش الوقت اللي يناسبنا هالأسبوع نخصصه لبعض بدون ما نضغط على أنفسنا؟",
+      "en": "When could we realistically set aside time for each other this week without adding pressure?"
+    }
+  },
+  "story-r6-t12-v1": {
+    "title": {
+      "ar": "مساء على مزاجك",
+      "en": "An Evening to Unwind"
+    },
+    "text": {
+      "ar": "لو صار عندنا مساء فاضي، وش يساعدك ترتاح فيه من جد؟",
+      "en": "If we had a free evening, what would help you really unwind?"
+    }
+  },
+  "story-r6-t12-v2": {
+    "title": {
+      "ar": "هواية تحتاج وقت",
+      "en": "Make Room for What You Love"
+    },
+    "text": {
+      "ar": "وش شي تحبه وما صرت تلقى له وقت، وكيف أقدر أساعدك ترجع له؟",
+      "en": "What's something you enjoy but haven't found time for lately, and how could I help you make room for it?"
+    }
+  },
+  "story-r6-t12-v3": {
+    "title": {
+      "ar": "تطلبني بدون تردد",
+      "en": "It's Okay to Ask"
+    },
+    "text": {
+      "ar": "وش يساعدك ترتاح وأنت تقول لي إنك تحتاج دعم أو اهتمام مني؟",
+      "en": "What would make it easier for you to ask me for support or care?"
+    }
+  },
+  "story-r6-t13-v1": {
+    "title": {
+      "ar": "دعم يناسبك الحين",
+      "en": "Support That Changes With Us"
+    },
+    "text": {
+      "ar": "وش طريقة دعم كانت تناسبك قبل وتفضل الحين تكون بشكل مختلف؟",
+      "en": "What kind of support suited you before but feels different to you now?"
+    }
+  },
+  "story-r6-t13-v2": {
+    "title": {
+      "ar": "راحتك بهالمرحلة",
+      "en": "What Comfort Means Now"
+    },
+    "text": {
+      "ar": "وش شي ودك أفهمه أكثر عن احتياجاتك وراحتك في هالمرحلة من حياتنا؟",
+      "en": "What would you like me to understand better about your needs at this stage of our lives?"
+    }
+  },
+  "story-r6-t13-v3": {
+    "title": {
+      "ar": "أراعي يومك",
+      "en": "Respecting Your Rhythm"
+    },
+    "text": {
+      "ar": "وش شي بسيط أقدر أسويه عشان أراعي أوقات راحتك وانشغالك أكثر؟",
+      "en": "What little thing could I do to be more considerate of your busy times and moments of rest?"
+    }
+  },
+  "story-r6-t14-v1": {
+    "title": {
+      "ar": "علامة أفهمها",
+      "en": "A Sign I Can Recognize"
+    },
+    "text": {
+      "ar": "وش علامة في تصرفاتك تساعدني أعرف إنك تحتاج مني اهتمام؟",
+      "en": "What sign in your behavior helps me recognize when you'd appreciate some extra care?"
+    }
+  },
+  "story-r6-t14-v2": {
+    "title": {
+      "ar": "طريقة تطمنك",
+      "en": "Familiar Comfort"
+    },
+    "text": {
+      "ar": "وش طريقة اعتدنا عليها في المواساة وللحين تريحك إذا ضاق خلقك؟",
+      "en": "What familiar way of comforting you still helps when you're having a difficult day?"
+    }
+  },
+  "story-r6-t14-v3": {
+    "title": {
+      "ar": "للحين أتعرف عليك",
+      "en": "Still Getting to Know You"
+    },
+    "text": {
+      "ar": "رغم السنين اللي قضيناها سوا، وش شي جديد ودك أتعلمه عنك؟",
+      "en": "After all the years we've shared, what's something new you'd love me to learn about you?"
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
