@@ -266,8 +266,8 @@ struct NativeSessionView: View {
             if session.game == .mind {
                 individualScores(session)
                 Text(t("نقاطكم \(language.number(session.points ?? 0)) · متتالية \(language.number(session.streak ?? 0))", "Your points: \(session.points ?? 0) · Streak: \(session.streak ?? 0)")).font(.subheadline).foregroundStyle(Color.sunset)
-                if session.dailyKey == nil && (session.bestStreak ?? 0) >= 3 && session.bonusAccepted != true && session.cards.count < (session.reserve?.count ?? 0) {
-                    Button(t("نضيف جولة مكافأة؟", "Add a bonus round?")) { model.bonus() }.buttonStyle(WorldButton(filled: false))
+                if session.dailyKey == nil && (session.bestStreak ?? 0) >= 3 && session.bonusAccepted != true && session.cards.count <= 58 && (session.reserve ?? []).filter({ candidate in !session.cards.contains(where: { $0.id == candidate.id }) }).count >= 2 {
+                    Button(t("نضيف جولتين مكافأة؟", "Add two bonus rounds?")) { model.bonus() }.buttonStyle(WorldButton(filled: false))
                 }
             }
             if session.game == .lines {
