@@ -575,6 +575,27 @@ enum NativeRules {
         "mind-055": (.init(ar: "بداية المغامرة", en: "Adventure begins"), .init(ar: "لو بنسافر بكرة، وش غالبًا أول شي أفكر فيه؟", en: "If we were traveling tomorrow, what would I think about first?"), [.init(ar: "الفطور قبل الطريق", en: "Breakfast before leaving"), .init(ar: "أتأكد ما نسيت شي", en: "Making sure I forgot nothing"), .init(ar: "وش بنسوي إذا وصلنا", en: "What we'll do when we arrive")])
     ]
 
+    private static let sharedStoryChoices: [String: Localized] = [
+        "story-r1-t1-v1": .init(ar: "سهرتنا صارت اجتماع رسمي بالغلط! اختاروا كيف تنقذونها وجرّبوا الفكرة اللي تضحككم أكثر.", en: "Our evening has accidentally turned into a formal meeting! Pick a way to rescue it and try the idea that makes you laugh most."),
+        "story-r1-t1-v2": .init(ar: "لو انضم روبوت لبيتنا يوم واحد، وش المهمة اللي بتعطونه؟ كل واحد يقول اختياره وليه.", en: "If a robot joined your household for one day, what job would you give it? Each say your choice and why."),
+        "story-r1-t1-v3": .init(ar: "دخلتوا مسابقة بدون تحضير. اختاروا اسم فريقكم، وقولوه بصوت مذيع يعلن عن المتأهلين.", en: "You enter a contest without preparing. Pick a team name and announce it like a host introducing the finalists."),
+        "story-r1-t2-v1": .init(ar: "وش الرسالة اللي تقولها عيونكم لبعض في زيارة طويلة؟ كل واحد يختار ويمثّل النظرة.", en: "What message do your eyes send each other during a long visit? Each choose one and act out the look."),
+        "story-r1-t2-v2": .init(ar: "لو عندكم قوة خارقة تحل مشكلة يومية بسيطة، وش يختار كل واحد؟ قولوا السبب.", en: "If you could have a superpower for one tiny everyday problem, which would each of you pick? Say why."),
+        "story-r1-t2-v3": .init(ar: "لو نسختكم بعد عشرين سنة زارتكم، وش أول سؤال بتسألونها؟ كل واحد يقول اختياره.", en: "If your future selves visited you twenty years from now, what would you ask them first? Each share your choice."),
+        "story-r1-t3-v1": .init(ar: "وش الجائزة الطريفة اللي تستحقها في بيتكم؟ اختر، وخل شريكك يصفق لك كأنك في حفل جوائز.", en: "Which funny household award do you deserve? Pick one and let your partner applaud as if you were at an awards show."),
+        "story-r1-t3-v2": .init(ar: "اخترعوا قانون لطيف لجلستكم من الخيارات، وجرّبوه شوي إذا ناسبكم الاثنين.", en: "Choose a silly little rule for your time together, and try it briefly if you both want to."),
+        "story-r1-t3-v3": .init(ar: "تخيلوا إنكم شخصيتين بمغامرة. كل واحد يختار دوره ويقول كيف بيساعد الثاني.", en: "Imagine you're two characters on an adventure. Each pick a role and say how you'd help the other."),
+        "story-r1-t4-v1": .init(ar: "كيف تقول لشريكك «أنا مستانس معك» بدون كلام؟ اختاروا طريقة وجرّبوها.", en: "How would you tell your partner you're enjoying their company without words? Pick a way and try it."),
+        "story-r1-t4-v2": .init(ar: "لو لكم فقرة في برنامج مباشر، وش بتقدمون؟ اختاروا الفقرة واخترعوا لها اسم.", en: "If you hosted a segment on a live show, what would you do? Pick a segment and give it a name."),
+        "story-r1-t4-v3": .init(ar: "لو يومكم فيلم كوميدي، أي لقطة تستاهل تدخل فيه؟ اختاروا واحكوا المشهد بطريقتكم.", en: "If your day were a comedy, which scene would deserve a place in it? Pick one and describe it your way."),
+        "story-r3-t1-v1": .init(ar: "لو بتخلون مشوار الحي مغامرة، وش الشرط المرح اللي بتضيفونه؟ اختاروا فكرة تناسبكم.", en: "If you turned a walk around the neighborhood into an adventure, what playful rule would you add? Pick one you both enjoy."),
+        "story-r3-t1-v2": .init(ar: "اختاروا أسلوب إعلان عن غرض عادي قدامكم، ومثّلوا الإعلان بطريقتكم إذا ودكم.", en: "Choose a style for an advert about an ordinary object nearby and act it out your way if you like."),
+        "story-r3-t2-v1": .init(ar: "وش أكثر شي يخليك تحس إني حاضر معك فعلًا؟ اختاروا وقولوا لبعض ليه.", en: "What makes you feel I'm really present with you? Each pick an answer and explain why."),
+        "story-r3-t2-v2": .init(ar: "لو نحتفظ بإحساس واحد من أيامنا العادية داخل ظرف، وش يختار كل واحد؟", en: "If we could keep one feeling from an ordinary day in an envelope, what would each of us choose?"),
+        "story-r3-t3-v1": .init(ar: "وش تجربة جديدة ودكم تكون أول علامة في خريطة مغامراتكم؟ اختاروا فكرة وخلوها خطوة بسيطة ممكنة.", en: "What new experience would you put first on your adventure map? Pick one idea and make it a small, doable step."),
+        "story-r3-t3-v2": .init(ar: "لقيتوا غرض من مغامرة لكم ما صارت للحين. اختاروا الغرض واخترعوا له حكاية قصيرة.", en: "You find an object from an adventure you haven't had yet. Pick one and invent a short story about it.")
+    ]
+
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
         var card = original
         if let edit = playfulEdits[card.id] {
@@ -601,6 +622,7 @@ enum NativeRules {
             }
             card.options = options
         }
+        if let shared = sharedStoryChoices[card.id] { card.text = shared }
         if universalStoryIDs.contains(card.id) { card.age = 0 }
         if let edit = playfulMind[card.id], var options = card.options, options.count == edit.2.count {
             card.title = edit.0
