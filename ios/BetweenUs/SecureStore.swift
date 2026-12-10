@@ -1,3 +1,4 @@
+import Combine
 import CryptoKit
 import Foundation
 import LocalAuthentication
@@ -93,6 +94,10 @@ final class AppGate: ObservableObject {
         checking = true
         defer { checking = false }
         let context = LAContext()
+        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) else {
+            message = language.text("فعّل رمز قفل الجهاز من إعدادات الآيفون ثم جرّب مرة ثانية.", "Set up a device passcode in iPhone Settings, then try again.")
+            return
+        }
         do {
             unlocked = try await context.evaluatePolicy(.deviceOwnerAuthentication,
                 localizedReason: language.text("افتح عالمكم الخاص بأمان", "Unlock your private world"))
