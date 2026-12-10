@@ -34,7 +34,7 @@ struct NativeSessionView: View {
                                 Text("\(language.number(session.index + 1)) / \(language.number(session.cards.count))").monospacedDigit().foregroundStyle(.secondary)
                             }
                             if session.game == .story { islandMap(session) }
-                            WorldScene(game: session.game, stage: session.stage, giftChoice: session.game == .timed && !["hidden", "doors"].contains(session.phase) ? (session.route.last ?? 0) : nil)
+                            WorldScene(game: session.game, stage: session.stage, giftChoice: session.game == .timed && !["hidden", "doors"].contains(session.phase) ? (session.route.last ?? 0) : nil, giftCount: session.game == .timed ? max(1, NativeRules.doorCards(session, history: model.archive.history).count) : 3)
                                 .frame(height: session.game == .story ? 125 : 165)
                                 .clipShape(RoundedRectangle(cornerRadius: 25))
                             if session.phase == "hidden" { hidden(session) }
