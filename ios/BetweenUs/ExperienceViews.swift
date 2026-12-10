@@ -208,9 +208,9 @@ struct NativeSessionView: View {
 
     private func spokenOptions(_ card: LibraryCard) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            ForEach(Array((card.options ?? []).enumerated()), id: \.element.id) { index, option in
+            ForEach(card.options ?? []) { option in
                 HStack(alignment: .top, spacing: 8) {
-                    Text(language.number(index + 1)).font(.caption.weight(.semibold)).foregroundStyle(Color.sunset)
+                    Image(systemName: "circle.fill").font(.system(size: 6)).foregroundStyle(Color.sunset).padding(.top, 7)
                     Text(option.label.text(language)).font(.body)
                 }.frame(maxWidth: .infinity, alignment: .leading)
             }
