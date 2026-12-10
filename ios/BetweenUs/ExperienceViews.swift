@@ -58,8 +58,8 @@ struct SetupSheet: View {
                     }
                 }
                 Section {
-                    if game == .story && !unlocked {
-                        Text(t("تجربون الجزيرة الأولى مجانًا. باقي الجزر ضمن النسخة الكاملة.", "The first island is free. The remaining islands are included with full access."))
+                    if !unlocked {
+                        Text(game == .story ? t("تجربون الجزيرة الأولى مجانًا. باقي الجزر ضمن النسخة الكاملة.", "The first island is free. The remaining islands are included with full access.") : t("جربوا مجموعة مختارة من البطاقات مجانًا. النسخة الكاملة تفتح كل البطاقات.", "Enjoy a curated selection for free. Full access unlocks every card."))
                             .font(.footnote).foregroundStyle(.secondary)
                     }
                     if model.library.isEmpty {
