@@ -327,7 +327,27 @@ enum NativeRules {
         "afterhours-043": .init(ar: "وش طريقة جديدة ودك نجربها عشان ندلع بعض؟", en: "What new way of spoiling each other would you like to try?"),
         "afterhours-046": .init(ar: "وش شي حلو في قربنا من بعض ودك تسمعني أقول إني أقدّره؟", en: "What do you love about our closeness that you would like to hear me appreciate?"),
         "afterhours-049": .init(ar: "وش فكرة رومانسية ودك نرتبها سوا، كل واحد عليه جزء؟", en: "What romantic idea would you like us to plan together, each taking a part?"),
-        "afterhours-053": .init(ar: "وش أسهل جملة عليك تقول فيها إنك تبي تقعد معي شوي؟", en: "What's the easiest way for you to say you want a little time with me?")
+        "afterhours-053": .init(ar: "وش أسهل جملة عليك تقول فيها إنك تبي تقعد معي شوي؟", en: "What's the easiest way for you to say you want a little time with me?"),
+        "story-r3-t12-v2": .init(ar: "لو أحد سألك عن حركة عفوية مني ما تنساها، وش القصة اللي بتحكيها؟", en: "If someone asked about a spontaneous gesture of mine you never forgot, what story would you tell?"),
+        "story-r5-t12-v3": .init(ar: "كل واحد يذكر جملة من الثاني هدت باله في يوم صعب، أو يقول جملة يتمنى يسمعها إذا احتاجها.", en: "Each recall something your partner said that calmed you on a difficult day, or share a line you would like to hear when you need it."),
+        "story-r4-t11-v3": .init(ar: "كل واحد يخمّن وش عادة صغيرة يشتاق لها الثاني إذا انشغلتوا، وبعدين تأكدوا.", en: "Guess a little shared routine your partner misses when life gets busy, then check."),
+        "story-r4-t1-v1": .init(ar: "كل واحد يخمّن وش الأكلة اللي يطلبها الثاني إذا ودّه يغيّر مزاجه، وبعدين تأكدوا.", en: "Guess each other's comfort-food order, then check your answers."),
+        "story-r4-t11-v1": .init(ar: "كل واحد يخمّن أي وقت باليوم يفضّل الثاني يقضيه معه، وبعدين قارنوا.", en: "Guess each other's favorite time of day to spend together, then compare."),
+        "story-r6-t13-v3": .init(ar: "وش أقدر أغيّر في يومي عشان أراعي جدولك وراحتك أكثر؟", en: "What could I change in my day to better accommodate your schedule and need for rest?"),
+        "story-r8-t1-v1": .init(ar: "اخترعوا موعدًا بدون جوالات، كل واحد يضيف فكرة ممتعة، واتفقوا متى يناسبكم تجربونه.", en: "Invent a phone-free date, each adding a fun idea, then agree when you might try it."),
+        "story-r8-t3-v3": .init(ar: "لو فتحتوا مطعم فطور ليوم واحد، وش ثلاث أكلات تحطونها بالمنيو؟ اختاروا منيو يعجبكم الاثنين.", en: "If you opened a breakfast restaurant for a day, what three dishes would you put on the menu? Choose a menu you both love."),
+        "story-r8-t4-v2": .init(ar: "كل واحد يخترع اسم مشروب لجلسة مسائية برا، ويقترح سالفة تناسبه.", en: "Each invent a drink name for an evening outdoors and suggest a conversation to go with it."),
+        "story-r8-t7-v3": .init(ar: "تخيلوا أول طلعة لكم لو كانت اليوم وبأقل تكلفة. كل واحد يضيف تفصيل من عنده.", en: "Imagine recreating your first outing today on a tiny budget, each adding a detail."),
+        "story-r8-t9-v3": .init(ar: "اختاروا بلد ودكم تزورونه، واخترعوا موعدًا مستوحى من أجوائه في بيتكم.", en: "Pick a country you would love to visit and invent an at-home date inspired by it."),
+        "story-r8-t11-v2": .init(ar: "تخيلوا لكم موعد مدته نصف ساعة فقط. وش التفصيل اللي يخليه يستاهل؟ كل واحد يقدم اقتراحه.", en: "Imagine a date lasting only half an hour. What would make it special? Each pitch an idea."),
+        "story-r8-t12-v2": .init(ar: "كل واحد يدندن لحن يذكّره بالثاني إذا ودّه، والثاني يخمّن ليه اختاره.", en: "If you like, each hum a tune that reminds you of your partner and let them guess why you chose it."),
+        "story-r9-t7-v3": .init(ar: "متى حسّيت من كلامي إني فاهمك فعلًا؟", en: "When did something I said make you feel truly understood?"),
+        "story-r10-t9-v2": .init(ar: "كل واحد يسأل الثاني وش لفتة اهتمام تفرحه الليلة، وجربوها إذا ناسبتكم الاثنين.", en: "Ask what thoughtful gesture would make your partner happy tonight, and try it if you both want to."),
+        "story-r11-t3-v3": .init(ar: "لو ودك تواسيني بدون كلام، وش الحركة اللي تناسبك؟", en: "If you wanted to comfort me without words, what gesture would feel right to you?"),
+        "story-r11-t9-v3": .init(ar: "وش عادة رومانسية جديدة نقدر نخترعها بدل ما نكرر القديم؟", en: "What new romantic ritual could we invent rather than repeating an old one?"),
+        "story-r12-t10-v2": .init(ar: "لو باقي الليلة عنوان فصل في رواية عنكم، وش بتسمونه؟", en: "If the rest of tonight were a chapter in a novel about you two, what would you call it?"),
+        "story-r12-t11-v1": .init(ar: "اختاروا شي خفيف يريحكم من زحمة اليوم، من غير ما يصير مهمة جديدة عليكم.", en: "Choose something light that helps you unwind without turning it into another task."),
+        "story-r12-t12-v2": .init(ar: "كل واحد يقول كلمة شكر ويعرض فكرة حلوة لباقي الليلة، والثاني يختار اللي يناسبه.", en: "Each say thank you and offer a lovely idea for the rest of tonight. Your partner can choose what suits them.")
     ]
 
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
