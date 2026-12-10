@@ -5905,6 +5905,426 @@ const patches = {
       "ar": "وش تفصيل فيني صار يعجبك اليوم أكثر من أيام بداياتنا؟",
       "en": "What little thing about me do you love even more now than in our early days?"
     }
+  },
+  "story-r10-t1-v1": {
+    "title": {
+      "ar": "جلسة على راحتنا",
+      "en": "A Comfortable Spot"
+    },
+    "text": {
+      "ar": "اسألوا بعض إذا ودكم تقربون من بعض، وكل واحد يختار المكان اللي يرتاح فيه.",
+      "en": "Ask if you'd like to sit closer, and let each person choose a comfortable spot."
+    }
+  },
+  "story-r10-t1-v2": {
+    "title": {
+      "ar": "وجه لوجه",
+      "en": "Face to Face"
+    },
+    "text": {
+      "ar": "إذا ودكم، اجلسوا مقابل بعض وقولوا وش أكثر شي استمتعتوا فيه الليلة.",
+      "en": "If you'd both like to, sit facing each other and share what you've enjoyed most tonight."
+    }
+  },
+  "story-r10-t1-v3": {
+    "title": {
+      "ar": "مكانك المفضل",
+      "en": "Sit Where You Feel at Ease"
+    },
+    "text": {
+      "ar": "كل واحد يختار مكان جلوس يريحه، وبعدين رحبوا ببعض بكلمة من القلب.",
+      "en": "Find a comfortable place to sit, then welcome each other with a few heartfelt words."
+    }
+  },
+  "story-r10-t2-v1": {
+    "title": {
+      "ar": "هدية من الخيال",
+      "en": "An Imaginary Gift"
+    },
+    "text": {
+      "ar": "كل واحد يهدي شريكه شي من خياله بجملة وحدة: مكان يرتاح فيه أو لحظة يستانس فيها. اسمعوا الهدية بدون تقييم.",
+      "en": "Give your partner an imaginary gift in one sentence: a place to rest or a moment to enjoy. Simply listen to each other's gifts."
+    }
+  },
+  "story-r10-t2-v2": {
+    "title": {
+      "ar": "شكر على موعدنا",
+      "en": "Thanks for Today"
+    },
+    "text": {
+      "ar": "كل واحد يشكر شريكه على تفصيل حلو من الوقت اللي قضيتوه سوا اليوم.",
+      "en": "Thank your partner for one lovely detail from the time you shared today."
+    }
+  },
+  "story-r10-t2-v3": {
+    "title": {
+      "ar": "تحية الختام",
+      "en": "Our Own Goodbye"
+    },
+    "text": {
+      "ar": "إذا ودكم، اخترعوا تحية خاصة تختمون فيها موعدكم اليوم.",
+      "en": "If you'd like, invent your own special way to end today's date."
+    }
+  },
+  "story-r10-t3-v1": {
+    "title": {
+      "ar": "استقبال بعد غياب",
+      "en": "Welcome Home"
+    },
+    "text": {
+      "ar": "قولوا لبعض كيف تحبون يكون استقبالكم بعد الغياب، وجربوا التحية إذا ناسبتكم الاثنين.",
+      "en": "Share how you like to be welcomed after time apart, and try it if you're both comfortable."
+    }
+  },
+  "story-r10-t3-v2": {
+    "title": {
+      "ar": "النبرة تغير الكلام",
+      "en": "It's All in the Delivery"
+    },
+    "text": {
+      "ar": "اختاروا جملة عادية وقولوها بنبرتين مختلفتين، مرة بجد ومرة بأسلوب مرح. وش الفرق في إحساسها؟",
+      "en": "Choose an ordinary sentence and say it once seriously and once playfully. Notice how different the same words can feel."
+    }
+  },
+  "story-r10-t3-v3": {
+    "title": {
+      "ar": "حضن ترحيب",
+      "en": "A Welcome Hug"
+    },
+    "text": {
+      "ar": "اسألوا بعض إذا ودكم بحضن ترحيب. عادي تختارون سلام بالكلام بدل الحضن.",
+      "en": "Ask whether you'd both like a welcome hug. A warm hello is just as welcome."
+    }
+  },
+  "story-r10-t4-v1": {
+    "title": {
+      "ar": "لحن من الذاكرة",
+      "en": "A Tune We Remember"
+    },
+    "text": {
+      "ar": "إذا ودكم، اختاروا أغنية تعرفونها ودندنوا بدايتها لبعض.",
+      "en": "If you'd like, choose a song you know and hum its opening to each other."
+    }
+  },
+  "story-r10-t4-v2": {
+    "title": {
+      "ar": "رقصة بدون موسيقى",
+      "en": "A Dance Without Music"
+    },
+    "text": {
+      "ar": "إذا وافقتوا الاثنين، جربوا رقصة هادية بدون موسيقى، أو اكتفوا بجلستكم إذا كانت أريح.",
+      "en": "If you both agree, try a gentle dance without music, or stay seated if that feels better."
+    }
+  },
+  "story-r10-t4-v3": {
+    "title": {
+      "ar": "أغنية لهاللحظة",
+      "en": "A Song for This Moment"
+    },
+    "text": {
+      "ar": "كل واحد يختار أغنية تناسب أجواء جلستكم الحين ويقول ليه اختارها.",
+      "en": "Choose a song that suits this moment together and explain why."
+    }
+  },
+  "story-r10-t5-v1": {
+    "title": {
+      "ar": "يمكن أستحي أقولها",
+      "en": "A Little Shy to Say It"
+    },
+    "text": {
+      "ar": "إذا ودكم، كملوا هالجملة لبعض: «يمكن أستحي أقولها، بس أحب فيك…».",
+      "en": "If you'd like, finish this sentence for each other: “I'm a little shy to say it, but I love the way you…”"
+    }
+  },
+  "story-r10-t5-v2": {
+    "title": {
+      "ar": "كلام على طبيعتنا",
+      "en": "Love in Our Own Words"
+    },
+    "text": {
+      "ar": "قولوا لبعض كلمة حب بطريقتكم المعتادة. ما يحتاج تكون مثالية.",
+      "en": "Say something loving in your own words. It doesn't have to be perfect."
+    }
+  },
+  "story-r10-t5-v3": {
+    "title": {
+      "ar": "غزل على ذوقك",
+      "en": "Your Kind of Flirting"
+    },
+    "text": {
+      "ar": "اسألوا بعض إذا تفضلون الغزل المباشر أو التلميح، وجربوا الأسلوب اللي يناسبكم إذا ودكم.",
+      "en": "Ask whether your partner enjoys direct or subtle flirting, and try their preferred style if you both like."
+    }
+  },
+  "story-r10-t6-v1": {
+    "title": {
+      "ar": "نرقص على مهَل",
+      "en": "Move to Our Own Tune"
+    },
+    "text": {
+      "ar": "إذا ودكم الاثنين ترقصون، اختاروا لحن تحبونه وتحركوا على راحتكم.",
+      "en": "If you'd both like to dance, choose a tune you love and move at your own pace."
+    }
+  },
+  "story-r10-t6-v2": {
+    "title": {
+      "ar": "أغنية لأول رقصة",
+      "en": "A Song for Our First Dance"
+    },
+    "text": {
+      "ar": "تخيلوا أول رقصة لكم سوا، وكل واحد يختار الأغنية اللي تناسبها في خياله.",
+      "en": "Imagine your first dance together and each choose the song you'd want playing."
+    }
+  },
+  "story-r10-t6-v3": {
+    "title": {
+      "ar": "تعال نرقص؟",
+      "en": "May I Have This Dance?"
+    },
+    "text": {
+      "ar": "كل واحد يجرب يدعو شريكه لرقصة بجملة لطيفة. مو لازم توافقون أو تنفذون الدعوة.",
+      "en": "Try inviting your partner to dance with a sweet line. There's no obligation to accept or actually dance."
+    }
+  },
+  "story-r10-t7-v1": {
+    "title": {
+      "ar": "إطار لهاللحظة",
+      "en": "Frame This Moment"
+    },
+    "text": {
+      "ar": "تخيلوا إن هاللحظة داخل صورة. كل واحد يختار تفصيل يحب يبقى فيها وتفصيل يفضل يتركه براها، ويقول السبب.",
+      "en": "Imagine framing this moment like a photograph. Choose one detail to keep and one to leave outside, and explain why."
+    }
+  },
+  "story-r10-t7-v2": {
+    "title": {
+      "ar": "يد بيد في السالفة",
+      "en": "Hold Hands While We Talk"
+    },
+    "text": {
+      "ar": "اسألوا بعض إذا ودكم تمسكون يدين بعض في السالفة الجاية. إذا أحد ما وده، كملوا سوالفكم عادي.",
+      "en": "Ask if you'd like to hold hands during your next conversation. If either of you would rather not, simply keep talking."
+    }
+  },
+  "story-r10-t7-v3": {
+    "title": {
+      "ar": "حنان على ذوقنا",
+      "en": "Affection We Both Enjoy"
+    },
+    "text": {
+      "ar": "كل واحد يوصف لفتة حنان يحبها من شريكه، ويسمع وش يناسب الثاني.",
+      "en": "Describe a gesture of affection you enjoy and listen to what your partner prefers."
+    }
+  },
+  "story-r10-t8-v1": {
+    "title": {
+      "ar": "من رسايلنا القديمة",
+      "en": "An Old Love Note"
+    },
+    "text": {
+      "ar": "تذكروا رسالة حب قديمة، وكل واحد يشارك جملة منها أو معناها إذا ما يذكر الكلمات.",
+      "en": "Recall an old love note and share a line or its meaning if you don't remember the exact words."
+    }
+  },
+  "story-r10-t8-v2": {
+    "title": {
+      "ar": "أول رسالة لو كتبناها اليوم",
+      "en": "Our First Text, Reimagined"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم تو تعرفتوا على بعض. وش أول رسالة غزل بيرسلها كل واحد اليوم؟",
+      "en": "Imagine you've just met. What first flirtatious message would you each send today?"
+    }
+  },
+  "story-r10-t8-v3": {
+    "title": {
+      "ar": "لو أرسل لك الحين",
+      "en": "If I Texted You Right Now"
+    },
+    "text": {
+      "ar": "كل واحد يكمل لشريكه: «لو أرسل لك رسالة الحين، بقول لك…». قولوا الكلام بدون ما تحتاجون ترسلونه.",
+      "en": "Finish this for your partner: “If I texted you right now, I'd say…” No need to actually send anything."
+    }
+  },
+  "story-r10-t9-v1": {
+    "title": {
+      "ar": "الجوال على جنب",
+      "en": "Just Us, No Phones"
+    },
+    "text": {
+      "ar": "إذا يناسبكم، خلوا الجوالات على جنب بعد هالبطاقة وسولفوا عن شي تحبونه في جلستكم سوا.",
+      "en": "If it suits you both, put your phones aside after this card and talk about what you enjoy about being together."
+    }
+  },
+  "story-r10-t9-v2": {
+    "title": {
+      "ar": "وش يريحك الليلة؟",
+      "en": "What Would Feel Good Tonight?"
+    },
+    "text": {
+      "ar": "اسألوا بعض وش لفتة الاهتمام اللي تفرحكم الليلة، وجربوا شي يناسبكم الاثنين إذا ودكم.",
+      "en": "Ask what would help each of you feel cared for tonight, then try something you both enjoy if you'd like."
+    }
+  },
+  "story-r10-t9-v3": {
+    "title": {
+      "ar": "أحلى لحظة اليوم",
+      "en": "Today's Brightest Moment"
+    },
+    "text": {
+      "ar": "اجلسوا بالطريقة اللي تريحكم، وكل واحد يحكي أحلى لحظة صارت له اليوم.",
+      "en": "Get comfortable and tell each other about the best moment of your day."
+    }
+  },
+  "story-r10-t10-v1": {
+    "title": {
+      "ar": "شي اشتقت له",
+      "en": "Something I've Missed"
+    },
+    "text": {
+      "ar": "كل واحد يذكر شي اشتاق له في جلساتكم، واختاروا شي ودكم ترجعونه الليلة.",
+      "en": "Share something you've missed about your time together and choose one thing to bring back tonight."
+    }
+  },
+  "story-r10-t10-v2": {
+    "title": {
+      "ar": "حضن بعد الزحمة",
+      "en": "A Hug After a Busy Day"
+    },
+    "text": {
+      "ar": "إذا ودكم، اسألوا بعض عن حضن بعد يوم زحمة. تقدرون تختارون جلسة هادية بدل الحضن.",
+      "en": "If you'd like, ask each other about a hug after a busy day. A quiet sit together is fine too."
+    }
+  },
+  "story-r10-t10-v3": {
+    "title": {
+      "ar": "حلو إننا لقينا وقت",
+      "en": "I'm Glad We're Here"
+    },
+    "text": {
+      "ar": "كملوا لبعض: «حلو إننا لقينا وقت لبعض لأن…» واذكروا سبب من قلبكم.",
+      "en": "Complete this for each other: “I'm glad we found time for us because…” Share a genuine reason."
+    }
+  },
+  "story-r10-t11-v1": {
+    "title": {
+      "ar": "الأشغال بعدين",
+      "en": "Let the Chores Wait"
+    },
+    "text": {
+      "ar": "إذا تقدرون تخلون الأشغال شوي، قولوا لبعض وش السالفة اللي ودكم تستمتعون فيها الحين.",
+      "en": "If you can set your tasks aside, tell each other what you'd enjoy talking about now."
+    }
+  },
+  "story-r10-t11-v2": {
+    "title": {
+      "ar": "هدوء معك",
+      "en": "Quiet With You"
+    },
+    "text": {
+      "ar": "إذا ودكم الاثنين، خذوا لحظة هدوء سوا. ممكن تمسكون يدين بعض إذا يناسبكم.",
+      "en": "If you'd both like to, enjoy a quiet moment together and hold hands only if you're comfortable."
+    }
+  },
+  "story-r10-t11-v3": {
+    "title": {
+      "ar": "أحبك بعيد عن المسؤوليات",
+      "en": "Love Beyond the To-Do List"
+    },
+    "text": {
+      "ar": "كل واحد يقول لشريكه جملة حب عن شخصيته، بعيد عن الشغل والمسؤوليات.",
+      "en": "Say something loving about who your partner is, beyond chores and responsibilities."
+    }
+  },
+  "story-r10-t12-v1": {
+    "title": {
+      "ar": "وش يناسبك الحين؟",
+      "en": "Close or Comfortable?"
+    },
+    "text": {
+      "ar": "اسألوا بعض وش أريح لكم الحين: حضن، جلسة قريبة أو كل واحد في مكانه. اختاروا اللي يناسبكم.",
+      "en": "Ask what feels best right now: a hug, sitting close, or staying where you are. Choose what suits you both."
+    }
+  },
+  "story-r10-t12-v2": {
+    "title": {
+      "ar": "وجودك فرق معي",
+      "en": "You Made a Difference Today"
+    },
+    "text": {
+      "ar": "كل واحد يكمل: «وجودك اليوم فرق معي لأن…» ويحكي موقف يوضح كلامه.",
+      "en": "Finish “Your presence made a difference today because…” with a real example."
+    }
+  },
+  "story-r10-t12-v3": {
+    "title": {
+      "ar": "شكر بنظرة",
+      "en": "A Quiet Thank You"
+    },
+    "text": {
+      "ar": "إذا ودكم، طالعوا بعض وقولوا كلمة شكر بصوت هادي عن شي له معنى عندكم.",
+      "en": "If you're comfortable, look at each other and quietly say thank you for something meaningful."
+    }
+  },
+  "story-r10-t13-v1": {
+    "title": {
+      "ar": "ابتسامة من أيام أول",
+      "en": "A Smile That Takes Us Back"
+    },
+    "text": {
+      "ar": "إذا ودكم، تبادلوا نظرة وابتسامة، وقولوا وش ذكرى من بداياتكم رجعت لكم.",
+      "en": "If you'd like, exchange a look and a smile and share an early memory it brings back."
+    }
+  },
+  "story-r10-t13-v2": {
+    "title": {
+      "ar": "لو تقابلنا اليوم",
+      "en": "If We Met Today"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم تقابلتوا اليوم لأول مرة. وش بيقول كل واحد للثاني؟",
+      "en": "Imagine meeting for the first time today. What would you say to each other?"
+    }
+  },
+  "story-r10-t13-v3": {
+    "title": {
+      "ar": "رقصة من ذكرياتنا",
+      "en": "A Dance From Our Memories"
+    },
+    "text": {
+      "ar": "اسألوا بعض إذا ودكم برقصة هادية تذكركم ببداياتكم، أو تكتفون بتذكر اللحظة.",
+      "en": "Ask if you'd enjoy a gentle dance that brings back your early days, or simply reminisce together."
+    }
+  },
+  "story-r10-t14-v1": {
+    "title": {
+      "ar": "أقدّر قربك",
+      "en": "What I Treasure About Being Close"
+    },
+    "text": {
+      "ar": "كملوا لبعض: «بعد هالسنين، أكثر شي أقدره في قربك هو…».",
+      "en": "Finish for each other: “After all these years, what I treasure most about being close to you is…”"
+    }
+  },
+  "story-r10-t14-v2": {
+    "title": {
+      "ar": "تحية حب جديدة",
+      "en": "A New Loving Hello"
+    },
+    "text": {
+      "ar": "اخترعوا تحية حب تناسب علاقتكم اليوم، واختاروا شي يفرحكم الاثنين.",
+      "en": "Invent an affectionate greeting that fits your relationship today and feels good to both of you."
+    }
+  },
+  "story-r10-t14-v3": {
+    "title": {
+      "ar": "شعور نختم فيه",
+      "en": "A Feeling to Take With Us"
+    },
+    "text": {
+      "ar": "قولوا لبعض شعور حلو من الليلة. وإذا ودكم الاثنين، اختموا البطاقة بحضن أو كلمة حب.",
+      "en": "Share a lovely feeling from tonight. If you both want to, finish with a hug or loving words."
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
