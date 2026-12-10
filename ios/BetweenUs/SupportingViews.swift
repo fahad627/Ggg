@@ -13,7 +13,7 @@ struct PurchaseSheet: View {
                 VStack(alignment: .leading, spacing: 20) {
                     WorldScene(game: .story, stage: 5).frame(height: 230).clipShape(RoundedRectangle(cornerRadius: 28))
                     Text(t("عالم كامل لشخصين", "A whole world for two")).font(.largeTitle.bold())
-                    Text(t("شراء واحد يفتح الألعاب العشر، والجزر الخمس، ومكتبة المحتوى المضمّنة.", "One purchase unlocks all ten games, all five islands, and the included content library."))
+                    Text(t("شراء واحد يفتح الألعاب الأربع، والجزر الخمس، ومكتبة المحتوى المضمّنة.", "One purchase unlocks all four games, all five islands, and the included content library."))
                         .foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 14) {
                         Label(t("\(language.number(count)) تفاعل مضمن بالنسخة الحالية", "\(count) interactions in the current library"), systemImage: "text.book.closed")
@@ -21,7 +21,7 @@ struct PurchaseSheet: View {
                         Label(t("تخصيص الجولات والمواضيع والوقت", "Personalized rounds, topics, and session time"), systemImage: "slider.horizontal.3")
                         Label(t("خصوصية محلية، بدون إعلانات أو اشتراك إجباري", "Local privacy, no ads or required subscription"), systemImage: "lock.shield")
                     }.worldPanel()
-                    ForEach(NativeGame.allCases) { game in
+                    ForEach(NativeGame.activeGames) { game in
                         HStack {
                             Image(systemName: game.symbol).frame(width: 30).foregroundStyle(Color.sunset)
                             Text(game.title.text(language))
