@@ -734,6 +734,7 @@ function settingsView() {
       preferences().analyticsEnabled ? button(say('تصدير سجل التجربة','Export experience log'),()=>downloadFile('between-us-experience.json',JSON.stringify(exportAnalytics(data.events),null,2),'application/json'),{className:'secondary',id:'export-analytics'}) : null),
     h('div',{className:'legal-links'},...['privacy','terms','support'].map(id => h('a',{href:'./'+id+'.html',target:'_blank',rel:'noopener'},t(id))),h('a',{href:'./about.html',target:'_blank',rel:'noopener'},t('landing'))),
     h('p',{className:'build-identity',id:'build-identity'},'3.0.0 beta · '+buildId),
+    h('a',{href:'./update.html'},say('التحقق من تحديث اللعبة','Check for a game update')),
   ));
 }
 
@@ -900,7 +901,13 @@ window.addEventListener('pagehide',() => { coverPrivate();soundtrack.pause(); ro
 window.addEventListener('popstate',coverPrivate);
 window.addEventListener('between-update',async event => {
   event.preventDefault();
-  try {if(session)await saveSession();else await persist();} finally {location.reload();}
+  try {if(session)await saveSession();else await persist();} finally {
+    if(event.detail?.recover) location.replace(new URL('./update.html',document.baseURI));
+    else location.reload();
+  }
 });
 window.addEventListener('pageshow',event => { if(event.persisted && roomClient) roomClient.startPolling({onState:state => {roomSnapshot=state;roomConnection=state.room.joined?'connected':'waitingPartner';render();},onError:() => {roomConnection='reconnect';if(tab==='play')render();}}); });
-void boot();
+// A cached V2 document can load the new fixed-name compatibility module while
+// still lacking the update bootstrap. Enter recovery before starting that mix.
+if (document.documentElement.dataset.build) void boot();
+else location.replace(new URL('./update.html',document.baseURI));

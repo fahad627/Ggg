@@ -11,5 +11,5 @@ for(const [file,metadata] of Object.entries(expected.assets)) {
   if(createHash('sha256').update(bytes).digest('hex')!==metadata.sha256)throw Error('Deployed bytes differ: '+file);
 }
 const html=await (await fetch(base,{cache:'no-store'})).text();
-if(!html.includes(actual.script)||!html.includes(actual.style))throw Error('The canonical root is serving an outdated shell');
+if(!html.includes(actual.script)||!html.includes(actual.style)||!html.includes('data-build="'+actual.buildId+'"'))throw Error('The canonical root is serving an outdated shell');
 console.log(JSON.stringify({verified:true,buildId:actual.buildId,sourceCommit:actual.sourceCommit,assets:Object.keys(expected.assets).length,url:base.href}));

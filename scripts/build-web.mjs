@@ -32,8 +32,11 @@ await writeFile(path.join(destination,styleFile),css);
 await cp(path.join(destination,scriptFile),path.join(destination,'world.mjs'));
 await writeFile(path.join(destination,'world.css'),css);
 let html=await readFile(path.join(root,'index.html'),'utf8');
+html=html.replace('<html ', '<html data-build="'+buildId+'" ')
+  .replace('/* BETWEEN_UPDATE_BOOTSTRAP */', await readFile(path.join(root,'web/update-bootstrap.js'),'utf8'));
 html=html.replace('./world.mjs','./'+scriptFile).replace('./world.css','./'+styleFile);
 await writeFile(path.join(destination,'index.html'),html);
+await writeFile(path.join(destination,'update.html'),(await readFile(path.join(root,'web/update-recovery.html'),'utf8')).replaceAll('__BUILD__',buildId));
 await cp(path.join(root,'assets'),path.join(destination,'assets'),{recursive:true});
 await cp(path.join(root,'content/library.json'),path.join(destination,'content/library.json'),{recursive:false,force:true}).catch(async error=>{
   if(error.code!=='ENOENT') throw error;
@@ -87,11 +90,14 @@ for(const name of ['privacy','terms','support','faq','about']) {
 }
 const chunks=Object.keys(result.metafile.outputs).map(file=>'./'+path.relative(destination,path.resolve(file)));
 const coreAssets=['./assets/audio/a-world-for-two.mp3','./assets/licenses/three-MIT.txt','./assets/fonts/LICENSE.txt','./','./index.html','./v2.html',...chunks,'./'+styleFile,'./'+libraryFile,'./manifest.webmanifest','./assets/brand-mark.svg','./assets/app-icon-192.png','./assets/app-icon-512.png','./assets/fonts/noto-sans-arabic-arabic-wght-normal.woff2','./assets/fonts/noto-sans-arabic-latin-wght-normal.woff2','./privacy.html','./terms.html','./support.html','./faq.html'];
-const hash=createHash('sha256').update('v3-hashed-migration');
+const hash=createHash('sha256').update('v3-mobile-update-recovery-1');
 for(const asset of coreAssets.filter(asset=>asset!=='./')) hash.update(await readFile(path.join(destination,asset)));
 const cache='between-world-v3-'+hash.digest('hex').slice(0,12);
-const worker=`const CACHE=${JSON.stringify(cache)};const ASSETS=${JSON.stringify(coreAssets)};
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(p=>new Request(p,{cache:'reload'})))).then(()=>self.skipWaiting())));
+const requiredAssets=['./','./index.html','./'+scriptFile,'./'+styleFile,'./'+libraryFile];
+const worker=`const BUILD=${JSON.stringify(buildId)};const CACHE=${JSON.stringify(cache)};const ASSETS=${JSON.stringify(coreAssets)};const REQUIRED=${JSON.stringify(requiredAssets)};
+async function cacheAsset(cache,path,timeout){const abort=new AbortController();const timer=setTimeout(()=>abort.abort(),timeout);try{const response=await fetch(new Request(path,{cache:'reload',signal:abort.signal}));if(!response.ok)throw Error('Unavailable asset '+path);await cache.put(path,response);}finally{clearTimeout(timer);}}
+self.addEventListener('install',e=>e.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.all(REQUIRED.map(path=>cacheAsset(cache,path,15000)));await Promise.allSettled(ASSETS.filter(path=>!REQUIRED.includes(path)).map(path=>cacheAsset(cache,path,4000)));await self.skipWaiting();})()));
+self.addEventListener('message',e=>{if(e.data?.type==='BETWEEN_GET_VERSION')e.ports[0]?.postMessage({type:'BETWEEN_VERSION',buildId:BUILD});if(e.data?.type==='BETWEEN_SKIP_WAITING')self.skipWaiting();});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
  const keys=await caches.keys();
  const old=keys.filter(k=>(k.startsWith('between-world-')||k.startsWith('baynana-'))&&k!==CACHE);
@@ -100,7 +106,8 @@ self.addEventListener('activate',e=>e.waitUntil((async()=>{
  await self.clients.claim();
  if(old.length)for(const client of await self.clients.matchAll({type:'window'})){
    if(!client.url.startsWith(self.registration.scope))continue;
-   if(legacy){client.navigate(client.url).catch(()=>{});}else{client.postMessage({type:'BETWEEN_UPDATE'});}
+   if(new URL(client.url).pathname.endsWith('/update.html'))continue;
+   if(legacy){client.navigate(client.url).catch(()=>{});}else{client.postMessage({type:'BETWEEN_UPDATE',buildId:BUILD});}
  }
 })()));
 self.addEventListener('fetch',e=>{
@@ -116,6 +123,6 @@ self.addEventListener('fetch',e=>{
 await writeFile(path.join(destination,'sw.js'),worker);
 let sourceCommit='local';try{sourceCommit=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();}catch{}
 const info={version:'3.0.0-beta.1',buildId,sourceCommit,reviewBuild:review,contentCount:library.length,cache,script:scriptFile,style:styleFile,content:libraryFile,
-  assets: Object.fromEntries(await Promise.all([...chunks.map(file=>file.slice(2)),styleFile,libraryFile,'index.html','sw.js'].map(async file=>[file,{sha256:createHash('sha256').update(await readFile(path.join(destination,file))).digest('hex'),bytes:(await readFile(path.join(destination,file))).length}])))};
+  assets: Object.fromEntries(await Promise.all([...chunks.map(file=>file.slice(2)),styleFile,libraryFile,'index.html','sw.js','update.html'].map(async file=>[file,{sha256:createHash('sha256').update(await readFile(path.join(destination,file))).digest('hex'),bytes:(await readFile(path.join(destination,file))).length}])))};
 await writeFile(path.join(destination,'build-info.json'),JSON.stringify(info,null,2)+'\n');
 console.log(`Built ${review?'review':'production'} ${info.version} (${buildId}), ${library.length} interactions; ${scriptFile}.`);
