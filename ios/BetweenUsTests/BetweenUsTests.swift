@@ -163,6 +163,77 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(session.card?.stage, repeated.stage)
     }
 
+    func testDailyChallengeIsStableFreeAndOneCard() throws {
+        let library = try NativeRules.library()
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        let first = try XCTUnwrap(NativeRules.dailySession(settings: PlayerSettings(), library: library, date: date))
+        let second = try XCTUnwrap(NativeRules.dailySession(settings: PlayerSettings(), library: library, date: date))
+        XCTAssertEqual(first.cards.count, 1)
+        XCTAssertEqual(first.cards.first?.id, second.cards.first?.id)
+        XCTAssertEqual(first.dailyKey, second.dailyKey)
+        XCTAssertTrue(first.cards.allSatisfy(NativeRules.isPreviewCard))
+        XCTAssertTrue(NativeRules.canResume(first, unlocked: false))
+        XCTAssertNotEqual(DailyInvitation.key(at: date), DailyInvitation.key(at: date.addingTimeInterval(86400)))
+    }
+
+    @MainActor
+    func testIndividualGuessPointsAndAttemptsFollowGuessingPlayer() throws {
+        let model = AppModel(persistLocally: false)
+        model.archive.settings.haptics = false
+        model.start(.mind, unlocked: false)
+        XCTAssertEqual(model.archive.session?.firstRole, "husband")
+        model.reveal()
+        let first = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
+        model.answer(first)
+        model.reveal()
+        model.answer(first)
+        XCTAssertEqual(model.archive.session?.guessPoints?["wife"], 1)
+        XCTAssertEqual(model.archive.session?.guessAttempts?["wife"], 1)
+        XCTAssertNil(model.archive.session?.guessPoints?["husband"])
+        model.next(done: true)
+        model.reveal()
+        let options = try XCTUnwrap(model.archive.session?.card?.options)
+        model.answer(options[0].id)
+        model.reveal()
+        model.answer(options[1].id)
+        XCTAssertEqual(model.archive.session?.guessAttempts?["husband"], 1)
+        XCTAssertEqual(model.archive.session?.guessPoints?["husband"] ?? 0, 0)
+        XCTAssertEqual(model.archive.session?.guessPoints?["wife"], 1)
+    }
+
+    func testSavedPaidSessionRequiresVerifiedAccess() throws {
+        let library = try NativeRules.library()
+        let paid = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: library, history: [], unlocked: true))
+        XCTAssertFalse(NativeRules.canResume(paid, unlocked: false))
+        XCTAssertTrue(NativeRules.canResume(paid, unlocked: true))
+        let preview = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: library, history: [], unlocked: false))
+        XCTAssertTrue(NativeRules.canResume(preview, unlocked: false))
+    }
+
+    @MainActor
+    func testActiveStoryActionsAdvanceWithoutTimer() throws {
+        let model = AppModel(persistLocally: false)
+        let action = try XCTUnwrap(model.library.first { $0.game == "story" && $0.stage == 1 && $0.kind == "action" })
+        model.archive.session = NativeSession(game: .story, settings: PlayerSettings(), cards: [action])
+        model.reveal()
+        XCTAssertEqual(model.archive.session?.phase, "prompt")
+        model.next(done: true)
+        XCTAssertTrue(model.archive.session?.isFinished == true)
+    }
+
+    @MainActor
+    func testLegacyTimerMigratesWithoutLosingCard() throws {
+        let model = AppModel(persistLocally: false)
+        let action = try XCTUnwrap(model.library.first { $0.game == "story" && $0.stage == 1 && $0.kind == "action" })
+        model.archive.session = NativeSession(game: .story, settings: PlayerSettings(), cards: [action])
+        model.archive.session?.phase = "running"
+        model.archive.session?.deadline = Date().addingTimeInterval(30)
+        model.resumeLegacyStoryPath()
+        XCTAssertEqual(model.archive.session?.phase, "prompt")
+        XCTAssertEqual(model.archive.session?.card?.id, action.id)
+        XCTAssertNil(model.archive.session?.deadline)
+    }
+
     func testEveryGameStartsHiddenWithoutRepeats() throws {
         let cards = try NativeRules.library()
         for game in NativeGame.allCases {
@@ -239,11 +310,13 @@ final class BetweenUsTests: XCTestCase {
         model.reveal()
         XCTAssertEqual(model.archive.session?.phase, "consent")
         model.consentToActivity()
-        XCTAssertEqual(model.archive.session?.phase, "timerReady")
+        XCTAssertEqual(model.archive.session?.phase, "prompt")
         XCTAssertEqual(model.archive.session?.activityConsents.count, 2)
         model.timer()
-        XCTAssertEqual(model.archive.session?.phase, "running")
-        XCTAssertNotNil(model.archive.session?.deadline)
+        XCTAssertEqual(model.archive.session?.phase, "prompt")
+        XCTAssertNil(model.archive.session?.deadline)
+        model.next(done: true)
+        XCTAssertTrue(model.archive.session?.isFinished == true)
     }
 
     func testCustomCardCannotBypassPaidGameAccess() throws {
