@@ -642,6 +642,21 @@ enum NativeRules {
         "afterhours-052": (.init(ar: "تذكرة ذكرى", en: "Memory ticket"), .init(ar: "تخيلوا تذكرة لذكرى حلوة من هالليلة. كل واحد يقول وش مكتوب عليها، ووين ودّه ترجعكم مرة ثانية.", en: "Imagine a ticket to a sweet memory from tonight. Each say what it reads and where you would love it to take you again."))
     ]
 
+    private static let everydayChallenges: [String: (Localized, Localized, String)] = [
+        "timed-003": (.init(ar: "آخر طلب", en: "The final order"), .init(ar: "مثّلوا موقف طلب الأكل: واحد يقول «أي شي»، والثاني يقترح ثلاث أكلات. الأول يرفضها بأسباب مضحكة من عنده، وبعدين بدّلوا.", en: "Act out ordering food: one says 'Anything,' and the other suggests three meals. Turn each down for an invented funny reason, then switch."), "acting"),
+        "timed-007": (.init(ar: "صورة قبل الطلعة", en: "Before the outing"), .init(ar: "سوّوا وقفة صورة كأنكم مستعجلين على طلعة، وبعدها وقفة كأنكم اكتشفتوا إن الموعد تأجّل. شوفوا مين يغير تعبيره أسرع.", en: "Pose as if you're rushing out, then as if you've just found out the appointment is postponed. See who changes expression fastest."), "acting"),
+        "timed-015": (.init(ar: "المشوار البسيط", en: "Just a quick errand"), .init(ar: "واحد يقول «بنمر مكان واحد بس»، والثاني يضيف محطة جديدة في كل جملة. كملوا ثلاث محطات وبعدين بدّلوا.", en: "One says 'Just one quick stop.' The other adds a stop in each line. Build three stops, then switch."), "invention"),
+        "timed-022": (.init(ar: "طلبية البيت", en: "Household order"), .init(ar: "واحد يطلب خدمة بسيطة بالبيت كأنه يتصل بخدمة العملاء، والثاني يرد بأكثر رد رسمي يقدر عليه. بدّلوا الأدوار.", en: "One requests a simple household favor like calling customer service. The other replies as formally as possible. Switch roles."), "acting"),
+        "timed-031": (.init(ar: "مين ناسي؟", en: "Who forgot?"), .init(ar: "كل واحد يمثل موقف اكتشاف إنه نسي غرضًا وهو عند الباب، بدون ما يقول اسم الغرض. الثاني يخمّن وش نسي.", en: "Each act out realizing you've forgotten something at the door without naming it. Your partner guesses what it was."), "acting"),
+        "timed-036": (.init(ar: "فريق الفزعة", en: "The rescue team"), .init(ar: "اذكروا موقفًا بسيطًا تعاونتوا فيه، وكل واحد يضيف تعليقًا طريفًا عن دوره كأنه يحكي بطولة عظيمة.", en: "Recall a small moment you worked together, then each add a playful comment about your own role as if recounting a great heroic feat."), "conversation"),
+        "timed-039": (.init(ar: "منيو الراحة", en: "The comfort menu"), .init(ar: "كل واحد يعرض ثلاث خدمات لطيفة ممكن يسويها للثاني اليوم، ويعطيها أسماء منيو مضحكة. الاختيار اختياري.", en: "Each offer three little things you could do for your partner today, with funny menu names. Choosing one is optional."), "invention"),
+        "timed-042": (.init(ar: "سالفة انقلبت", en: "The unexpected twist"), .init(ar: "كل واحد يحكي بداية موقف طريف صار معه فعلًا، ويوقف قبل النهاية. الثاني يتوقع وش صار، وبعدها اسمعوا النهاية الحقيقية.", en: "Each tell the start of a real funny incident and stop before the ending. Your partner predicts what happened, then hear the real ending."), "conversation"),
+        "timed-048": (.init(ar: "مطبخنا اليوم", en: "Our kitchen today"), .init(ar: "واحد يمثل إنه يشرح وصفة يعرفها بدون ما يسمي الأكلة، والثاني يخمّنها. خلو الوصف على قد ما تقدرون مضحك، وبدّلوا.", en: "One explains a familiar recipe without naming the dish; the other guesses it. Make the explanation playful and switch roles."), "acting"),
+        "timed-050": (.init(ar: "عشر ريال", en: "Ten riyals"), .init(ar: "تحدّوا بعض: وش أمتع فكرة لطلعة قريبة بميزانية خيالية عشرة ريال؟ كل واحد يدافع عن فكرته بجملة، واختاروا الأمتع.", en: "Challenge each other to invent the most fun nearby outing with an imaginary ten-riyal budget. Pitch each idea in one line and pick the most fun."), "invention"),
+        "timed-051": (.init(ar: "شكراً على هذي", en: "Thanks for that"), .init(ar: "كل واحد يذكر تصرفًا صغيرًا سواه الثاني وخفف عنه اليوم، ويعطيه رد شكر بطريقته، بدون خطاب رسمي.", en: "Each name a small thing your partner did that made today easier and thank them in your own words, without a formal speech."), "conversation"),
+        "timed-056": (.init(ar: "آخر لقطة", en: "Last little scene"), .init(ar: "كل واحد يختار أكثر لحظة ضحكته في الجلسة ويعيد منها حركة أو جملة. إذا ما فيه لحظة، اخترعوا لقطة ختام بسيطة.", en: "Each pick the moment that made you laugh most in this session and replay a gesture or line. If none comes to mind, invent a simple closing scene."), "conversation")
+    ]
+
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
         var card = original
         if let edit = playfulEdits[card.id] {
@@ -712,6 +727,13 @@ enum NativeRules {
             card.title = .init(ar: "كلمة أخيرة", en: "One last word")
             card.text = .init(ar: "كل واحد يقول للثاني كلمة واحدة يتمنى تظل معه بعد اللعبة. إذا ودكم، خلوها بداية سوالفكم بدون الجوال.", en: "Each give your partner one word you hope they carry away from the game. If you like, let it start your conversation without the phone.")
             if !card.tags.contains("spoken") { card.tags.append("spoken") }
+        }
+        if let edit = everydayChallenges[card.id] {
+            card.title = edit.0
+            card.text = edit.1
+            card.role = "together"
+            card.tags.removeAll { ["acting", "invention", "conversation"].contains($0) }
+            card.tags.append(edit.2)
         }
         // The guessing prompts are light preferences, not escalation levels.
         if card.game == "mind" { card.stage = 1 }
