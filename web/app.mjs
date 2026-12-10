@@ -4,6 +4,7 @@ import {weeklyExperience,unlockedRewards,recommendGame} from '../core/retention.
 import {track,exportAnalytics} from '../core/analytics.mjs';
 import {paths,followups,endings} from './journey-copy.mjs';
 import {games,stageNames,achievementNames} from './catalog.mjs';
+import {localLibrary} from './local-library.mjs';
 import {translator,localized} from './i18n.mjs';
 import {element as h,button,field} from './dom.mjs';
 import {savePrivate,loadPrivate,erasePrivate} from './secure-store.mjs';
@@ -294,16 +295,14 @@ function sessionPreferencesPanel() {
   const husband = h('input',{value:preferences().players.husband,maxLength:40,placeholder:t('husband'),autocomplete:'off',id:'husband-name'});
   const wife = h('input',{value:preferences().players.wife,maxLength:40,placeholder:t('wife'),autocomplete:'off',id:'wife-name'});
   const age = selectInput(t('ages').map((label,index) => ({value:index+1,label})),preferences().relationshipAge,{id:'relationship-age'});
-  const duration = selectInput([5,15,30,60,0].map(value => ({value,label:value ? value+' '+t('minutes') : t('open')})),preferences().durationMinutes,{id:'session-duration'});
-  const rounds = selectInput([5,10,15,20,30].map(value => ({value,label:String(value)})),preferences().rounds,{id:'round-count'});
   const level = selectInput([1,2,3,4,5].map(value => ({value,label:value+' · '+loc(stageNames[value-1])})),preferences().level,{id:'comfort-level'});
   const partnerLevel = selectInput([1,2,3,4,5].map(value => ({value,label:value+' · '+loc(stageNames[value-1])})),preferences().partnerLevels?.wife ?? preferences().level,{id:'partner-comfort'});
   const mood = selectInput([{value:'surprise',label:say('على ذوق اللحظة','Let the evening unfold')},{value:'playful',label:say('ضحك وتحديات','Laughter and activity')},{value:'calm',label:say('هدوء وسوالف','Quiet conversation')}],preferences().mood,{id:'session-mood'});
   function capturePreferences() {
     preferences().players = {husband:husband.value.trim(),wife:wife.value.trim()};
     preferences().relationshipAge = Number(age.value);
-    preferences().durationMinutes = Number(duration.value);
-    preferences().rounds = Number(rounds.value);
+    preferences().durationMinutes = 0;
+    preferences().rounds = 60;
     preferences().level = Number(level.value);
     preferences().maxStage = Number(level.value);
     preferences().partnerLevels = {husband:Number(level.value),wife:Number(partnerLevel.value)};
@@ -873,6 +872,9 @@ async function boot() {
     if(!response.ok) throw new Error('Content unavailable');
     library=await response.json();
     if(!Array.isArray(library) || library.length<1000) throw new Error('Incomplete content');
+    library=localLibrary(library);
+    // Preserve the old history, but obsolete timer-based sessions cannot be resumed.
+    data.sessions=Object.fromEntries(Object.entries(data.sessions).filter(([id,saved])=>gameById(id) && saved?.settings?.untimed===true));
     // Graphics are optional: never let a mobile GPU failure block local play.
     render();
     recordEvent('app_opened');
