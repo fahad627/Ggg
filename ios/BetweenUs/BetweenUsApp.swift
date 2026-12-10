@@ -35,7 +35,6 @@ struct BetweenUsRoot: View {
     @State private var setupGame: NativeGame?
     @State private var paywall = false
     @State private var custom = false
-    @State private var rooms = false
     @State private var legalDocument: NativeLegalDocument?
     @State private var eraseConfirmation = false
     private var language: Language { Language(rawValue: languageCode) ?? .ar }
@@ -74,7 +73,6 @@ struct BetweenUsRoot: View {
         }
         .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language).onAppear { model.log("paywall_viewed") } }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
-        .sheet(isPresented: $rooms) { RoomsView(language: language, settings: model.archive.settings) }
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
         .fullScreenCover(isPresented: $model.showSession) {
             ZStack {
@@ -183,8 +181,6 @@ struct BetweenUsRoot: View {
                     Text(t("أول تجربة تنتظركم. اختاروا عالمكم من اكتشف.", "Your first experience is waiting. Choose a world in Discover."))
                         .foregroundStyle(.secondary)
                 }
-                Button { rooms = true } label: { Label(t("غرفة على جهازين", "A room for two phones"), systemImage: "iphone.gen3.radiowaves.left.and.right") }
-                    .buttonStyle(WorldButton(filled: false))
                 Button { custom = true } label: { Label(t("نكتب بطاقة لنا", "Create a card for us"), systemImage: "square.and.pencil") }
                     .buttonStyle(WorldButton(filled: false))
                 if !model.archive.customCards.isEmpty {
@@ -274,7 +270,7 @@ struct BetweenUsRoot: View {
                 }))
                 Button(t("مسح سجل البطاقات", "Clear card history")) { model.archive.history = []; model.persist() }
                 Button(t("حذف كل بيانات الجهاز", "Delete all local data"), role: .destructive) { eraseConfirmation = true }
-                Text(t("الرسائل والجلسة محفوظة محليًا بملف مشفّر، ومفتاحه في Keychain. اللعب بالغرف يحتاج موافقة منفصلة.", "Messages and the session are stored locally in an encrypted file with a Keychain key. Room play requires separate consent."))
+                Text(t("الرسائل والجلسة محفوظة محليًا بملف مشفّر، ومفتاحه في Keychain.", "Messages and the session are stored locally in an encrypted file with a Keychain key."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Section(t("سجل تجربة اختياري", "Optional experience log")) {
