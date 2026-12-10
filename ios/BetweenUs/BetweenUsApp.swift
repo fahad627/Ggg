@@ -116,7 +116,7 @@ struct BetweenUsRoot: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(t("تضحكون أكثر، وتعرفون بعض أكثر.", "Laugh more. Discover more about each other.")).font(.subheadline.weight(.semibold))
                 Button { about = true } label: {
-                    Label(t("وش فكرة بيننا؟", "What is Between Us about?"), systemImage: "book.closed").font(.caption)
+                    Label(t("مستوحاة من كتب العلاقات · اعرفوا أكثر", "Inspired by relationship books · Learn more"), systemImage: "book.closed").font(.caption)
                 }.frame(minHeight: 32)
             }.padding(.horizontal, 24)
             TabView(selection: $selected) {
@@ -139,7 +139,7 @@ struct BetweenUsRoot: View {
                             Spacer()
                             Text(t("جهاز واحد", "One phone"))
                         }.font(.caption).foregroundStyle(.secondary)
-                        Button(t("نبدأ التجربة", "Start this experience")) { open(game) }.buttonStyle(WorldButton())
+                        Button(t("يلا نلعب", "Let’s play")) { open(game) }.buttonStyle(WorldButton())
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 18)
