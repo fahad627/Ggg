@@ -91,8 +91,8 @@ struct PlayerSettings: Codable, Equatable {
     var husband = ""
     var wife = ""
     var relationshipAge = 1
-    var rounds = 5
-    var durationMinutes = 5
+    var rounds = 10
+    var durationMinutes = 0
     var level = 5
     var partnerLevel: Int? = nil
     var journeyEnabled: Bool? = true
@@ -153,6 +153,9 @@ struct NativeSession: Codable, Identifiable {
     var followup: String? = nil
     var reserve: [LibraryCard]? = nil
     var bonusAccepted: Bool? = nil
+    var guessPoints: [String: Int]? = nil
+    var guessAttempts: [String: Int]? = nil
+    var dailyKey: String? = nil
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -167,7 +170,7 @@ struct Achievement: Codable, Identifiable {
 }
 
 struct UserArchive: Codable {
-    var version = 2
+    var version = 3
     var settings = PlayerSettings()
     var session: NativeSession?
     var history: [String] = []
@@ -177,6 +180,8 @@ struct UserArchive: Codable {
     var completedMoments = 0
     var playedGames: [String] = []
     var events: [ProductEvent]? = nil
+    var completedDailyKey: String? = nil
+    var favoriteGames: [String]? = nil
 }
 
 struct ProductEvent: Codable {
@@ -199,6 +204,13 @@ enum WeeklyInvitation {
         let en = ["A night for laughter", "How well do you know each other?", "A story worth returning to", "Little surprises tonight", "Five moments for us"]
         return language.text(ar[index()], en[index()])
     }
+}
+
+enum DailyInvitation {
+    static func day(at date: Date = Date()) -> Int {
+        Int(floor((date.timeIntervalSince1970 + 3 * 3600) / 86400))
+    }
+    static func key(at date: Date = Date()) -> String { String(day(at: date)) }
 }
 
 enum NativeRules {
@@ -467,6 +479,42 @@ enum NativeRules {
         }
     }
 
+    static func requiresConsent(_ card: LibraryCard?) -> Bool {
+        guard let card, card.kind == "action" else { return false }
+        return card.game == "afterhours" || (card.game == "story" && card.stage >= 4) ||
+            (card.game == "timed" && ["timed-018", "timed-032", "timed-033", "timed-053"].contains(card.id))
+    }
+
+    static func canResume(_ session: NativeSession, unlocked: Bool) -> Bool {
+        NativeGame.activeGames.contains(session.game) &&
+            (unlocked || (session.cards.allSatisfy(isPreviewCard) && (session.reserve ?? []).allSatisfy(isPreviewCard)))
+    }
+
+    static func dailySession(settings: PlayerSettings, library: [LibraryCard], date: Date = Date()) -> NativeSession? {
+        let day = DailyInvitation.day(at: date)
+        let rotation: [NativeGame] = [.timed, .mind, .story, .afterhours]
+        for offset in 0..<rotation.count {
+            let game = rotation[((day % rotation.count + rotation.count) % rotation.count + offset) % rotation.count]
+            var eligible = library.filter {
+                $0.game == game.rawValue && isPreviewCard($0) &&
+                ($0.age == 0 || $0.age == settings.relationshipAge) &&
+                $0.stage <= settings.effectiveLevel && !$0.tags.contains(where: settings.excludedTags.contains)
+            }.sorted { $0.id < $1.id }
+            if game == .timed {
+                let playful = eligible.filter { $0.stage == 1 }
+                if !playful.isEmpty { eligible = playful }
+            }
+            guard !eligible.isEmpty else { continue }
+            let pick = ((day % eligible.count) + eligible.count) % eligible.count
+            var session = NativeSession(game: game, settings: settings, cards: [eligible[pick]])
+            // Daily challenge is one fixed prompt; it never unlocks paid content.
+            session.reserve = [eligible[pick]]
+            session.dailyKey = DailyInvitation.key(at: date)
+            return session
+        }
+        return nil
+    }
+
     static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
         guard unlocked || NativeGame.activeGames.contains(game) || game.isFree else { return nil }
         let age = settings.relationshipAge
@@ -487,7 +535,7 @@ enum NativeRules {
             return (seen[left.id] ?? -1) < (seen[right.id] ?? -1)
         }
         let selected: [LibraryCard]
-        if game == .story || game == .afterhours {
+        if game == .story || game == .afterhours || game == .timed {
             let stages = Set(ordered.map(\.stage)).sorted()
             guard !stages.isEmpty else { return nil }
             let target = min(ordered.count, max(settings.rounds, stages.count))
@@ -522,6 +570,17 @@ enum NativeRules {
                 }
             }
             selected = chosen
+        } else if game == .mind {
+            var remaining = ordered
+            var picks: [LibraryCard] = []
+            while !remaining.isEmpty && picks.count < max(1, settings.rounds) {
+                let fresh = remaining.filter { seen[$0.id] == nil }
+                let candidates = fresh.isEmpty ? remaining : fresh
+                let next = candidates.max { rhythmScore($0, after: picks.last, game: game) < rhythmScore($1, after: picks.last, game: game) } ?? remaining[0]
+                picks.append(next)
+                remaining.removeAll { $0.id == next.id }
+            }
+            selected = picks
         } else {
             selected = Array(ordered.prefix(max(1, settings.rounds)))
         }
@@ -546,7 +605,7 @@ enum NativeRules {
     }
 
     static func prioritize(_ session: inout NativeSession, history: [String] = []) {
-        guard let current = session.card, !(session.index == 0 && current.intro == true) else { return }
+        guard session.dailyKey == nil, let current = session.card, !(session.index == 0 && current.intro == true) else { return }
         let pathTags = session.journeyPath == "play" ? ["play", "adventure"] : session.journeyPath == "heart" ? ["memories", "appreciation", "support"] : session.journeyPath == "wonder" ? ["plans", "expression", "dreams"] : []
         let used = Set(session.cards.map(\.id))
         let role = session.firstRole == "husband" ? "wife" : "husband"
@@ -572,6 +631,16 @@ enum NativeRules {
         var available = (session.reserve ?? Array(session.cards.dropFirst(session.index))).filter {
             !used.contains($0.id) && ["either", "together", session.actor].contains($0.role) &&
             (session.game != .timed || $0.stage == session.stage)
+        }
+        if session.game == .timed {
+            var result: [LibraryCard] = []
+            // Prefer three distinct activities, not just the first three reserve entries.
+            while !available.isEmpty && result.count < 3 {
+                let candidate = available.max { rhythmScore($0, after: result.last, game: .timed) < rhythmScore($1, after: result.last, game: .timed) } ?? available[0]
+                result.append(candidate)
+                available.removeAll { $0.id == candidate.id }
+            }
+            return result
         }
         var result: [LibraryCard] = []
         for kind in ["action", "question", "question"] {
