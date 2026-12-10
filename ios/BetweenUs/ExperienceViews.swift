@@ -42,7 +42,7 @@ struct SetupSheet: View {
                     .disabled(model.library.isEmpty)
                     .accessibilityIdentifier("start-native-session")
                     if model.issue == "filtered" {
-                        Text(t("ما لقينا بطاقات تناسب هالمستوى. اختاروا مستوى أعلى أو غيّروا المواضيع المستبعدة.", "No cards match this level. Choose a higher level or change your excluded topics."))
+                        Text(t("ما لقينا بطاقات تناسب اختياراتكم. تقدرون تعدلون تفضيلات المحتوى من الإعدادات.", "No cards match your preferences. You can update your content preferences in Settings."))
                             .font(.footnote).foregroundStyle(.red)
                     }
                 }
@@ -118,7 +118,7 @@ struct NativeSessionView: View {
                                 Text(t("مكتملة \(language.number(session.completed))", "\(session.completed) completed"))
                                 Spacer()
                                 if [.mind, .sync, .moments, .unspoken].contains(session.game) {
-                                    Text(t("نقاطكم \(language.number(session.score))", "Your points: \(session.score)"))
+                                    Text(session.game == .mind ? t("نقاطكم \(language.number(session.points ?? 0))", "Your points: \(session.points ?? 0)") : t("نقاطكم \(language.number(session.score))", "Your points: \(session.score)"))
                                 }
                             }.font(.footnote).foregroundStyle(.secondary)
                             Button(t("نتجاوز هالدور", "Skip this round")) { model.next(done: false) }
@@ -386,7 +386,6 @@ struct NativeSessionView: View {
                 Text(session.journeyPath == "play" ? t("حكايتكم فيها مساحة للضحك. اختاروا اسمًا طريفًا لها وقولوه سوا.", "You made room for laughter. Give tonight a playful name and say it together.") : session.journeyPath == "heart" ? t("عطيتوا بعض وقتًا يسمع فيه كل واحد الثاني. اختموا بكلمة تقدير إذا ودكم.", "You gave each other time to be heard. Close with a word of appreciation if you like.") : t("اتركوا لليلة الجاية مساحة لمفاجأة صغيرة، وخلو الشاشة ترتاح.", "Leave room for a little surprise next time, and let the screen rest."))
                 ShareLink(item: "Between Us · A World for Two · \(session.completed) shared moments") { Label(t("تذكار بدون تفاصيل خاصة", "A keepsake without private details"), systemImage: "square.and.arrow.up") }
             }
-            if session.durationExpired { Text(t("خلص الوقت اللي اخترتوه.", "Your chosen session time is complete.")).foregroundStyle(.secondary) }
             if !session.savedLetters.isEmpty {
                 ForEach(session.savedLetters) { pair in
                     VStack(alignment: .leading, spacing: 10) {
