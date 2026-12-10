@@ -181,7 +181,6 @@ struct UserArchive: Codable {
     var playedGames: [String] = []
     var events: [ProductEvent]? = nil
     var completedDailyKey: String? = nil
-    var favoriteGames: [String]? = nil
 }
 
 struct ProductEvent: Codable {
@@ -626,17 +625,22 @@ enum NativeRules {
         session.cards[session.index] = best
     }
 
-    static func doorCards(_ session: NativeSession) -> [LibraryCard] {
+    static func doorCards(_ session: NativeSession, history: [String] = []) -> [LibraryCard] {
         let used = Set(session.cards.prefix(session.index).map(\.id))
         var available = (session.reserve ?? Array(session.cards.dropFirst(session.index))).filter {
             !used.contains($0.id) && ["either", "together", session.actor].contains($0.role) &&
             (session.game != .timed || $0.stage == session.stage)
         }
         if session.game == .timed {
+            let seen = Set(history)
             var result: [LibraryCard] = []
             // Prefer three distinct activities, not just the first three reserve entries.
             while !available.isEmpty && result.count < 3 {
-                let candidate = available.max { rhythmScore($0, after: result.last, game: .timed) < rhythmScore($1, after: result.last, game: .timed) } ?? available[0]
+                let candidate = available.max { lhs, rhs in
+                    let left = rhythmScore(lhs, after: result.last, game: .timed) + (seen.contains(lhs.id) ? 0 : 12)
+                    let right = rhythmScore(rhs, after: result.last, game: .timed) + (seen.contains(rhs.id) ? 0 : 12)
+                    return left < right
+                } ?? available[0]
                 result.append(candidate)
                 available.removeAll { $0.id == candidate.id }
             }
