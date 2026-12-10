@@ -104,6 +104,7 @@ final class AppModel: ObservableObject {
             prepared.actor = role
             prepared.firstRole = role
         }
+        openActiveRound(&prepared)
         archive.session = prepared
         if issue == "filtered" { issue = nil }
         log("game_selected", game: prepared.game)
@@ -113,9 +114,34 @@ final class AppModel: ObservableObject {
         feedback()
     }
 
+    // On a shared phone, only the secret choice or mystery gift is concealed.
+    private func openActiveRound(_ session: inout NativeSession) {
+        guard !session.isFinished, NativeGame.activeGames.contains(session.game) else { return }
+        switch session.game {
+        case .mind:
+            session.phase = session.answers.isEmpty ? "answer" : "guess"
+        case .timed:
+            if session.dailyKey != nil || NativeRules.doorCards(session, history: archive.history).isEmpty {
+                session.phase = NativeRules.requiresConsent(session.card) ? "consent" : "prompt"
+            } else {
+                session.phase = "doors"
+            }
+        default:
+            session.phase = NativeRules.requiresConsent(session.card) && session.activityConsents.count != 2 ? "consent" : "prompt"
+        }
+        if session.phase != "doors" { remember(session.card) }
+    }
+
     func reveal() {
         guard var session = archive.session, !session.isFinished, session.phase == "hidden" else { return }
         if session.index == 0 && session.answers.isEmpty && session.activityConsents.isEmpty { log("first_reveal_completed", game: session.game, stage: session.stage) }
+        if NativeGame.activeGames.contains(session.game) {
+            openActiveRound(&session)
+            archive.session = session
+            persist()
+            feedback()
+            return
+        }
         if NativeRules.requiresConsent(session.card) && !session.activityConsents.isEmpty { session.phase = "consent" }
         else if session.game == .timed && session.dailyKey != nil { session.phase = NativeRules.requiresConsent(session.card) ? "consent" : "prompt" }
         else if session.game == .curtain || session.game == .timed {
@@ -156,6 +182,7 @@ final class AppModel: ObservableObject {
     func answer(_ value: String, year: Int? = nil) {
         guard var session = archive.session, !session.isFinished,
               ["answer", "guess", "write", "memory"].contains(session.phase) else { return }
+        if session.game == .mind && session.phase != "answer" { return }
         let trimmed = String(value.trimmingCharacters(in: .whitespacesAndNewlines).prefix(1200))
         guard !trimmed.isEmpty else { return }
         if session.card?.kind == "choice", session.card?.options?.contains(where: { $0.id == trimmed }) != true { return }
@@ -164,6 +191,15 @@ final class AppModel: ObservableObject {
             session.memories.append(.init(title: trimmed, year: year, role: session.actor))
         }
         session.answers[session.actor] = trimmed
+        if session.game == .mind {
+            session.actor = session.otherRole
+            session.phase = "guess"
+            session.updatedAt = Date()
+            archive.session = session
+            persist()
+            feedback()
+            return
+        }
         if session.pairReady {
             if session.game == .messages {
                 session.revealAt = Date().addingTimeInterval(TimeInterval(session.settings.messageDelaySeconds))
@@ -210,6 +246,36 @@ final class AppModel: ObservableObject {
         feedback()
     }
 
+    func revealMindChoice() {
+        guard var session = archive.session, session.game == .mind, session.phase == "guess",
+              session.answers[session.otherRole] != nil else { return }
+        session.phase = "mindReveal"
+        archive.session = session
+        persist()
+        feedback()
+    }
+
+    // Both players hear the spoken guess; self-report the outcome once, then advance.
+    func judgeMind(correct matched: Bool) {
+        guard var session = archive.session, session.game == .mind, session.phase == "mindReveal",
+              session.answers[session.otherRole] != nil else { return }
+        var attempts = session.guessAttempts ?? [:]
+        var correct = session.guessPoints ?? [:]
+        attempts[session.actor, default: 0] += 1
+        if matched {
+            correct[session.actor, default: 0] += 1
+            session.score += 1
+        }
+        session.guessAttempts = attempts
+        session.guessPoints = correct
+        session.streak = matched ? (session.streak ?? 0) + 1 : 0
+        session.bestStreak = max(session.bestStreak ?? 0, session.streak ?? 0)
+        session.points = (session.points ?? 0) + (matched ? 10 + min((session.streak ?? 1) - 1, 3) * 5 : 0)
+        session.phase = "result"
+        archive.session = session
+        next(done: true)
+    }
+
     func moveMemory(_ id: String, offset: Int) {
         guard var session = archive.session, session.phase == "timeline", !session.timelineChecked,
               let index = session.timelineOrder.firstIndex(of: id) else { return }
@@ -248,19 +314,16 @@ final class AppModel: ObservableObject {
         feedback()
     }
 
+    // One shared confirmation, after both have agreed aloud.
     func consentToActivity() {
         guard var session = archive.session, NativeRules.requiresConsent(session.card),
-              session.phase == "consent", !session.activityConsents.contains(session.actor) else { return }
-        session.activityConsents.append(session.actor)
-        if session.activityConsents.count == 2 {
-            session.actor = session.firstRole
-            session.phase = "prompt"
-        } else {
-            session.actor = session.otherRole
-            session.phase = "hidden"
-        }
+              session.phase == "consent" else { return }
+        session.activityConsents = ["husband", "wife"]
+        session.actor = session.firstRole
+        session.phase = "prompt"
         archive.session = session
         persist()
+        feedback()
     }
 
     func timer() {
@@ -317,6 +380,7 @@ final class AppModel: ObservableObject {
         session.timelineOrder = []
         session.timelineChecked = false
         session.followup = nil
+        openActiveRound(&session)
         session.updatedAt = Date()
         if session.isFinished {
             if let dailyKey = session.dailyKey, session.completed > 0 { archive.completedDailyKey = dailyKey }
@@ -332,19 +396,29 @@ final class AppModel: ObservableObject {
         feedback(finish: session.isFinished)
     }
 
-    // Continue sessions saved by older versions at the removed route-selection screen.
+    // Upgrade sessions saved by older handoff and timer-based versions.
     func resumeLegacyStoryPath() {
-        guard var session = archive.session else { return }
-        if session.phase == "path" {
-            session.phase = "hidden"
-        } else if NativeGame.activeGames.contains(session.game) && ["timerReady", "running"].contains(session.phase) {
+        guard var session = archive.session, !session.isFinished, NativeGame.activeGames.contains(session.game) else { return }
+        if session.game == .mind {
+            if ["hidden", "path"].contains(session.phase) {
+                openActiveRound(&session)
+            } else { return }
+        } else if session.game == .timed {
+            guard ["hidden", "path", "timerReady", "running"].contains(session.phase) else { return }
             session.deadline = nil
-            if NativeRules.requiresConsent(session.card) && session.activityConsents.count != 2 {
-                session.phase = "hidden"
-            } else {
-                session.phase = "prompt"
-            }
-        } else { return }
+            if !session.activityConsents.isEmpty {
+                session.phase = session.activityConsents.count == 2 ? "prompt" : "consent"
+            } else if ["timerReady", "running"].contains(session.phase) {
+                session.phase = NativeRules.requiresConsent(session.card) ? "consent" : "prompt"
+            } else { openActiveRound(&session) }
+        } else {
+            guard ["hidden", "path", "answer", "guess", "result", "timerReady", "running"].contains(session.phase) else { return }
+            session.answers = [:]
+            session.deadline = nil
+            session.actor = session.firstRole
+            if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
+            openActiveRound(&session)
+        }
         archive.session = session
         persist()
     }
