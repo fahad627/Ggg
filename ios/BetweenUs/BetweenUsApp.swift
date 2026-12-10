@@ -67,7 +67,7 @@ struct BetweenUsRoot: View {
         .sheet(item: $setupGame) { game in
             SetupSheet(game: game, model: model, language: language, unlocked: storefront.unlocked) { setupGame = nil }
         }
-        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.filter { card in NativeGame.activeGames.contains { $0.rawValue == card.game } }.count, language: language).onAppear { model.log("paywall_viewed") } }
+        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, library: model.library, language: language).onAppear { model.log("paywall_viewed") } }
         .sheet(isPresented: $about) { AboutBetweenUs(language: language) }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
@@ -114,10 +114,10 @@ struct BetweenUsRoot: View {
     private var discover: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 5) {
-                Text(t("تضحكون أكثر، وتعرفون بعض أكثر.", "Laugh more. Discover more about each other.")).font(.subheadline.weight(.semibold))
+                Text(t("لعبة للزوجين: تضحكون أكثر وتعرفون بعض أكثر.", "A game for couples: laugh more and discover more about each other.")).font(.subheadline.weight(.semibold))
                 Button { about = true } label: {
                     Label(t("مستوحاة من كتب العلاقات · اعرفوا أكثر", "Inspired by relationship books · Learn more"), systemImage: "book.closed").font(.caption)
-                }.frame(minHeight: 32)
+                }.frame(minHeight: 44)
             }.padding(.horizontal, 24)
             TabView(selection: $selected) {
                 ForEach(NativeGame.activeGames) { game in
@@ -314,7 +314,7 @@ struct AboutBetweenUs: View {
                         idea("moon.stars", "آخر السهرة", "After Hours", "غزل وكلام من القلب، بالأسلوب والحدود اللي تناسبكم.", "Affection and heartfelt conversation, on your own terms.")
                     }.worldPanel()
                     Text(t("وش وراء الفكرة؟", "The ideas behind the game")).font(.title2.bold())
-                    Text(t("المحتوى أصلي ومستلهَم من موضوعات عامة في كتب ومواد منشورة عن العلاقات. اخترنا منها أفكار معرفة الشريك والتقدير والاستماع والمرح المشترك، وحوّلناها إلى تجارب لعب مستقلة.", "Our original content draws on broad themes from published relationship books and resources: knowing your partner, appreciation, listening and shared enjoyment, reimagined as independent games."))
+                    Text(t("الأسئلة والتحديات من صياغة بيننا. استلهمنا من كتب ومصادر عن العلاقات أفكار معرفة الشريك والتقدير والاستماع والمرح المشترك، وحوّلناها إلى لعب بطابع سعودي.", "Our prompts and challenges are written for Between Us. Ideas from relationship books and resources—knowing your partner, appreciation, listening and shared fun—inspire an original game with a Saudi touch."))
                     reference("John Gottman — The Seven Principles for Making Marriage Work", "معرفة عالم الشريك والتقدير.", "Knowing your partner and expressing appreciation.", "https://www.gottman.com/blog/the-sound-relationship-house-build-love-maps/")
                     reference("Eight Dates", "تنويع الحوار والمرح والوقت المشترك.", "Varied conversation, fun and shared time.", "https://www.gottman.com/blog/the-eight-conversations-that-matter-most-in-relationships/")
                     reference("Sue Johnson — Hold Me Tight", "الاستماع وفهم الاحتياجات العاطفية.", "Listening and understanding emotional needs.", "https://drsuejohnson.com/books/")
