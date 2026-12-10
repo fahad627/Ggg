@@ -13,7 +13,7 @@ struct PurchaseSheet: View {
                 VStack(alignment: .leading, spacing: 20) {
                     WorldScene(game: .story, stage: 5).frame(height: 230).clipShape(RoundedRectangle(cornerRadius: 28))
                     Text(t("عالم كامل لشخصين", "A whole world for two")).font(.largeTitle.bold())
-                    Text(t("شراء واحد يفتح الألعاب الأربع، والجزر الخمس، ومكتبة المحتوى المضمّنة.", "One purchase unlocks all four games, all five islands, and the included content library."))
+                    Text(t("جربوا الألعاب الأربع مجانًا، وافتحوا جميع البطاقات والجزر الخمس بدفعة واحدة.", "Try all four games free, then unlock every card and all five islands with one purchase."))
                         .foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 14) {
                         Label(t("\(language.number(count)) تفاعل مضمن بالنسخة الحالية", "\(count) interactions in the current library"), systemImage: "text.book.closed")
@@ -26,7 +26,7 @@ struct PurchaseSheet: View {
                             Image(systemName: game.symbol).frame(width: 30).foregroundStyle(Color.sunset)
                             Text(game.title.text(language))
                             Spacer()
-                            if game.isFree { Text(t("مجانية أصلًا", "Already free")).font(.caption).foregroundStyle(.secondary) }
+                            Text(t("كل البطاقات", "All cards")).font(.caption).foregroundStyle(.secondary)
                         }
                     }
                     if storefront.unlocked {
