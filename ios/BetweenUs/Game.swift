@@ -889,9 +889,21 @@ enum NativeRules {
                     let fresh = available.filter { seen[$0.id] == nil }
                     var candidates = fresh.isEmpty ? available : fresh
                     // Each new story opens with a playful shared choice when possible.
-                    if chosen.isEmpty && game == .story {
-                        let introductions = candidates.filter { $0.intro == true }
-                        if !introductions.isEmpty { candidates = introductions }
+                    if game == .story {
+                        if chosen.isEmpty {
+                            let introductions = candidates.filter { $0.intro == true }
+                            if !introductions.isEmpty { candidates = introductions }
+                        } else {
+                            // Give the session at least one real activity and one conversation
+                            // whenever the current stage and eligible content permit.
+                            for kind in ["action", "question"] where !chosen.contains(where: { $0.kind == kind }) {
+                                let missing = candidates.filter { $0.kind == kind }
+                                if !missing.isEmpty {
+                                    candidates = missing
+                                    break
+                                }
+                            }
+                        }
                     }
                     // Prefer a change of interaction and emotional theme, without crossing stages.
                     let next = candidates.max { left, right in
@@ -953,7 +965,7 @@ enum NativeRules {
             return freshness + rhythm + preference + (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 2) - avoided * 3
         }
         var best = current
-        for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) {
+        for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) && (session.game != .story || card.kind == current.kind) {
             if score(card) > score(best) { best = card }
         }
         session.cards[session.index] = best
