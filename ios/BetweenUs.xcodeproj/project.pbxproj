@@ -26,7 +26,6 @@
     2EB51428ACF2B0B16AB6A7E1 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Game.swift; sourceTree = "<group>"; };
     35AD5388A5A4ED66C1329A4E = { isa = PBXBuildFile; fileRef = 2EB51428ACF2B0B16AB6A7E1; };
     E88A794CFB81C2799C41C502 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RoomsView.swift; sourceTree = "<group>"; };
-    1DED3B1C922F427213729CFC = { isa = PBXBuildFile; fileRef = E88A794CFB81C2799C41C502; };
     E3A1EA31FFE62A82EC40424C = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureStore.swift; sourceTree = "<group>"; };
     5973D891630BACE9162FE311 = { isa = PBXBuildFile; fileRef = E3A1EA31FFE62A82EC40424C; };
     73BD2027EF76D32C759F785B = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Storefront.swift; sourceTree = "<group>"; };
@@ -65,7 +64,7 @@
     1B1CCD35ECCD1C1398A05BCD = { isa = XCBuildConfiguration; baseConfigurationReference = 89A7F564DC50C3C2455A280D; name = Debug; buildSettings = { ENABLE_TESTABILITY = YES; ENABLE_PREVIEWS = YES; }; };
     529E333C1DFD8191ED70E2AE = { isa = XCBuildConfiguration; baseConfigurationReference = 89A7F564DC50C3C2455A280D; name = Release; buildSettings = { VALIDATE_PRODUCT = YES; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; }; };
     2C310D48F35A4AEEC331195D = { isa = XCConfigurationList; buildConfigurations = (1B1CCD35ECCD1C1398A05BCD, 529E333C1DFD8191ED70E2AE); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
-    3FE63DB5A2B17FFF2023BD88 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (F6B5F45FFF55524ACEAAED39, 718A5DBDCABA879267506507, D90D935DFF04A73340AF53B5, 35AD5388A5A4ED66C1329A4E, 1DED3B1C922F427213729CFC, 5973D891630BACE9162FE311, C93807F53FE4549BFCEBEF83, FE90C8E1C4AA262C5A5A964D, EC0388E6FC15BF07D7229A84); runOnlyForDeploymentPostprocessing = 0; };
+    3FE63DB5A2B17FFF2023BD88 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (F6B5F45FFF55524ACEAAED39, 718A5DBDCABA879267506507, D90D935DFF04A73340AF53B5, 35AD5388A5A4ED66C1329A4E, 5973D891630BACE9162FE311, C93807F53FE4549BFCEBEF83, FE90C8E1C4AA262C5A5A964D, EC0388E6FC15BF07D7229A84); runOnlyForDeploymentPostprocessing = 0; };
     940FDBCE4D336E493F21FB2E = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
     83ABBFF8D13DFD5BDDF43814 = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (ABCDEF0123456789ABCDEF11, ABCDEF0123456789ABCDEF07, ABCDEF0123456789ABCDEF09, ABCDEF0123456789ABCDEF05, 222F0DBFFE5EB23DCD3FD16F, ECEEA0346EA710E5EAA22643, 7A772B61527AF2D41B764326, 0DED629397C31306B34DD16A, 7DF993E326C096523F51DEE8); runOnlyForDeploymentPostprocessing = 0; };
     817FAD4B07551710E0E2CCD5 = { isa = PBXNativeTarget; name = BetweenUs; productName = BetweenUs; productReference = 702AF7A1B0027DC66F7DCDAB; productType = "com.apple.product-type.application"; buildConfigurationList = 2C310D48F35A4AEEC331195D; buildPhases = (3FE63DB5A2B17FFF2023BD88, 940FDBCE4D336E493F21FB2E, 83ABBFF8D13DFD5BDDF43814); buildRules = (); dependencies = (); };
