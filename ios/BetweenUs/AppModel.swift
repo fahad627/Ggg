@@ -35,8 +35,10 @@ final class AppModel: ObservableObject {
             }
         }
         catch { issue = "storage"; canSave = false }
-        do { library = try NativeRules.library() }
-        catch { issue = "content" }
+        do {
+            library = try NativeRules.library()
+            refreshSavedContent()
+        } catch { issue = "content" }
     }
 
     func persist() {
@@ -88,7 +90,41 @@ final class AppModel: ObservableObject {
         prepare(session)
     }
 
+    func refreshSavedContent() {
+        guard var session = archive.session, !session.isFinished,
+              NativeGame.activeGames.contains(session.game), !library.isEmpty else { return }
+        let current = session.card
+        let latest = Dictionary(uniqueKeysWithValues: library.map { ($0.id, $0) })
+        var changed = false
+        for index in session.cards.indices where index >= session.index {
+            if let replacement = latest[session.cards[index].id], replacement != session.cards[index] {
+                session.cards[index] = replacement
+                changed = true
+            }
+        }
+        if let reserve = session.reserve {
+            let refreshed = reserve.map { latest[$0.id] ?? $0 }
+            if refreshed != reserve {
+                session.reserve = refreshed
+                changed = true
+            }
+        }
+        guard changed else { return }
+        if current != session.card {
+            // A changed question must not reuse a secret choice or consent from older wording.
+            session.answers = [:]
+            session.activityConsents = []
+            session.deadline = nil
+            session.actor = session.firstRole
+            session.phase = "hidden"
+            openActiveRound(&session)
+        }
+        archive.session = session
+        persist()
+    }
+
     func resume(unlocked: Bool) -> Bool {
+        refreshSavedContent()
         guard let session = archive.session, NativeRules.canResume(session, unlocked: unlocked) else { return false }
         showSession = true
         log("session_resumed", game: session.game)
@@ -276,8 +312,15 @@ final class AppModel: ObservableObject {
         session.bestStreak = max(session.bestStreak ?? 0, session.streak ?? 0)
         session.points = (session.points ?? 0) + (matched ? 10 + min((session.streak ?? 1) - 1, 3) * 5 : 0)
         session.phase = "result"
-        archive.session = session
-        next(done: true)
+        if session.index == session.cards.count - 1 && canOfferBonus(session) {
+            session.phase = "mindBonus"
+            archive.session = session
+            persist()
+            feedback()
+        } else {
+            archive.session = session
+            next(done: true)
+        }
     }
 
     func moveMemory(_ id: String, offset: Int) {
@@ -344,7 +387,7 @@ final class AppModel: ObservableObject {
     func next(done: Bool) {
         guard var session = archive.session, !session.isFinished else { return }
         if done {
-            guard ["prompt", "result", "running", "timeline", "followup"].contains(session.phase) else { return }
+            guard ["prompt", "result", "running", "timeline", "followup", "mindBonus"].contains(session.phase) else { return }
             if NativeRules.requiresConsent(session.card) && session.activityConsents.count != 2 { return }
             if session.phase == "timeline" && !session.timelineChecked { return }
             if session.phase == "running" && session.game != .unspoken {
@@ -389,11 +432,15 @@ final class AppModel: ObservableObject {
         session.updatedAt = Date()
         if session.isFinished {
             if let dailyKey = session.dailyKey, session.completed > 0 { archive.completedDailyKey = dailyKey }
-            archive.completedSessions += 1
-            if !archive.playedGames.contains(session.game.rawValue) { archive.playedGames.append(session.game.rawValue) }
             if session.settings.deleteMessagesAfterSession { session.memories = []; session.savedLetters = [] }
-            grantAchievements(session)
-            log("session_completed", game: session.game)
+            if session.completed > 0 {
+                archive.completedSessions += 1
+                if !archive.playedGames.contains(session.game.rawValue) { archive.playedGames.append(session.game.rawValue) }
+                grantAchievements(session)
+                log("session_completed", game: session.game)
+            } else {
+                log("session_abandoned", game: session.game)
+            }
         }
         if done && (session.isFinished || session.stage != previousStage) { log("stage_completed", game: session.game, stage: previousStage) }
         archive.session = session
@@ -434,17 +481,32 @@ final class AppModel: ObservableObject {
         archive.session = session; persist()
     }
 
-    func bonus() {
-        guard var session = archive.session, session.game == .mind, session.dailyKey == nil, session.phase == "result",
-              (session.bestStreak ?? 0) >= 3, session.bonusAccepted != true, session.cards.count <= 58 else { return }
+    private func bonusChoices(_ session: NativeSession) -> [LibraryCard] {
         let used = Set(session.cards.map(\.id))
         let candidates = (session.reserve ?? []).filter { !used.contains($0.id) }
         let fresh = candidates.filter { !archive.history.contains($0.id) }
-        let choices = Array((fresh + candidates.filter { archive.history.contains($0.id) }).prefix(2))
-        guard choices.count == 2 else { return }
-        session.cards.append(contentsOf: choices)
+        return Array((fresh + candidates.filter { archive.history.contains($0.id) }).prefix(2))
+    }
+
+    private func canOfferBonus(_ session: NativeSession) -> Bool {
+        session.game == .mind && session.dailyKey == nil && (session.bestStreak ?? 0) >= 3 &&
+        session.bonusAccepted != true && bonusChoices(session).count == 2
+    }
+
+    func bonus() {
+        guard var session = archive.session, ["mindBonus", "result"].contains(session.phase),
+              canOfferBonus(session) else { return }
+        let final = session.phase == "mindBonus"
+        session.cards.append(contentsOf: bonusChoices(session))
         session.bonusAccepted = true
-        archive.session = session; persist()
+        archive.session = session
+        if final { next(done: true) }
+        else { persist() }
+    }
+
+    func finishMindBonus() {
+        guard archive.session?.phase == "mindBonus" else { return }
+        next(done: true)
     }
 
     func erasePrivateAnswers() {
@@ -454,7 +516,11 @@ final class AppModel: ObservableObject {
         session.memories = []
         session.timelineOrder = []
         session.revealAt = nil
-        if !session.isFinished { session.phase = "hidden" }
+        if !session.isFinished {
+            session.phase = "hidden"
+            session.actor = session.firstRole
+            openActiveRound(&session)
+        }
         archive.session = session
         persist()
     }
