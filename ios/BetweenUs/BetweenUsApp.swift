@@ -115,7 +115,7 @@ struct BetweenUsRoot: View {
             Text(t("كل ليلة لها حكاية.", "Every night, a new story."))
                 .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 24)
             TabView(selection: $selected) {
-                ForEach(NativeGame.allCases) { game in
+                ForEach(NativeGame.activeGames) { game in
                     VStack(alignment: .leading, spacing: 14) {
                         WorldScene(game: game)
                             .frame(maxHeight: .infinity)
@@ -132,7 +132,7 @@ struct BetweenUsRoot: View {
                         HStack {
                             Label(t("على وقتكم", "At your pace"), systemImage: "clock")
                             Spacer()
-                            Text(t("جهاز واحد أو غرفة خاصة", "One phone or a private room"))
+                            Text(t("جهاز واحد", "One phone"))
                         }.font(.caption).foregroundStyle(.secondary)
                         Button(t("نبدأ التجربة", "Start this experience")) { open(game) }.buttonStyle(WorldButton())
                     }
@@ -144,7 +144,7 @@ struct BetweenUsRoot: View {
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
             .indexViewStyle(.page(backgroundDisplayMode: .always))
-            if let saved = model.archive.session, !saved.isFinished {
+            if let saved = model.archive.session, NativeGame.activeGames.contains(saved.game), !saved.isFinished {
                 Button(t("نكمّل جلستنا المحفوظة", "Continue our saved session")) { model.log("session_resumed", game: saved.game); model.showSession = true }.padding(.horizontal, 22).frame(minHeight: 44)
             }
             Button(WeeklyInvitation.title(language)) {
@@ -158,7 +158,7 @@ struct BetweenUsRoot: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 Text(t("تجاربنا", "Our experiences")).font(.largeTitle.bold())
-                if let session = model.archive.session {
+                if let session = model.archive.session, NativeGame.activeGames.contains(session.game) {
                     VStack(alignment: .leading, spacing: 12) {
                         Text(session.game.title.text(language)).font(.title2.bold())
                         Text(t("وصلتوا للدور \(language.number(min(session.index + 1, session.cards.count))) من \(language.number(session.cards.count))", "Round \(min(session.index + 1, session.cards.count)) of \(session.cards.count)"))
@@ -190,7 +190,7 @@ struct BetweenUsRoot: View {
                 if !model.archive.playedGames.isEmpty {
                     Text(t("عوالم زرناها", "Worlds we have visited")).font(.title2.bold())
                     ForEach(model.archive.playedGames, id: \.self) { raw in
-                        if let game = NativeGame(rawValue: raw) {
+                        if let game = NativeGame(rawValue: raw), NativeGame.activeGames.contains(game) {
                             Label(game.title.text(language), systemImage: game.symbol).font(.headline)
                         }
                     }
@@ -291,6 +291,7 @@ struct BetweenUsRoot: View {
     }
 
     private func open(_ game: NativeGame) {
+        guard NativeGame.activeGames.contains(game) else { return }
         if !game.isFree && game != .story && !storefront.unlocked { paywall = true }
         else { setupGame = game }
     }
