@@ -288,6 +288,25 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertNil(NativeRules.giftTwist(session))
     }
 
+    func testSaudiDialoguePreservesRolesAndGuessMeaning() throws {
+        let library = try NativeRules.library()
+        let cards = Dictionary(uniqueKeysWithValues: library.map { ($0.id, $0) })
+        let husband = try XCTUnwrap(cards["story-r6-t1-v1"])
+        let wife = try XCTUnwrap(cards["story-r6-t1-v2"])
+        XCTAssertEqual(husband.role, "husband")
+        XCTAssertEqual(wife.role, "wife")
+        XCTAssertTrue(husband.text.ar.hasPrefix("قل لزوجتك"))
+        XCTAssertTrue(wife.text.ar.hasPrefix("قولي لزوجك"))
+        let guess = try XCTUnwrap(cards["mind-042"])
+        XCTAssertEqual(guess.options?.map { $0.label.ar }, ["تسمعني لين أخلص", "تعطيني رأيك", "تسألني عن التفاصيل"])
+        XCTAssertEqual(guess.options?.count, 3)
+        for card in library where NativeGame.activeGames.contains(where: { $0.rawValue == card.game }) {
+            XCTAssertFalse(card.text.ar.contains("يا زوج،"), card.id)
+            XCTAssertFalse(card.text.ar.contains("يا زوجة،"), card.id)
+        }
+        XCTAssertTrue(NativeRules.requiresConsent(cards["afterhours-012"]))
+    }
+
     func testCrossGameConceptGroupsUseExistingCards() throws {
         let library = try NativeRules.library()
         let ids = Set(library.map(\.id))

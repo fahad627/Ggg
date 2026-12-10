@@ -142,7 +142,7 @@ struct BetweenUsRoot: View {
     private var discover: some View {
         VStack(alignment: .leading, spacing: 0) {
             VStack(alignment: .leading, spacing: 5) {
-                Text(t("لعبة للزوجين: تضحكون أكثر وتعرفون بعض أكثر.", "A game for couples: laugh more and discover more about each other.")).font(.subheadline.weight(.semibold))
+                Text(t("لعبة للزوجين، تضحكون وتكتشفون شي جديد عن بعض.", "A game for couples to share a laugh and discover something new about each other.")).font(.subheadline.weight(.semibold))
                 Button { about = true } label: {
                     Label(t("مستوحاة من كتب العلاقات · اعرفوا أكثر", "Inspired by relationship books · Learn more"), systemImage: "book.closed").font(.caption)
                 }.frame(minHeight: 44)
