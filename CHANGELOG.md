@@ -7,7 +7,7 @@
 - Enforce the lower of both partners’ comfort ceilings. Adapt eligible content using selected paths and bounded skip-topic signals, including reserve cards in a short journey.
 - Add guessing streak points and an optional extra round, conversation followups, differentiated curtain doors and a rare reveal.
 - Add rotating weekly invitations, earned starlight customization and a next-game suggestion within access rights.
-- Individually rewrite 89 interactions while preserving 1,008 IDs. Add husband/wife turn assignments without assigning stereotyped interests. Review lexical and cross-game semantic-overlap candidates.
+- Individually rewrite 90 interactions while preserving 1,008 IDs. Add husband/wife turn assignments without assigning stereotyped interests. Review lexical and cross-game semantic-overlap candidates.
 - Add optional local usage events with a strict field allowlist, export and deletion. Update bilingual privacy disclosure.
 - Hide local play when backgrounded or traversing browser history; require explicit continuation. Preserve existing encrypted saves and room authorization.
 - Split optional 3D from startup logic. Hash runtime assets and content, migrate old workers, show the build identity in Settings and check deployed asset digests.

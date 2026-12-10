@@ -2,7 +2,7 @@
 
 All 1,008 records were scanned for schema, required bilingual text, valid stage/age/role, choice options, exact repetition and lexical similarity. `evidence/content-inventory.csv` provides one row per record. This is complete inventory coverage, not a claim that a human editor has certified every sentence.
 
-89 entries were individually authored/reworked in `content/v3-edits.mjs`: playful private openings, second-island branching choices, twelve role-addressed prompts, and replacements for repeated experiences across games. IDs remain stable so existing no-repeat history remains valid. There are still 504 Story entries and 56 for each of the other nine games. Roles: 360 together, 636 flexible, 6 husband and 6 wife. Choice, guessing, mutual writing and shared-action modes are represented by mechanic metadata rather than fabricated additional role labels.
+90 entries were individually authored/reworked in `content/v3-edits.mjs`: playful private openings, second-island branching choices, twelve role-addressed prompts, and replacements for repeated experiences across games. IDs remain stable so existing no-repeat history remains valid. There are still 504 Story entries and 56 for each of the other nine games. Roles: 360 together, 636 flexible, 6 husband and 6 wife. Choice, guessing, mutual writing and shared-action modes are represented by mechanic metadata rather than fabricated additional role labels.
 
 ## Review method and evidence
 
@@ -34,3 +34,5 @@ Automatic primary-category proxy: discovery 127 (12.6%), emotional 276 (27.4%), 
 `node scripts/review-content.mjs`
 
 References in `content/EDITORIAL.md` inform broad communication concepts. New material is original; competitor prompts are not used as templates. A specialist should complete the remaining judgment-based fields in the inventory before commercial release.
+
+The final 14-candidate inspection confirmed one further duplicate: choosing comfortable closeness in `story-r10-t12-v1` versus `afterhours-038`. The latter now offers an imaginary-star action; 90 records have been revised in total. Remaining comparisons are retained with their actual prompts in the JSON. They differ in task: announcing versus celebrating news; changed ambitions versus changed affection; a comfortable setting versus expressing care; general ideas versus a future date; requesting affection versus acknowledging it; tomorrow’s anticipation versus practical help. These judgments remain open to specialist challenge and beta feedback rather than being treated as a universal originality certificate.

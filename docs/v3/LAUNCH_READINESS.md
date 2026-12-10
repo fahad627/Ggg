@@ -10,7 +10,7 @@
 | Native build/tests | Final Xcode run must be green; no purchase-test exclusions allowed |
 | Physical iPhone | OPEN: Safari normal/installed old edition, switcher privacy, keyboard, safe areas, offline, save/resume |
 | Store purchase and restore | OPEN: configured Apple product, signed app, Sandbox success/cancel/pending/failure/restore/refund and relaunch |
-| Content bilingual | Structure complete; 89 individually revised; specialist semantic/cultural review remains OPEN |
+| Content bilingual | Structure complete; 90 individually revised; specialist semantic/cultural review remains OPEN |
 | Privacy | Local/room controls tested; publisher must finalize support contact, hosting logs/backups and App Privacy declarations |
 | Visual acceptance | Original world and actual small-screen screenshots reviewed technically; owner/art review and physical-device readability remain OPEN |
 | Store requirements | OPEN: signing/account, entitlements, screenshots from actual build, age rating, metadata, product setup and publisher declarations |

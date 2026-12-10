@@ -6,7 +6,7 @@ The supplied 6.8/10 is an owner's starting estimate with no dimension-level meas
 |---|---:|---|---|---|---|
 | UX | 15% | Not measured | Automated first reveal, collapsed setup, optional names, resume and privacy cover | Human first-use and actual keyboard behavior | Medium |
 | Gameplay/fun | 20% | Not measured | Ten complete real-round sessions; routes/choices/bonus/followups | Fun, pacing and willingness to replay need couples | Medium for mechanics; low for fun |
-| Content | 15% | Not measured | 1,008 bilingual, 89 revised, complete inventory and semantic candidate review | Full cultural/editorial sign-off; category balance | Medium for structure; low for quality of unrevised entries |
+| Content | 15% | Not measured | 1,008 bilingual, 90 revised, complete inventory and semantic candidate review | Full cultural/editorial sign-off; category balance | Medium for structure; low for quality of unrevised entries |
 | Visual design | 10% | Not measured | Original world retained, private keepsake, actual responsive screenshots | Art approval, physical rendering, cinematic refinement | Medium |
 | Replayability | 10% | Not measured | Weekly preset, no-repeat history, path/reserve variety and earned appearance | D7/D30 behavior and native parity | Low–medium |
 | Performance/stability | 10% | Baseline tests only | 80 Node tests, Chromium review/production and throttled start evidence | Final hosted CI, long device memory/battery | Medium |

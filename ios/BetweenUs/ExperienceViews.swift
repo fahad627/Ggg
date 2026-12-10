@@ -162,6 +162,8 @@ struct NativeSessionView: View {
                     .frame(maxWidth: 580)
                     .frame(maxWidth: .infinity)
                 }
+                .accessibilityHidden(scenePhase != .active || privacyPaused)
+                .allowsHitTesting(scenePhase == .active && !privacyPaused)
             }
             if scenePhase != .active || privacyPaused {
                 Color.night.ignoresSafeArea()

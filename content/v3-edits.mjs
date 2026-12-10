@@ -107,3 +107,5 @@ edits.push(
  rewrite('timed-049','جملة من كلمتين','A two-word story','خلال عشرين ثانية، ابنوا قصة بالتناوب: كل دور كلمتين فقط. ما يحتاج نهاية منطقية؛ شوفوا وين توديكم.','For twenty seconds, build a story by taking turns adding exactly two words. It does not need a sensible ending; see where it goes.'),
  rewrite('timed-019','نداء المطار','The airport announcement','خلال ثلاثين ثانية، أعلنوا عن وصول رحلة خيالية إلى بيتكم. الأول يعلن وجهتها والثاني يضيف تعليمات الركاب بأسلوب مرح.','For thirty seconds, announce an imaginary flight arriving at your home. One person names its destination and the other adds playful passenger instructions.')
 );
+// Remove the final confirmed shared-action overlap in the candidate review.
+edits.push(rewrite('afterhours-038','نجمتنا الصغيرة','A little star of our own','إذا ودكم، كل واحد يرسم بإصبعه في الهواء نجمة خيالية، ثم تختارون لها اسمًا لطيفًا يخص هالليلة. ما يحتاج لمس أو تسجيل.','If you like, each trace an imaginary star in the air, then choose a gentle name for it that belongs to tonight. No touch or recording is needed.'));

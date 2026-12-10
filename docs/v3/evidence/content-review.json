@@ -1,6 +1,6 @@
 {
   "total": 1008,
-  "individuallyRevised": 89,
+  "individuallyRevised": 90,
   "primaryCategoryProxy": {
     "discovery": 127,
     "emotional": 276,
@@ -31,16 +31,9 @@
       "secondText": "How has the kind of flirting you enjoy changed over the years?"
     },
     {
-      "first": "afterhours-021",
-      "second": "afterhours-038",
-      "similarity": 0.578,
-      "firstText": "What way of sitting together feels both close and comfortable?",
-      "secondText": "Ask what would feel comfortable: a kiss, a hug, or sitting close. Share the gesture only if you both choose it."
-    },
-    {
       "first": "story-r11-t3-v3",
       "second": "afterhours-029",
-      "similarity": 0.574,
+      "similarity": 0.571,
       "firstText": "What makes a hug feel caring to you?",
       "secondText": "What makes you feel cherished and cared for by me?"
     },
@@ -96,7 +89,7 @@
     {
       "first": "story-r7-t12-v3",
       "second": "story-r9-t12-v3",
-      "similarity": 0.558,
+      "similarity": 0.557,
       "firstText": "How would you ask me to flirt in a way you enjoy?",
       "secondText": "How do you show me that you enjoyed my flirting?"
     },
@@ -106,13 +99,6 @@
       "similarity": 0.552,
       "firstText": "Agree within a minute on something small to look forward to tomorrow.",
       "secondText": "Within a minute, choose a small way to make tomorrow easier for each other."
-    },
-    {
-      "first": "story-r10-t12-v1",
-      "second": "afterhours-038",
-      "similarity": 0.55,
-      "firstText": "Ask whether sitting close or a hug would feel good now, then choose together.",
-      "secondText": "Ask what would feel comfortable: a kiss, a hug, or sitting close. Share the gesture only if you both choose it."
     }
   ]
 }
