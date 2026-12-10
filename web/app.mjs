@@ -30,6 +30,9 @@ let roomClient = null;
 let roomSnapshot = null;
 let roomConnection = 'connected';
 let pending = false;
+let queuedUpdate = null;
+let applyingUpdate = false;
+let privateStateLoaded = false;
 let saveQueue = Promise.resolve();
 let toastTimer;
 let temporalTimer;
@@ -836,6 +839,7 @@ function render() {
   }
   document.querySelector('#app').setAttribute('aria-busy','false');
   updateTemporalDisplays();
+  applyQueuedUpdate();
 }
 
 function updateTemporalDisplays() {
@@ -865,6 +869,8 @@ async function boot() {
       data={...data,...stored,preferences:{...data.preferences,...stored.preferences,players:{...data.preferences.players,...stored.preferences?.players}}};
     }
   } catch { storageAvailable=false; }
+  privateStateLoaded = true;
+  applyQueuedUpdate();
   try {
     const response=await fetch(typeof __CONTENT_URL__ !== 'undefined' ? __CONTENT_URL__ : './content/library.json');
     if(!response.ok) throw new Error('Content unavailable');
@@ -899,12 +905,22 @@ window.addEventListener('keydown',() => { void updateAmbience(); });
 document.addEventListener('visibilitychange',() => { void updateAmbience(); });
 window.addEventListener('pagehide',() => { coverPrivate();soundtrack.pause(); roomClient?.stopPolling(); if(session) saveSession(); });
 window.addEventListener('popstate',coverPrivate);
-window.addEventListener('between-update',async event => {
+function applyQueuedUpdate() {
+  if (!queuedUpdate || applyingUpdate || !privateStateLoaded || tab === 'play') return;
+  const update = queuedUpdate;
+  applyingUpdate = true;
+  void (async () => {
+    try {if(session)await saveSession();else await persist();} finally {
+      if(update.recover) location.replace(new URL('./update.html',document.baseURI));
+      else location.reload();
+    }
+  })();
+}
+window.addEventListener('between-update',event => {
   event.preventDefault();
-  try {if(session)await saveSession();else await persist();} finally {
-    if(event.detail?.recover) location.replace(new URL('./update.html',document.baseURI));
-    else location.reload();
-  }
+  queuedUpdate = {recover:queuedUpdate?.recover || event.detail?.recover === true};
+  if(tab === 'play') toast(say('في تحديث جاهز؛ نطبّقه لما ترجعون للقائمة.','An update is ready. It will apply when you return to the menu.'));
+  applyQueuedUpdate();
 });
 window.addEventListener('pageshow',event => { if(event.persisted && roomClient) roomClient.startPolling({onState:state => {roomSnapshot=state;roomConnection=state.room.joined?'connected':'waitingPartner';render();},onError:() => {roomConnection='reconnect';if(tab==='play')render();}}); });
 // A cached V2 document can load the new fixed-name compatibility module while

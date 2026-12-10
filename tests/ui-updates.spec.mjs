@@ -80,3 +80,15 @@ test('a cached V2 document loading the fixed-name module enters the current shel
     await expect(page.locator('#start-experience')).toBeVisible();await expect(page).toHaveURL(site.base);
   }finally{await context.close();await site.close()}
 });
+test('an update does not interrupt an unsubmitted private draft',async({page})=>{
+  test.skip(process.env.BETWEEN_UI_MODE==='production','Private writing is exercised with paid access in the review build.');
+  await page.goto('/');await page.locator('.scene-pagination').getByRole('button',{name:'Between the Lines',exact:true}).click();
+  await page.locator('#start-experience').click();await page.locator('#adult-consent').check();await page.locator('#begin-game').click();await page.locator('#reveal-card').click();
+  await page.locator('#answer-text').fill('UNSUBMITTED PRIVATE DRAFT');
+  await page.evaluate(()=>window.dispatchEvent(new CustomEvent('between-update',{cancelable:true,detail:{recover:false}})));
+  await expect(page.getByText('An update is ready. It will apply when you return to the menu.',{exact:true})).toBeVisible();
+  await expect(page.locator('#answer-text')).toHaveValue('UNSUBMITTED PRIVATE DRAFT');
+  const reloaded=page.waitForEvent('framenavigated',{predicate:frame=>frame===page.mainFrame()});
+  await page.locator('#nav-discover').click();await reloaded;
+  await expect(page.locator('#start-experience')).toBeVisible();await expect(page.locator('#resume-last')).toBeVisible();
+});
