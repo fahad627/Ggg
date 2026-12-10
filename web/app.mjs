@@ -633,7 +633,7 @@ function purchaseModal() {
   recordEvent('paywall_viewed',{game:selectedGame().id}); void persist();
   showModal(t('purchase'),h('div',{className:'purchase-art','aria-hidden':true},h('span'),h('span')),
     h('p',{className:'prompt-text'},t('purchaseLine')),
-    h('div',{className:'access-comparison'},h('section',{},h('h3',{},say('نبدأ مجانًا','Start for free')),h('p',{},say('على بالك، نظرة تكفي، والجزيرة الأولى من حكايتنا. جلسات تكملونها على راحتكم.','On Your Mind, Unspoken, and the first Our Story island. Real sessions you can finish.'))),h('section',{},h('h3',{},say('عالمكم كامل','Your whole world')),h('p',{},say('عشر تجارب، خمس جزر، ومسارات ونهايات تتغير معكم. شراء مرة واحدة، بدون اشتراك.','Ten experiences, five islands, and paths and endings shaped by your choices. One purchase, no subscription.')))),
+    h('div',{className:'access-comparison'},h('section',{},h('h3',{},say('نبدأ مجانًا','Start for free')),h('p',{},say('جربوا الألعاب الأربع مجانًا ببطاقات مختارة.','Try all four experiences with a selection of free cards.'))),h('section',{},h('h3',{},say('عالمكم كامل','Your whole world')),h('p',{},say('أربع تجارب، خمس جزر، ومسارات تتغير معكم. شراء مرة واحدة، بدون اشتراك.','Four experiences, five islands, and paths shaped by your choices. One purchase, no subscription.')))),
     h('p',{className:'notice'},t('proposed')),
     h('p',{className:'muted'},t('noPurchaseWeb')),
     h('p',{className:'small muted'},t('futurePacks')),
@@ -874,7 +874,11 @@ async function boot() {
     if(!Array.isArray(library) || library.length<1000) throw new Error('Incomplete content');
     library=localLibrary(library);
     // Preserve the old history, but obsolete timer-based sessions cannot be resumed.
-    data.sessions=Object.fromEntries(Object.entries(data.sessions).filter(([id,saved])=>gameById(id) && saved?.settings?.untimed===true));
+    for (const [id,saved] of Object.entries(data.sessions)) {
+      let supported=false;
+      try { supported=!!gameById(id) && restoreSession(saved).settings.untimed===true; } catch {}
+      if (!supported) delete data.sessions[id];
+    }
     // Graphics are optional: never let a mobile GPU failure block local play.
     render();
     recordEvent('app_opened');
