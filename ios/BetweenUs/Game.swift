@@ -893,14 +893,22 @@ enum NativeRules {
         return freshIdeas.isEmpty ? pool : freshIdeas
     }
 
-    static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
-        guard unlocked || NativeGame.activeGames.contains(game) || game.isFree else { return nil }
-        let age = settings.relationshipAge
-        let cards = library.filter {
-            $0.game == game.rawValue && ($0.age == 0 || $0.age == age) &&
+    private static func playableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], unlocked: Bool) -> [LibraryCard] {
+        guard unlocked || NativeGame.activeGames.contains(game) || game.isFree else { return [] }
+        return library.filter {
+            $0.game == game.rawValue && ($0.age == 0 || $0.age == settings.relationshipAge) &&
             !$0.tags.contains(where: settings.excludedTags.contains) &&
             (unlocked || isPreviewCard($0)) && $0.stage <= settings.effectiveLevel
         }
+    }
+
+    static func hasPlayableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], unlocked: Bool) -> Bool {
+        !playableCards(game: game, settings: settings, library: library, unlocked: unlocked).isEmpty
+    }
+
+    static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
+        let age = settings.relationshipAge
+        let cards = playableCards(game: game, settings: settings, library: library, unlocked: unlocked)
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         let preferred = Set(settings.preferredTags)
         let recentIDs = Set(history.suffix(20))
