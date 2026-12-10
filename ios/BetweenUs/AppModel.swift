@@ -211,7 +211,16 @@ final class AppModel: ObservableObject {
             session.cards.swapAt(session.index, target)
         } else { session.cards[session.index] = chosen }
         session.route.append(choice)
-        session.journeyPath = ["play", "heart", "wonder"][choice]
+        session.openedGiftCount = choices.count
+        if session.game == .timed {
+            switch NativeRules.giftStyle(chosen) {
+            case "acting": session.journeyPath = "play"
+            case "invention": session.journeyPath = "wonder"
+            default: session.journeyPath = "heart"
+            }
+        } else {
+            session.journeyPath = ["play", "heart", "wonder"][choice]
+        }
         session.phase = session.game == .timed ? (NativeRules.requiresConsent(chosen) ? "consent" : "prompt") : (session.card?.kind == "action" ? "timerReady" : "prompt")
         remember(session.card)
         archive.session = session
@@ -410,6 +419,7 @@ final class AppModel: ObservableObject {
         // Time is an invitation, not a reason to cut a private conversation short.
         session.durationExpired = session.settings.durationMinutes > 0 && Date().timeIntervalSince(session.startedAt) >= Double(session.settings.durationMinutes * 60)
         session.index += 1
+        session.openedGiftCount = nil
         if session.settings.journeyEnabled == true { NativeRules.prioritize(&session, history: archive.history) }
         session.firstRole = session.firstRole == "husband" ? "wife" : "husband"
         session.actor = session.firstRole
