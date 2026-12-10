@@ -5,23 +5,11 @@ final class BetweenUsUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ar)", "-baynana-language", "ar", "-baynana-lock", "NO"]
         app.launch()
-        let startExperience = app.buttons["نبدأ التجربة"].firstMatch
+        let startExperience = app.buttons["start-native-session"].firstMatch
         XCTAssertTrue(startExperience.waitForExistence(timeout: 15))
         startExperience.tap()
-        let begin = app.buttons["start-native-session"]
-        for _ in 0..<6 {
-            if begin.exists && begin.isHittable { break }
-            app.swipeUp()
-        }
-        XCTAssertTrue(begin.waitForExistence(timeout: 5))
-        let enabled = NSPredicate(format: "enabled == true")
-        expectation(for: enabled, evaluatedWith: begin)
-        waitForExpectations(timeout: 5)
-        guard begin.isEnabled else {
-            XCTFail(app.debugDescription)
-            return
-        }
-        begin.tap()
+        let replace = app.buttons["نبدأ ونستبدل الجلسة السابقة"].firstMatch
+        if replace.waitForExistence(timeout: 2) { replace.tap() }
         let reveal = app.buttons["native-reveal-card"]
         guard reveal.waitForExistence(timeout: 8) else {
             XCTFail(app.debugDescription)
