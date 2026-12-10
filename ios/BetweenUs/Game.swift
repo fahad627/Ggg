@@ -37,7 +37,7 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
     var summary: Localized {
         switch self {
         case .story: return .init(ar: "أسئلة وتحديات ومواقف تضحككم، وذكريات ترجعكم للبدايات. رحلة من خمس جزر.", en: "Playful questions, challenges and shared memories across five islands.")
-        case .mind: return .init(ar: "كل واحد يختار بالسر، والثاني يخمّن. شوفوا مين يعرف الثاني أكثر!", en: "Take turns choosing in secret and guessing each other’s answers.")
+        case .mind: return .init(ar: "كل واحد يختار بالسر، والثاني يخمّن. شوفوا وش تعرفون عن بعض ووش يفاجئكم!", en: "Take turns choosing in secret and guessing each other’s answers. See what surprises you!")
         case .lines: return .init(ar: "نص جملة منك، وحكاية كاملة بينكم.", en: "Finish a thought. Discover the story between your words.")
         case .moments: return .init(ar: "نفس الذكرى، وتفاصيل يشوفها كل واحد بطريقته.", en: "One shared past, remembered in two different ways.")
         case .unspoken: return .init(ar: "مثّلها بدون كلام، وشوف مين يفهم الإشارة.", en: "Act it out. Let a look or a gesture do the talking.")
