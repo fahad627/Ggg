@@ -218,7 +218,85 @@ enum NativeRules {
         "timed-030": (.init(ar: "رسمة بالهواء", en: "Air drawing"), .init(ar: "ارسم بإصبعك شكلًا بالهواء، وخل شريكك يخمّن. بدّلوا الأدوار.", en: "Draw a shape in the air and let your partner guess. Swap roles.")),
         "timed-040": (.init(ar: "حكاية بالمقلوب", en: "Backward story"), .init(ar: "ابدؤوا بنهاية رحلة خيالية، وكل واحد يضيف جملة ترجعكم خطوة للوراء لين توصلون للبداية.", en: "Start at the end of an imaginary trip and take turns adding sentences backward until you reach the beginning.")),
         "timed-049": (.init(ar: "كلمتين وبس", en: "Two words only"), .init(ar: "ألفوا قصة سوا، كل واحد يضيف كلمتين فقط في دوره. شوفوا وين توديكم السالفة.", en: "Build a story together, adding only two words per turn. See where it takes you.")),
-        "timed-055": (.init(ar: "ثلاثة أصوات", en: "Three sounds"), .init(ar: "مثّل قصة قصيرة بثلاثة أصوات بدون كلام، وخل شريكك يفسّرها. بعدين بدّلوا.", en: "Tell a tiny story using three sounds and no words. Let your partner interpret it, then swap."))
+        "timed-055": (.init(ar: "ثلاثة أصوات", en: "Three sounds"), .init(ar: "مثّل قصة قصيرة بثلاثة أصوات بدون كلام، وخل شريكك يفسّرها. بعدين بدّلوا.", en: "Tell a tiny story using three sounds and no words. Let your partner interpret it, then swap.")),
+        "timed-007": (.init(ar: "صورة مستحيلة", en: "Impossible photo"), .init(ar: "تخيلوا صورة لكم على غلاف مجلة من المستقبل. كل واحد يختار المكان والوقفة، ومثّلوا الصورة سوا.", en: "Imagine yourselves on a magazine cover from the future. Each choose a location and a pose, then recreate it together.")),
+        "timed-008": (.init(ar: "وكالة مواعيد", en: "Date agency"), .init(ar: "كل واحد يسوّق لموعد بسيط يخطط له: وين تروحون وش تسوون؟ الثاني يختار أحلى تفصيل.", en: "Pitch a simple date to your partner: where would you go and what would you do? They pick the best detail.")),
+        "timed-010": (.init(ar: "جائزة البطل الخفي", en: "Unsung hero award"), .init(ar: "اشكروا بعض على شغلتين عادة ما ينتبه لها أحد، وقدّموا لكل وحدة اسم جائزة طريف.", en: "Thank each other for two things that often go unnoticed, and invent a funny award for each.")),
+        "timed-011": (.init(ar: "ريموت المزاج", en: "Mood remote"), .init(ar: "لو عندكم ريموت يضبط مزاجكم، كل واحد يخترع زرين يريحونه ويشرح وظيفتهم.", en: "Imagine a remote that improves your mood. Each invent two buttons and explain what they do.")),
+        "timed-014": (.init(ar: "ناقد الذوق", en: "Taste critic"), .init(ar: "رشح لشريكك أكلة أو كتاب أو أغنية تناسبه، وقدّمها كأنك ناقد مشهور.", en: "Recommend a dish, book or song for your partner and present it like a famous critic.")),
+        "timed-015": (.init(ar: "إعلان بكرة", en: "Tomorrow's trailer"), .init(ar: "اتفقوا على شي بسيط تتحمسون له بكرة، وسووا له إعلان فيلم بصوت درامي.", en: "Choose something small to look forward to tomorrow and make a dramatic movie trailer for it.")),
+        "timed-016": (.init(ar: "ترقية الجلسة", en: "Upgrade tonight"), .init(ar: "كل واحد يقترح تغيير يخلي جلستكم أروق، كأنكم تصممون جناح فندق لكم.", en: "Each suggest one thing to make tonight more relaxing, as if designing your own hotel suite.")),
+        "timed-017": (.init(ar: "غزل بصوت مذيع", en: "Radio romance"), .init(ar: "كل واحد يقول كلمة حلوة للثاني بصوت مذيع إذاعة ليلية، إذا ودكم.", en: "If you like, each say something sweet in the voice of a late-night radio host.")),
+        "timed-018": (.init(ar: "إشارة سرية", en: "Secret signal"), .init(ar: "اخترعوا إشارة تعني أبي أقعد جنبك. إذا ودكم الاثنين، جربوها الحين.", en: "Invent a signal that means I want to sit beside you. Try it now if you both want to.")),
+        "timed-020": (.init(ar: "طلعة بميزانية صفر", en: "Zero-budget date"), .init(ar: "تحدوا بعض: مين يقترح أمتع طلعة بدون ما يصرف ريال؟ اختاروا الفكرة اللي ودكم تجربونها.", en: "Challenge each other to pitch the most fun outing that costs nothing. Pick one you would like to try.")),
+        "timed-022": (.init(ar: "أمنية على الهوا", en: "Wish on air"), .init(ar: "كل واحد يقدم أمنية بسيطة يقدر الثاني يساعده فيها هالأسبوع، كأنه ضيف ببرنامج إذاعي.", en: "Each share a small wish your partner could help with this week, like a guest on a radio show.")),
+        "timed-023": (.init(ar: "يوم بكلمتين", en: "Two-word day"), .init(ar: "كل واحد يوصف يومه بكلمتين غريبتين، والثاني يحاول يخمّن قصتهن.", en: "Describe your day in two unusual words and let your partner guess the story behind them.")),
+        "timed-024": (.init(ar: "منيو الذكريات", en: "Memory menu"), .init(ar: "اختاروا ثلاث أكلات تذكركم بمواقف سوا، وسموا كل أكلة باسم الموقف.", en: "Choose three foods tied to shared memories and rename each dish after its story.")),
+        "timed-025": (.init(ar: "فرقة بيننا", en: "Our band"), .init(ar: "إذا ودكم، كل واحد يدندن لحن يعرفه والثاني يحاول يخمّنه. الغلط جزء من الضحك.", en: "If you like, each hum a familiar tune and let the other guess. Mistakes are part of the fun.")),
+        "timed-026": (.init(ar: "مشروعنا الخيالي", en: "Our little project"), .init(ar: "اختاروا فكرة حلوة ودكم تسوونها سوا. كل واحد يخترع لها اسم مشروع ويقترح أول خطوة.", en: "Pick something you would like to do together. Each invent a project name and suggest the first step.")),
+        "timed-027": (.init(ar: "كلمة السر", en: "Password"), .init(ar: "اخترعوا كلمة سر طريفة معناها نبي وقت لنا، وجربوا تقولونها بأسلوب جاد.", en: "Invent a funny password that means we need time together, then try saying it with a straight face.")),
+        "timed-028": (.init(ar: "ضيف الشرف", en: "Guest of honor"), .init(ar: "كل واحد يصير ضيف ببرنامج حواري ويحكي شي فرحه، والثاني مذيع يسمعه ويسأله عن التفاصيل.", en: "Take turns as a talk-show guest sharing something happy, while the host listens and asks about it.")),
+        "timed-029": (.init(ar: "المراسل الفضولي", en: "Curious reporter"), .init(ar: "خل شريكك يحكي سالفة بسيطة، واسأله سؤال متابعة كأنك مراسل يبي يعرف التفاصيل.", en: "Let your partner tell a little story and ask a follow-up like a curious reporter.")),
+        "timed-031": (.init(ar: "مرشد سياحي", en: "Tour guide"), .init(ar: "كل واحد يختار تفصيل حلو بالمكان حولكم ويقدمه للثاني كأنه معلم سياحي مشهور.", en: "Each pick a lovely detail around you and present it like a famous tourist attraction.")),
+        "timed-032": (.init(ar: "حفلة خاصة", en: "Private party"), .init(ar: "إذا ودكم، اخترعوا حركة رقص بسيطة وسموها باسم من عندكم. تقدرون تكتفون بالتمثيل.", en: "If you both like, invent a simple dance move and name it. You can just mime it instead.")),
+        "timed-033": (.init(ar: "عرض الدلال", en: "Affection offer"), .init(ar: "كل واحد يعرض على الثاني حضن أو كلمة حلوة أو جلسة قريبة. خلو الاختيار له بدون ضغط.", en: "Each offer a hug, a sweet word or sitting close. Let your partner freely choose.")),
+        "timed-034": (.init(ar: "شاعر الليلة", en: "Tonight's poet"), .init(ar: "كل واحد يخترع جملة غزل من عنده، والثاني يعطيها عنوان قصيدة مبالغ فيه.", en: "Invent a flirtatious line each and let your partner give it an over-the-top poem title.")),
+        "timed-035": (.init(ar: "رحلة بثلاث محطات", en: "Three-stop adventure"), .init(ar: "ارسموا مشوار أحلامكم بالكلام: ثلاث محطات، وكل واحد يضيف مفاجأة بالطريق.", en: "Describe your dream outing with three stops, each adding a surprise along the way.")),
+        "timed-036": (.init(ar: "فريق الأبطال", en: "Team heroes"), .init(ar: "اذكروا شي تعاونتوا فيه اليوم، واخترعوا لفريقكم اسم أبطال خارقين يناسبه.", en: "Recall something you worked on together today and give your team a fitting superhero name.")),
+        "timed-037": (.init(ar: "عدسة الاهتمام", en: "Care detective"), .init(ar: "كل واحد يذكر حركة لطيفة لاحظها من الثاني، كأنه محقق اكتشف دليل اهتمام.", en: "Each recall a thoughtful gesture from your partner, like a detective uncovering evidence of care.")),
+        "timed-038": (.init(ar: "هدية من لا شيء", en: "Gift from nothing"), .init(ar: "اخترعوا مفاجأة تفرح الثاني بدون شراء أي شيء، وقدموها كأنها هدية فاخرة.", en: "Invent a surprise that costs nothing and present it like a luxury gift.")),
+        "timed-039": (.init(ar: "خدمة خمس نجوم", en: "Five-star service"), .init(ar: "كل واحد يقترح شي يريح الثاني ويقدمه بأسلوب خدمة فندقية. الثاني حر يختار أو يرفض.", en: "Offer something that would help your partner relax, in your best hotel-service voice. They can accept or decline.")),
+        "timed-041": (.init(ar: "كافيه المزاج", en: "Mood cafe"), .init(ar: "اخترعوا قائمة مشروبات خيالية بأسماء توصف مزاجكم، وكل واحد يطلب من قائمة الثاني.", en: "Invent an imaginary drinks menu with names describing your moods, then order from each other's menu.")),
+        "timed-042": (.init(ar: "وسام اليوم", en: "Today's medal"), .init(ar: "اتفقوا على أحلى شي بينكم اليوم واخترعوا له اسم وسام.", en: "Agree on the best thing between you today and invent a medal name for it.")),
+        "timed-043": (.init(ar: "تحية سرية", en: "Secret greeting"), .init(ar: "اخترعوا تحية من حركة وكلمة غريبة، وجربوا تستقبلون بعض فيها.", en: "Invent a greeting with a gesture and an unusual word, then try greeting each other.")),
+        "timed-044": (.init(ar: "سؤال بعد العرض", en: "After-show question"), .init(ar: "كل واحد يختار سؤال وده يسأل الثاني بعد اللعبة، ويقدمه بتشويق بدون ما يكشف جوابه.", en: "Each choose a question to ask after the game and tease it without revealing the answer.")),
+        "timed-045": (.init(ar: "موعد الجزء الثاني", en: "The sequel"), .init(ar: "لو الليلة فيلم، وش عنوان الجزء الثاني؟ اختاروا وقت مناسب له إذا ودكم.", en: "If tonight were a film, what would its sequel be called? Pick a time for it if you both want to.")),
+        "timed-046": (.init(ar: "وصفة الوناسة", en: "Recipe for fun"), .init(ar: "كل واحد يوصف وقتكم الحلو كأنه وصفة طبخ: ثلاث مكونات تخليكم تستانسون.", en: "Describe a good time together as a recipe, with three ingredients that make it fun.")),
+        "timed-047": (.init(ar: "أرشيفنا السري", en: "Our secret archive"), .init(ar: "اختاروا ذكريتين وسموهن بأسماء رمزية ما يفهمها إلا أنتم.", en: "Pick two memories and give them code names only you understand.")),
+        "timed-048": (.init(ar: "الشيف والمساعد", en: "Chef and sous-chef"), .init(ar: "اختاروا أكلة ودكم تسوونها سوا، وكل واحد يعلن وش دوره في المطبخ بأسلوب طريف.", en: "Choose a meal to cook together and announce your kitchen roles in a playful way.")),
+        "timed-050": (.init(ar: "عرض الليلة", en: "Tonight's pitch"), .init(ar: "كل واحد يسوق لنشاط خفيف تقدرون تسوونه الحين، والثاني يختار العرض اللي يعجبه.", en: "Each pitch a fun little activity you can do now and let your partner pick the offer they like.")),
+        "timed-051": (.init(ar: "خطاب الشكر", en: "Thank-you speech"), .init(ar: "قولوا لبعض كلمة شكر كأنكم على منصة تستلمون جائزة، بدون تصوير أو تسجيل.", en: "Thank each other as if accepting an award on stage, without filming or recording.")),
+        "timed-052": (.init(ar: "قاموس المشاعر", en: "Feelings dictionary"), .init(ar: "كل واحد يخترع كلمة جديدة لشعور حلو يحسه مع الثاني ويشرح معناها.", en: "Invent a new word for a lovely feeling you have with your partner and explain its meaning.")),
+        "timed-053": (.init(ar: "عودة الحركة", en: "Bring it back"), .init(ar: "اذكروا حركة لطيفة من بداياتكم، وإذا ودكم مثّلوها أو اتفقوا ترجعونها.", en: "Recall an affectionate gesture from your early days, and recreate or revive it if you both like.")),
+        "timed-054": (.init(ar: "بطل بكرة", en: "Tomorrow's hero"), .init(ar: "كل واحد يعرض مساعدة صغيرة تخلي بكرة أخف على الثاني، كأنه بطل جاي ينقذ اليوم.", en: "Each offer a small way to make tomorrow easier for your partner, like a hero saving the day.")),
+        "timed-056": (.init(ar: "المشهد الأخير", en: "Final scene"), .init(ar: "كل واحد يقترح ختام للسهرة كأنه مخرج فيلم، واتفقوا على اللي يناسبكم.", en: "Each pitch an ending to tonight like a film director, then choose what suits you both."))
+    ]
+
+    private static let languageEdits: [String: Localized] = [
+        "story-r1-t8-v2": .init(ar: "وش يوم بالأسبوع ودك نخلي فيه عادة حلوة لنا؟", en: "Which day of the week would you like to make special with a little routine of our own?"),
+        "story-r1-t14-v1": .init(ar: "وش تجربة جديدة ودك نجربها سوا؟", en: "What new experience would you like us to try together?"),
+        "story-r3-t2-v1": .init(ar: "إذا لقينا وقت قصير لنا، وش يخليك تحس إني معك بكل انتباهي؟ اختاروا كل واحد لحاله، وبعد الكشف قولوا السبب.", en: "When we have a little time together, what makes you feel you have my full attention? Choose privately, then share why."),
+        "story-r8-t13-v2": .init(ar: "كل واحد يقترح شي جديد يستانس يجربه، واختاروا واحد يناسبكم.", en: "Each suggest something new you would enjoy trying, then pick one that suits you both."),
+        "story-r8-t14-v1": .init(ar: "تخيلوا لكم جلسة في مكان تحبونه. كل واحد يضيف تفصيل يخليها أروق، وبعدين اختاروا لها اسم.", en: "Imagine your own cozy spot somewhere you love. Each add a detail that makes it more relaxing, then give it a name."),
+        "story-r10-t12-v3": .init(ar: "إذا ودكم، طالعوا بعض واشكروا بعض على شي له قيمة عندكم.", en: "If you both like, look at each other and give thanks for something meaningful."),
+        "story-r10-t14-v3": .init(ar: "إذا ودكم الاثنين، تعانقوا وقولوا وش أحلى إحساس مر عليكم الليلة.", en: "If you both want to, share a hug and say what felt best about tonight."),
+        "story-r12-t1-v3": .init(ar: "اقعدوا بمكان يريحكم، وكل واحد يقول وش أكثر شي عجبه الليلة.", en: "Sit somewhere comfortable and each say what you enjoyed most tonight."),
+        "mind-006": .init(ar: "وش موقف طريف صار لي وودي نرجع نسولف عنه؟", en: "Which funny mishap of mine would I enjoy retelling?"),
+        "mind-011": .init(ar: "لو معي ملصق تعليمات طريف، وش العبارة اللي تناسبني؟", en: "If I came with a funny instruction label, which line would suit me?"),
+        "mind-028": .init(ar: "وش أكثر شي أتمناه هالأسبوع؟", en: "What am I most hoping for this week?"),
+        "mind-030": .init(ar: "لو تلخبط حجز طلعتنا، وش غالبًا بسوي أول شي؟", en: "If our outing reservation gets mixed up, what would I do first?"),
+        "mind-041": .init(ar: "أي تجربة أتحمس لها أكثر؟", en: "Which experience would I be most excited about?"),
+        "mind-043": .init(ar: "متى أحب تحس فيني وتفهمني بدون شرح طويل؟", en: "When do I most appreciate feeling understood without having to explain much?"),
+        "mind-044": .init(ar: "لو جاني خبر حلو يخصني، كيف غالبًا بعلمك؟", en: "If I got good news about myself, how would I most likely tell you?"),
+        "mind-045": .init(ar: "وش أكثر شي يخليني أرتاح بالسفر؟", en: "What makes traveling most relaxing for me?"),
+        "mind-051": .init(ar: "لو بسافر يومين، وش أكثر شي غالبًا بكثر منه بشنطتي؟", en: "If I were traveling for two days, what would I most likely overpack?"),
+        "mind-053": .init(ar: "في ليلة باردة، وش أختار للعشاء؟", en: "On a cold evening, what would I choose for dinner?"),
+        "mind-056": .init(ar: "إذا بختار شي شخصي، متى أحب تسألني عن رأيي؟", en: "When choosing something personal, at what point do I like you to ask for my opinion?"),
+        "afterhours-005": .init(ar: "كيف تحب أغازلك بطريقة تفرحك وما تحرجك؟", en: "How would you like me to flirt in a way that delights you without embarrassing you?"),
+        "afterhours-008": .init(ar: "وش الغزل اللي تحس إنه مخصوص لك أنت؟", en: "What kind of flirting feels like it was meant just for you?"),
+        "afterhours-016": .init(ar: "إذا اقترحت عليك حركة رومانسية جديدة، وش يخليك ترتاح لها؟", en: "What helps you feel comfortable when I suggest a new romantic gesture?"),
+        "afterhours-017": .init(ar: "وش كلمة أو إشارة بيننا ممكن تعني إننا ودنا بوقت خاص سوا؟", en: "What word or signal could mean we would like some private time together?"),
+        "afterhours-020": .init(ar: "تخيلوا هالليلة مكان تحبونه. كل واحد يضيف وصف لشي تشوفونه أو تسمعونه هناك، إذا ودكم.", en: "Imagine tonight as a place you love. If you like, each add something you would see or hear there."),
+        "afterhours-025": .init(ar: "كل واحد يقول وش يحب في علاقتكم، والثاني يقول وش فهم من كلامه بطريقته.", en: "Each share something you love about your relationship, then let your partner say what they heard in their own words."),
+        "afterhours-029": .init(ar: "وش الحركة اللي أسويها وتحسسك إني أدلعك؟", en: "What do I do that makes you feel especially cherished?"),
+        "afterhours-030": .init(ar: "متى تحب أغازلك أكثر خلال اليوم؟", en: "When in your day do you most enjoy my flirting?"),
+        "afterhours-031": .init(ar: "وش ودك تحس فيه إذا وصلتك رسالة حب مني؟", en: "How would you like a love note from me to make you feel?"),
+        "afterhours-035": .init(ar: "إذا ودكم، طالعوا بعض وقولوا شي محدد تحبونه في الثاني.", en: "If you both like, look at each other and name something specific you love about your partner."),
+        "afterhours-036": .init(ar: "وش التفصيل اللي يخلي جلستنا تحسسك إن الدنيا لنا لحالنا؟", en: "What little detail makes our time feel like the world belongs just to us?"),
+        "afterhours-043": .init(ar: "وش طريقة جديدة ودك نجربها عشان ندلع بعض؟", en: "What new way of spoiling each other would you like to try?"),
+        "afterhours-046": .init(ar: "وش شي حلو في قربنا من بعض ودك تسمعني أقول إني أقدّره؟", en: "What do you love about our closeness that you would like to hear me appreciate?"),
+        "afterhours-049": .init(ar: "وش فكرة رومانسية ودك نرتبها سوا، كل واحد عليه جزء؟", en: "What romantic idea would you like us to plan together, each taking a part?"),
+        "afterhours-053": .init(ar: "وش أسهل جملة عليك تقول فيها إنك تبي تقعد معي شوي؟", en: "What's the easiest way for you to say you want a little time with me?")
     ]
 
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
@@ -227,6 +305,8 @@ enum NativeRules {
             card.title = edit.0
             card.text = edit.1
         }
+        if let edit = languageEdits[card.id] { card.text = edit }
+        if card.game == "timed" { card.duration = nil }
         if card.id == "story-r3-t12-v1" {
             card.text = .init(ar: "متى حسّيت إني فهمت وش تحتاج قبل ما تقوله؟", en: "When did you feel I understood what you needed before you asked?")
         }
