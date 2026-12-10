@@ -234,6 +234,13 @@ struct NativeSessionView: View {
         if let card = session.card {
             VStack(alignment: .leading, spacing: 16) {
                 if !["result", "sealed", "schedule", "timeline"].contains(session.phase) && !(session.game == .unspoken && session.phase == "running") {
+                    if session.game == .mind && session.phase == "guess" {
+                        let owner = session.otherRole
+                        let name = owner == "husband" ? session.settings.husband : session.settings.wife
+                        let display = name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? (owner == "husband" ? t("الزوج", "the husband") : t("الزوجة", "the wife")) : name
+                        Text(t("اقرأ السؤال بلسان \(display)، وخمّن اختياره.", "Read this question from \(display)’s point of view, then guess their answer."))
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    }
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
                     Text(card.text.text(language)).font(.title3).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("native-card-prompt")
@@ -339,6 +346,9 @@ struct NativeSessionView: View {
             ForEach(["husband", "wife"], id: \.self) { role in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(roleName(role, session: session)).font(.headline)
+                    if session.game == .mind {
+                        Text(role == session.actor ? t("التخمين", "Guess") : t("الاختيار الأصلي", "Original choice")).font(.caption).foregroundStyle(.secondary)
+                    }
                     Text(answerText(session.answers[role] ?? "", card: session.card)).fixedSize(horizontal: false, vertical: true)
                 }.frame(maxWidth: .infinity, alignment: .leading)
                     .padding(12)
