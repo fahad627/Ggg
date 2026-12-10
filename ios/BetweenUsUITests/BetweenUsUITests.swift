@@ -1,7 +1,7 @@
 import XCTest
 
 final class BetweenUsUITests: XCTestCase {
-    func testArabicCardStaysHiddenUntilPlayerOpensIt() throws {
+    func testArabicSharedStoryAppearsDirectlyAndAdvances() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ar)", "-baynana-language", "ar"]
         app.launch()
@@ -10,21 +10,21 @@ final class BetweenUsUITests: XCTestCase {
         startExperience.tap()
         let replace = app.buttons["نبدأ ونستبدل الجلسة السابقة"].firstMatch
         if replace.waitForExistence(timeout: 2) { replace.tap() }
-        let reveal = app.buttons["native-reveal-card"]
-        guard reveal.waitForExistence(timeout: 8) else {
-            XCTFail(app.debugDescription)
-            return
+        let prompt = app.staticTexts["native-card-prompt"]
+        XCTAssertTrue(prompt.waitForExistence(timeout: 8))
+        XCTAssertFalse(app.buttons["native-reveal-card"].exists)
+        let first = XCTAttachment(screenshot: app.screenshot())
+        first.name = "native-shared-ar"
+        first.lifetime = .keepAlways
+        add(first)
+        let next = app.buttons["native-next-round"]
+        for _ in 0..<4 {
+            if next.isHittable { break }
+            app.swipeUp()
         }
-        XCTAssertFalse(app.staticTexts["native-card-prompt"].exists)
-        let hidden = XCTAttachment(screenshot: app.screenshot())
-        hidden.name = "native-hidden-ar"
-        hidden.lifetime = .keepAlways
-        add(hidden)
-        reveal.tap()
-        XCTAssertTrue(app.staticTexts["native-card-prompt"].waitForExistence(timeout: 5))
-        let opened = XCTAttachment(screenshot: app.screenshot())
-        opened.name = "native-opened-ar"
-        opened.lifetime = .keepAlways
-        add(opened)
+        XCTAssertTrue(next.isHittable)
+        next.tap()
+        XCTAssertTrue(prompt.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["native-reveal-card"].exists)
     }
 }
