@@ -5485,6 +5485,426 @@ const patches = {
       "ar": "اختاروا ذكرى حلوة تستاهل تحتفلون فيها، واتفقوا على طريقة بسيطة تناسبكم.",
       "en": "Choose a lovely memory worth celebrating and find a simple way to mark it together."
     }
+  },
+  "story-r9-t1-v1": {
+    "title": {
+      "ar": "دعوة على راحتك",
+      "en": "An Invitation Without Pressure"
+    },
+    "text": {
+      "ar": "يا زوج، اعزم زوجتك على جلسة خاصة لكم. اقترح وقتين وخلها تختار أو تقترح وقت ثاني أو تأجل.",
+      "en": "Husband, invite your wife to spend some time together. Suggest two times and let her choose, suggest another, or postpone."
+    }
+  },
+  "story-r9-t1-v2": {
+    "title": {
+      "ar": "رسالة تخليه يبتسم",
+      "en": "A Message to Make Him Smile"
+    },
+    "text": {
+      "ar": "يا زوجة، لو بتقولين لزوجك جملة تخليه يبتسم، وش بتقولين؟ قوليها له إذا ودك، بدون تسجيل.",
+      "en": "Wife, what would you say to make your husband smile? Say it aloud if you'd like; there's no need to record it."
+    }
+  },
+  "story-r9-t1-v3": {
+    "title": {
+      "ar": "ابتسامة وكلمة",
+      "en": "A Smile and a Few Words"
+    },
+    "text": {
+      "ar": "وش الكلمة اللي ودك تسمعها مني وأنا أبتسم لك؟",
+      "en": "What would you love to hear me say as I smile at you?"
+    }
+  },
+  "story-r9-t2-v1": {
+    "title": {
+      "ar": "حضورك غير",
+      "en": "The Warmth You Bring"
+    },
+    "text": {
+      "ar": "يا زوج، قل لزوجتك وش التفصيل اللي تحبه في حضورها ويخلي المكان ألطف عندك، بدون مقارنة بأحد.",
+      "en": "Husband, tell your wife what you love about her presence and how it makes a place feel warmer, without comparing her to anyone."
+    }
+  },
+  "story-r9-t2-v2": {
+    "title": {
+      "ar": "إشارة خاصة لنا",
+      "en": "Our Private Signal"
+    },
+    "text": {
+      "ar": "يا زوجة، اقترحي إشارة تقول لزوجك إنك ودك بوقت معه. اسمعي فكرته واختاروا اللي يناسبكم الاثنين.",
+      "en": "Wife, suggest a little signal that means you'd like time together. Hear your husband's idea and choose what suits you both."
+    }
+  },
+  "story-r9-t2-v3": {
+    "title": {
+      "ar": "نظرة تفهمني",
+      "en": "A Look That Says It All"
+    },
+    "text": {
+      "ar": "وش الشعور اللي تحب توصله لك نظراتي وأنا أسمع سوالفك؟",
+      "en": "What would you like my expression to convey while I'm listening to you?"
+    }
+  },
+  "story-r9-t3-v1": {
+    "title": {
+      "ar": "عنوان سهرتنا",
+      "en": "Name Our Dream Date"
+    },
+    "text": {
+      "ar": "يا زوج، اختر عنوان لموعد تتمناه مع زوجتك، وخلها تضيف تفصيل على ذوقها. مو لازم تحددون موعد الحين.",
+      "en": "Husband, name a date you'd love to share with your wife and invite her to add a detail she'd enjoy. There's no need to schedule it yet."
+    }
+  },
+  "story-r9-t3-v2": {
+    "title": {
+      "ar": "لفتة كبر معناها",
+      "en": "A Gesture That Means More Now"
+    },
+    "text": {
+      "ar": "يا زوجة، احكي لزوجك عن لفتة منه صرتي تقدرينها أكثر مع الوقت. وش اللي خلا معناها يتغير عندك؟",
+      "en": "Wife, tell your husband about a gesture you've come to appreciate more over time. What changed its meaning for you?"
+    }
+  },
+  "story-r9-t3-v3": {
+    "title": {
+      "ar": "بصوت هادي",
+      "en": "Softly Spoken"
+    },
+    "text": {
+      "ar": "وش الجملة اللي ودك أقولها لك الحين بصوت هادي؟",
+      "en": "What would you love me to say softly to you right now?"
+    }
+  },
+  "story-r9-t4-v1": {
+    "title": {
+      "ar": "غزل من غير قصد",
+      "en": "Unintentional Flirting"
+    },
+    "text": {
+      "ar": "وش تصرف عفوي مني تحسه غزل حتى لو ما كنت أقصد؟",
+      "en": "What little thing do I do that feels like flirting even when I don't intend it?"
+    }
+  },
+  "story-r9-t4-v2": {
+    "title": {
+      "ar": "أحس إنك تبيني",
+      "en": "Feeling Loved and Wanted"
+    },
+    "text": {
+      "ar": "وش تصرف مني يخليك تحس إنك محبوب وإن وجودك يفرق معي؟",
+      "en": "What do I do that makes you feel loved and genuinely wanted in my life?"
+    }
+  },
+  "story-r9-t4-v3": {
+    "title": {
+      "ar": "حب فاجأني",
+      "en": "Love in an Unexpected Form"
+    },
+    "text": {
+      "ar": "وش طريقة عبرت فيها عن حبي لك وفاجأتك بقد إيش أثرت فيك؟",
+      "en": "How have I shown you love in a way that surprised you by how much it meant?"
+    }
+  },
+  "story-r9-t5-v1": {
+    "title": {
+      "ar": "كلام ما قلته بالبداية",
+      "en": "Words I Kept Back"
+    },
+    "text": {
+      "ar": "فيه شي كنت ودك تقوله لي ببداياتنا واستحيت؟ شاركني إذا ودك.",
+      "en": "Was there something you wanted to tell me early on but felt too shy to say? Share it if you'd like."
+    }
+  },
+  "story-r9-t5-v2": {
+    "title": {
+      "ar": "ودي تطول الجلسة",
+      "en": "I Wished You'd Stay"
+    },
+    "text": {
+      "ar": "تتذكر أول مرة تمنيت فيها إن جلستنا تطول شوي؟",
+      "en": "Do you remember the first time you wished our time together could last a little longer?"
+    }
+  },
+  "story-r9-t5-v3": {
+    "title": {
+      "ar": "أول مجاملة",
+      "en": "That First Compliment"
+    },
+    "text": {
+      "ar": "إذا تذكر أول مرة مدحتك، وش كان شعورك وقتها؟",
+      "en": "If you remember the first time I complimented you, how did it make you feel?"
+    }
+  },
+  "story-r9-t6-v1": {
+    "title": {
+      "ar": "قبل ما أشوفك",
+      "en": "Looking Forward to Seeing You"
+    },
+    "text": {
+      "ar": "وش أكثر شي تستانس وأنت تنتظره قبل ما نتقابل؟",
+      "en": "What do you most look forward to before we see each other?"
+    }
+  },
+  "story-r9-t6-v2": {
+    "title": {
+      "ar": "أتحمس لك بعد",
+      "en": "I'm Excited Too"
+    },
+    "text": {
+      "ar": "وش التصرف اللي يبين لك إني متحمس أشوفك مثلك؟",
+      "en": "What do I do that shows you I'm excited to see you too?"
+    }
+  },
+  "story-r9-t6-v3": {
+    "title": {
+      "ar": "صرت أنتظر رسايلك",
+      "en": "Waiting for Your Messages"
+    },
+    "text": {
+      "ar": "متى لاحظت إنك صرت تفرح وتنتظر رسايلي؟",
+      "en": "When did you notice that you had started looking forward to my messages?"
+    }
+  },
+  "story-r9-t7-v1": {
+    "title": {
+      "ar": "كلام رجعت له",
+      "en": "Words I Came Back To"
+    },
+    "text": {
+      "ar": "وش كلام حب مني رجعت قريته أو تذكرته أكثر من مرة؟",
+      "en": "What loving words from me have you returned to more than once?"
+    }
+  },
+  "story-r9-t7-v2": {
+    "title": {
+      "ar": "من ورا الكواليس",
+      "en": "Behind the Scenes"
+    },
+    "text": {
+      "ar": "احك لي عن تفصيل رتبته عشان نقضي وقت حلو سوا وما انتبهت له أنا وقتها.",
+      "en": "Tell me about something you arranged for us that I didn't notice at the time."
+    }
+  },
+  "story-r9-t7-v3": {
+    "title": {
+      "ar": "كلمة خلتني أحس إنك فاهمني",
+      "en": "You Really Saw Me"
+    },
+    "text": {
+      "ar": "وش شي قلته لك وخلاك تحس إني فاهم شخصيتك من جد؟",
+      "en": "What have I said that made you feel I truly understood who you are?"
+    }
+  },
+  "story-r9-t8-v1": {
+    "title": {
+      "ar": "مفاجأة على ذوقك",
+      "en": "A Surprise That Felt Personal"
+    },
+    "text": {
+      "ar": "تتذكر مفاجأة رومانسية مني حسيت إنها على ذوقك بالضبط؟ وش اللي عجبك فيها؟",
+      "en": "Can you recall a romantic surprise that felt just right for you? What made it special?"
+    }
+  },
+  "story-r9-t8-v2": {
+    "title": {
+      "ar": "تفصيل لازم أعرفه",
+      "en": "What I Should Know"
+    },
+    "text": {
+      "ar": "لو بأرتب لك موعد مفاجأة، وش أهم تفصيل لازم أنتبه له عشان يعجبك؟",
+      "en": "If I planned a surprise date for you, what should I keep in mind to make it something you'd enjoy?"
+    }
+  },
+  "story-r9-t8-v3": {
+    "title": {
+      "ar": "مفاجأة في بالك",
+      "en": "A Surprise You Have in Mind"
+    },
+    "text": {
+      "ar": "فيه فكرة مفاجأة ودك تسويها لي؟ قل لي عنها إذا ما ودك تخليها سر.",
+      "en": "Have you got a surprise idea for me? Tell me about it if you don't want to keep it secret."
+    }
+  },
+  "story-r9-t9-v1": {
+    "title": {
+      "ar": "تفصيل ما يلاحظه غيرك",
+      "en": "Something Only You Notice"
+    },
+    "text": {
+      "ar": "وش تفصيل بسيط فيني تنتبه له ويمكن الناس ما يلاحظونه؟",
+      "en": "What little thing about me do you notice that other people might miss?"
+    }
+  },
+  "story-r9-t9-v2": {
+    "title": {
+      "ar": "عادة تعجبك",
+      "en": "A Habit With Its Own Charm"
+    },
+    "text": {
+      "ar": "وش عادة عندي تحبها وتشوف إنها جزء من شخصيتي؟",
+      "en": "Which habit of mine do you find particularly charming?"
+    }
+  },
+  "story-r9-t9-v3": {
+    "title": {
+      "ar": "توقف وتبتسم",
+      "en": "A Moment of Admiration"
+    },
+    "text": {
+      "ar": "وش شي بسيط أسويه يخليك تبتسم وأنت تطالعني؟",
+      "en": "What little thing I do makes you smile when you look at me?"
+    }
+  },
+  "story-r9-t10-v1": {
+    "title": {
+      "ar": "أول شي أشتاق له",
+      "en": "What I Miss First"
+    },
+    "text": {
+      "ar": "إذا غبنا عن بعض، وش أول شي تشتاق له فيني؟",
+      "en": "When we're apart, what's the first thing you miss about me?"
+    }
+  },
+  "story-r9-t10-v2": {
+    "title": {
+      "ar": "لقاء بعد الشوق",
+      "en": "Reunited at Last"
+    },
+    "text": {
+      "ar": "إذا التقينا بعد غياب، كيف تحب يكون استقبالي لك؟",
+      "en": "When we see each other after time apart, how would you like me to welcome you?"
+    }
+  },
+  "story-r9-t10-v3": {
+    "title": {
+      "ar": "أقول لك وحشتني",
+      "en": "How I'd Say I Miss You"
+    },
+    "text": {
+      "ar": "لو ودك تقول لي إنك مشتاق بس تستحي، وش الرسالة اللي ممكن ترسلها؟",
+      "en": "If you missed me but felt shy saying it aloud, what message might you send?"
+    }
+  },
+  "story-r9-t11-v1": {
+    "title": {
+      "ar": "وقت له طعم خاص",
+      "en": "What Makes Our Time Special"
+    },
+    "text": {
+      "ar": "وش الفرق بين جلستنا العادية والوقت اللي تحسه خاص فينا؟",
+      "en": "What makes our time together feel special rather than routine?"
+    }
+  },
+  "story-r9-t11-v2": {
+    "title": {
+      "ar": "وسط الزحمة لك مكان",
+      "en": "Making Room for You"
+    },
+    "text": {
+      "ar": "وش لفتة بسيطة تحسسك إن لك مكان في يومي حتى وأنا مشغول؟",
+      "en": "What little gesture makes you feel that you have a place in my day, even when I'm busy?"
+    }
+  },
+  "story-r9-t11-v3": {
+    "title": {
+      "ar": "أكون معك من جد",
+      "en": "My Full Attention"
+    },
+    "text": {
+      "ar": "وش شي ودك أتركه على جنب عشان أركز معك وأنت تسولف؟",
+      "en": "What could I put aside so you have my full attention when we're talking?"
+    }
+  },
+  "story-r9-t12-v1": {
+    "title": {
+      "ar": "غزل في نص اليوم",
+      "en": "A Compliment Out of the Blue"
+    },
+    "text": {
+      "ar": "وش مجاملة بتفرحك لو قلتها لك فجأة وسط يوم عادي؟",
+      "en": "What unexpected compliment from me would brighten an ordinary day?"
+    }
+  },
+  "story-r9-t12-v2": {
+    "title": {
+      "ar": "بدون انتظار مناسبة",
+      "en": "No Special Occasion Needed"
+    },
+    "text": {
+      "ar": "وش وقت عادي في يومك تحب أفاجئك فيه بكلمة غزل؟",
+      "en": "What ordinary moment in your day would be a lovely time for a little unexpected flirting?"
+    }
+  },
+  "story-r9-t12-v3": {
+    "title": {
+      "ar": "عرفت إن كلامي وصلك",
+      "en": "I Know You Enjoyed It"
+    },
+    "text": {
+      "ar": "كيف عادة تبين لي إن كلامي الحلو فرحك؟",
+      "en": "How do you usually let me know my affectionate words made you happy?"
+    }
+  },
+  "story-r9-t13-v1": {
+    "title": {
+      "ar": "حنان مألوف",
+      "en": "The Care I Still Treasure"
+    },
+    "text": {
+      "ar": "وش لفتة حنان مني للحين تعني لك كثير بعد هالسنين؟",
+      "en": "What familiar gesture of affection from me still means a lot after all these years?"
+    }
+  },
+  "story-r9-t13-v2": {
+    "title": {
+      "ar": "قرب أريح",
+      "en": "More Comfortable With Time"
+    },
+    "text": {
+      "ar": "وش شي في قربنا من بعض صار أريح لك مع مرور الوقت؟",
+      "en": "What about our closeness has become more comfortable for you over time?"
+    }
+  },
+  "story-r9-t13-v3": {
+    "title": {
+      "ar": "كلمة ما أمل منها",
+      "en": "Words I Never Tire Of"
+    },
+    "text": {
+      "ar": "وش كلمة ودك تسمعها مني اليوم مهما كررتها لك قبل؟",
+      "en": "What would you love to hear me say today, no matter how often I've said it before?"
+    }
+  },
+  "story-r9-t14-v1": {
+    "title": {
+      "ar": "اكتشفت جماله متأخر",
+      "en": "Something I Grew to Appreciate"
+    },
+    "text": {
+      "ar": "وش صفة فيني ما انتبهت لقيمتها إلا بعد فترة من زواجنا؟",
+      "en": "What quality of mine did you only come to appreciate later in our marriage?"
+    }
+  },
+  "story-r9-t14-v2": {
+    "title": {
+      "ar": "كأنك تتعرف علي من جديد",
+      "en": "Getting to Know Me Again"
+    },
+    "text": {
+      "ar": "تتذكر موقف قريب خلاك تكتشف جانب جديد من شخصيتي؟",
+      "en": "Can you remember a recent moment when you discovered a new side of me?"
+    }
+  },
+  "story-r9-t14-v3": {
+    "title": {
+      "ar": "أحبه فيك أكثر اليوم",
+      "en": "Even More Today"
+    },
+    "text": {
+      "ar": "وش تفصيل فيني صار يعجبك اليوم أكثر من أيام بداياتنا؟",
+      "en": "What little thing about me do you love even more now than in our early days?"
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
