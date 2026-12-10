@@ -1,7 +1,5 @@
-import Combine
 import CryptoKit
 import Foundation
-import LocalAuthentication
 import Security
 
 final class SecureStore {
@@ -75,35 +73,6 @@ final class SecureStore {
         let status = SecItemDelete(query as CFDictionary)
         guard status == errSecSuccess || status == errSecItemNotFound else {
             throw NSError(domain: NSOSStatusErrorDomain, code: Int(status))
-        }
-    }
-}
-
-@MainActor
-final class AppGate: ObservableObject {
-    @Published var unlocked = false
-    @Published var message: String?
-    @Published var checking = false
-    var available: Bool {
-        let context = LAContext()
-        return context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil)
-    }
-
-    func unlock(language: Language) async {
-        guard !checking else { return }
-        checking = true
-        defer { checking = false }
-        let context = LAContext()
-        guard context.canEvaluatePolicy(.deviceOwnerAuthentication, error: nil) else {
-            message = language.text("فعّل رمز قفل الجهاز من إعدادات الآيفون ثم جرّب مرة ثانية.", "Set up a device passcode in iPhone Settings, then try again.")
-            return
-        }
-        do {
-            unlocked = try await context.evaluatePolicy(.deviceOwnerAuthentication,
-                localizedReason: language.text("افتح عالمكم الخاص بأمان", "Unlock your private world"))
-            message = nil
-        } catch {
-            message = language.text("ما انفتح القفل. تقدر تعيد المحاولة.", "The app stayed locked. You can try again.")
         }
     }
 }
