@@ -32,7 +32,7 @@ await writeFile(path.join(destination,styleFile),css);
 await cp(path.join(destination,scriptFile),path.join(destination,'world.mjs'));
 await writeFile(path.join(destination,'world.css'),css);
 let html=await readFile(path.join(root,'index.html'),'utf8');
-html=html.replace('<html ', '<html data-build="'+buildId+'" ')
+html=html.replace('<html ', '<html data-build="'+buildId+'" data-review="'+review+'" ')
   .replace('/* BETWEEN_UPDATE_BOOTSTRAP */', await readFile(path.join(root,'web/update-bootstrap.js'),'utf8'));
 html=html.replace('./world.mjs','./'+scriptFile).replace('./world.css','./'+styleFile);
 await writeFile(path.join(destination,'index.html'),html);

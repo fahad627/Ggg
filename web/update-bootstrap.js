@@ -23,7 +23,8 @@
       const response = await fetch('./build-info.json', {cache: 'no-store', signal: abort.signal});
       if (!response.ok) return;
       const latest = await response.json();
-      if (typeof latest.buildId === 'string' && latest.buildId !== build && latest.reviewBuild === false) requestUpdate(true);
+      const sameChannel = latest.reviewBuild === (document.documentElement.dataset.review === 'true');
+      if (typeof latest.buildId === 'string' && latest.buildId !== build && sameChannel) requestUpdate(true);
     } catch { /* Offline play and a slow connection must remain usable. */ }
     finally {clearTimeout(timer); checking = false;if(forcePending){forcePending=false;void checkRelease(true);}}
   }
