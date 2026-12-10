@@ -89,6 +89,40 @@ final class BetweenUsTests: XCTestCase {
         }
     }
 
+    func testStoryRhythmMixesInteractionsWithoutBreakingProgression() throws {
+        let library = try NativeRules.library()
+        var settings = PlayerSettings()
+        settings.rounds = 10
+        for unlocked in [false, true] {
+            for _ in 0..<20 {
+                let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: library, history: [], unlocked: unlocked))
+                XCTAssertEqual(session.cards.count, 10)
+                XCTAssertEqual(session.cards.first?.intro, true)
+                XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+                XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+                XCTAssertTrue(session.cards.contains { $0.kind == "action" })
+                XCTAssertTrue(session.cards.contains { $0.kind == "question" })
+                if !unlocked {
+                    XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard))
+                }
+            }
+        }
+    }
+
+    func testMysteryBoxesStayWithinCurrentStage() throws {
+        let library = try NativeRules.library()
+        for unlocked in [false, true] {
+            var session = try XCTUnwrap(NativeRules.makeSession(game: .timed, settings: PlayerSettings(), library: library, history: [], unlocked: unlocked))
+            while !session.isFinished {
+                let choices = NativeRules.doorCards(session)
+                XCTAssertFalse(choices.isEmpty)
+                XCTAssertTrue(choices.allSatisfy { $0.stage == session.stage })
+                if !unlocked { XCTAssertTrue(choices.allSatisfy(NativeRules.isPreviewCard)) }
+                session.index += 1
+            }
+        }
+    }
+
     func testEveryGameStartsHiddenWithoutRepeats() throws {
         let cards = try NativeRules.library()
         for game in NativeGame.allCases {
