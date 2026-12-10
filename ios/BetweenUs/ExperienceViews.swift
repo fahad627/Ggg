@@ -15,38 +15,6 @@ struct SetupSheet: View {
                     WorldScene(game: game).frame(height: 150).listRowInsets(EdgeInsets())
                     Text(game.summary.text(language))
                 }
-                Section(t("جلستكم", "Your session")) {
-                    TextField(t("اسم الزوج", "Husband’s name"), text: binding(\.husband)).textContentType(.nickname)
-                    TextField(t("اسم الزوجة", "Wife’s name"), text: binding(\.wife)).textContentType(.nickname)
-                    DisclosureGroup(t("نضبط الجلسة على راحتنا", "Make this session our own")) {
-                    Picker(t("مدة العلاقة", "Relationship length"), selection: binding(\.relationshipAge)) {
-                        Text(t("أقل من سنة", "Under 1 year")).tag(1)
-                        Text(t("١–٣ سنوات", "1–3 years")).tag(2)
-                        Text(t("٤–٧ سنوات", "4–7 years")).tag(3)
-                        Text(t("٨–١٥ سنة", "8–15 years")).tag(4)
-                        Text(t("أكثر من ١٥ سنة", "Over 15 years")).tag(5)
-                    }
-                    Picker(t("الوقت", "Time"), selection: binding(\.durationMinutes)) {
-                        ForEach([5, 15, 30, 60], id: \.self) { value in Text(t("\(language.number(value)) دقيقة", "\(value) minutes")).tag(value) }
-                        Text(t("على راحتنا", "Open-ended")).tag(0)
-                    }
-                    Picker(t("عدد الأدوار", "Rounds"), selection: binding(\.rounds)) {
-                        ForEach([5, 10, 15, 20], id: \.self) { value in Text(language.number(value)).tag(value) }
-                    }
-                    Picker(t("أعلى مستوى", "Highest level"), selection: binding(\.level)) {
-                        Text(t("خفيف", "Light")).tag(1)
-                        Text(t("تعارف", "Discovery")).tag(2)
-                        Text(t("من القلب", "From the heart")).tag(3)
-                        Text(t("رومانسي", "Romantic")).tag(4)
-                        Text(t("لحظتنا", "Our moment")).tag(5)
-                    }
-                    Picker(t("أعلى مستوى يناسب الطرف الثاني", "Your partner’s comfort ceiling"), selection: Binding(get: { model.archive.settings.partnerLevel ?? model.archive.settings.level }, set: { value in model.updateSettings { $0.partnerLevel = value } })) {
-                        ForEach(1...5, id: \.self) { value in Text(language.number(value)).tag(value) }
-                    }
-                    Text(t("نمشي على المستوى الأقل بينكم. الوقت إرشادي، والتخطي متاح بدون خصم.", "We follow your lower comfort limit. Time is a guide; every interaction can be skipped."))
-                        .font(.footnote).foregroundStyle(.secondary)
-                    }
-                }
                 if game == .messages {
                     Section(t("وقت كشف الرسائل", "When to open messages")) {
                         Picker(t("نفتح بعد", "Open after"), selection: binding(\.messageDelaySeconds)) {
@@ -143,7 +111,6 @@ struct NativeSessionView: View {
                                 .clipShape(RoundedRectangle(cornerRadius: 25))
                             if session.phase == "hidden" { hidden(session) }
                             else if session.phase == "doors" { doors(session) }
-                            else if session.phase == "path" { pathChoice(session) }
                             else { revealed(session) }
                             ProgressView(value: session.progress).tint(Color.sunset)
                                 .accessibilityLabel(t("تقدم الجولة", "Round progress"))
@@ -183,7 +150,7 @@ struct NativeSessionView: View {
         .onChange(of: model.archive.session?.index) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.actor) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.phase) { _, phase in if phase == "hidden" { draft = ""; revealFocused = true } }
-        .onAppear { revealFocused = true; if let session = model.archive.session, !["hidden", "path", "doors"].contains(session.phase) { privacyPaused = true } }
+        .onAppear { model.resumeLegacyStoryPath(); revealFocused = true; if let session = model.archive.session, !["hidden", "doors"].contains(session.phase) { privacyPaused = true } }
         .onChange(of: scenePhase) { _, phase in if phase != .active { privacyPaused = true; draft = "" } }
     }
 
@@ -198,16 +165,6 @@ struct NativeSessionView: View {
                 .accessibilityFocused($revealFocused)
                 .accessibilityIdentifier("native-reveal-card")
         }.frame(maxWidth: .infinity).worldPanel()
-    }
-
-    private func pathChoice(_ session: NativeSession) -> some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text(t("كيف نكمل حكايتنا؟", "Where shall our story go?")).font(.title2.bold())
-            Button(t("نضحك ونجرب", "Laugh and try")) { model.choosePath("play") }.buttonStyle(WorldButton())
-            Button(t("نسمع بعض", "Make room to listen")) { model.choosePath("heart") }.buttonStyle(WorldButton(filled: false))
-            Button(t("خلّها مفاجأة", "Keep the surprise")) { model.choosePath("wonder") }.buttonStyle(WorldButton(filled: false))
-            Text(t("اختياركم يغيّر التفاعل الجاي، داخل حدود راحتكم.", "Your choice shapes the next interaction within your comfort limits.")).font(.footnote).foregroundStyle(.secondary)
-        }.worldPanel()
     }
 
     private func doors(_ session: NativeSession) -> some View {
