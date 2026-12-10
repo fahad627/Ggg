@@ -261,7 +261,6 @@ final class AppModel: ObservableObject {
         session.actor = session.firstRole
         if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
         session.phase = "hidden"
-        if session.settings.journeyEnabled == true && session.game == .story && !session.isFinished && session.stage != previousStage { session.phase = "path" }
         if done && session.game == .messages && !session.settings.deleteMessagesAfterSession,
            let husband = session.answers["husband"], let wife = session.answers["wife"] {
             session.savedLetters.append(.init(husband: husband, wife: wife))
@@ -289,10 +288,9 @@ final class AppModel: ObservableObject {
         feedback(finish: session.isFinished)
     }
 
-    func choosePath(_ path: String) {
-        guard var session = archive.session, session.phase == "path", ["play", "heart", "wonder"].contains(path) else { return }
-        session.journeyPath = path
-        NativeRules.prioritize(&session)
+    // Continue sessions saved by older versions at the removed route-selection screen.
+    func resumeLegacyStoryPath() {
+        guard var session = archive.session, session.phase == "path" else { return }
         session.phase = "hidden"
         archive.session = session
         persist()
