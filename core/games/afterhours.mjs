@@ -13,7 +13,7 @@ export const afterhours = {
       requireCondition(!state.consents[role], 'ALREADY_ANSWERED', 'This player has already agreed.');
       state.consents[role] = true;
       if (state.consents.husband && state.consents.wife) {
-        state.phase = 'timer-ready';
+        state.phase = state.settings.untimed ? 'answer' : 'timer-ready';
         state.activeRole = state.role;
       } else {
         handoff(state, 'consent', role === 'husband' ? 'wife' : 'husband');
