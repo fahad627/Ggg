@@ -4,6 +4,36 @@ import AVFoundation
 @testable import BetweenUs
 
 final class BetweenUsTests: XCTestCase {
+    func testBothPartnerLimitsConstrainAllStoryIslands() throws {
+        var settings = PlayerSettings()
+        settings.level = 5
+        settings.partnerLevel = 2
+        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: NativeRules.library(), history: [], unlocked: true))
+        XCTAssertTrue(session.cards.allSatisfy { $0.stage <= 2 })
+        XCTAssertEqual(session.cards.first?.kind, "choice")
+    }
+
+    @MainActor
+    func testStoryChoiceCannotBeCompletedBeforeBothPlayersAnswer() throws {
+        let model = AppModel(persistLocally: false)
+        model.start(.story, unlocked: true)
+        model.reveal()
+        XCTAssertEqual(model.archive.session?.phase, "answer")
+        model.answer("invalid-option")
+        XCTAssertTrue(model.archive.session?.answers.isEmpty == true)
+        model.answer("a")
+        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        model.next(done: true)
+        XCTAssertEqual(model.archive.session?.index, 0)
+        model.reveal(); model.answer("b")
+        XCTAssertEqual(model.archive.session?.phase, "result")
+        model.next(done: true)
+        XCTAssertEqual(model.archive.session?.phase, "path")
+        model.choosePath("heart")
+        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        XCTAssertEqual(model.archive.session?.journeyPath, "heart")
+    }
+
     func testBundledLibraryIsCompleteAndBilingual() throws {
         let cards = try NativeRules.library()
         XCTAssertGreaterThanOrEqual(cards.count, 1000)
@@ -125,7 +155,8 @@ final class BetweenUsTests: XCTestCase {
                 steps += 1
                 switch session.phase {
                 case "hidden": model.reveal()
-                case "doors": model.door(1)
+                case "doors": model.door(0)
+                case "path": model.choosePath("heart")
                 case "answer", "guess":
                     model.answer(try XCTUnwrap(session.card?.options?.first?.id))
                 case "write": model.answer("A private thought from \(session.actor)")
@@ -223,6 +254,42 @@ final class BetweenUsTests: XCTestCase {
         let pending = try XCTUnwrap(session.allTransactions().first)
         try session.approveAskToBuyTransaction(identifier: pending.identifier)
         try await waitForStore { store.unlocked && store.status == nil }
+    }
+
+    @MainActor
+    func testLocalStoreKitFailedAndCancelledPurchaseNeverUnlocks() async throws {
+        let session = try purchaseSession()
+        defer { session.clearTransactions(); session.resetToDefaultState() }
+        let store = Storefront()
+        await store.load()
+        _ = try XCTUnwrap(store.fullProduct)
+        try await session.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
+        await store.purchase()
+        XCTAssertFalse(store.unlocked)
+        XCTAssertFalse(store.busy)
+        XCTAssertEqual(store.status, "network")
+        try await session.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
+        await store.purchase()
+        XCTAssertFalse(store.unlocked)
+        XCTAssertFalse(store.busy)
+        XCTAssertEqual(store.status, "cancelled")
+        try await session.setSimulatedError(nil, forAPI: .purchase)
+    }
+
+    @MainActor
+    func testAnalyticsOptInExportAndErasure() {
+        let model = AppModel(persistLocally: false)
+        model.log("app_opened")
+        XCTAssertTrue(model.archive.events?.isEmpty ?? true)
+        model.analyticsConsent(true)
+        model.archive.settings.husband = "PRIVATE NAME"
+        model.log("session_started", game: .mind, stage: 2)
+        model.log("PRIVATE TEXT")
+        XCTAssertEqual(model.archive.events?.count, 1)
+        XCTAssertFalse(model.analyticsExport.contains("PRIVATE"))
+        model.analyticsConsent(false)
+        XCTAssertTrue(model.archive.events?.isEmpty == true)
+        XCTAssertFalse(model.analyticsExport.contains("session_started"))
     }
 
     func testBundledLegalDocumentsOpenOfflineInBothLanguages() throws {

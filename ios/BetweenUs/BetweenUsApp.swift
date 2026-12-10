@@ -45,6 +45,9 @@ struct BetweenUsRoot: View {
         ZStack {
             (colorScheme == .dark ? Color.night : Color.cream).ignoresSafeArea()
             VStack(spacing: 0) {
+                if model.archive.settings.starlight == true && model.archive.achievements.contains(where: { $0.id == "different-night" }) {
+                    HStack { Image(systemName: "sparkle"); Spacer(); Image(systemName: "sparkles"); Spacer(); Image(systemName: "sparkle") }.foregroundStyle(Color.sky).padding(.horizontal, 30).accessibilityHidden(true)
+                }
                 header
                 Group {
                     switch tab {
@@ -69,7 +72,7 @@ struct BetweenUsRoot: View {
         .sheet(item: $setupGame) { game in
             SetupSheet(game: game, model: model, language: language, unlocked: storefront.unlocked) { setupGame = nil }
         }
-        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language) }
+        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.count, language: language).onAppear { model.log("paywall_viewed") } }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
         .sheet(isPresented: $rooms) { RoomsView(language: language, settings: model.archive.settings) }
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
@@ -84,7 +87,12 @@ struct BetweenUsRoot: View {
             Button(t("احذف البيانات", "Delete data"), role: .destructive) { model.eraseAll() }
             Button(t("خلّها", "Keep it"), role: .cancel) {}
         } message: { Text(t("تنحذف الجلسة والرسائل والأسماء والبطاقات الخاصة والإنجازات من الجهاز.", "This deletes the session, messages, names, custom cards, and achievements from this device.")) }
-        .task { if appLock { await gate.unlock(language: language) }; syncAmbience() }
+        .task {
+            storefront.recordEvent = { name in model.log(name) }
+            model.log("app_opened")
+            if appLock { await gate.unlock(language: language) }
+            syncAmbience()
+        }
         .onChange(of: model.archive.settings.music) { _, _ in syncAmbience() }
         .onChange(of: gate.unlocked) { _, _ in syncAmbience() }
         .onChange(of: scenePhase) { _, phase in
@@ -150,6 +158,13 @@ struct BetweenUsRoot: View {
             }
             .tabViewStyle(.page(indexDisplayMode: .always))
             .indexViewStyle(.page(backgroundDisplayMode: .always))
+            if let saved = model.archive.session, !saved.isFinished {
+                Button(t("نكمّل جلستنا المحفوظة", "Continue our saved session")) { model.log("session_resumed", game: saved.game); model.showSession = true }.padding(.horizontal, 22).frame(minHeight: 44)
+            }
+            Button(WeeklyInvitation.title(language)) {
+                model.updateSettings { $0.rounds = 5; $0.durationMinutes = 5 }
+                open(WeeklyInvitation.game)
+            }.font(.subheadline).padding(.horizontal, 22).frame(minHeight: 44)
         }
     }
 
@@ -212,6 +227,9 @@ struct BetweenUsRoot: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text(t("إنجازاتنا", "Our milestones")).font(.largeTitle.bold())
                 Text(t("لحظاتكم سوا هي المكسب.", "Time together is the reward.")).foregroundStyle(.secondary)
+                if model.archive.achievements.contains(where: { $0.id == "different-night" }) {
+                    Toggle(t("إضاءة النجوم — مكافأتكم", "Starlight — your reward"), isOn: Binding(get: { model.archive.settings.starlight == true }, set: { value in model.updateSettings { $0.starlight = value } }))
+                }
                 ForEach(items, id: \.0) { item in
                     let earned = model.archive.achievements.contains { $0.id == item.0 }
                     HStack(spacing: 18) {
@@ -259,6 +277,13 @@ struct BetweenUsRoot: View {
                 Text(t("الرسائل والجلسة محفوظة محليًا بملف مشفّر، ومفتاحه في Keychain. اللعب بالغرف يحتاج موافقة منفصلة.", "Messages and the session are stored locally in an encrypted file with a Keychain key. Room play requires separate consent."))
                     .font(.footnote).foregroundStyle(.secondary)
             }
+            Section(t("سجل تجربة اختياري", "Optional experience log")) {
+                Toggle(t("نحفظ أحداث اللعب على الجهاز", "Keep gameplay events on this device"), isOn: Binding(get: { model.archive.settings.analyticsEnabled == true }, set: model.analyticsConsent))
+                Text(t("بدون أسماء أو إجابات. ما ينرسل أي شي. أوقفوا الخيار لحذف السجل.", "No names or answers. Nothing is sent. Turn this off to erase the log.")).font(.footnote).foregroundStyle(.secondary)
+                if model.archive.settings.analyticsEnabled == true {
+                    ShareLink(item: model.analyticsExport) { Label(t("تصدير السجل باختياركم", "Export only if you choose"), systemImage: "square.and.arrow.up") }
+                }
+            }
             Section(t("النسخة الكاملة", "Full access")) {
                 Button(storefront.unlocked ? t("النسخة الكاملة مفتوحة", "Full access is unlocked") : t("اكتشفوا النسخة الكاملة", "Explore full access")) { paywall = true }
                 Button(t("استعادة المشتريات", "Restore purchases")) { Task { await storefront.restore() } }.disabled(storefront.busy)
@@ -268,7 +293,7 @@ struct BetweenUsRoot: View {
                 Button(t("سياسة الخصوصية", "Privacy policy")) { legalDocument = .privacy }
                 Button(t("الشروط", "Terms")) { legalDocument = .terms }
                 Link(t("الدعم", "Support"), destination: URL(string: "https://github.com/fahad627/Ggg/issues")!)
-                Text("Between Us 2.0").font(.footnote).foregroundStyle(.secondary)
+                Text("Between Us 3.0 · " + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "3")).font(.footnote).foregroundStyle(.secondary)
             }
             if let issue = model.issue {
                 Section {

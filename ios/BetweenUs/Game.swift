@@ -83,15 +83,21 @@ struct LibraryCard: Codable, Identifiable, Equatable {
     var tags: [String]
     var role: String
     var premium: Bool
+    var intro: Bool? = nil
 }
 
 struct PlayerSettings: Codable, Equatable {
     var husband = ""
     var wife = ""
     var relationshipAge = 1
-    var rounds = 10
-    var durationMinutes = 15
+    var rounds = 5
+    var durationMinutes = 5
     var level = 5
+    var partnerLevel: Int? = nil
+    var journeyEnabled: Bool? = true
+    var analyticsEnabled: Bool? = false
+    var starlight: Bool? = false
+    var effectiveLevel: Int { min(level, partnerLevel ?? level) }
     var excludedTags: [String] = []
     var preferredTags: [String] = []
     var sound = false
@@ -138,6 +144,14 @@ struct NativeSession: Codable, Identifiable {
     var startedAt = Date()
     var updatedAt = Date()
     var durationExpired = false
+    var journeyPath: String? = nil
+    var skippedTags: [String: Int]? = nil
+    var streak: Int? = nil
+    var bestStreak: Int? = nil
+    var points: Int? = nil
+    var followup: String? = nil
+    var reserve: [LibraryCard]? = nil
+    var bonusAccepted: Bool? = nil
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -161,6 +175,29 @@ struct UserArchive: Codable {
     var completedSessions = 0
     var completedMoments = 0
     var playedGames: [String] = []
+    var events: [ProductEvent]? = nil
+}
+
+struct ProductEvent: Codable {
+    var name: String
+    var at: Date
+    var game: NativeGame?
+    var stage: Int?
+    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "achievement_unlocked", "paywall_viewed", "purchase_started", "purchase_completed", "purchase_cancelled", "purchase_restored"]
+}
+
+enum WeeklyInvitation {
+    static func index(at date: Date = Date()) -> Int {
+        let monday = Date(timeIntervalSince1970: 4 * 86400)
+        let week = Int(floor((date.timeIntervalSince(monday) + 3 * 3600) / (7 * 86400)))
+        return ((week % 5) + 5) % 5
+    }
+    static var game: NativeGame { [.unspoken, .mind, .story, .mind, .story][index()] }
+    static func title(_ language: Language) -> String {
+        let ar = ["ليلة الضحك", "تحدي معرفة الشريك", "حكاية من أول وجديد", "ليلة المفاجآت الصغيرة", "خمس لحظات لنا"]
+        let en = ["A night for laughter", "How well do you know each other?", "A story worth returning to", "Little surprises tonight", "Five moments for us"]
+        return language.text(ar[index()], en[index()])
+    }
 }
 
 enum NativeRules {
@@ -181,12 +218,13 @@ enum NativeRules {
         let cards = library.filter {
             $0.game == game.rawValue && ($0.age == 0 || $0.age == age) &&
             !$0.tags.contains(where: settings.excludedTags.contains) &&
-            (unlocked || !$0.premium) && $0.stage <= settings.level
+            (unlocked || !$0.premium) && $0.stage <= settings.effectiveLevel
         }
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         let preferred = Set(settings.preferredTags)
         let ordered = cards.shuffled().sorted { left, right in
             if (seen[left.id] == nil) != (seen[right.id] == nil) { return seen[left.id] == nil }
+            if game == .story && (left.intro == true) != (right.intro == true) { return left.intro == true }
             let leftPreference = !preferred.isDisjoint(with: left.tags)
             let rightPreference = !preferred.isDisjoint(with: right.tags)
             if leftPreference != rightPreference { return leftPreference }
@@ -210,7 +248,38 @@ enum NativeRules {
             selected = Array(ordered.prefix(max(1, settings.rounds)))
         }
         guard !selected.isEmpty else { return nil }
-        return NativeSession(game: game, settings: settings, cards: selected)
+        var session = NativeSession(game: game, settings: settings, cards: selected)
+        session.reserve = ordered
+        return session
+    }
+
+    static func prioritize(_ session: inout NativeSession) {
+        guard let current = session.card, !(session.index == 0 && current.intro == true) else { return }
+        let pathTags = session.journeyPath == "play" ? ["play", "adventure"] : session.journeyPath == "heart" ? ["memories", "appreciation", "support"] : session.journeyPath == "wonder" ? ["plans", "expression", "dreams"] : []
+        let used = Set(session.cards.map(\.id))
+        let role = session.index % 2 == 0 ? "husband" : "wife"
+        func score(_ card: LibraryCard) -> Int {
+            let avoided = card.tags.reduce(0) { $0 + (session.skippedTags?[$1] ?? 0) }
+            return (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 4) - avoided * 2
+        }
+        var best = current
+        for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) {
+            if score(card) > score(best) { best = card }
+        }
+        session.cards[session.index] = best
+    }
+
+    static func doorCards(_ session: NativeSession) -> [LibraryCard] {
+        let used = Set(session.cards.prefix(session.index).map(\.id))
+        var available = (session.reserve ?? Array(session.cards.dropFirst(session.index))).filter {
+            !used.contains($0.id) && ["either", "together", session.actor].contains($0.role)
+        }
+        var result: [LibraryCard] = []
+        for kind in ["action", "question", "question"] {
+            guard let card = available.first(where: { $0.kind == kind }) ?? available.first else { break }
+            result.append(card); available.removeAll { $0.id == card.id }
+        }
+        return result
     }
 
     static func valid(_ session: NativeSession) -> Bool {

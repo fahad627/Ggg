@@ -44,6 +44,26 @@ final class AppModel: ObservableObject {
         persist()
     }
 
+    func log(_ name: String, game: NativeGame? = nil, stage: Int? = nil) {
+        guard archive.settings.analyticsEnabled == true, ProductEvent.names.contains(name) else { return }
+        archive.events = Array(((archive.events ?? []) + [ProductEvent(name: name, at: Date(), game: game, stage: stage)]).suffix(1000))
+        persist()
+    }
+
+    func analyticsConsent(_ enabled: Bool) {
+        archive.settings.analyticsEnabled = enabled
+        if !enabled { archive.events = [] }
+        persist()
+    }
+
+    var analyticsExport: String {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        guard let encoded = try? encoder.encode(archive.events ?? []) else { return "[]" }
+        return String(decoding: encoded, as: UTF8.self)
+    }
+
     func start(_ game: NativeGame, unlocked: Bool) {
         let all = library + archive.customCards
         guard let session = NativeRules.makeSession(game: game, settings: archive.settings,
@@ -57,6 +77,8 @@ final class AppModel: ObservableObject {
             prepared.firstRole = role
         }
         archive.session = prepared
+        log("game_selected", game: game)
+        log("session_started", game: game)
         showSession = true
         persist()
         feedback()
@@ -64,13 +86,14 @@ final class AppModel: ObservableObject {
 
     func reveal() {
         guard var session = archive.session, !session.isFinished, session.phase == "hidden" else { return }
+        if session.index == 0 && session.answers.isEmpty && session.activityConsents.isEmpty { log("first_reveal_completed", game: session.game, stage: session.stage) }
         if session.game == .curtain { session.phase = "doors" }
         else if session.game == .mind { session.phase = session.answers.isEmpty ? "answer" : "guess" }
-        else if session.game == .sync { session.phase = "answer" }
+        else if session.game == .sync || session.card?.kind == "choice" { session.phase = "answer" }
         else if session.game == .lines || session.game == .messages { session.phase = "write" }
         else if session.game == .moments { session.phase = "memory" }
         else if session.game == .unspoken || session.game == .timed { session.phase = "timerReady" }
-        else if session.game == .afterhours && session.card?.kind == "action" { session.phase = "consent" }
+        else if (session.game == .afterhours || session.game == .story && session.stage >= 4) && session.card?.kind == "action" { session.phase = "consent" }
         else { session.phase = session.card?.kind == "action" ? "timerReady" : "prompt" }
         if session.phase != "doors" { remember(session.card) }
         session.updatedAt = Date()
@@ -81,9 +104,14 @@ final class AppModel: ObservableObject {
 
     func door(_ choice: Int) {
         guard var session = archive.session, session.phase == "doors" else { return }
-        let target = min(session.index + choice, session.cards.count - 1)
-        session.cards.swapAt(session.index, target)
+        let choices = NativeRules.doorCards(session)
+        guard choices.indices.contains(choice) else { return }
+        let chosen = choices[choice]
+        if let target = session.cards.indices.dropFirst(session.index).first(where: { session.cards[$0].id == chosen.id }) {
+            session.cards.swapAt(session.index, target)
+        } else { session.cards[session.index] = chosen }
         session.route.append(choice)
+        session.journeyPath = ["play", "heart", "wonder"][choice]
         session.phase = session.card?.kind == "action" ? "timerReady" : "prompt"
         remember(session.card)
         archive.session = session
@@ -96,6 +124,7 @@ final class AppModel: ObservableObject {
               ["answer", "guess", "write", "memory"].contains(session.phase) else { return }
         let trimmed = String(value.trimmingCharacters(in: .whitespacesAndNewlines).prefix(1200))
         guard !trimmed.isEmpty else { return }
+        if session.card?.kind == "choice", session.card?.options?.contains(where: { $0.id == trimmed }) != true { return }
         if session.game == .moments {
             guard let year, (1900...(Calendar.current.component(.year, from: Date()) + 1)).contains(year) else { return }
             session.memories.append(.init(title: trimmed, year: year, role: session.actor))
@@ -111,9 +140,12 @@ final class AppModel: ObservableObject {
                 session.timelineChecked = false
                 session.phase = "timeline"
             } else {
-                if session.game == .mind || session.game == .sync {
+                if session.game == .mind || session.game == .sync || session.card?.kind == "choice" {
                     let matched = session.answers["husband"] == session.answers["wife"]
                     if matched { session.score += 1 }
+                    session.streak = matched ? (session.streak ?? 0) + 1 : 0
+                    session.bestStreak = max(session.bestStreak ?? 0, session.streak ?? 0)
+                    session.points = (session.points ?? 0) + (matched ? 10 + min((session.streak ?? 1) - 1, 3) * 5 : 0)
                     if session.game == .sync, let current = session.card, session.index + 1 < session.cards.count {
                         let tags = Set(current.tags).subtracting(["preferences", "plans"])
                         if let next = session.cards.indices.dropFirst(session.index + 1).first(where: { candidate in
@@ -175,7 +207,7 @@ final class AppModel: ObservableObject {
     }
 
     func consentToActivity() {
-        guard var session = archive.session, session.game == .afterhours,
+        guard var session = archive.session, [.afterhours, .story].contains(session.game),
               session.phase == "consent", !session.activityConsents.contains(session.actor) else { return }
         session.activityConsents.append(session.actor)
         if session.activityConsents.count == 2 {
@@ -191,7 +223,7 @@ final class AppModel: ObservableObject {
 
     func timer() {
         guard var session = archive.session, session.phase == "timerReady" else { return }
-        if session.game == .afterhours && session.card?.kind == "action" && session.activityConsents.count != 2 { return }
+        if (session.game == .afterhours || session.game == .story && session.stage >= 4) && session.card?.kind == "action" && session.activityConsents.count != 2 { return }
         session.deadline = Date().addingTimeInterval(TimeInterval(session.card?.duration ?? 30))
         session.phase = "running"
         archive.session = session
@@ -202,7 +234,7 @@ final class AppModel: ObservableObject {
     func next(done: Bool) {
         guard var session = archive.session, !session.isFinished else { return }
         if done {
-            guard ["prompt", "result", "running", "timeline"].contains(session.phase) else { return }
+            guard ["prompt", "result", "running", "timeline", "followup"].contains(session.phase) else { return }
             if session.phase == "timeline" && !session.timelineChecked { return }
             if session.phase == "running" && session.game != .unspoken {
                 guard let deadline = session.deadline, deadline <= Date() else { return }
@@ -211,14 +243,25 @@ final class AppModel: ObservableObject {
             if session.game == .unspoken { session.score += 1 }
             archive.completedMoments += 1
         }
-        let duration = session.settings.durationMinutes
-        let expired = duration > 0 && Date().timeIntervalSince(session.startedAt) >= Double(duration * 60)
-        session.index = expired ? session.cards.count : session.index + 1
-        session.durationExpired = expired
+        let previousStage = session.stage
+        if done {
+            if session.completed == 1 { log("first_interaction_completed", game: session.game, stage: session.stage) }
+            if session.card?.kind == "action" { log("challenge_completed", game: session.game, stage: session.stage) }
+        } else { log("card_skipped", game: session.game, stage: session.stage) }
+        if !done, let card = session.card {
+            var skipped = session.skippedTags ?? [:]
+            for tag in card.tags { skipped[tag] = min(3, (skipped[tag] ?? 0) + 1) }
+            session.skippedTags = skipped
+        }
+        // Time is an invitation, not a reason to cut a private conversation short.
+        session.durationExpired = session.settings.durationMinutes > 0 && Date().timeIntervalSince(session.startedAt) >= Double(session.settings.durationMinutes * 60)
+        session.index += 1
+        if session.settings.journeyEnabled == true { NativeRules.prioritize(&session) }
         session.firstRole = session.firstRole == "husband" ? "wife" : "husband"
         session.actor = session.firstRole
         if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
         session.phase = "hidden"
+        if session.settings.journeyEnabled == true && session.game == .story && !session.isFinished && session.stage != previousStage { session.phase = "path" }
         if done && session.game == .messages && !session.settings.deleteMessagesAfterSession,
            let husband = session.answers["husband"], let wife = session.answers["wife"] {
             session.savedLetters.append(.init(husband: husband, wife: wife))
@@ -228,16 +271,45 @@ final class AppModel: ObservableObject {
         session.revealAt = nil
         session.revealConsents = []
         session.activityConsents = []
+        session.memories = []
+        session.timelineOrder = []
+        session.timelineChecked = false
+        session.followup = nil
         session.updatedAt = Date()
         if session.isFinished {
             archive.completedSessions += 1
             if !archive.playedGames.contains(session.game.rawValue) { archive.playedGames.append(session.game.rawValue) }
             if session.settings.deleteMessagesAfterSession { session.memories = []; session.savedLetters = [] }
             grantAchievements(session)
+            log("session_completed", game: session.game)
         }
+        if done && (session.isFinished || session.stage != previousStage) { log("stage_completed", game: session.game, stage: previousStage) }
         archive.session = session
         persist()
         feedback(finish: session.isFinished)
+    }
+
+    func choosePath(_ path: String) {
+        guard var session = archive.session, session.phase == "path", ["play", "heart", "wonder"].contains(path) else { return }
+        session.journeyPath = path
+        NativeRules.prioritize(&session)
+        session.phase = "hidden"
+        archive.session = session
+        persist()
+    }
+
+    func chooseFollowup(_ path: String) {
+        guard var session = archive.session, session.game == .lines, session.phase == "result", ["listen", "plan", "play"].contains(path) else { return }
+        session.followup = path; session.phase = "followup"; session.answers = [:]
+        archive.session = session; persist()
+    }
+
+    func bonus() {
+        guard var session = archive.session, session.game == .mind, session.phase == "result",
+              (session.bestStreak ?? 0) >= 3, session.bonusAccepted != true, session.cards.count < 60,
+              let card = session.reserve?.first(where: { candidate in !session.cards.contains(where: { $0.id == candidate.id }) }) else { return }
+        session.cards.append(card); session.bonusAccepted = true
+        archive.session = session; persist()
     }
 
     func erasePrivateAnswers() {
@@ -253,6 +325,7 @@ final class AppModel: ObservableObject {
     }
 
     func end() {
+        if let session = archive.session, !session.isFinished { log("session_abandoned", game: session.game) }
         archive.session = nil
         showSession = false
         persist()
@@ -327,14 +400,17 @@ final class AppModel: ObservableObject {
     }
 
     private func grantAchievements(_ session: NativeSession) {
-        var candidates = ["first-story"]
-        if session.game == .sync && session.score > 0 { candidates.append("same-wave") }
+        guard session.completed > 0 else { return }
+        var candidates = ["different-night"]
+        if session.game == .story { candidates.append("first-story") }
+        if [.sync, .mind].contains(session.game) && session.score >= 3 { candidates.append("same-wave") }
         if archive.playedGames.count >= 3 { candidates.append("different-night") }
         if archive.completedMoments >= 10 { candidates.append("ten-moments") }
         if session.game == .mind && session.score >= 3 { candidates.append("know-you") }
         if archive.completedSessions >= 5 { candidates.append("new-story") }
         for id in candidates where !archive.achievements.contains(where: { $0.id == id }) {
             archive.achievements.append(.init(id: id))
+            log("achievement_unlocked", game: session.game)
         }
     }
 }

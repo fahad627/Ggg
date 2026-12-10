@@ -499,7 +499,9 @@ export function createWorld(canvas, options = {}) {
   }
 
   function setProgress(value) {
-    progress = Math.min(1, Math.max(0, Number(value) || 0));
+    const next = Math.min(1, Math.max(0, Number(value) || 0));
+    if (next === progress) return;
+    progress = next;
     world.traverse(object => {
       if (object.userData.progressPart === 'upper-sand') object.scale.setScalar(1 - progress * 0.6);
       if (object.userData.progressPart === 'lower-sand') object.scale.setScalar(0.45 + progress * 0.55);
@@ -543,6 +545,7 @@ export function createWorld(canvas, options = {}) {
   }
 
   function setReducedMotion(value) {
+    if (reducedMotion === Boolean(value)) return;
     reducedMotion = Boolean(value);
     if (reducedMotion && frame) {
       cancelAnimationFrame(frame);

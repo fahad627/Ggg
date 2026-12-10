@@ -1,0 +1,440 @@
+{
+  "total": 1008,
+  "individuallyRevised": 42,
+  "primaryCategoryProxy": {
+    "discovery": 127,
+    "emotional": 276,
+    "play": 170,
+    "interaction": 100,
+    "romance": 335
+  },
+  "roles": {
+    "together": 360,
+    "either": 636,
+    "husband": 6,
+    "wife": 6
+  },
+  "method": "English TF-IDF bag-of-stemmed-words cosine >= 0.55. Candidate discovery only; does not certify semantic originality.",
+  "candidates": [
+    {
+      "first": "story-r1-t14-v2",
+      "second": "lines-044",
+      "similarity": 0.812,
+      "firstText": "What new interest would you like to share with me?",
+      "secondText": "A new interest of mine I would like to share with you is…"
+    },
+    {
+      "first": "story-r12-t13-v2",
+      "second": "messages-031",
+      "similarity": 0.797,
+      "firstText": "Make a small promise to each other that you can keep this week.",
+      "secondText": "Write a small, realistic promise you can keep this week."
+    },
+    {
+      "first": "story-r3-t13-v3",
+      "second": "moments-018",
+      "similarity": 0.794,
+      "firstText": "Which moment from our early years do you wish we had photographed?",
+      "secondText": "What lovely moment do you wish we had photographed?"
+    },
+    {
+      "first": "story-r5-t6-v3",
+      "second": "messages-029",
+      "similarity": 0.789,
+      "firstText": "Tell your partner one natural habit you hope they keep.",
+      "secondText": "Write about a natural habit you love and hope your partner keeps."
+    },
+    {
+      "first": "story-r3-t10-v1",
+      "second": "lines-004",
+      "similarity": 0.781,
+      "firstText": "What did we handle together that makes you proud of us?",
+      "secondText": "Something we did together that makes me proud is…"
+    },
+    {
+      "first": "story-r6-t7-v1",
+      "second": "mind-039",
+      "similarity": 0.781,
+      "firstText": "How would you like us to celebrate a small achievement of yours?",
+      "secondText": "How would you prefer to celebrate an achievement of yours?"
+    },
+    {
+      "first": "story-r12-t8-v2",
+      "second": "lines-016",
+      "similarity": 0.769,
+      "firstText": "Agree on a little affectionate habit to start tomorrow.",
+      "secondText": "A little habit I would like us to start tomorrow is…"
+    },
+    {
+      "first": "moments-046",
+      "second": "curtain-029",
+      "similarity": 0.752,
+      "firstText": "Tell a brief shared memory and let your partner add a detail.",
+      "secondText": "Begin a shared memory and let your partner add a detail."
+    },
+    {
+      "first": "story-r7-t7-v1",
+      "second": "lines-037",
+      "similarity": 0.74,
+      "firstText": "What way of flirting from our early days would you like me to bring back?",
+      "secondText": "Something from our early days I would love to bring back is…"
+    },
+    {
+      "first": "mind-007",
+      "second": "messages-049",
+      "similarity": 0.737,
+      "firstText": "Which plan would you enjoy most next weekend?",
+      "secondText": "Write a two-detail plan you would enjoy next weekend."
+    },
+    {
+      "first": "story-r11-t8-v3",
+      "second": "afterhours-013",
+      "similarity": 0.731,
+      "firstText": "Which part of our greeting would you like us to enjoy a little longer?",
+      "secondText": "Which part of our date would you like us to enjoy longer?"
+    },
+    {
+      "first": "mind-005",
+      "second": "mind-040",
+      "similarity": 0.721,
+      "firstText": "What atmosphere would you choose for our time together?",
+      "secondText": "Which atmosphere would you choose for tonight?"
+    },
+    {
+      "first": "sync-022",
+      "second": "curtain-042",
+      "similarity": 0.716,
+      "firstText": "What do we want to protect when life gets busier?",
+      "secondText": "Which habit of ours deserves protecting when life gets busier?"
+    },
+    {
+      "first": "story-r7-t12-v3",
+      "second": "story-r11-t13-v1",
+      "similarity": 0.693,
+      "firstText": "How would you ask me to flirt in a way you enjoy?",
+      "secondText": "What new way of flirting would you enjoy me trying?"
+    },
+    {
+      "first": "story-r3-t10-v2",
+      "second": "lines-048",
+      "similarity": 0.682,
+      "firstText": "When did you really feel I was on your side?",
+      "secondText": "I feel you are on my side when…"
+    },
+    {
+      "first": "story-r10-t3-v2",
+      "second": "lines-046",
+      "similarity": 0.672,
+      "firstText": "Tell each other the first thing you miss when you are apart.",
+      "secondText": "When we spend time apart, I miss…"
+    },
+    {
+      "first": "story-r12-t13-v2",
+      "second": "timed-055",
+      "similarity": 0.671,
+      "firstText": "Make a small promise to each other that you can keep this week.",
+      "secondText": "Each take half a minute to make a small promise you can keep soon."
+    },
+    {
+      "first": "story-r7-t7-v3",
+      "second": "story-r9-t7-v2",
+      "similarity": 0.66,
+      "firstText": "What did I say early on that you would love to hear again?",
+      "secondText": "Which compliment from me would you love to hear again?"
+    },
+    {
+      "first": "story-r1-t6-v1",
+      "second": "sync-013",
+      "similarity": 0.638,
+      "firstText": "What small skill would you like us to learn together this year?",
+      "secondText": "Which skill would be fun for us to learn together?"
+    },
+    {
+      "first": "story-r6-t3-v3",
+      "second": "mind-044",
+      "similarity": 0.63,
+      "firstText": "When you get good news, how would you like us to celebrate?",
+      "secondText": "How would you share good news with me?"
+    },
+    {
+      "first": "timed-018",
+      "second": "afterhours-011",
+      "similarity": 0.625,
+      "firstText": "Ask about holding hands. If you both agree, sit quietly that way during the timer.",
+      "secondText": "Ask each other whether you would like to hold hands. If you agree, sit that way briefly and share something kind."
+    },
+    {
+      "first": "story-r2-t1-v2",
+      "second": "unspoken-007",
+      "similarity": 0.624,
+      "firstText": "Act out your formal photo pose, then your pose when no one is watching.",
+      "secondText": "Act out trying to pose for a formal photo but repeatedly laughing."
+    },
+    {
+      "first": "story-r7-t5-v3",
+      "second": "messages-041",
+      "similarity": 0.624,
+      "firstText": "What compliment do you still feel shy giving me?",
+      "secondText": "Write a compliment you enjoy giving but feel shy saying face to face."
+    },
+    {
+      "first": "timed-005",
+      "second": "timed-040",
+      "similarity": 0.623,
+      "firstText": "In half a minute, appreciate something about your partner’s character.",
+      "secondText": "Take half a minute to think of something you appreciate in your partner, then share it."
+    },
+    {
+      "first": "story-r4-t14-v2",
+      "second": "story-r7-t13-v2",
+      "similarity": 0.622,
+      "firstText": "Guess which old dream of your partner’s has changed over the years.",
+      "secondText": "How has the kind of flirting you enjoy changed over the years?"
+    },
+    {
+      "first": "story-r9-t6-v1",
+      "second": "lines-013",
+      "similarity": 0.618,
+      "firstText": "What do you most look forward to before we see each other?",
+      "secondText": "The time I most look forward to being with you is…"
+    },
+    {
+      "first": "sync-002",
+      "second": "curtain-014",
+      "similarity": 0.614,
+      "firstText": "If we gave each other an hour of time, how would we use it?",
+      "secondText": "If I gave you time instead of an object, how would you like to use it?"
+    },
+    {
+      "first": "story-r5-t3-v1",
+      "second": "story-r5-t3-v2",
+      "similarity": 0.613,
+      "firstText": "Look at each other and share what you love about the other’s smile.",
+      "secondText": "Share a moment when you were looking forward to your partner’s smile."
+    },
+    {
+      "first": "story-r2-t14-v2",
+      "second": "story-r8-t14-v1",
+      "similarity": 0.605,
+      "firstText": "Pose for an imaginary new photo that recreates an old one.",
+      "secondText": "Choose an old photo and plan a new one with the same pose."
+    },
+    {
+      "first": "story-r11-t7-v1",
+      "second": "story-r11-t14-v1",
+      "similarity": 0.599,
+      "firstText": "What simple romantic surprise would you like me to plan soon?",
+      "secondText": "What simple romantic wish would you like us to make happen soon?"
+    },
+    {
+      "first": "story-r9-t8-v2",
+      "second": "curtain-040",
+      "similarity": 0.596,
+      "firstText": "What detail should I know to surprise you with a date you would love?",
+      "secondText": "What should I know before planning a surprise for you?"
+    },
+    {
+      "first": "story-r1-t6-v3",
+      "second": "lines-048",
+      "similarity": 0.594,
+      "firstText": "What are you excited to try with me by your side?",
+      "secondText": "I feel you are on my side when…"
+    },
+    {
+      "first": "story-r12-t6-v3",
+      "second": "messages-052",
+      "similarity": 0.588,
+      "firstText": "Offer a sweet invitation your partner can comfortably accept or adapt.",
+      "secondText": "Write a romantic invitation your partner can comfortably reschedule or adapt."
+    },
+    {
+      "first": "story-r5-t5-v1",
+      "second": "messages-002",
+      "similarity": 0.584,
+      "firstText": "Thank each other for a question that made you feel you mattered.",
+      "secondText": "Write about a time your partner made you feel your details mattered."
+    },
+    {
+      "first": "story-r7-t4-v1",
+      "second": "story-r10-t2-v1",
+      "similarity": 0.584,
+      "firstText": "Before I go out, how do you like me to say goodbye?",
+      "secondText": "Imagine your date has just ended and share what you would like to say before goodbye."
+    },
+    {
+      "first": "story-r10-t13-v1",
+      "second": "afterhours-003",
+      "similarity": 0.584,
+      "firstText": "If you like, exchange a look and a smile, then share which early memory it recalls.",
+      "secondText": "If comfortable, exchange a look and a smile, then each share what you read in the other’s smile."
+    },
+    {
+      "first": "story-r11-t7-v3",
+      "second": "mind-026",
+      "similarity": 0.584,
+      "firstText": "Would you prefer a romantic surprise at home or out, and why?",
+      "secondText": "How would you prefer to choose something for our home?"
+    },
+    {
+      "first": "story-r5-t9-v3",
+      "second": "lines-028",
+      "similarity": 0.579,
+      "firstText": "Describe a little act of care you appreciate more each time.",
+      "secondText": "One way you care for me that I appreciate more now is…"
+    },
+    {
+      "first": "story-r11-t3-v3",
+      "second": "afterhours-029",
+      "similarity": 0.577,
+      "firstText": "What makes a hug feel caring to you?",
+      "secondText": "What makes you feel cherished and cared for by me?"
+    },
+    {
+      "first": "afterhours-021",
+      "second": "afterhours-038",
+      "similarity": 0.577,
+      "firstText": "What way of sitting together feels both close and comfortable?",
+      "secondText": "Ask what would feel comfortable: a kiss, a hug, or sitting close. Share the gesture only if you both choose it."
+    },
+    {
+      "first": "story-r5-t11-v1",
+      "second": "messages-006",
+      "similarity": 0.574,
+      "firstText": "Thank each other for making time during a busy stretch.",
+      "secondText": "Thank your partner for making time for you despite being busy."
+    },
+    {
+      "first": "story-r10-t6-v1",
+      "second": "afterhours-020",
+      "similarity": 0.573,
+      "firstText": "If you want to dance, choose a tune and hum it as you move gently.",
+      "secondText": "If you would enjoy a dance, choose a familiar tune and gently move together. Humming together is also an option."
+    },
+    {
+      "first": "story-r7-t10-v3",
+      "second": "curtain-054",
+      "similarity": 0.572,
+      "firstText": "What loving words would you enjoy hearing while we walk?",
+      "secondText": "What loving words would you enjoy hearing more from me right now?"
+    },
+    {
+      "first": "story-r7-t14-v1",
+      "second": "lines-054",
+      "similarity": 0.569,
+      "firstText": "What about me has become lovelier as you have known me better?",
+      "secondText": "I love that we have become better at…"
+    },
+    {
+      "first": "story-r10-t1-v1",
+      "second": "curtain-039",
+      "similarity": 0.568,
+      "firstText": "Ask whether you would like to sit closer and let each choose a comfortable spot.",
+      "secondText": "Ask whether you would like to sit closer or keep your current space."
+    },
+    {
+      "first": "story-r1-t11-v1",
+      "second": "sync-031",
+      "similarity": 0.567,
+      "firstText": "What short outing feels like a little holiday to you?",
+      "secondText": "What would we arrange first for a short holiday?"
+    },
+    {
+      "first": "story-r12-t12-v2",
+      "second": "messages-054",
+      "similarity": 0.567,
+      "firstText": "Exchange a thank-you and a simple romantic request, leaving room to choose.",
+      "secondText": "Write a simple romantic request that leaves your partner room to choose comfortably."
+    },
+    {
+      "first": "story-r7-t8-v2",
+      "second": "story-r10-t8-v2",
+      "similarity": 0.566,
+      "firstText": "Which song would you choose as a flirtatious message to me?",
+      "secondText": "Say how you would write your first flirtatious message to your partner today."
+    },
+    {
+      "first": "mind-018",
+      "second": "sync-013",
+      "similarity": 0.566,
+      "firstText": "What would make learning a skill from you most comfortable for me?",
+      "secondText": "Which skill would be fun for us to learn together?"
+    },
+    {
+      "first": "curtain-016",
+      "second": "curtain-053",
+      "similarity": 0.565,
+      "firstText": "What simple idea are you excited to start before the month ends?",
+      "secondText": "Suggest a simple date for a month from now and agree on a starting idea."
+    },
+    {
+      "first": "timed-015",
+      "second": "timed-054",
+      "similarity": 0.561,
+      "firstText": "Agree within a minute on something small to look forward to tomorrow.",
+      "secondText": "Within a minute, choose a small way to make tomorrow easier for each other."
+    },
+    {
+      "first": "story-r5-t3-v1",
+      "second": "story-r5-t3-v3",
+      "similarity": 0.558,
+      "firstText": "Look at each other and share what you love about the other’s smile.",
+      "secondText": "Tell each other how you feel when your partner smiles at you."
+    },
+    {
+      "first": "story-r11-t6-v1",
+      "second": "afterhours-006",
+      "similarity": 0.558,
+      "firstText": "How can we show each other whether we welcome closeness or need space?",
+      "secondText": "What helps you tell me whether you would like more closeness or more space?"
+    },
+    {
+      "first": "story-r7-t10-v3",
+      "second": "afterhours-002",
+      "similarity": 0.557,
+      "firstText": "What loving words would you enjoy hearing while we walk?",
+      "secondText": "What loving words would you like to hear with me nearby?"
+    },
+    {
+      "first": "story-r7-t12-v3",
+      "second": "story-r9-t12-v3",
+      "similarity": 0.557,
+      "firstText": "How would you ask me to flirt in a way you enjoy?",
+      "secondText": "How do you show me that you enjoyed my flirting?"
+    },
+    {
+      "first": "story-r9-t10-v1",
+      "second": "story-r10-t3-v2",
+      "similarity": 0.557,
+      "firstText": "After a couple of days apart, what do you miss first about me?",
+      "secondText": "Tell each other the first thing you miss when you are apart."
+    },
+    {
+      "first": "story-r10-t7-v1",
+      "second": "afterhours-021",
+      "similarity": 0.554,
+      "firstText": "Describe the way you like sitting together and try it if you both wish.",
+      "secondText": "What way of sitting together feels both close and comfortable?"
+    },
+    {
+      "first": "timed-023",
+      "second": "timed-049",
+      "similarity": 0.554,
+      "firstText": "Choose two words for your day in twenty seconds, then explain them.",
+      "secondText": "Choose a color each for how tonight feels in twenty seconds, then explain."
+    },
+    {
+      "first": "story-r10-t12-v1",
+      "second": "story-r12-t9-v2",
+      "similarity": 0.553,
+      "firstText": "Ask whether sitting close or a hug would feel good now, then choose together.",
+      "secondText": "Ask whether sitting closer or a hug would feel good and continue at your own pace."
+    },
+    {
+      "first": "story-r1-t6-v1",
+      "second": "mind-018",
+      "similarity": 0.551,
+      "firstText": "What small skill would you like us to learn together this year?",
+      "secondText": "What would make learning a skill from you most comfortable for me?"
+    }
+  ]
+}

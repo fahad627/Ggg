@@ -40,6 +40,7 @@ async function beginExperience(page, experience, options = {}) {
   await expect(page.locator('#setup-form')).toBeVisible();
   await page.locator('#husband-name').fill('Fahad');
   await page.locator('#wife-name').fill('Sara');
+  await page.locator('.setup-options summary').click();
   await page.locator('#relationship-age').selectOption('3');
   await page.locator('#round-count').selectOption(options.rounds ?? '5');
   await page.locator('#session-duration').selectOption('5');
@@ -89,7 +90,7 @@ async function finishFirstRound(page, experience, testInfo) {
   }
   await page.screenshot({ path: testInfo.outputPath(`${experience.id}-opened.png`), fullPage: true, animations: 'disabled' });
 
-  if (experience.id === 'mind' || experience.id === 'sync') {
+  if (experience.id === 'mind' || experience.id === 'sync' || experience.id === 'story') {
     const firstChoice = await page.locator('.option').first().innerText();
     await page.locator('.option').first().click();
     await expectHidden(page, 'Sara');
@@ -98,8 +99,9 @@ async function finishFirstRound(page, experience, testInfo) {
     await page.locator('.options-grid').getByRole('button', { name: firstChoice, exact: true }).click();
     await expect(page.locator('.match-title')).toHaveText('A match');
     await expect(page.locator('.answer-result')).toHaveCount(2);
-    await expect(page.locator('#game-page')).toContainText('1 / 1');
+    if (experience.id !== 'story') await expect(page.locator('#game-page')).toContainText('1 / 1');
     await page.locator('#next-round').click();
+    if (experience.id === 'story') await page.locator('[data-path=heart]').click();
   } else if (experience.id === 'lines') {
     const first = 'I love our unhurried walks by the sea.';
     const second = 'I feel at home when you listen to me.';

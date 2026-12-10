@@ -16,5 +16,5 @@ export const lines = {
     }
     return true;
   },
-  canComplete(state) { return state.phase === 'result'; },
+  canComplete(state) { return ['result', 'followup'].includes(state.phase); },
 };

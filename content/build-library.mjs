@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import { edits } from './v3-edits.mjs';
 
 const root = new URL('../', import.meta.url);
 const existing = JSON.parse(await readFile(new URL('cards.json', root), 'utf8'));
@@ -132,6 +133,11 @@ for (const [lineIndex, raw] of source.split(/\r?\n/).entries()) {
 }
 
 for (const gameId of Object.keys(config)) assert.equal(counts[gameId], 56, gameId + ' needs 56 authored prompts');
+for (const edit of edits) {
+  const card = library.find(card => card.id === edit.id);
+  assert.ok(card, 'Unknown editorial replacement ' + edit.id);
+  Object.assign(card, edit);
+}
 // Use narrow, explicit topic words so optional filters describe real subject matter.
 for (const card of library) {
   const english = card.title.en + ' ' + card.text.en;

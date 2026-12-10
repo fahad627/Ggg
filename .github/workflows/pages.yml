@@ -27,6 +27,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}
       - uses: actions/download-artifact@v5
         with:
           name: production-web
@@ -37,6 +40,15 @@ jobs:
         run: >
           node -e "const fs=require('fs');const b=JSON.parse(fs.readFileSync('dist/build-info.json'));
           if(b.reviewBuild!==false||b.contentCount<1000||!fs.existsSync('dist/world.mjs'))process.exit(1)"
+      - name: Refuse publication of an obsolete commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          set -euo pipefail
+          current="$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)"
+          test "$current" = "$TESTED_SHA"
+          node -e 'const fs=require("fs");if(JSON.parse(fs.readFileSync("dist/build-info.json")).sourceCommit!==process.env.TESTED_SHA)throw Error("Artifact belongs to another commit")'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -53,7 +65,8 @@ jobs:
           curl --fail --silent --show-error --location --retry 6 --retry-all-errors --retry-delay 10 --max-time 30 "$base/build-info.json?run=$GITHUB_RUN_ID" -o /tmp/between-live-build.json
           node -e 'const fs=require("fs");const expected=JSON.parse(fs.readFileSync("dist/build-info.json"));const actual=JSON.parse(fs.readFileSync("/tmp/between-live-build.json"));if(actual.cache!==expected.cache||actual.reviewBuild!==false||actual.contentCount!==expected.contentCount)throw Error("Live build does not match verified artifact");console.log("Live build verified:",actual.version,actual.contentCount)'
           curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 30 "$base/" -o /tmp/between-live-index.html
-          grep -q 'world.mjs' /tmp/between-live-index.html
+          grep -Eq 'world-[A-Z0-9]+\.mjs' /tmp/between-live-index.html
           curl --fail --silent --show-error --location --retry 3 --retry-all-errors --max-time 30 "$base/world.mjs" -o /tmp/between-live-world.mjs
           cmp dist/world.mjs /tmp/between-live-world.mjs
+          node scripts/verify-deployment.mjs "$base/"
           echo "Verified deployed game URL: $base/" >> "$GITHUB_STEP_SUMMARY"

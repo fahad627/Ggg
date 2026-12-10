@@ -1,12 +1,12 @@
 {
   "name": "between-us-world-for-two",
-  "version": "2.0.0",
+  "version": "3.0.0-beta.1",
   "private": true,
   "type": "module",
   "scripts": {
     "build": "node scripts/build-web.mjs",
     "start": "node scripts/serve-web.mjs",
-    "test": "node --test tests/*-v2.test.mjs",
+    "test": "node --test tests/*-v2.test.mjs tests/*-v3.test.mjs",
     "audit:content": "node scripts/audit-content.mjs",
     "dev": "node scripts/serve-web.mjs",
     "build:review": "node scripts/build-web.mjs --review"

@@ -11,12 +11,13 @@ import { timed } from './games/timed.mjs';
 import { curtain, DOOR_IDS } from './games/curtain.mjs';
 import { messages } from './games/messages.mjs';
 import { afterhours } from './games/afterhours.mjs';
+import { PATHS, adaptationScore, recordOutcome, prioritizeRemaining, keepsake } from './adaptive.mjs';
 
 export { EngineError, GAME_IDS } from './shared.mjs';
 
 const engines = { story, mind, lines, moments, unspoken, sync, timed, curtain, messages, afterhours };
 const MAX_CONTENT = 5000;
-const ACTIVE_PHASES = ['hidden', 'answer', 'guess', 'second-answer', 'ordering', 'consent', 'timer-ready', 'timer-running', 'timer-done', 'result', 'doors', 'reveal-wait'];
+const ACTIVE_PHASES = ['hidden', 'answer', 'guess', 'second-answer', 'ordering', 'consent', 'timer-ready', 'timer-running', 'timer-done', 'result', 'doors', 'reveal-wait', 'path-choice', 'followup'];
 
 function integer(value, fallback, minimum, maximum) {
   const number = value ?? fallback;
@@ -40,13 +41,21 @@ function normalizedSettings(settings = {}) {
   }
   const durationMinutes = settings.durationMinutes ?? 15;
   requireCondition([0, 5, 15, 30, 60].includes(durationMinutes), 'INVALID_SETTINGS', 'Choose a supported session duration.');
+  const level = Math.min(integer(settings.level, 5, 1, 5), integer(settings.partnerLevels?.husband, 5, 1, 5), integer(settings.partnerLevels?.wife, 5, 1, 5));
+  const mood = settings.mood ?? 'surprise';
+  requireCondition(['playful', 'calm', 'surprise'].includes(mood), 'INVALID_SETTINGS', 'Choose a session mood.');
+  const preferredKinds = tagList(settings.preferredKinds);
+  requireCondition(preferredKinds.every(kind => ['question', 'action', 'choice', 'prompt', 'memory', 'message'].includes(kind)), 'INVALID_SETTINGS', 'Choose a content kind.');
   return {
     players: { husband: players.husband?.trim() ?? 'الزوج', wife: players.wife?.trim() ?? 'الزوجة' },
     relationshipAge: integer(settings.relationshipAge, 1, 1, 5),
     rounds: integer(settings.rounds, durationMinutes === 0 ? 15 : Math.max(5, Math.round(durationMinutes / 2)), 1, 60),
     durationMinutes,
-    level: integer(settings.level, 5, 1, 5),
-    maxStage: integer(settings.maxStage, 5, 1, 5),
+    level,
+    maxStage: Math.min(level, integer(settings.maxStage, 5, 1, 5)),
+    partnerLevels: { husband: integer(settings.partnerLevels?.husband, level, 1, 5), wife: integer(settings.partnerLevels?.wife, level, 1, 5) },
+    mood, preferredKinds,
+    journeyEnabled: settings.journeyEnabled === true,
     excludedTags: tagList(settings.excludedTags),
     preferredTags: tagList(settings.preferredTags),
     sound: settings.sound === true,
@@ -70,7 +79,7 @@ function validateCard(card) {
   if (card.duration !== undefined) {
     requireCondition(Number.isInteger(card.duration) && card.duration >= 5 && card.duration <= 180, 'INVALID_CONTENT', 'Timer duration must be 5–180 seconds.');
   }
-  if (card.game === 'mind' || card.game === 'sync') {
+  if (card.game === 'mind' || card.game === 'sync' || card.kind === 'choice') {
     requireCondition(Array.isArray(card.options) && card.options.length >= 2 && card.options.length <= 8,
       'INVALID_CONTENT', 'Choice games need 2–8 answer options.');
     requireCondition(new Set(card.options.map(option => option.id)).size === card.options.length && card.options.every(option =>
@@ -84,7 +93,8 @@ function cardRank(card, settings, ordering, randomRank) {
   const seen = ordering.has(card.id) ? 1 : 0;
   const tailored = card.age === settings.relationshipAge ? 0 : 1;
   const preferred = card.tags.some(tag => settings.preferredTags.includes(tag)) ? 0 : 1;
-  return [seen, seen ? ordering.get(card.id) : -1, tailored, preferred, randomRank];
+  const opener = settings.journeyEnabled && card.intro === true ? 0 : 1;
+  return [seen, seen ? ordering.get(card.id) : -1, opener, tailored, preferred, -adaptationScore(card, settings), randomRank];
 }
 
 function compareRanks(first, second) {
@@ -126,6 +136,7 @@ function plannedDeck(pool, gameId, count, maxStage = 5) {
 }
 
 function clearPrivateRound(state) {
+  state.followup = null;
   state.answers = {};
   state.result = null;
   state.guess = null;
@@ -153,8 +164,21 @@ function doorOptions(state) {
   const unseen = state.pool.filter(card => !used.has(card.id));
   const available = unseen.filter(card => roleEligible(card, state.role) &&
     canAllocateRoles(unseen.filter(candidate => candidate.id !== card.id), state.roundIndex + 1, state.rounds - state.roundIndex - 1));
-  available.sort((first, second) => Math.abs(first.stage - state.routeStage) - Math.abs(second.stage - state.routeStage));
-  return available.slice(0, 3).map((card, index) => ({ id: DOOR_IDS[index], card }));
+  const routeScore = card => adaptationScore(card, state.settings, state.signals, state.journey?.path) +
+    (state.journey?.path === 'play' && card.kind === 'action' ? 4 : 0);
+  available.sort((first, second) => Math.abs(first.stage - state.routeStage) - Math.abs(second.stage - state.routeStage) || routeScore(second) - routeScore(first));
+  const options = [];
+  for (const [index, id] of DOOR_IDS.entries()) {
+    const wanted = index === 0 ? 'action' : 'question';
+    const card = available.find(item => item.kind === wanted) ?? available[0];
+    if (!card) break;
+    available.splice(available.indexOf(card), 1);
+    options.push({ id, card, path: PATHS[index] });
+  }
+  if (state.settings.journeyEnabled && state.score.completed >= 2 && state.roundIndex % 3 === 2 && available.length) {
+    options[options.length - 1] = { id: 'starlight', card: available[0], path: 'wonder', rare: true };
+  }
+  return options;
 }
 
 function loadRound(state) {
@@ -169,6 +193,7 @@ function loadRound(state) {
     requireCondition(state.doors.length > 0, 'NO_CONTENT', 'No unseen doors remain.');
     state.stage = state.routeStage;
   } else {
+    if (state.settings.journeyEnabled) prioritizeRemaining(state);
     if (state.gameId === 'sync' && state.adaptiveTags.length) {
       const nextIndex = state.deck.findIndex((card, index) => index >= state.roundIndex &&
         roleEligible(card, state.role) && (state.adaptiveMode === 'different'
@@ -210,6 +235,7 @@ function achievements(state) {
 }
 
 function completeRound(state, done) {
+  if (state.settings.journeyEnabled) recordOutcome(state.signals, state.current, done);
   if (done) state.score.completed += 1;
   state.outcomes.push({ cardId: state.current?.id ?? null, stage: state.stage, done, round: state.roundIndex + 1 });
   const stage = state.stage;
@@ -227,6 +253,7 @@ function completeRound(state, done) {
     state.pool = [];
   } else {
     loadRound(state);
+    if (state.settings.journeyEnabled && state.gameId === 'story' && state.stage !== stage) state.phase = 'path-choice';
   }
   achievements(state);
 }
@@ -277,12 +304,19 @@ export function createSession(gameId, settings, library, history = [], random = 
     current: null,
     revealed: false,
     deck,
-    pool: gameId === 'curtain' ? pool : [],
+    pool,
     doors: [],
     route: [],
     routeStage: 1,
     adaptiveTags: [],
     adaptiveMode: 'related',
+    signals: { skippedTags: {} },
+    journey: { path: 'wonder', paths: [] },
+    streak: 0,
+    bestStreak: 0,
+    points: 0,
+    bonusAccepted: false,
+    followup: null,
     answers: {},
     result: null,
     guess: null,
@@ -313,7 +347,30 @@ export function transition(previous, event) {
   requireCondition(previous.status === 'active', 'SESSION_FINISHED', 'This session has ended.');
   const state = structuredClone(previous);
   const engine = engines[state.gameId];
-  if (event.type === 'end') {
+  if (event.type === 'choose-path') {
+    requirePhase(state, ['path-choice']);
+    requireRole(state, event);
+    requireCondition(PATHS.includes(event.path), 'INVALID_EVENT', 'Choose an available path.');
+    state.journey.path = event.path;
+    state.journey.paths.push({ stage: state.stage, path: event.path });
+    prioritizeRemaining(state);
+    state.current = structuredClone(state.deck[state.roundIndex]);
+    state.phase = 'hidden';
+  } else if (event.type === 'choose-followup') {
+    requirePhase(state, ['result']);
+    requireRole(state, event, state.role);
+    requireCondition(state.gameId === 'lines' && ['listen', 'plan', 'play'].includes(event.path), 'INVALID_EVENT', 'Choose a conversation path.');
+    state.followup = event.path;
+    state.phase = 'followup';
+  } else if (event.type === 'bonus') {
+    requirePhase(state, ['result']);
+    requireRole(state, event, state.role);
+    requireCondition(state.gameId === 'mind' && state.bestStreak >= 3 && !state.bonusAccepted && state.rounds < 60, 'INVALID_EVENT', 'Bonus round is unavailable.');
+    const role = state.rounds % 2 === 0 ? 'husband' : 'wife';
+    const card = state.pool.find(item => !state.deck.some(selected => selected.id === item.id) && roleEligible(item, role));
+    requireCondition(card, 'NO_CONTENT', 'No unused bonus round remains.');
+    state.deck.push(card); state.rounds++; state.bonusAccepted = true;
+  } else if (event.type === 'end') {
     state.status = 'ended';
     state.phase = 'ended';
     state.current = null;
@@ -347,7 +404,13 @@ export function transition(previous, event) {
     requireRole(state, event, state.role);
     completeRound(state, true);
   } else {
+    const attempts = state.score.attempts;
     requireCondition(engine.handle(state, event), 'INVALID_EVENT', 'This action does not belong to the current game.');
+    if (state.score.attempts > attempts && ['mind', 'sync', 'story'].includes(state.gameId)) {
+      state.streak = state.result?.match ? (state.streak ?? 0) + 1 : 0;
+      state.bestStreak = Math.max(state.bestStreak ?? 0, state.streak);
+      state.points = (state.points ?? 0) + (state.result?.match ? 10 + Math.min(state.streak - 1, 3) * 5 : 0);
+    }
     if (event.type === 'choose-door') {
       state.revealedRoles.push(state.role);
       rememberShown(state);
@@ -365,8 +428,9 @@ function availableActions(state, viewerRole) {
   const active = actor === state.activeRole;
   if (state.phase === 'hidden' && active) actions.push('reveal');
   if (state.phase === 'doors' && ownsRound) actions.push('choose-door');
+  if (state.phase === 'path-choice' && active) actions.push('choose-path');
   if (['answer', 'second-answer'].includes(state.phase) && active) {
-    if (['mind', 'sync', 'lines', 'moments', 'messages'].includes(state.gameId)) actions.push('answer');
+    if (['mind', 'sync', 'lines', 'moments', 'messages'].includes(state.gameId) || state.current?.kind === 'choice') actions.push('answer');
     else actions.push('answer', 'done');
   }
   if (state.phase === 'guess' && active) actions.push('guess');
@@ -381,7 +445,9 @@ function availableActions(state, viewerRole) {
     if (state.gameId === 'unspoken') actions.push(ownsRound ? 'judge' : 'guess');
   }
   if (state.phase === 'timer-done' && ownsRound) actions.push(state.gameId === 'unspoken' ? 'judge' : 'done');
-  if (state.phase === 'result' && ownsRound) actions.push('next');
+  if (['result', 'followup'].includes(state.phase) && ownsRound) actions.push('next');
+  if (state.phase === 'result' && ownsRound && state.gameId === 'lines') actions.push('choose-followup');
+  if (state.phase === 'result' && ownsRound && state.gameId === 'mind' && state.bestStreak >= 3 && !state.bonusAccepted && state.rounds < 60 && state.pool.some(card => !state.deck.some(item => item.id === card.id) && roleEligible(card, state.rounds % 2 === 0 ? 'husband' : 'wife'))) actions.push('bonus');
   if (state.phase === 'reveal-wait') actions.push('set-reveal-time', 'reveal-messages');
   if (state.gameId === 'messages') actions.push('delete-messages');
   return actions;
@@ -416,11 +482,15 @@ export function publicView(state, viewerRole) {
     memories: state.phase === 'ordering' ? ROLES.map(role => ({ role, label: state.answers[role].label })) : [],
     result,
     score: state.score,
+    streak: state.streak ?? 0, points: state.points ?? 0,
+    journey: state.journey ?? { path: 'wonder', paths: [] },
+    followup: state.followup,
+    keepsake: state.status === 'complete' ? keepsake(state) : null,
     timer: state.timer,
     consents: state.consents,
     revealAt: state.revealAt,
     revealProposals: state.revealProposals,
-    doors: state.doors.map(door => ({ id: door.id, stage: door.card.stage, kind: door.card.kind })),
+    doors: state.doors.map(door => ({ id: door.id, stage: door.card.stage, kind: door.card.kind, path: door.path, rare: door.rare === true })),
     route: state.route,
     history: state.history,
     achievements: state.achievements,
@@ -446,6 +516,8 @@ export function restoreSession(serialized) {
     ['active', 'complete', 'ended'].includes(state.status) &&
     (state.status !== 'active' || ACTIVE_PHASES.includes(state.phase)), 'INVALID_SESSION', 'The saved session version is unsupported.');
   normalizedSettings(state.settings);
+  state.signals ??= { skippedTags: {} };
+  state.journey ??= { path: 'wonder', paths: [] };
   if (!Array.isArray(state.revealedRoles)) state.revealedRoles = state.revealed ? [state.role] : [];
   requireCondition(state.revealedRoles.every(role => ROLES.includes(role)), 'INVALID_SESSION', 'Saved reveal permissions are invalid.');
   requireCondition(Number.isInteger(state.version) && state.version >= 0 && Number.isInteger(state.rounds) && state.rounds >= 1 && state.rounds <= 60 &&
