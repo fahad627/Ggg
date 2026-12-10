@@ -49,6 +49,34 @@ final class BetweenUsTests: XCTestCase {
         }
     }
 
+    func testNativeActiveLibraryEditorialIntegrity() throws {
+        let cards = try NativeRules.library().filter { card in
+            NativeGame.activeGames.contains { $0.rawValue == card.game }
+        }
+        XCTAssertEqual(cards.count, 672)
+        XCTAssertEqual(Set(cards.map(\.id)).count, cards.count)
+        XCTAssertEqual(cards.filter(NativeRules.isPreviewCard).count, 140)
+        for card in cards {
+            XCTAssertFalse(card.title.ar.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, card.id)
+            XCTAssertFalse(card.title.en.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, card.id)
+            XCTAssertFalse(card.text.ar.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, card.id)
+            XCTAssertFalse(card.text.en.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, card.id)
+            if card.kind == "choice" {
+                let options = try XCTUnwrap(card.options, card.id)
+                XCTAssertEqual(options.count, 3, card.id)
+                XCTAssertEqual(Set(options.map(\.id)).count, options.count, card.id)
+                XCTAssertTrue(options.allSatisfy { !$0.label.ar.isEmpty && !$0.label.en.isEmpty }, card.id)
+            }
+            if card.game == "timed" {
+                XCTAssertNil(card.duration, card.id)
+                XCTAssertFalse(card.text.ar.contains("المؤقت"), card.id)
+                XCTAssertFalse(card.text.en.lowercased().contains("timer"), card.id)
+            }
+            if card.text.ar.hasPrefix("يا زوج،") { XCTAssertEqual(card.role, "husband", card.id) }
+            if card.text.ar.hasPrefix("يا زوجة،") { XCTAssertEqual(card.role, "wife", card.id) }
+        }
+    }
+
     func testEveryGameStartsHiddenWithoutRepeats() throws {
         let cards = try NativeRules.library()
         for game in NativeGame.allCases {
