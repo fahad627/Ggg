@@ -5065,6 +5065,426 @@ const patches = {
       "ar": "لو بنرجع لجو أول الغزل بيننا، وش ودك أقول لك اليوم؟",
       "en": "If we could revisit that feeling of flirting for the first time, what would you love to hear me say today?"
     }
+  },
+  "story-r8-t1-v1": {
+    "title": {
+      "ar": "وقت بعيد عن الجوال",
+      "en": "Time Away From Our Phones"
+    },
+    "text": {
+      "ar": "اختاروا وقت يناسبكم هالأسبوع تخلون فيه الجوالات على جنب، واتفقوا وش ودكم تسوون سوا.",
+      "en": "Pick a time this week to put your phones aside and enjoy something together."
+    }
+  },
+  "story-r8-t1-v2": {
+    "title": {
+      "ar": "سهرة بدون شاشات",
+      "en": "An Unplugged Evening"
+    },
+    "text": {
+      "ar": "كل واحد يقترح لعبة أو موضوع سالفة لسهرة بدون شاشات، واختاروا اللي يعجبكم الاثنين.",
+      "en": "Suggest a game or conversation topic for a screen-free evening and choose one together."
+    }
+  },
+  "story-r8-t1-v3": {
+    "title": {
+      "ar": "ركن لنا",
+      "en": "Our Little Corner"
+    },
+    "text": {
+      "ar": "اختاروا ركن في البيت تقدرون تقعدون فيه على راحتكم الليلة بدون مقاطعات.",
+      "en": "Find a comfortable spot at home where you can enjoy tonight without interruptions."
+    }
+  },
+  "story-r8-t2-v1": {
+    "title": {
+      "ar": "تمشية وقهوة",
+      "en": "A Walk and a Coffee"
+    },
+    "text": {
+      "ar": "واحد يختار مكان التمشية والثاني يختار مكان القهوة، وبعدين اتفقوا على يوم يناسبكم.",
+      "en": "One of you picks the walking spot, the other picks the café. Find a day that works for both of you."
+    }
+  },
+  "story-r8-t2-v2": {
+    "title": {
+      "ar": "مشوار فيه اكتشاف",
+      "en": "A Little Discovery"
+    },
+    "text": {
+      "ar": "خططوا لمشوار بسيط فيه محطة جديدة على واحد منكم على الأقل.",
+      "en": "Plan a little outing with a stop that's new to at least one of you."
+    }
+  },
+  "story-r8-t2-v3": {
+    "title": {
+      "ar": "سوالف على الطريق",
+      "en": "Something to Talk About"
+    },
+    "text": {
+      "ar": "كل واحد يختار سؤال خفيف وده يفتح سالفته في تمشيتكم الجاية.",
+      "en": "Pick a lighthearted question each to talk about on your next walk."
+    }
+  },
+  "story-r8-t3-v1": {
+    "title": {
+      "ar": "فطور من يدينا",
+      "en": "Breakfast for Two"
+    },
+    "text": {
+      "ar": "خططوا لفطور سوا. كل واحد يختار شي يحبه ويساعد في تجهيزه.",
+      "en": "Plan breakfast together. Each choose something you love and help prepare it."
+    }
+  },
+  "story-r8-t3-v2": {
+    "title": {
+      "ar": "صباح على رواق",
+      "en": "A Slow Morning"
+    },
+    "text": {
+      "ar": "اختاروا صباح يناسبكم تفطرون فيه سوا، واتفقوا مين يجهز القهوة أو الشاي.",
+      "en": "Pick a morning for breakfast together and decide who will make the coffee or tea."
+    }
+  },
+  "story-r8-t3-v3": {
+    "title": {
+      "ar": "قائمة فطورنا",
+      "en": "Our Breakfast Menu"
+    },
+    "text": {
+      "ar": "اختاروا ثلاث أشياء تحبونها للفطور، وحددوا متى ودكم تجربون هالقائمة سوا.",
+      "en": "Build a breakfast menu with three favorites and decide when you'd enjoy it together."
+    }
+  },
+  "story-r8-t4-v1": {
+    "title": {
+      "ar": "جلسة في الهوا",
+      "en": "An Evening Outdoors"
+    },
+    "text": {
+      "ar": "اختاروا مكان آمن ومريح تقعدون فيه بالهوا، وسووا قائمة صغيرة بالأشياء اللي تحتاجونها.",
+      "en": "Choose a safe, comfortable place outdoors and make a little list of what to bring."
+    }
+  },
+  "story-r8-t4-v2": {
+    "title": {
+      "ar": "مشروب وسالفة",
+      "en": "A Drink and a Good Conversation"
+    },
+    "text": {
+      "ar": "كل واحد يقترح مشروب وموضوع للسهرة الجاية برا البيت.",
+      "en": "Suggest a drink and a conversation topic each for your next evening outdoors."
+    }
+  },
+  "story-r8-t4-v3": {
+    "title": {
+      "ar": "تمشية آخر الليل",
+      "en": "A Quiet Evening Walk"
+    },
+    "text": {
+      "ar": "رتبوا تمشية مسائية في مكان آمن. واحد يختار الطريق والثاني يقترح الوقت.",
+      "en": "Plan a quiet evening walk somewhere safe. One picks the route and the other suggests a time."
+    }
+  },
+  "story-r8-t5-v1": {
+    "title": {
+      "ar": "طعم أول مرة",
+      "en": "Something New to Taste"
+    },
+    "text": {
+      "ar": "اختاروا أكلة للحين ما جربتوها سوا، وقرروا إذا ودكم تطبخونها أو تطلبونها.",
+      "en": "Choose a dish you haven't tried together and decide whether to cook it or order it."
+    }
+  },
+  "story-r8-t5-v2": {
+    "title": {
+      "ar": "مطبخ من بلد ثاني",
+      "en": "A Taste of Somewhere New"
+    },
+    "text": {
+      "ar": "كل واحد يقترح أكلات بلد وده يتعرف عليها، واختاروا منها فكرة لعشاكم الجاي.",
+      "en": "Each suggest a cuisine you'd like to explore, then choose one for a future dinner."
+    }
+  },
+  "story-r8-t5-v3": {
+    "title": {
+      "ar": "تذوق في البيت",
+      "en": "A Little Tasting at Home"
+    },
+    "text": {
+      "ar": "خططوا لتجربة تذوق في البيت من شيئين ما قد جربتوهم. تأكدوا إنها تناسبكم الاثنين.",
+      "en": "Plan a little tasting at home with two unfamiliar foods that are suitable for both of you."
+    }
+  },
+  "story-r8-t6-v1": {
+    "title": {
+      "ar": "مكان ما زرناه",
+      "en": "Somewhere We Haven't Been"
+    },
+    "text": {
+      "ar": "كل واحد يقترح مكان قريب للحين ما رحتوه سوا، واختاروا واحد تزورونه.",
+      "en": "Suggest nearby places you haven't visited together and pick one to explore."
+    }
+  },
+  "story-r8-t6-v2": {
+    "title": {
+      "ar": "نكتشف حي جديد",
+      "en": "Explore a New Neighborhood"
+    },
+    "text": {
+      "ar": "اختاروا حي ودكم تكتشفونه سوا، وفكروا بمكان توقفون عنده للقهوة.",
+      "en": "Pick a neighborhood you'd like to explore together and think of a place to stop for coffee."
+    }
+  },
+  "story-r8-t6-v3": {
+    "title": {
+      "ar": "كل واحد له لمسته",
+      "en": "Plan It Together"
+    },
+    "text": {
+      "ar": "خططوا لطلعة جديدة، وكل واحد يتولى ترتيب تفصيل واحد فيها.",
+      "en": "Plan a new outing with each of you taking care of one detail."
+    }
+  },
+  "story-r8-t7-v1": {
+    "title": {
+      "ar": "تفصيل من أول موعد",
+      "en": "Bring Back Our First Date"
+    },
+    "text": {
+      "ar": "إذا تذكرون أول موعد لكم، اختاروا تفصيلين منه ودكم تعيدونهم قريب.",
+      "en": "Think back to your first date and pick two details you'd love to recreate."
+    }
+  },
+  "story-r8-t7-v2": {
+    "title": {
+      "ar": "أكلة ولحن من زمان",
+      "en": "A Taste and a Tune From Our Past"
+    },
+    "text": {
+      "ar": "واحد يختار أكلة من بداياتكم والثاني يختار لحن يذكره بهالأيام.",
+      "en": "One picks a dish from your early days and the other picks a tune that brings those memories back."
+    }
+  },
+  "story-r8-t7-v3": {
+    "title": {
+      "ar": "أول طلعة من جديد",
+      "en": "Our First Outing Reimagined"
+    },
+    "text": {
+      "ar": "رتبوا فكرة مستوحاة من أول طلعة لكم بطريقة بسيطة تناسب ميزانيتكم الحين.",
+      "en": "Plan a new version of your first outing that feels simple and fits your current budget."
+    }
+  },
+  "story-r8-t8-v1": {
+    "title": {
+      "ar": "كشتة في البيت",
+      "en": "An Indoor Picnic"
+    },
+    "text": {
+      "ar": "اختاروا ركن في البيت وتخيلوا كيف تحولونه لجلسة كشتة بالأشياء الموجودة عندكم.",
+      "en": "Pick a corner of your home and imagine turning it into a picnic spot with things you already have."
+    }
+  },
+  "story-r8-t8-v2": {
+    "title": {
+      "ar": "سناك ولعبة",
+      "en": "Snacks and a Game"
+    },
+    "text": {
+      "ar": "كل واحد يختار سناك يحبه، واتفقوا على لعبة خفيفة للسهرة.",
+      "en": "Choose a favorite snack each and agree on a fun little game for the evening."
+    }
+  },
+  "story-r8-t8-v3": {
+    "title": {
+      "ar": "قهوة على الأرض",
+      "en": "Coffee on the Cushions"
+    },
+    "text": {
+      "ar": "رتبوا جلسة قهوة أرضية بالبيت، في وقت يناسبكم بعيد عن الأشغال.",
+      "en": "Plan a relaxed coffee break on floor cushions, away from your usual tasks."
+    }
+  },
+  "story-r8-t9-v1": {
+    "title": {
+      "ar": "سهرة تذكرنا بسفرة",
+      "en": "A Travel-Inspired Evening"
+    },
+    "text": {
+      "ar": "اختاروا سفرة تحبون ذكرياتها، وخططوا لسهرة فيها أكلة وأجواء تذكركم فيها.",
+      "en": "Choose a trip you remember fondly and plan an evening with food and surroundings that bring it back."
+    }
+  },
+  "story-r8-t9-v2": {
+    "title": {
+      "ar": "صورتين وحكايتين",
+      "en": "Two Photos, Two Stories"
+    },
+    "text": {
+      "ar": "كل واحد يختار صورة من سفراتكم ويحكي لشريكه القصة اللي وراها.",
+      "en": "Choose a travel photo each and tell your partner the story behind it."
+    }
+  },
+  "story-r8-t9-v3": {
+    "title": {
+      "ar": "نسافر بخيالنا",
+      "en": "A Date Somewhere Far Away"
+    },
+    "text": {
+      "ar": "رتبوا فكرة موعد مستوحاة من بلد تتمنون تزورونه سوا.",
+      "en": "Plan a date inspired by a country you'd love to visit together."
+    }
+  },
+  "story-r8-t10-v1": {
+    "title": {
+      "ar": "طبخة بفريق واحد",
+      "en": "Cooking as a Team"
+    },
+    "text": {
+      "ar": "اختاروا وصفة تحبونها، وقسموا تجهيزها بينكم بطريقة تستمتعون فيها.",
+      "en": "Pick a recipe you love and find a fun way to share the preparation."
+    }
+  },
+  "story-r8-t10-v2": {
+    "title": {
+      "ar": "عشاء بلمستين",
+      "en": "Dinner With Both Your Touches"
+    },
+    "text": {
+      "ar": "واحد يختار الطبق والثاني يختار طريقة تقديمه وأجواء العشاء.",
+      "en": "One of you chooses the dish, the other plans the table and atmosphere."
+    }
+  },
+  "story-r8-t10-v3": {
+    "title": {
+      "ar": "عشاء بدون تلفزيون",
+      "en": "Dinner Without Distractions"
+    },
+    "text": {
+      "ar": "اختاروا ليلة تناسبكم تطبخون فيها شي سهل وتتعشون سوا بدون تلفزيون.",
+      "en": "Pick an evening to cook something easy and eat together without the television."
+    }
+  },
+  "story-r8-t11-v1": {
+    "title": {
+      "ar": "نحجز موعد لنا",
+      "en": "Make a Date for Us"
+    },
+    "text": {
+      "ar": "شوفوا وش الوقت المتاح لكم هالأسبوع، وخصصوا منه موعد بسيط يناسبكم الاثنين.",
+      "en": "Look at your week and make room for a little date that works for both of you."
+    }
+  },
+  "story-r8-t11-v2": {
+    "title": {
+      "ar": "موعد صغير بطابع خاص",
+      "en": "Make a Little Date Special"
+    },
+    "text": {
+      "ar": "كل واحد يختار تفصيل بسيط يخلي موعدكم القصير له طابع خاص.",
+      "en": "Each suggest one small detail that could make a short date feel special."
+    }
+  },
+  "story-r8-t11-v3": {
+    "title": {
+      "ar": "مين يرتب وش؟",
+      "en": "Plan Our Next Date"
+    },
+    "text": {
+      "ar": "اتفقوا مين يتولى ترتيب وقت الموعد الجاي ومين يجهز الجلسة، إذا يناسبكم هالتقسيم.",
+      "en": "Decide who will arrange the time for your next date and who will set the scene, if that division suits you."
+    }
+  },
+  "story-r8-t12-v1": {
+    "title": {
+      "ar": "أغنيتين من البدايات",
+      "en": "Two Songs From Our Early Days"
+    },
+    "text": {
+      "ar": "اختاروا أغنيتين تذكركم ببداياتكم واحكوا لبعض وش تعني لكم كل وحدة.",
+      "en": "Choose two songs that remind you of your early days and tell each other what they mean to you."
+    }
+  },
+  "story-r8-t12-v2": {
+    "title": {
+      "ar": "لحن يبدأ سهرتنا",
+      "en": "The Soundtrack to Tonight"
+    },
+    "text": {
+      "ar": "كل واحد يختار لحن يذكره بشريكه، واختاروا وش ودكم تسمعون في بداية السهرة.",
+      "en": "Pick a tune that reminds you of your partner and decide what you'd like to hear as the evening begins."
+    }
+  },
+  "story-r8-t12-v3": {
+    "title": {
+      "ar": "قهوة وذكريات",
+      "en": "Coffee and Memories"
+    },
+    "text": {
+      "ar": "رتبوا جلسة قهوة يكون فيها كل واحد مختار صورة يحبها ويحكي قصتها.",
+      "en": "Plan a coffee date where each of you brings a favorite photo and shares its story."
+    }
+  },
+  "story-r8-t13-v1": {
+    "title": {
+      "ar": "شي ما جربناه",
+      "en": "An Experience Still Waiting"
+    },
+    "text": {
+      "ar": "اختاروا تجربة بسيطة للحين ما سويتوها سوا رغم سنينكم، وحددوا يوم يناسبكم إذا ودكم.",
+      "en": "Choose a simple experience you've never shared despite all your years together, and find a day if you'd like."
+    }
+  },
+  "story-r8-t13-v2": {
+    "title": {
+      "ar": "نجرب شي جديد",
+      "en": "Try Something Different"
+    },
+    "text": {
+      "ar": "كل واحد يقترح نشاط جديد يرتاح له، واختاروا واحد يناسبكم الاثنين.",
+      "en": "Suggest a new activity each that you'd feel comfortable trying, then pick one that suits you both."
+    }
+  },
+  "story-r8-t13-v3": {
+    "title": {
+      "ar": "مكان خارج القائمة",
+      "en": "Somewhere Off Our Usual List"
+    },
+    "text": {
+      "ar": "خططوا لموعد في مكان غير أماكنكم المعتادة، حتى لو كان قريب من البيت.",
+      "en": "Plan a date somewhere outside your usual favorites, even if it's close to home."
+    }
+  },
+  "story-r8-t14-v1": {
+    "title": {
+      "ar": "مقعد لشخصين",
+      "en": "A Seat Just for Two"
+    },
+    "text": {
+      "ar": "تخيلوا مقعد مصمم لكم في مكان تحبونه. كل واحد يضيف تفصيل يخليه أريح، وبعدين سموا المكان. ما يحتاج تنفيذ أو شراء.",
+      "en": "Imagine a seat designed for two in a place you love. Each add one cozy detail, then name the spot. No buying or building needed."
+    }
+  },
+  "story-r8-t14-v2": {
+    "title": {
+      "ar": "غرض من أيام أول",
+      "en": "An Object From Our Early Days"
+    },
+    "text": {
+      "ar": "كل واحد يختار غرض يذكره ببداياتكم، ويشارك شريكه قصته في جلسة هادية.",
+      "en": "Each choose an object that reminds you of your early days and share its story during a quiet evening."
+    }
+  },
+  "story-r8-t14-v3": {
+    "title": {
+      "ar": "ذكرى تستاهل احتفال",
+      "en": "A Memory Worth Celebrating"
+    },
+    "text": {
+      "ar": "اختاروا ذكرى حلوة تستاهل تحتفلون فيها، واتفقوا على طريقة بسيطة تناسبكم.",
+      "en": "Choose a lovely memory worth celebrating and find a simple way to mark it together."
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
