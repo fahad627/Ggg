@@ -33,6 +33,7 @@ struct BetweenUsRoot: View {
     @State private var setupGame: NativeGame?
     @State private var paywall = false
     @State private var custom = false
+    @State private var about = false
     @State private var legalDocument: NativeLegalDocument?
     private var language: Language { Language(rawValue: languageCode) ?? .ar }
     private var tint: Color { colorScheme == .dark ? .sky : .night }
@@ -67,6 +68,7 @@ struct BetweenUsRoot: View {
             SetupSheet(game: game, model: model, language: language, unlocked: storefront.unlocked) { setupGame = nil }
         }
         .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, count: model.library.filter { card in NativeGame.activeGames.contains { $0.rawValue == card.game } }.count, language: language).onAppear { model.log("paywall_viewed") } }
+        .sheet(isPresented: $about) { AboutBetweenUs(language: language) }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
         .fullScreenCover(isPresented: $model.showSession) {
@@ -111,8 +113,12 @@ struct BetweenUsRoot: View {
 
     private var discover: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(t("كل ليلة لها حكاية.", "Every night, a new story."))
-                .font(.subheadline).foregroundStyle(.secondary).padding(.horizontal, 24)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(t("تضحكون أكثر، وتعرفون بعض أكثر.", "Laugh more. Discover more about each other.")).font(.subheadline.weight(.semibold))
+                Button { about = true } label: {
+                    Label(t("وش فكرة بيننا؟", "What is Between Us about?"), systemImage: "book.closed").font(.caption)
+                }.frame(minHeight: 32)
+            }.padding(.horizontal, 24)
             TabView(selection: $selected) {
                 ForEach(NativeGame.activeGames) { game in
                     VStack(alignment: .leading, spacing: 14) {
@@ -224,6 +230,9 @@ struct BetweenUsRoot: View {
                 Button(t("استعادة المشتريات", "Restore purchases")) { Task { await storefront.restore() } }.disabled(storefront.busy)
                 if let message = storefront.message(language) { Text(message).font(.footnote) }
             }
+            Section(t("عن بيننا", "About Between Us")) {
+                Button(t("فكرة اللعبة ومصادرها", "Our approach and references")) { about = true }
+            }
             Section(t("نساعدكم", "Here to help")) {
                 Button(t("سياسة الخصوصية", "Privacy policy")) { legalDocument = .privacy }
                 Button(t("الشروط", "Terms")) { legalDocument = .terms }
@@ -284,4 +293,65 @@ extension View {
             .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 22))
             .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Color.sky.opacity(0.2)))
     }
+}
+
+
+struct AboutBetweenUs: View {
+    let language: Language
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    Image(systemName: "circle.grid.cross").font(.system(size: 42, weight: .ultraLight)).foregroundStyle(Color.sunset)
+                    Text(t("تضحكون أكثر، وتعرفون بعض أكثر", "Laugh more. Discover more about each other.")).font(.largeTitle.bold())
+                    Text(t("بيننا لعبة للزوجين تجمع الضحك والتخمين والمفاجآت والرومانسية. فكرتها إنكم تستمتعون بوقتكم سوا، وتكتشفون تفاصيل جديدة عن بعض من خلال اللعب، مو المحاضرات.", "Between Us is a game for couples built around laughter, guessing, surprises and romance. Enjoy time together and discover something new about each other through play, not lectures."))
+                    VStack(alignment: .leading, spacing: 14) {
+                        idea("water.waves", "حكايتنا", "Our Story", "رحلة بين خمس جزر، من المرح ومعرفة التفضيلات إلى التقدير والقرب.", "A five-island journey from playful discovery to appreciation and closeness.")
+                        idea("circle.lefthalf.filled", "على بالك", "On Your Mind", "اختيارات سرية وتخمينات تكشف تفاصيل ذوقكم وتفضيلاتكم.", "Secret choices and guesses reveal each other's preferences.")
+                        idea("gift", "لحظة لك", "Your Moment", "مفاجآت وتحديات مشتركة تكسر الروتين وتخلق لحظات جديدة.", "Surprises and shared challenges break routine and create new moments.")
+                        idea("moon.stars", "آخر السهرة", "After Hours", "غزل وكلام من القلب، بالأسلوب والحدود اللي تناسبكم.", "Affection and heartfelt conversation, on your own terms.")
+                    }.worldPanel()
+                    Text(t("وش وراء الفكرة؟", "The ideas behind the game")).font(.title2.bold())
+                    Text(t("المحتوى أصلي ومستلهَم من موضوعات عامة في كتب ومواد منشورة عن العلاقات. اخترنا منها أفكار معرفة الشريك والتقدير والاستماع والمرح المشترك، وحوّلناها إلى تجارب لعب مستقلة.", "Our original content draws on broad themes from published relationship books and resources: knowing your partner, appreciation, listening and shared enjoyment, reimagined as independent games."))
+                    reference("John Gottman — The Seven Principles for Making Marriage Work", "معرفة عالم الشريك والتقدير.", "Knowing your partner and expressing appreciation.", "https://www.gottman.com/blog/the-sound-relationship-house-build-love-maps/")
+                    reference("Eight Dates", "تنويع الحوار والمرح والوقت المشترك.", "Varied conversation, fun and shared time.", "https://www.gottman.com/blog/the-eight-conversations-that-matter-most-in-relationships/")
+                    reference("Sue Johnson — Hold Me Tight", "الاستماع وفهم الاحتياجات العاطفية.", "Listening and understanding emotional needs.", "https://drsuejohnson.com/books/")
+                    reference("Gary Chapman — The Five Love Languages", "أفكار متنوعة للتعبير عن المودة، وليست تصنيفًا علميًا للشخصيات.", "Ideas for expressing affection, not a scientific personality classification.", "https://5lovelanguages.com/learn")
+                    reference("Greater Good in Action — UC Berkeley", "الحوار المتدرج والمتبادل براحة الطرفين.", "Gradual, reciprocal conversation at a comfortable pace.", "https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness/")
+                    Text(t("أنتم أدرى بعلاقتكم", "You know your relationship best")).font(.title2.bold())
+                    Text(t("اللعبة للترفيه وليست علاجًا أو اختبارًا للتوافق. النقاط تعني نتيجة التخمين داخل اللعبة فقط. تقدرون تتجاوزون أي بطاقة، وتوقفون متى ما ودكم. بيننا تطبيق مستقل، ولا يدّعي اعتماد المؤلفين أو المعاهد المذكورة.", "This is entertainment, not therapy or a compatibility test. Scores reflect in-game guesses only. Skip any card or stop whenever you wish. Between Us is independent and does not claim endorsement by the authors or organizations mentioned."))
+                    Text(t("جربوا قبل ما تشترون", "Try before you buy")).font(.title2.bold())
+                    Text(t("الألعاب الأربع فيها محتوى مجاني. الشراء مرة واحدة يفتح كامل المكتبة المتاحة للألعاب الأربع والجزر الخمس، بدون اشتراك إجباري.", "All four games include free content. A one-time purchase unlocks the full available four-game library and all five islands, with no required subscription."))
+                    Button(t("يلا نلعب", "Let’s play")) { dismiss() }.buttonStyle(WorldButton())
+                }.padding(24)
+            }
+            .navigationTitle(t("عن بيننا", "About Between Us"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(t("إغلاق", "Close")) { dismiss() } } }
+        }.environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
+    }
+
+    private func idea(_ symbol: String, _ ar: String, _ en: String, _ detailAR: String, _ detailEN: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: symbol).foregroundStyle(Color.sunset).frame(width: 30)
+            VStack(alignment: .leading, spacing: 4) {
+                Text(t(ar, en)).font(.headline)
+                Text(t(detailAR, detailEN)).font(.subheadline).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func reference(_ name: String, _ ar: String, _ en: String, _ url: String) -> some View {
+        VStack(alignment: .leading, spacing: 5) {
+            Text(name).font(.headline)
+            Text(t(ar, en)).font(.subheadline).foregroundStyle(.secondary)
+            if let address = URL(string: url) {
+                Link(t("اقرأ عن المصدر", "Read about the source"), destination: address).font(.caption)
+            }
+        }.worldPanel()
+    }
+
+    private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
 }
