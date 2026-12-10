@@ -24,10 +24,8 @@ struct WorldButton: ButtonStyle {
 struct BetweenUsRoot: View {
     @StateObject private var model = AppModel()
     @StateObject private var storefront = Storefront()
-    @StateObject private var gate = AppGate()
     @AppStorage("baynana-language") private var languageCode = Language.initial.rawValue
     @AppStorage("baynana-appearance") private var appearance = 0
-    @AppStorage("baynana-lock") private var appLock = false
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.colorScheme) private var colorScheme
     @State private var tab = 0
@@ -62,7 +60,6 @@ struct BetweenUsRoot: View {
                 Color.night.ignoresSafeArea()
                 Image(systemName: "circle.grid.cross").font(.system(size: 50)).foregroundStyle(Color.sky)
             }
-            if appLock && !gate.unlocked && scenePhase == .active { locked }
         }
         .foregroundStyle(colorScheme == .dark ? Color.cream : Color.night)
         .tint(tint)
@@ -78,7 +75,6 @@ struct BetweenUsRoot: View {
             ZStack {
                 NativeSessionView(model: model, language: language)
                     .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
-                if appLock && !gate.unlocked { locked }
             }
         }
         .alert(t("حذف بيانات الجهاز؟", "Delete local data?"), isPresented: $eraseConfirmation) {
@@ -88,20 +84,17 @@ struct BetweenUsRoot: View {
         .task {
             storefront.recordEvent = { name in model.log(name) }
             model.log("app_opened")
-            if appLock { await gate.unlock(language: language) }
             syncAmbience()
         }
         .onChange(of: model.archive.settings.music) { _, _ in syncAmbience() }
-        .onChange(of: gate.unlocked) { _, _ in syncAmbience() }
         .onChange(of: scenePhase) { _, phase in
-            if phase != .active { gate.unlocked = false; model.persist() }
-            if phase == .active && appLock { Task { await gate.unlock(language: language) } }
+            if phase != .active { model.persist() }
             syncAmbience()
         }
     }
 
     private func syncAmbience() {
-        model.setAmbience(active: scenePhase == .active && (!appLock || gate.unlocked))
+        model.setAmbience(active: scenePhase == .active)
     }
 
     private var header: some View {
@@ -262,12 +255,6 @@ struct BetweenUsRoot: View {
                 Toggle(t("حذف الرسائل عند نهاية الجلسة", "Delete messages when the session ends"), isOn: setting(\.deleteMessagesAfterSession))
             }
             Section(t("خصوصيتكم", "Your privacy")) {
-                Toggle(t("قفل الجهاز / Face ID", "Device lock / Face ID"), isOn: Binding(get: { appLock }, set: { enabled in
-                    guard !enabled || gate.available else { model.issue = "lockUnavailable"; return }
-                    appLock = enabled
-                    gate.unlocked = !enabled
-                    if enabled { Task { await gate.unlock(language: language) } }
-                }))
                 Button(t("مسح سجل البطاقات", "Clear card history")) { model.archive.history = []; model.persist() }
                 Button(t("حذف كل بيانات الجهاز", "Delete all local data"), role: .destructive) { eraseConfirmation = true }
                 Text(t("الرسائل والجلسة محفوظة محليًا بملف مشفّر، ومفتاحه في Keychain.", "Messages and the session are stored locally in an encrypted file with a Keychain key."))
@@ -311,19 +298,6 @@ struct BetweenUsRoot: View {
         .background(.ultraThinMaterial)
     }
 
-    private var locked: some View {
-        ZStack {
-            Color.night.ignoresSafeArea()
-            VStack(spacing: 22) {
-                Image(systemName: "faceid").font(.system(size: 58, weight: .ultraLight)).foregroundStyle(Color.sky)
-                Text(t("عالمكم الخاص", "Your private world")).font(.title.bold()).foregroundStyle(Color.cream)
-                Button(t("افتح القفل", "Unlock")) { Task { await gate.unlock(language: language) } }
-                    .buttonStyle(WorldButton()).disabled(gate.checking)
-                if let message = gate.message { Text(message).foregroundStyle(Color.cream).font(.subheadline) }
-            }.padding(30).frame(maxWidth: 420)
-        }
-    }
-
     private func tabButton(_ value: Int, ar: String, en: String, icon: String) -> some View {
         Button { tab = value } label: {
             VStack(spacing: 5) {
@@ -348,7 +322,6 @@ struct BetweenUsRoot: View {
         case "music": return t("ما قدرنا نشغّل الموسيقى. جرّبوا مرة ثانية.", "The music could not play. Please try again.")
         case "content": return t("تعذّر فتح مكتبة المحتوى. تواصلوا مع الدعم.", "The content library could not be opened. Please contact support.")
         case "filtered": return t("اختياراتكم ما فيها بطاقات كافية. جرّبوا مستوى آخر أو خففوا استبعاد المواضيع.", "No cards match these settings. Try another level or fewer excluded topics.")
-        case "lockUnavailable": return t("فعّلوا رمز قفل للجهاز أولًا عشان تستخدمون قفل التطبيق.", "Set a device passcode first to use app locking.")
         default: return t("تعذّر فتح أو حفظ بياناتكم بأمان. تأكدوا إن الجهاز مفتوح، وأعيدوا فتح التطبيق. بياناتكم الحالية محفوظة.", "Your data could not be opened or saved securely. Unlock the device and reopen the app. Your existing archive is retained.")
         }
     }
