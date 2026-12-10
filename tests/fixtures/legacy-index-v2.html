@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101C35">
+  <meta name="description" content="بيننا… كل ليلة لها حكاية. عشر تجارب أصلية للزوجين باللهجة السعودية والإنجليزية.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/brand-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/app-icon-192.png">
+  <link rel="stylesheet" href="./world.css">
+  <title>بيننا | Between Us</title>
+</head>
+<body>
+  <div id="app" class="app-shell" aria-busy="true">
+    <canvas id="world" aria-hidden="true"></canvas>
+    <div class="atmosphere"></div>
+    <header id="header" class="site-header"></header>
+    <div id="review-banner" class="review-banner" hidden></div>
+    <main id="main" class="main-view"><div class="loader" role="status">نجهّز عالمكم…</div></main>
+    <nav id="navigation" class="bottom-nav" aria-label="التنقل الرئيسي"></nav>
+  </div>
+  <dialog id="modal" class="modal" aria-labelledby="modal-title"></dialog>
+  <div id="notifications" aria-live="polite" aria-atomic="true"></div>
+  <noscript>فعّل JavaScript عشان تبدأ التجربة. Enable JavaScript to begin.</noscript>
+  <script type="module" src="./world.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-build="__BUILD__">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#101C35"><title>تحديث بيننا | Update Between Us</title>
+<style>body{margin:0;background:#101c35;color:#f8f4ea;font:18px/1.9 system-ui;min-height:100svh;display:grid;place-items:center}main{padding:30px;max-width:480px}h1{font-size:30px;color:#91c9e8}button,a{font:inherit;border:0;border-radius:18px;padding:14px 22px;display:inline-block;background:#ff9270;color:#101c35;text-decoration:none}small{display:block;color:#a8d5ba;margin-top:24px}button[hidden]{display:none}</style></head>
+<body><main><h1>نجهّز لكم النسخة الجديدة</h1><p id="status" role="status">نحدّث ملفات اللعبة، وبيانات لعبكم تبقى محفوظة.</p><p lang="en" dir="ltr">Updating the game without erasing your saved play.</p><button id="retry" hidden>حاول مرة ثانية · Retry</button><noscript><a href="./">افتح بيننا · Open Between Us</a></noscript><small>__BUILD__</small></main>
+<script>
+(() => {
+  const expected = document.documentElement.dataset.build;
+  const status = document.getElementById('status'), retry = document.getElementById('retry');
+  let running = false;
+  async function openCurrent() {
+    const abort = new AbortController(), timer=setTimeout(() => abort.abort(),8000);
+    try {
+      // Refresh the HTTP cache too, including browsers with workers disabled.
+      const response=await fetch('./',{cache:'reload',signal:abort.signal});
+      if(!response.ok || !(await response.text()).includes('data-build="'+expected+'"')) throw Error('shell-not-current');
+      location.replace(new URL('./',location.href));
+    } finally {clearTimeout(timer);}
+  }
+  function version(worker) {
+    return new Promise(resolve => {
+      if (!worker) return resolve(null);
+      const channel = new MessageChannel();
+      const timer = setTimeout(() => {channel.port1.close();resolve(null);}, 500);
+      channel.port1.onmessage = event => {clearTimeout(timer);channel.port1.close();resolve(event.data?.buildId);};
+      try {worker.postMessage({type: 'BETWEEN_GET_VERSION'}, [channel.port2]);} catch {clearTimeout(timer);resolve(null);}
+    });
+  }
+  async function recover() {
+    if (running) return;
+    running = true; retry.hidden = true;
+    status.textContent = 'نحدّث ملفات اللعبة، وبيانات لعبكم تبقى محفوظة.';
+    try {
+      if (!navigator.onLine) throw Error('offline');
+      if (!('serviceWorker' in navigator)) {await openCurrent();return;}
+      let registration, timer;
+      try {registration = await Promise.race([
+        navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).then(async item => {await item.update();return item;}),
+        new Promise((_, reject) => {timer=setTimeout(() => reject(Error('registration-timeout')),20000);})
+      ]);}
+      catch (error) {if (!navigator.serviceWorker.controller) {await openCurrent();return;}throw error;}
+      finally {clearTimeout(timer);}
+      const deadline = Date.now() + 20000;
+      while (Date.now() < deadline) {
+        registration.waiting?.postMessage({type: 'BETWEEN_SKIP_WAITING'});
+        if (await version(registration.active) === expected) {await openCurrent();return;}
+        await new Promise(resolve => setTimeout(resolve, 200));
+      }
+      throw Error('update-timeout');
+    } catch {
+      status.textContent = 'ما اكتمل التحديث. تأكدوا من الاتصال وحاولوا ثانية؛ بياناتكم ما انحذفت. Update could not finish. Check your connection and retry; your saved data was not erased.';
+      retry.hidden = false;
+    } finally {running = false;}
+  }
+  retry.addEventListener('click', recover);
+  void recover();
+})();
+</script></body></html>
