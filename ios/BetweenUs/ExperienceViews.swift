@@ -222,6 +222,14 @@ struct NativeSessionView: View {
                     if card.kind == "choice" {
                         spokenOptions(card)
                     }
+                    if let twist = NativeRules.giftTwist(session) {
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label(t("زيادة وناسة · اختياري", "Extra fun · Optional"), systemImage: "sparkles")
+                                .font(.caption.weight(.semibold)).foregroundStyle(Color.sunset)
+                            Text(twist.text(language)).font(.subheadline)
+                        }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                            .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+                    }
                     Button(t("اللي بعده", "Next")) { model.next(done: true) }.buttonStyle(WorldButton())
                         .accessibilityIdentifier("native-next-round")
                 }
