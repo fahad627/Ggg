@@ -1012,8 +1012,8 @@ const patches = {
       "en": "A Quiet Moment"
     },
     "text": {
-      "ar": "إذا ودكم، اجلسوا بهدوء بدون كلام أو أي مهمة. بعدها قولوا إذا تبغون تكملون أو تختمون السهرة.",
-      "en": "If you'd both like to, sit quietly with nothing to do. Then share whether you'd rather continue or end the evening."
+      "ar": "إذا ودكم، اجلسوا بهدوء بدون كلام أو أي مهمة. بعدها كل واحد يقول إذا وده يكمل السهرة أو يختمها.",
+      "en": "If you'd both like to, enjoy a quiet moment with nothing to do. Then share whether you'd rather continue or call it a night."
     }
   },
   "afterhours-051": {
@@ -1567,6 +1567,546 @@ const patches = {
         }
       }
     ]
+  },
+  "afterhours-001": {
+    "title": {
+      "ar": "وقتنا الحين",
+      "en": "Time for Each Other"
+    },
+    "text": {
+      "ar": "اتفقوا على شي يشغلكم وتقدرون تبعدونه عن جلستكم، وبعدين رحبوا ببعض بكلمة حلوة.",
+      "en": "Choose one distraction to put aside, then welcome each other with a few warm words."
+    }
+  },
+  "afterhours-002": {
+    "title": {
+      "ar": "كلمة نختم فيها",
+      "en": "A Sweet Goodbye to Tonight"
+    },
+    "text": {
+      "ar": "لو بتختم سهرتنا بكلمة حلوة، وش بتقول؟ خلها من كلامك المعتاد.",
+      "en": "If you could end tonight with a few sweet words, what would you say? Make them sound like you."
+    }
+  },
+  "afterhours-004": {
+    "title": {
+      "ar": "مدح من نوع ثاني",
+      "en": "More Than Looks"
+    },
+    "text": {
+      "ar": "وش المجاملة اللي ودك تسمعها مني عن شخصيتك الليلة؟",
+      "en": "What compliment about your personality would you love to hear from me tonight?"
+    }
+  },
+  "afterhours-005": {
+    "title": {
+      "ar": "أعبر لك عن إعجابي",
+      "en": "How I Admire You"
+    },
+    "text": {
+      "ar": "كيف تحب أعبر عن إعجابي فيك بطريقة تفرحك وتريحك؟",
+      "en": "How would you like me to show my admiration in a way that makes you feel good?"
+    }
+  },
+  "afterhours-006": {
+    "title": {
+      "ar": "على مزاجنا الليلة",
+      "en": "Our Kind of Evening"
+    },
+    "text": {
+      "ar": "كل واحد يقول وش يفضل لختام الليلة: سالفة أخيرة أو جلسة هادية بدون كلام. اختاروا اللي يناسبكم الاثنين.",
+      "en": "Would you rather end tonight with one more conversation or some quiet company? Share your preferences and find what works for both of you."
+    }
+  },
+  "afterhours-007": {
+    "title": {
+      "ar": "أمنية رومانسية",
+      "en": "A Little Romantic Wish"
+    },
+    "text": {
+      "ar": "وش اللفتة الرومانسية البسيطة اللي ودك أبادرك فيها الحين؟",
+      "en": "What little romantic gesture would you love from me right now?"
+    }
+  },
+  "afterhours-008": {
+    "title": {
+      "ar": "غزل يخصك",
+      "en": "Flirting That Feels Personal"
+    },
+    "text": {
+      "ar": "وش يخلي كلام الغزل يحسسك إنه لك أنت بالذات؟",
+      "en": "What makes a compliment feel like it was meant especially for you?"
+    }
+  },
+  "afterhours-009": {
+    "title": {
+      "ar": "همسة حلوة",
+      "en": "A Sweet Whisper"
+    },
+    "text": {
+      "ar": "إذا ودكم الاثنين، كل واحد يهمس للثاني بجملة حب من عنده.",
+      "en": "If you're both comfortable, whisper a few loving words to each other."
+    }
+  },
+  "afterhours-010": {
+    "title": {
+      "ar": "لقانا بعد الغياب",
+      "en": "Together Again"
+    },
+    "text": {
+      "ar": "وش أكثر شي تحبه في لقانا بعد ما نغيب عن بعض؟",
+      "en": "What do you love most about seeing each other after time apart?"
+    }
+  },
+  "afterhours-011": {
+    "title": {
+      "ar": "نخليها لبكرة",
+      "en": "Leave It for Tomorrow"
+    },
+    "text": {
+      "ar": "إذا ودكم، كل واحد يذكر شغلة يقدر يأجل التفكير فيها لبكرة، وشي حلو وده يستمتع فيه الحين. اسمعوا بعض بدون ما تحاولون تحلون المشكلة.",
+      "en": "If you'd like, share one concern you can leave until tomorrow and something you'd like to enjoy right now. Just listen, without trying to fix anything."
+    }
+  },
+  "afterhours-012": {
+    "title": {
+      "ar": "حضن أو جلسة",
+      "en": "A Hug or Quiet Company"
+    },
+    "text": {
+      "ar": "اسألوا بعض إذا ودكم بحضن أو جلسة قريبة. كل واحد يختار اللي يناسبه بدون ما يحتاج يبرر.",
+      "en": "Ask whether you'd prefer a hug or sitting close. Neither of you needs to explain your choice."
+    }
+  },
+  "afterhours-013": {
+    "title": {
+      "ar": "راحتك تهمني",
+      "en": "Make Yourself Comfortable"
+    },
+    "text": {
+      "ar": "وش التفصيل اللي ودك نغيره في أجواء الليلة عشان ترتاح أكثر؟ اسمعوا رغبة بعض بدون تبرير.",
+      "en": "What could we change about tonight's setting to help you feel more comfortable? Hear each other out without asking for an explanation."
+    }
+  },
+  "afterhours-014": {
+    "title": {
+      "ar": "أنت قدامي",
+      "en": "Here With You"
+    },
+    "text": {
+      "ar": "وش أول تفصيل يلفت نظرك فيني وإحنا جالسين سوا بهدوء؟",
+      "en": "What's the first thing you notice about me when we're quietly sitting together?"
+    }
+  },
+  "afterhours-015": {
+    "title": {
+      "ar": "دعوة من القلب",
+      "en": "An Invitation for Two"
+    },
+    "text": {
+      "ar": "وش الدعوة الرومانسية اللي ودك أفاجئك فيها قريب؟",
+      "en": "What romantic invitation would you love me to surprise you with?"
+    }
+  },
+  "afterhours-016": {
+    "title": {
+      "ar": "الراحة أول",
+      "en": "Comfort Comes First"
+    },
+    "text": {
+      "ar": "إذا اقترحت عليك فكرة رومانسية جديدة، وش يخليك ترتاح لها؟",
+      "en": "When I suggest something romantic we haven't tried before, what helps you feel at ease?"
+    }
+  },
+  "afterhours-017": {
+    "title": {
+      "ar": "بيننا إشارة",
+      "en": "Our Little Signal"
+    },
+    "text": {
+      "ar": "كيف نقدر نقول لبعض إننا ودنا بوقت خاص، بدون ما نضطر نخمن؟",
+      "en": "How can we let each other know we'd like some private time without leaving the other person guessing?"
+    }
+  },
+  "afterhours-018": {
+    "title": {
+      "ar": "غزلك على طريقتك",
+      "en": "That's So You"
+    },
+    "text": {
+      "ar": "وش أكثر شي تحبه في طريقتي وأنا أغازلك؟",
+      "en": "What do you love most about the way I flirt with you?"
+    }
+  },
+  "afterhours-019": {
+    "title": {
+      "ar": "بداية حلوة",
+      "en": "A Lovely Start"
+    },
+    "text": {
+      "ar": "وش البداية الرومانسية اللي ودك نبدأ فيها سهرتنا الجاية؟",
+      "en": "How would you love us to begin our next romantic evening?"
+    }
+  },
+  "afterhours-020": {
+    "title": {
+      "ar": "مكان يشبهنا",
+      "en": "Imagine Our Own Place"
+    },
+    "text": {
+      "ar": "تخيلوا إن هالليلة مكان مريح. كل واحد يضيف تفصيل يحبه: لون، ريحة، صوت أو منظر.",
+      "en": "Imagine tonight as a cozy place. Take turns adding a detail you love: a color, a scent, a sound, or a view."
+    }
+  },
+  "afterhours-021": {
+    "title": {
+      "ar": "جلسة على راحتنا",
+      "en": "Close and Comfortable"
+    },
+    "text": {
+      "ar": "وش طريقة الجلسة اللي تخليك تحس بالقرب مني وأنت مرتاح؟",
+      "en": "How do you like us to sit together when you want to feel close and comfortable?"
+    }
+  },
+  "afterhours-022": {
+    "title": {
+      "ar": "على طبيعتي معك",
+      "en": "Myself With You"
+    },
+    "text": {
+      "ar": "متى تحس إنك تقدر تكون على طبيعتك معي أكثر شي؟",
+      "en": "When do you feel most free to be yourself around me?"
+    }
+  },
+  "afterhours-023": {
+    "title": {
+      "ar": "غزل من البدايات",
+      "en": "Words From Our Early Days"
+    },
+    "text": {
+      "ar": "وش كلمة كنت أقولها لك في بداياتنا وودك تسمعها مني الليلة؟",
+      "en": "What did I used to say when we first got together that you'd love to hear again tonight?"
+    }
+  },
+  "afterhours-024": {
+    "title": {
+      "ar": "اهتمام على ذوقك",
+      "en": "Thoughtful Little Details"
+    },
+    "text": {
+      "ar": "وش الشي البسيط اللي أقدر أسويه عشان تكون ليلتنا أريح لك؟",
+      "en": "What little thing could I do to make tonight more relaxing for you?"
+    }
+  },
+  "afterhours-025": {
+    "title": {
+      "ar": "فهمتك صح؟",
+      "en": "Did I Get That Right?"
+    },
+    "text": {
+      "ar": "كل واحد يشارك شعور حلو يحسه في علاقتكم، والثاني يعبر عنه بكلماته عشان يتأكد إنه فهمه صح.",
+      "en": "Share one good feeling about your relationship. Your partner then puts it into their own words to make sure they understood you."
+    }
+  },
+  "afterhours-026": {
+    "title": {
+      "ar": "إعجاب يتجدد",
+      "en": "Falling for You Again"
+    },
+    "text": {
+      "ar": "وش التصرف البسيط اللي أسويه ويجدد إعجابك فيني؟",
+      "en": "What little thing do I do that makes you fall for me all over again?"
+    }
+  },
+  "afterhours-027": {
+    "title": {
+      "ar": "ابتسامة مخفية",
+      "en": "The Smile I Missed"
+    },
+    "text": {
+      "ar": "تتذكر موقف غازلتك فيه وفرحت أكثر مما بينت لي؟ احكه لي إذا ودك.",
+      "en": "Can you remember a time my flirting made you happier than you let on? Tell me about it if you'd like."
+    }
+  },
+  "afterhours-028": {
+    "title": {
+      "ar": "أمنية نرتب لها",
+      "en": "Something to Look Forward To"
+    },
+    "text": {
+      "ar": "وش اللفتة العاطفية اللي تتمناها وودك نرتب لها وقت سوا؟",
+      "en": "What affectionate little wish would you like us to make time for together?"
+    }
+  },
+  "afterhours-029": {
+    "title": {
+      "ar": "الدلع على ذوقك",
+      "en": "Feeling Cherished"
+    },
+    "text": {
+      "ar": "وش أسوي عشان تحس إني أدلعك وأهتم فيك بالطريقة اللي تحبها؟",
+      "en": "What makes you feel especially cherished and cared for by me?"
+    }
+  },
+  "afterhours-030": {
+    "title": {
+      "ar": "متى تحب المبادرة؟",
+      "en": "When the Moment Feels Right"
+    },
+    "text": {
+      "ar": "متى يكون مزاجك مناسب أكثر لمبادرة رومانسية مني؟",
+      "en": "When are you usually most in the mood for a romantic gesture from me?"
+    }
+  },
+  "afterhours-031": {
+    "title": {
+      "ar": "رسالة مني لك",
+      "en": "A Note From Me"
+    },
+    "text": {
+      "ar": "لو كتبت لك رسالة حب، وش الشعور اللي ودك توصلك إياه؟",
+      "en": "If I wrote you a love note, what would you want it to make you feel?"
+    }
+  },
+  "afterhours-032": {
+    "title": {
+      "ar": "شوق بدون كلام كثير",
+      "en": "Missing You Quietly"
+    },
+    "text": {
+      "ar": "كيف تحب أعبر عن شوقي لك إذا ما ودك بكلام كثير؟",
+      "en": "How would you like me to show I miss you when you're not in the mood for many words?"
+    }
+  },
+  "afterhours-033": {
+    "title": {
+      "ar": "أسألك قبل أبادر",
+      "en": "Ask Me First"
+    },
+    "text": {
+      "ar": "وش لفتة حنان تفضل أسألك عنها قبل أبادر فيها؟",
+      "en": "What affectionate gesture would you prefer me to ask about first?"
+    }
+  },
+  "afterhours-034": {
+    "title": {
+      "ar": "قرب على راحتنا",
+      "en": "Closeness Without Pressure"
+    },
+    "text": {
+      "ar": "وش الكلمة اللي تطمنك إننا نقدر نتقرب من بعض على راحتنا الاثنين؟",
+      "en": "What could I say to reassure you that we can be close at a pace that suits us both?"
+    }
+  },
+  "afterhours-035": {
+    "title": {
+      "ar": "مجاملة بعيونك",
+      "en": "Look at Me"
+    },
+    "text": {
+      "ar": "إذا ودكم الاثنين، طالعوا بعض وقولوا شي محدد تحبونه في بعض الحين.",
+      "en": "If you're both comfortable, look at each other and share one specific thing you love about your partner right now."
+    }
+  },
+  "afterhours-036": {
+    "title": {
+      "ar": "عالمنا الصغير",
+      "en": "Our Little World"
+    },
+    "text": {
+      "ar": "وش التفصيل اللي يخليك تحس إن جلستنا عالم خاص فينا؟",
+      "en": "What little detail makes our time together feel like a world of our own?"
+    }
+  },
+  "afterhours-037": {
+    "title": {
+      "ar": "نرجع للعفوية",
+      "en": "Bring Back the Spark"
+    },
+    "text": {
+      "ar": "وش العادة الرومانسية البسيطة اللي ودك ترجع تصير بيننا بعفوية؟",
+      "en": "Which little romantic habit would you love to bring back naturally?"
+    }
+  },
+  "afterhours-038": {
+    "title": {
+      "ar": "نجمة لليلتنا",
+      "en": "Tonight's Little Star"
+    },
+    "text": {
+      "ar": "إذا ودكم، كل واحد يرسم نجمة خيالية بإصبعه في الهوا. بعدين اخترعوا لها اسم يخص هالليلة.",
+      "en": "If you'd like, each trace an imaginary star in the air, then give it a name that belongs to tonight."
+    }
+  },
+  "afterhours-039": {
+    "title": {
+      "ar": "لحظة ما نستعجلها",
+      "en": "Stay in the Moment"
+    },
+    "text": {
+      "ar": "وش اللحظة اللي تحب نعيشها سوا بدون استعجال؟",
+      "en": "Which moment together would you love to slow down and savor?"
+    }
+  },
+  "afterhours-040": {
+    "title": {
+      "ar": "عادي تغير رأيك",
+      "en": "It's Okay to Change Your Mind"
+    },
+    "text": {
+      "ar": "إذا غيرت رأيك في فكرة رومانسية اقترحتها عليك، كيف تحب يكون ردي؟",
+      "en": "If you change your mind about a romantic idea I suggest, how would you like me to respond?"
+    }
+  },
+  "afterhours-041": {
+    "title": {
+      "ar": "ذكرى تقربنا",
+      "en": "A Memory That Brings Us Closer"
+    },
+    "text": {
+      "ar": "وش الذكرى اللي تذكرك بلحظة حسيت فيها إني فاهمك وقريب منك؟",
+      "en": "Which memory reminds you of a time you felt understood and close to me?"
+    }
+  },
+  "afterhours-042": {
+    "title": {
+      "ar": "اسم الدلع",
+      "en": "What You Call Me"
+    },
+    "text": {
+      "ar": "وش الاسم أو اللقب اللي تحب تناديني فيه إذا كنا لحالنا؟",
+      "en": "What name or nickname do you love calling me when it's just the two of us?"
+    }
+  },
+  "afterhours-043": {
+    "title": {
+      "ar": "اهتمام نجربه",
+      "en": "A New Way to Care"
+    },
+    "text": {
+      "ar": "وش الطريقة الجديدة اللي ودك نجرب نعبر فيها عن اهتمامنا ببعض؟",
+      "en": "What new way of showing we care would you like us to try?"
+    }
+  },
+  "afterhours-044": {
+    "title": {
+      "ar": "لك مني",
+      "en": "A Gesture for You"
+    },
+    "text": {
+      "ar": "كل واحد يقترح لفتة اهتمام يقدر يسويها الحين. شريكه يختار يقبلها أو يعتذر أو يقترح شي ثاني.",
+      "en": "Offer a small caring gesture you could do right now. Your partner can accept, decline, or suggest something else."
+    }
+  },
+  "afterhours-045": {
+    "title": {
+      "ar": "أقول لك على راحتي",
+      "en": "Free to Tell You"
+    },
+    "text": {
+      "ar": "وش يخليك ترتاح وأنت تقول لي عن أمنية رومانسية بدون خوف من ردة فعلي؟",
+      "en": "What helps you feel comfortable telling me a romantic wish without worrying about my reaction?"
+    }
+  },
+  "afterhours-046": {
+    "title": {
+      "ar": "أقدر قربنا",
+      "en": "What I Treasure About Us"
+    },
+    "text": {
+      "ar": "وش أكثر شي في قربنا العاطفي ودك تعرف إني أقدره؟",
+      "en": "What part of our emotional connection would you love to hear that I treasure?"
+    }
+  },
+  "afterhours-047": {
+    "title": {
+      "ar": "وش مزاجنا؟",
+      "en": "Read the Mood Together"
+    },
+    "text": {
+      "ar": "كيف نسأل بعض إذا ودنا بالغزل الليلة أو نفضل جلسة هادية وبس؟",
+      "en": "How can we ask each other whether we're in the mood for romance or just some quiet company tonight?"
+    }
+  },
+  "afterhours-048": {
+    "title": {
+      "ar": "إذا قلت أحبك",
+      "en": "When I Say I Love You"
+    },
+    "text": {
+      "ar": "وش اللفتة اللي تحب تجي مع كلمة أحبك عشان تحس بمعناها أكثر؟",
+      "en": "What little gesture makes the words 'I love you' mean even more to you?"
+    }
+  },
+  "afterhours-049": {
+    "title": {
+      "ar": "نرتبها سوا",
+      "en": "Plan a Little Romance"
+    },
+    "text": {
+      "ar": "وش الفكرة الرومانسية اللي ودك نخطط لها ونقسم ترتيبها بيننا؟",
+      "en": "What romantic idea would you enjoy planning together, with each of us taking part?"
+    }
+  },
+  "afterhours-050": {
+    "title": {
+      "ar": "نهاية على راحتنا",
+      "en": "End the Night Your Way"
+    },
+    "text": {
+      "ar": "كل واحد يقترح طريقة حلوة نختم فيها السهرة، وبعدين اختاروا اللي يناسبكم الاثنين.",
+      "en": "Suggest one lovely way to end the evening, then choose what feels right for both of you."
+    }
+  },
+  "afterhours-052": {
+    "title": {
+      "ar": "تفصيل من الليلة",
+      "en": "Let's Do That Again"
+    },
+    "text": {
+      "ar": "وش الشي الحلو اللي صار الليلة وودك نكرره في سهرة ثانية؟",
+      "en": "What little thing about tonight would you love to repeat another evening?"
+    }
+  },
+  "afterhours-053": {
+    "title": {
+      "ar": "أقول لك إني أبي قربك",
+      "en": "I Want to Be Close"
+    },
+    "text": {
+      "ar": "وش العبارة اللي تريحك وتقدر تقولها لي إذا ودك نكون أقرب لبعض؟",
+      "en": "What would feel natural to say when you'd like us to be closer?"
+    }
+  },
+  "afterhours-054": {
+    "title": {
+      "ar": "نبقى شوي",
+      "en": "Stay a Little Longer"
+    },
+    "text": {
+      "ar": "كيف تحب أدعوك نكمل جلستنا إذا كنت مرتاح وودك، بدون أي ضغط؟",
+      "en": "How would you like me to invite you to stay a little longer, without making you feel pressured?"
+    }
+  },
+  "afterhours-055": {
+    "title": {
+      "ar": "من الليلة لبكرة",
+      "en": "Carry It Into Tomorrow"
+    },
+    "text": {
+      "ar": "وش اللفتة الحلوة اللي ودك نبدأ فيها من الليلة ونستمر عليها بكرة؟",
+      "en": "What sweet little gesture would you like to start tonight and carry into tomorrow?"
+    }
+  },
+  "afterhours-056": {
+    "title": {
+      "ar": "ختامنا الليلة",
+      "en": "The Way We End Tonight"
+    },
+    "text": {
+      "ar": "إذا ودكم، كل واحد يقول أمنية رومانسية لختام الليلة. اسمعوا بعض واختاروا سوا اللي يناسبكم، وعادي تختمون بدون أي طلب.",
+      "en": "If you'd both like to, share one romantic wish for the end of the evening. Listen to each other and choose what feels right. Ending without a request is fine too."
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
