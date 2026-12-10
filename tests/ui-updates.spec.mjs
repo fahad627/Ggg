@@ -66,7 +66,10 @@ test('a restored old document checks for a newer release on pageshow without man
 test('focus and pageshow keep a current private handoff intact',async({page})=>{
   await page.goto('/');await page.locator('#start-experience').click();await page.locator('#adult-consent').check();await page.locator('#begin-game').click();
   await page.locator('#reveal-card').click();await page.locator('.option').first().click();
+  await page.route('**/build-info.json',route=>route.fulfill({json:{...build,buildId:'stale-cdn-metadata'}}));
+  const checkedShell=page.waitForResponse(response=>new URL(response.url()).pathname==='/index.html');
   await page.evaluate(()=>{window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}));window.dispatchEvent(new Event('focus'))});
+  await checkedShell;
   await expect(page.locator('#reveal-card')).toBeVisible();await expect(page.locator('#prompt-text')).toHaveCount(0);await expect(page.locator('.answer-result')).toHaveCount(0);
 });
 test('a cached V2 document loading the fixed-name module enters the current shell',async({browser})=>{

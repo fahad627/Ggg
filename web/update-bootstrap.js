@@ -24,7 +24,12 @@
       if (!response.ok) return;
       const latest = await response.json();
       const sameChannel = latest.reviewBuild === (document.documentElement.dataset.review === 'true');
-      if (typeof latest.buildId === 'string' && latest.buildId !== build && sameChannel) requestUpdate(true);
+      if (typeof latest.buildId === 'string' && latest.buildId !== build && sameChannel) {
+        // A CDN can briefly serve mismatched metadata and HTML during a release.
+        // Confirm the new shell before redirecting, rather than creating a loop.
+        const shell = await fetch('./index.html', {cache: 'no-store', signal: abort.signal});
+        if (shell.ok && (await shell.text()).includes('data-build="'+latest.buildId+'"')) requestUpdate(true);
+      }
     } catch { /* Offline play and a slow connection must remain usable. */ }
     finally {clearTimeout(timer); checking = false;if(forcePending){forcePending=false;void checkRelease(true);}}
   }
