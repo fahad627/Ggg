@@ -19,7 +19,7 @@ struct NativeSessionView: View {
             (colorScheme == .dark ? Color.night : Color.cream).ignoresSafeArea()
             if let session = model.archive.session {
                 ScrollView {
-                    VStack(alignment: .leading, spacing: 18) {
+                    VStack(alignment: .leading, spacing: 12) {
                         HStack {
                             Button { model.pause() } label: { Label(t("نحفظ ونرجع", "Save and leave"), systemImage: "xmark") }
                             Spacer()
@@ -34,20 +34,20 @@ struct NativeSessionView: View {
                             }
                             if session.game == .story { islandMap(session) }
                             WorldScene(game: session.game, stage: session.stage, giftChoice: session.game == .timed && !["hidden", "doors"].contains(session.phase) ? (session.route.last ?? 0) : nil, giftCount: session.game == .timed ? max(1, NativeRules.doorCards(session, history: model.archive.history).count) : 3)
-                                .frame(height: session.game == .story ? 125 : 165)
+                                .frame(height: session.phase == "doors" ? 125 : 80)
                                 .clipShape(RoundedRectangle(cornerRadius: 25))
                             if session.phase == "hidden" { hidden(session) }
                             else if session.phase == "doors" { doors(session) }
                             else { revealed(session) }
                             ProgressView(value: session.progress).tint(Color.sunset)
                                 .accessibilityLabel(t("تقدم الجولة", "Round progress"))
-                            HStack {
-                                Text(t("مكتملة \(language.number(session.completed))", "\(session.completed) completed"))
-                                Spacer()
-                                if [.mind, .sync, .moments, .unspoken].contains(session.game) {
-                                    Text(session.game == .mind ? t("نقاطكم \(language.number(session.points ?? 0))", "Your points: \(session.points ?? 0)") : t("نقاطكم \(language.number(session.score))", "Your points: \(session.score)"))
-                                }
-                            }.font(.footnote).foregroundStyle(.secondary)
+                            if session.game == .mind {
+                                HStack {
+                                    Text("\(roleName("husband", session: session)): \(language.number(session.guessPoints?["husband"] ?? 0))")
+                                    Spacer()
+                                    Text("\(roleName("wife", session: session)): \(language.number(session.guessPoints?["wife"] ?? 0))")
+                                }.font(.footnote.weight(.medium)).foregroundStyle(.secondary)
+                            }
                             Button(t("نتجاوز هالدور", "Skip this round")) { model.next(done: false) }
                                 .frame(maxWidth: .infinity, minHeight: 46).foregroundStyle(.secondary)
                         }
@@ -121,12 +121,13 @@ struct NativeSessionView: View {
         if let card = session.card {
             VStack(alignment: .leading, spacing: 16) {
                 if !["result", "sealed", "schedule", "timeline"].contains(session.phase) && !(session.game == .unspoken && session.phase == "running") {
-                    if session.game == .mind && session.phase == "guess" {
-                        let owner = session.otherRole
-                        let name = owner == "husband" ? session.settings.husband : session.settings.wife
-                        let display = name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? (owner == "husband" ? t("الزوج", "the husband") : t("الزوجة", "the wife")) : name
-                        Text(t("اقرأ السؤال بلسان \(display)، وخمّن اختياره.", "Read this question from \(display)’s point of view, then guess their answer."))
-                            .font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    if session.game == .mind {
+                        let owner = ["guess", "mindReveal"].contains(session.phase) ? session.otherRole : session.actor
+                        Text(t("اختيار \(roleName(owner, session: session))", "\(roleName(owner, session: session))’s choice"))
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color.sunset)
+                    } else if NativeGame.activeGames.contains(session.game) {
+                        Text(card.role == "together" ? t("لكم الاثنين", "For both of you") : t("دور \(roleName(session.actor, session: session))", "\(roleName(session.actor, session: session))’s turn"))
+                            .font(.subheadline.weight(.semibold)).foregroundStyle(Color.sunset)
                     }
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
                     Text(card.text.text(language)).font(.title3).fixedSize(horizontal: false, vertical: true)
@@ -134,10 +135,31 @@ struct NativeSessionView: View {
                 }
                 switch session.phase {
                 case "answer", "guess":
-                    Text(session.phase == "guess" ? t("وش تتوقع اختار شريكك؟", "What do you think your partner chose?") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
-                        .font(.subheadline).foregroundStyle(.secondary)
-                    ForEach(card.options ?? []) { option in
-                        Button(option.label.text(language)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { model.answer(option.id) } }.buttonStyle(WorldButton(filled: false))
+                    if session.game == .mind && session.phase == "guess" {
+                        Text(t("\(roleName(session.actor, session: session))، خمّن بصوتك وش اختار شريكك.", "\(roleName(session.actor, session: session)), say your guess out loud."))
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        spokenOptions(card)
+                        Button(t("نكشف الاختيار", "Reveal the choice")) { model.revealMindChoice() }
+                            .buttonStyle(WorldButton()).accessibilityIdentifier("native-mind-reveal")
+                    } else {
+                        Text(session.game == .mind ? t("اقرأ السؤال بصوت عالٍ، واختر بسرّك بدون ما يشوف شريكك.", "Read the question aloud and choose without showing your partner.") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
+                            .font(.subheadline).foregroundStyle(.secondary)
+                        ForEach(card.options ?? []) { option in
+                            Button(option.label.text(language)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { model.answer(option.id) } }
+                                .buttonStyle(WorldButton(filled: false))
+                                .accessibilityIdentifier("native-choice-" + option.id)
+                        }
+                    }
+                case "mindReveal":
+                    Text(t("الاختيار كان…", "The choice was…")).font(.subheadline).foregroundStyle(.secondary)
+                    Text(answerText(session.answers[session.otherRole] ?? "", card: card)).font(.title2.bold())
+                        .padding(12).frame(maxWidth: .infinity, alignment: .leading)
+                        .background(Color.sky.opacity(0.15), in: RoundedRectangle(cornerRadius: 14))
+                    HStack(spacing: 10) {
+                        Button(t("جابها!", "Got it!")) { model.judgeMind(correct: true) }.buttonStyle(WorldButton())
+                            .accessibilityIdentifier("native-mind-correct")
+                        Button(t("ما جابها", "Not this time")) { model.judgeMind(correct: false) }.buttonStyle(WorldButton(filled: false))
+                            .accessibilityIdentifier("native-mind-incorrect")
                     }
                 case "write":
                     TextEditor(text: $draft).frame(minHeight: 100).padding(10)
@@ -163,9 +185,9 @@ struct NativeSessionView: View {
                     Text(session.followup == "plan" ? t("اختاروا خطوة صغيرة من كلامكم واتفقوا متى تجربونها.", "Choose one small action from your answers and a time to try it.") : session.followup == "play" ? t("حوّلوا جملة من إجاباتكم لمشهد مدته عشرين ثانية. التمثيل اختياري.", "Turn a sentence from your answers into a twenty-second scene. Acting is optional.") : t("كل واحد يعيد بطريقته اللي فهمه من شريكه ويسأله إذا فهمه صح.", "Each reflect back what you heard and ask whether you understood."))
                     Button(t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
                 case "consent":
-                    Text(t("هاللحظة تحتاج موافقتكم الاثنين. كل واحد يفتح البطاقة ويختار بنفسه، وتقدرون تتجاوزونها بدون خصم.", "This moment needs both of you to agree. Each opens the card and chooses individually. You can skip without losing points."))
+                    Text(t("اتفقوا بصوتكم قبل تبدأون. إذا أحد ما وده، تجاوزوها.", "Agree out loud before starting. If either of you prefers not to, skip it."))
                         .font(.subheadline).foregroundStyle(.secondary)
-                    Button(t("\(roleName(session.actor, session: session)) · موافق", "\(roleName(session.actor, session: session)) · I agree")) { model.consentToActivity() }
+                    Button(t("كلنا موافقين", "We both agree")) { model.consentToActivity() }
                         .buttonStyle(WorldButton())
                 case "timerReady":
                     Text(t("المؤقت يبدأ إذا وافقتوا على التحدي.", "The timer starts when you choose to take the challenge."))
@@ -174,9 +196,24 @@ struct NativeSessionView: View {
                         .buttonStyle(WorldButton())
                 case "running": running(session)
                 default:
-                    Button(t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
+                    if card.kind == "choice" {
+                        spokenOptions(card)
+                    }
+                    Button(t("اللي بعده", "Next")) { model.next(done: true) }.buttonStyle(WorldButton())
+                        .accessibilityIdentifier("native-next-round")
                 }
             }.worldPanel()
+        }
+    }
+
+    private func spokenOptions(_ card: LibraryCard) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            ForEach(Array((card.options ?? []).enumerated()), id: \.element.id) { index, option in
+                HStack(alignment: .top, spacing: 8) {
+                    Text(language.number(index + 1)).font(.caption.weight(.semibold)).foregroundStyle(Color.sunset)
+                    Text(option.label.text(language)).font(.body)
+                }.frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
     }
 
