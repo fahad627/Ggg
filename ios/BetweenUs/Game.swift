@@ -56,7 +56,7 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
         case .moments: return "clock.arrow.circlepath"
         case .unspoken: return "theatermasks"
         case .sync: return "waveform.path"
-        case .timed: return "hourglass"
+        case .timed: return "gift"
         case .curtain: return "door.left.hand.open"
         case .messages: return "capsule.portrait"
         case .afterhours: return "moon.stars"
@@ -514,7 +514,8 @@ enum NativeRules {
                     }
                     // Prefer a change of interaction and emotional theme, without crossing stages.
                     let next = candidates.max { left, right in
-                        rhythmScore(left, after: previous, game: game) < rhythmScore(right, after: previous, game: game)
+                        rhythmScore(left, after: previous, game: game) + (preferred.isDisjoint(with: left.tags) ? 0 : 2) <
+                        rhythmScore(right, after: previous, game: game) + (preferred.isDisjoint(with: right.tags) ? 0 : 2)
                     } ?? available[0]
                     chosen.append(next)
                     available.removeAll { $0.id == next.id }
@@ -544,16 +545,20 @@ enum NativeRules {
         return score
     }
 
-    static func prioritize(_ session: inout NativeSession) {
+    static func prioritize(_ session: inout NativeSession, history: [String] = []) {
         guard let current = session.card, !(session.index == 0 && current.intro == true) else { return }
         let pathTags = session.journeyPath == "play" ? ["play", "adventure"] : session.journeyPath == "heart" ? ["memories", "appreciation", "support"] : session.journeyPath == "wonder" ? ["plans", "expression", "dreams"] : []
         let used = Set(session.cards.map(\.id))
         let role = session.firstRole == "husband" ? "wife" : "husband"
         let previous = session.index > 0 ? session.cards[session.index - 1] : nil
+        let seen = Set(history)
+        let preferred = Set(session.settings.preferredTags)
         func score(_ card: LibraryCard) -> Int {
             let avoided = card.tags.reduce(0) { $0 + (session.skippedTags?[$1] ?? 0) }
             let rhythm = [.story, .afterhours].contains(session.game) ? rhythmScore(card, after: previous, game: session.game) : 0
-            return rhythm + (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 2) - avoided * 3
+            let freshness = seen.contains(card.id) ? 0 : 12
+            let preference = preferred.isDisjoint(with: card.tags) ? 0 : 2
+            return freshness + rhythm + preference + (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 2) - avoided * 3
         }
         var best = current
         for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) {
