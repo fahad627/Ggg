@@ -3,7 +3,7 @@ import XCTest
 final class BetweenUsUITests: XCTestCase {
     func testArabicCardStaysHiddenUntilPlayerOpensIt() throws {
         let app = XCUIApplication()
-        app.launchArguments = ["-AppleLanguages", "(ar)", "-baynana-language", "ar", "-baynana-lock", "NO"]
+        app.launchArguments = ["-AppleLanguages", "(ar)", "-baynana-language", "ar"]
         app.launch()
         let startExperience = app.buttons["start-native-session"].firstMatch
         XCTAssertTrue(startExperience.waitForExistence(timeout: 15))
