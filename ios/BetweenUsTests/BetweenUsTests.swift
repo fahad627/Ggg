@@ -28,10 +28,22 @@ final class BetweenUsTests: XCTestCase {
         model.reveal(); model.answer("b")
         XCTAssertEqual(model.archive.session?.phase, "result")
         model.next(done: true)
-        XCTAssertEqual(model.archive.session?.phase, "path")
-        model.choosePath("heart")
         XCTAssertEqual(model.archive.session?.phase, "hidden")
-        XCTAssertEqual(model.archive.session?.journeyPath, "heart")
+        XCTAssertEqual(model.archive.session?.index, 1)
+        XCTAssertNil(model.archive.session?.journeyPath)
+    }
+
+    @MainActor
+    func testLegacyStoryPathResumesWithoutSelectionOrSkipping() throws {
+        let model = AppModel(persistLocally: false)
+        model.start(.story, unlocked: true)
+        model.archive.session?.phase = "path"
+        let id = model.archive.session?.card?.id
+        let index = model.archive.session?.index
+        model.resumeLegacyStoryPath()
+        XCTAssertEqual(model.archive.session?.phase, "hidden")
+        XCTAssertEqual(model.archive.session?.card?.id, id)
+        XCTAssertEqual(model.archive.session?.index, index)
     }
 
     func testActiveCatalogMatchesFourExperiences() {
@@ -197,7 +209,7 @@ final class BetweenUsTests: XCTestCase {
                 switch session.phase {
                 case "hidden": model.reveal()
                 case "doors": model.door(0)
-                case "path": model.choosePath("heart")
+                case "path": XCTFail("New sessions should not enter route selection"); model.resumeLegacyStoryPath()
                 case "answer", "guess":
                     model.answer(try XCTUnwrap(session.card?.options?.first?.id))
                 case "write": model.answer("A private thought from \(session.actor)")
