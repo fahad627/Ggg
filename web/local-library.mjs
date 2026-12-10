@@ -3805,6 +3805,426 @@ const patches = {
       "ar": "كل واحد يخمن وش شي جديد صار يعجب شريكه ويمكن ما انتبه له للحين، ثم اسألوه.",
       "en": "Guess a new interest your partner may have picked up without you noticing, then ask them."
     }
+  },
+  "story-r5-t1-v1": {
+    "title": {
+      "ar": "ضحكتني من قلب",
+      "en": "You Made My Day"
+    },
+    "text": {
+      "ar": "تذكروا موقف ضحككم فيه شريككم وعدّل مزاجكم. احكوا له وش اللي ضحككم.",
+      "en": "Recall a time your partner made you laugh and lifted your mood. Tell them what made it so funny."
+    }
+  },
+  "story-r5-t1-v2": {
+    "title": {
+      "ar": "شكر على ضحكة",
+      "en": "Thanks for the Laugh"
+    },
+    "text": {
+      "ar": "كل واحد يقول لشريكه وش يحب في حسه الفكاهي، إذا فيه شي معين على باله.",
+      "en": "Tell your partner something you enjoy about their sense of humor."
+    }
+  },
+  "story-r5-t1-v3": {
+    "title": {
+      "ar": "تلطف الجو",
+      "en": "Lightening the Mood"
+    },
+    "text": {
+      "ar": "وش موقف خفف فيه شريكك ثقل الجو بتصرف لطيف؟ قول له كيف فرق معك.",
+      "en": "Tell your partner about a time they lightened a tense moment and how it helped you."
+    }
+  },
+  "story-r5-t2-v1": {
+    "title": {
+      "ar": "طيبة شفتها فيك",
+      "en": "Kindness in Action"
+    },
+    "text": {
+      "ar": "كل واحد يذكر موقف شاف فيه طيبة شريكه ويقول وش اللي أثر فيه.",
+      "en": "Recall a moment when you saw your partner's kindness in action and tell them what touched you."
+    }
+  },
+  "story-r5-t2-v2": {
+    "title": {
+      "ar": "حنان بدون كلام",
+      "en": "Tenderness Without Words"
+    },
+    "text": {
+      "ar": "تذكروا موقف حسيتوا فيه بحنان بعض بدون ما تحتاجون تقولون شي.",
+      "en": "Recall a moment when you felt each other's tenderness without a word being spoken."
+    }
+  },
+  "story-r5-t2-v3": {
+    "title": {
+      "ar": "طيبتك في بيتنا",
+      "en": "What Your Kindness Brings Home"
+    },
+    "text": {
+      "ar": "كل واحد يقول لشريكه وش يضيف لطفه لأجواء البيت.",
+      "en": "Tell your partner how their kindness makes your home a better place."
+    }
+  },
+  "story-r5-t3-v1": {
+    "title": {
+      "ar": "ابتسامة أحبها",
+      "en": "That Smile"
+    },
+    "text": {
+      "ar": "إذا ودكم، طالعوا بعض وقولوا شي تحبونه في ابتسامة شريككم.",
+      "en": "If you're both comfortable, look at each other and share something you love about your partner's smile."
+    }
+  },
+  "story-r5-t3-v2": {
+    "title": {
+      "ar": "فهمتها بعدين",
+      "en": "I Understand It Now"
+    },
+    "text": {
+      "ar": "تذكروا تصرف بسيط فهمتوا معناه الطيب بعد فترة، وقولوا لشريككم كيف تغير فهمكم له.",
+      "en": "Recall a little gesture whose kind intention you understood only later. Share what changed your perspective."
+    }
+  },
+  "story-r5-t3-v3": {
+    "title": {
+      "ar": "تفصيل يذكرني فيك",
+      "en": "A Little Reminder of You"
+    },
+    "text": {
+      "ar": "كل واحد يذكر شي عادي في يومه يذكره بشريكه، غير الصور والرسايل.",
+      "en": "Name an everyday thing that reminds you of your partner, other than photos or messages."
+    }
+  },
+  "story-r5-t4-v1": {
+    "title": {
+      "ar": "أحب حماسك",
+      "en": "I Love Your Enthusiasm"
+    },
+    "text": {
+      "ar": "كل واحد يقول لشريكه وش يعجبه في طريقته إذا سولف عن شي يحبه.",
+      "en": "Tell your partner what you enjoy about the way they talk about something they love."
+    }
+  },
+  "story-r5-t4-v2": {
+    "title": {
+      "ar": "حماسك يعديني",
+      "en": "Your Excitement Is Contagious"
+    },
+    "text": {
+      "ar": "تذكروا موقف تحمس فيه شريككم لشي وخلاكم تتحمسون معه.",
+      "en": "Recall a time your partner's excitement made you excited too."
+    }
+  },
+  "story-r5-t4-v3": {
+    "title": {
+      "ar": "اهتمامك يهمني",
+      "en": "What Matters to You"
+    },
+    "text": {
+      "ar": "كل واحد يشجع شريكه بكلمة صادقة عن اهتمام أو هواية يحبها.",
+      "en": "Offer your partner a sincere word of encouragement about an interest or hobby they enjoy."
+    }
+  },
+  "story-r5-t5-v1": {
+    "title": {
+      "ar": "سؤال فرق معي",
+      "en": "A Question That Mattered"
+    },
+    "text": {
+      "ar": "إذا تذكرون سؤال من شريككم حسسكم بالاهتمام، اشكروه وقولوا ليه.",
+      "en": "If you remember a question that made you feel cared for, thank your partner and explain why."
+    }
+  },
+  "story-r5-t5-v2": {
+    "title": {
+      "ar": "انتبهت لي من البداية",
+      "en": "You Noticed Early On"
+    },
+    "text": {
+      "ar": "كل واحد يذكر تفصيل انتبه له شريكه في بداياتهم وفرحه.",
+      "en": "Share a little thing your partner noticed about you early on that made you happy."
+    }
+  },
+  "story-r5-t5-v3": {
+    "title": {
+      "ar": "أحب كيف تسمعني",
+      "en": "The Way You Listen"
+    },
+    "text": {
+      "ar": "وش أكثر شي تحبه في طريقة شريكك وهو يسمع سوالفك؟ قول له.",
+      "en": "Tell your partner what you most appreciate about the way they listen to you."
+    }
+  },
+  "story-r5-t6-v1": {
+    "title": {
+      "ar": "عفويتك حلوة",
+      "en": "Naturally You"
+    },
+    "text": {
+      "ar": "كل واحد يقول لشريكه عن صفة عفوية يحبها فيه، بدون ما يحتاج يغيرها أو يتكلف.",
+      "en": "Tell your partner about a natural quality you love just as it is."
+    }
+  },
+  "story-r5-t6-v2": {
+    "title": {
+      "ar": "على طبيعتك قربتني",
+      "en": "Being Yourself Brings Us Closer"
+    },
+    "text": {
+      "ar": "تذكروا موقف حسيتوا فيه بالقرب من بعض لأن شريككم كان على طبيعته.",
+      "en": "Recall a moment when your partner being themselves made you feel closer."
+    }
+  },
+  "story-r5-t6-v3": {
+    "title": {
+      "ar": "خلك مثل ما أنت",
+      "en": "Keep Being You"
+    },
+    "text": {
+      "ar": "كل واحد يذكر عادة عفوية يحبها في شريكه ويتمنى تستمر، إذا كانت تريحه بعد.",
+      "en": "Share a natural little habit you love in your partner and hope they keep, if they enjoy it too."
+    }
+  },
+  "story-r5-t7-v1": {
+    "title": {
+      "ar": "عرفت طلبي",
+      "en": "You Remembered My Order"
+    },
+    "text": {
+      "ar": "اشكروا بعض على موقف تذكر فيه شريككم طلبكم المفضل من غير ما تسألونه.",
+      "en": "Thank your partner for a time they remembered your favorite order without being asked."
+    }
+  },
+  "story-r5-t7-v2": {
+    "title": {
+      "ar": "بالضبط على ذوقي",
+      "en": "Just My Taste"
+    },
+    "text": {
+      "ar": "كل واحد يذكر اختيار سواه شريكه وكان مناسب لذوقه، ويقول وش أعجبه فيه.",
+      "en": "Recall a choice your partner made that suited your taste and tell them what you liked about it."
+    }
+  },
+  "story-r5-t7-v3": {
+    "title": {
+      "ar": "الصغائر اللي تفرق",
+      "en": "The Little Things Add Up"
+    },
+    "text": {
+      "ar": "وش تفصيل بسيط ينتبه له شريكك ويخليك تحس بالاهتمام؟ شاركه معه.",
+      "en": "Tell your partner about a little detail they notice that makes you feel cared for."
+    }
+  },
+  "story-r5-t8-v1": {
+    "title": {
+      "ar": "مفاجأة ما نسيتها",
+      "en": "A Surprise I Remember"
+    },
+    "text": {
+      "ar": "كل واحد يختار مفاجأة بسيطة من شريكه للحين يتذكرها ويشكره عليها.",
+      "en": "Choose a little surprise from your partner that you still remember and thank them for it."
+    }
+  },
+  "story-r5-t8-v2": {
+    "title": {
+      "ar": "وش خلاها مميزة؟",
+      "en": "What Made It Special?"
+    },
+    "text": {
+      "ar": "تذكروا مفاجأة حلوة بينكم وقولوا وش اللي خلاها مميزة غير الهدية نفسها.",
+      "en": "Recall a lovely surprise and share what made it special beyond the gift itself."
+    }
+  },
+  "story-r5-t8-v3": {
+    "title": {
+      "ar": "أقدر الفكرة",
+      "en": "It's the Thought"
+    },
+    "text": {
+      "ar": "كل واحد يذكر فكرة حلوة حاول شريكه يسويها له، ويقدر محاولته حتى لو ما ضبطت مثل ما خطط.",
+      "en": "Recall a thoughtful idea your partner tried for you and appreciate the effort, even if it didn't go to plan."
+    }
+  },
+  "story-r5-t9-v1": {
+    "title": {
+      "ar": "لاحظت مزاجي",
+      "en": "You Picked Up on My Mood"
+    },
+    "text": {
+      "ar": "تذكروا موقف لاحظ فيه شريككم إن مزاجكم تغير وسأل عنكم. وش اللي فرق معكم؟",
+      "en": "Recall a time your partner noticed a change in your mood and checked in. What mattered about it?"
+    }
+  },
+  "story-r5-t9-v2": {
+    "title": {
+      "ar": "تذكرت اللي يهمني",
+      "en": "You Remembered What Matters"
+    },
+    "text": {
+      "ar": "اشكروا بعض على موعد أو تفصيل تذكره شريككم وكان مهم لكم.",
+      "en": "Thank your partner for remembering a date or detail that was important to you."
+    }
+  },
+  "story-r5-t9-v3": {
+    "title": {
+      "ar": "اهتمام ما أمل منه",
+      "en": "Care That Never Gets Old"
+    },
+    "text": {
+      "ar": "وش تصرف بسيط يكرره شريكك وللحين تقدره كل مرة؟",
+      "en": "What little act of care does your partner repeat that you still appreciate every time?"
+    }
+  },
+  "story-r5-t10-v1": {
+    "title": {
+      "ar": "جربتها عشاني",
+      "en": "You Gave It a Chance"
+    },
+    "text": {
+      "ar": "كل واحد يشكر شريكه على تجربة وافق يجربها معه، حتى لو ما كانت من اهتماماته.",
+      "en": "Thank your partner for giving something a chance with you, even if it wasn't their usual interest."
+    }
+  },
+  "story-r5-t10-v2": {
+    "title": {
+      "ar": "طلعنا من الروتين",
+      "en": "A Welcome Change"
+    },
+    "text": {
+      "ar": "تذكروا مرة اقترح فيها شريككم تغيير بسيط للروتين وطلعت التجربة حلوة.",
+      "en": "Recall a time your partner suggested a change to your routine that turned out to be enjoyable."
+    }
+  },
+  "story-r5-t10-v3": {
+    "title": {
+      "ar": "أعجبني إنك حاولت",
+      "en": "I Admire That You Tried"
+    },
+    "text": {
+      "ar": "كل واحد يذكر شي جديد حاول شريكه يتعلمه ويشجعه على جهده، مهما كانت النتيجة.",
+      "en": "Recognize something new your partner tried to learn and encourage their effort, whatever the outcome."
+    }
+  },
+  "story-r5-t11-v1": {
+    "title": {
+      "ar": "لقيت وقت لي",
+      "en": "You Made Time for Me"
+    },
+    "text": {
+      "ar": "اشكروا بعض على وقت خصصه شريككم لكم رغم انشغاله.",
+      "en": "Thank your partner for making time for you even when life was busy."
+    }
+  },
+  "story-r5-t11-v2": {
+    "title": {
+      "ar": "غيرت خطتك عشاني",
+      "en": "Making Room for Me"
+    },
+    "text": {
+      "ar": "تذكروا مرة عدل فيها شريككم خطته عشانكم، وقولوا كيف حسيتوا وقتها.",
+      "en": "Recall a time your partner adjusted their plans for you and share how it made you feel."
+    }
+  },
+  "story-r5-t11-v3": {
+    "title": {
+      "ar": "جلسة بسيطة وأثر كبير",
+      "en": "A Small Moment That Mattered"
+    },
+    "text": {
+      "ar": "وش جلسة قصيرة بينكم كان أثرها أكبر مما توقعتوا؟ قولوا لبعض ليه.",
+      "en": "Which little moment together meant more than you expected? Tell each other why."
+    }
+  },
+  "story-r5-t12-v1": {
+    "title": {
+      "ar": "هونت علي يومي",
+      "en": "You Made My Day Easier"
+    },
+    "text": {
+      "ar": "كل واحد يذكر لفتة حنونة من شريكه خففت عليه يوم متعب.",
+      "en": "Recall a tender gesture from your partner that made a difficult day easier."
+    }
+  },
+  "story-r5-t12-v2": {
+    "title": {
+      "ar": "رعاية كل يوم",
+      "en": "Everyday Care"
+    },
+    "text": {
+      "ar": "اشكروا بعض على شي بسيط من الاهتمام صار جزء من يومكم ويمكن نادر تتكلمون عنه.",
+      "en": "Thank each other for a little act of care that's become part of your daily life and often goes unmentioned."
+    }
+  },
+  "story-r5-t12-v3": {
+    "title": {
+      "ar": "طريقتك تطمني",
+      "en": "How You Reassure Me"
+    },
+    "text": {
+      "ar": "وش شي في طريقة شريكك وهو يطمنك يخليك ترتاح؟ قول له.",
+      "en": "Tell your partner what you find comforting about the way they reassure you."
+    }
+  },
+  "story-r5-t13-v1": {
+    "title": {
+      "ar": "حافظ تفاصيلنا",
+      "en": "Keeping Our Memories Alive"
+    },
+    "text": {
+      "ar": "كل واحد يشكر شريكه على ذكرى مشتركة للحين يحافظ على تفاصيلها.",
+      "en": "Thank your partner for keeping the details of a shared memory alive."
+    }
+  },
+  "story-r5-t13-v2": {
+    "title": {
+      "ar": "غرض له قصة",
+      "en": "An Object With a Story"
+    },
+    "text": {
+      "ar": "تذكروا غرض احتفظ فيه شريككم وصار له معنى خاص لكم. احكوا قصته.",
+      "en": "Recall something your partner kept that became meaningful to you. Tell its story."
+    }
+  },
+  "story-r5-t13-v3": {
+    "title": {
+      "ar": "عادة تستاهل تستمر",
+      "en": "A Tradition Worth Keeping"
+    },
+    "text": {
+      "ar": "كل واحد يذكر عادة قديمة يقدر حرص شريكه على استمرارها.",
+      "en": "Share an old tradition you appreciate your partner keeping alive."
+    }
+  },
+  "story-r5-t14-v1": {
+    "title": {
+      "ar": "أحبها أكثر مع السنين",
+      "en": "More to Love With Time"
+    },
+    "text": {
+      "ar": "كل واحد يقول لشريكه عن صفة فيه صار يقدرها أكثر مع مرور السنين.",
+      "en": "Tell your partner which quality you've grown to appreciate more over the years."
+    }
+  },
+  "story-r5-t14-v2": {
+    "title": {
+      "ar": "للحين تبهرني",
+      "en": "You Still Amaze Me"
+    },
+    "text": {
+      "ar": "إذا ودكم، طالعوا بعض واذكروا شي للحين يعجبكم في شريككم.",
+      "en": "If you're comfortable, look at each other and name something you still admire about your partner."
+    }
+  },
+  "story-r5-t14-v3": {
+    "title": {
+      "ar": "ذكرتني باختياري لك",
+      "en": "Why I Chose You"
+    },
+    "text": {
+      "ar": "تذكروا موقف قريب خلاكم تقدرون علاقتكم من جديد، وشاركوه مع بعض.",
+      "en": "Recall a recent moment that renewed your appreciation for your relationship and share it."
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
