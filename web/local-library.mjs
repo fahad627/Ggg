@@ -6745,6 +6745,426 @@ const patches = {
       "ar": "وش جانب جديد في شخصيتك أو اهتماماتك ودك أتعرف عليه بهالمرحلة من علاقتنا؟",
       "en": "What new side of you or your interests would you love me to discover at this stage of our relationship?"
     }
+  },
+  "story-r12-t1-v1": {
+    "title": {
+      "ar": "باقي الليلة على مزاجنا",
+      "en": "The Rest of Tonight"
+    },
+    "text": {
+      "ar": "كل واحد يقترح شي يستانس لو كمل فيه الليلة، واختاروا اللي يناسبكم الاثنين.",
+      "en": "Each suggest something you'd enjoy for the rest of tonight, then choose what works for both of you."
+    }
+  },
+  "story-r12-t1-v2": {
+    "title": {
+      "ar": "سوالف بعيد عن الشاشات",
+      "en": "A Screen-Free Conversation"
+    },
+    "text": {
+      "ar": "إذا ودكم، خلوا الجوالات على جنب بعد اللعبة واختاروا موضوع سالفة يحمسكم الاثنين.",
+      "en": "If you'd like, put your phones aside after the game and choose something you'd both love to talk about."
+    }
+  },
+  "story-r12-t1-v3": {
+    "title": {
+      "ar": "وش عجبك الليلة؟",
+      "en": "A Favorite Part of Tonight"
+    },
+    "text": {
+      "ar": "اختاروا مكان مريح تقعدون فيه، وكل واحد يقول وش أكثر شي عجبه في الليلة.",
+      "en": "Find a comfortable place to sit and tell each other what you enjoyed most about tonight."
+    }
+  },
+  "story-r12-t2-v1": {
+    "title": {
+      "ar": "رقصة الختام",
+      "en": "One Last Dance"
+    },
+    "text": {
+      "ar": "إذا ودكم الاثنين، اعزموا بعض على رقصة هادية واختاروا لحنها سوا.",
+      "en": "If you both feel like dancing, invite each other to a gentle dance and pick the tune together."
+    }
+  },
+  "story-r12-t2-v2": {
+    "title": {
+      "ar": "أغنية لموعدنا الجاي",
+      "en": "A Song for Our Next Date"
+    },
+    "text": {
+      "ar": "كل واحد يختار أغنية ودّه يسمعها مع شريكه في الموعد الجاي ويقول ليه.",
+      "en": "Choose a song you'd love to share on your next date and explain why."
+    }
+  },
+  "story-r12-t2-v3": {
+    "title": {
+      "ar": "رقصة أو سالفة؟",
+      "en": "A Dance or a Conversation?"
+    },
+    "text": {
+      "ar": "اسألوا بعض إذا ودكم برقصة أو جلسة سوالف أو راحة، واختاروا اللي يناسبكم.",
+      "en": "Ask whether you'd prefer a dance, a conversation, or some rest, and choose together."
+    }
+  },
+  "story-r12-t3-v1": {
+    "title": {
+      "ar": "كلمة تبقى معك",
+      "en": "Words to Remember"
+    },
+    "text": {
+      "ar": "كل واحد يقول لشريكه كلمة حب يتمنى تظل في باله بعد الليلة.",
+      "en": "Tell your partner something loving you'd like them to remember after tonight."
+    }
+  },
+  "story-r12-t3-v2": {
+    "title": {
+      "ar": "لحظة قربتنا",
+      "en": "A Moment That Brought Us Closer"
+    },
+    "text": {
+      "ar": "إذا فيه لحظة من اللعبة حسيتوا فيها بالقرب من بعض، احكوها لبعض واذكروا وش خلاها مميزة.",
+      "en": "If there was a moment in the game when you felt close, tell each other what made it special."
+    }
+  },
+  "story-r12-t3-v3": {
+    "title": {
+      "ar": "اكتشفت عنك",
+      "en": "Something I Learned About You"
+    },
+    "text": {
+      "ar": "كملوا لبعض: «الليلة اكتشفت عنك…» بشي حلو ما كنتوا تعرفونه قبل.",
+      "en": "Finish for each other: “Tonight I learned something new about you…” Share a lovely discovery."
+    }
+  },
+  "story-r12-t4-v1": {
+    "title": {
+      "ar": "حضن أو قبلة أو كلمة",
+      "en": "A Hug, a Kiss, or a Few Words"
+    },
+    "text": {
+      "ar": "إذا ودكم، اسألوا بعض إذا تفضلون حضن أو قبلة أو كلمة حب. عادي ما تختارون أي شي.",
+      "en": "If you'd like, ask whether you'd prefer a hug, a kiss, or some loving words. Choosing none is fine too."
+    }
+  },
+  "story-r12-t4-v2": {
+    "title": {
+      "ar": "حنان على راحتنا",
+      "en": "Affection at Our Own Pace"
+    },
+    "text": {
+      "ar": "كل واحد يقول وش لفتة الحنان اللي تناسبه الحين. إذا اتفقتوا عليها، جربوها بدون استعجال.",
+      "en": "Share what kind of affection feels right now. If you both agree, enjoy it at your own pace."
+    }
+  },
+  "story-r12-t4-v3": {
+    "title": {
+      "ar": "نبقى في هاللحظة",
+      "en": "Stay in This Moment"
+    },
+    "text": {
+      "ar": "قولوا لبعض كلمة حب، وبعدين اسألوا إذا ودكم تكملون جلستكم أو تختمونها.",
+      "en": "Exchange a few loving words, then ask whether you'd like to stay together a little longer or call it a night."
+    }
+  },
+  "story-r12-t5-v1": {
+    "title": {
+      "ar": "تذكار من هالليلة",
+      "en": "A Little Keepsake From Tonight"
+    },
+    "text": {
+      "ar": "اختاروا شي بسيط يذكركم بهالليلة، حتى لو كان عبارة ما يعرف معناها غيركم.",
+      "en": "Choose a little reminder of tonight, even if it's just a phrase that only you understand."
+    }
+  },
+  "story-r12-t5-v2": {
+    "title": {
+      "ar": "بعد سنة",
+      "en": "A Year From Now"
+    },
+    "text": {
+      "ar": "لو تذكرتوا هالليلة بعد سنة، وش التفصيل اللي يتمنى كل واحد منكم ما ينساه؟",
+      "en": "When you think back on tonight a year from now, what little detail would you each hope to remember?"
+    }
+  },
+  "story-r12-t5-v3": {
+    "title": {
+      "ar": "سالفة نكملها بعدين",
+      "en": "To Be Continued"
+    },
+    "text": {
+      "ar": "اختاروا سالفة حلوة بدأت الليلة واتفقوا متى ودكم ترجعون لها.",
+      "en": "Pick a lovely conversation that started tonight and find a time to continue it."
+    }
+  },
+  "story-r12-t6-v1": {
+    "title": {
+      "ar": "أمنية لباقي الليلة",
+      "en": "A Wish for the Rest of Tonight"
+    },
+    "text": {
+      "ar": "إذا ودكم، كل واحد يشارك أمنية رومانسية لباقي الليلة، واسمعوا بعض قبل ما تقررون وش يناسبكم.",
+      "en": "If you'd like, share one romantic wish for the rest of tonight. Hear each other before deciding what works for both."
+    }
+  },
+  "story-r12-t6-v2": {
+    "title": {
+      "ar": "وش يونسك معي؟",
+      "en": "What Would Make You Happy Right Now?"
+    },
+    "text": {
+      "ar": "اسألوا بعض: «وش الشي اللي بيخليك تستانس معي الحين؟» وتقبلوا الإجابة مثل ما هي.",
+      "en": "Ask each other, “What would you enjoy doing with me right now?” Accept each other's answers as they are."
+    }
+  },
+  "story-r12-t6-v3": {
+    "title": {
+      "ar": "دعوة من القلب",
+      "en": "An Open Invitation"
+    },
+    "text": {
+      "ar": "كل واحد يقدم لشريكه دعوة لشي لطيف، ويخليه يقبلها أو يغيرها أو يعتذر عنها براحته.",
+      "en": "Offer your partner a sweet invitation and let them accept, suggest a change, or decline without pressure."
+    }
+  },
+  "story-r12-t7-v1": {
+    "title": {
+      "ar": "غزل كأنه أول مرة",
+      "en": "Flirt Like It's Our First Date"
+    },
+    "text": {
+      "ar": "قولوا لبعض كلمة غزل كأنكم في أول موعد، وبأسلوب يشبهكم اليوم.",
+      "en": "Flirt with each other as if it were your first date, using words that feel natural to you today."
+    }
+  },
+  "story-r12-t7-v2": {
+    "title": {
+      "ar": "للحين أتحمس لك",
+      "en": "Still Excited to See You"
+    },
+    "text": {
+      "ar": "كل واحد يذكر شي للحين يخليه يتحمس يقضي وقت مع شريكه، حتى بعد ما صار جزء من يومه.",
+      "en": "Share something that still makes you excited to spend time with your partner, even after becoming part of each other's daily lives."
+    }
+  },
+  "story-r12-t7-v3": {
+    "title": {
+      "ar": "قبلة إذا ودنا",
+      "en": "A Kiss, If We Both Want One"
+    },
+    "text": {
+      "ar": "إذا ودكم الاثنين، اعرضوا على بعض قبلة حلوة أو اكتفوا بابتسامة وكلمة حب.",
+      "en": "If you'd both like to, offer each other a kiss, or simply exchange a smile and some loving words."
+    }
+  },
+  "story-r12-t8-v1": {
+    "title": {
+      "ar": "حبنا من أول سنة",
+      "en": "How Our Love Has Changed"
+    },
+    "text": {
+      "ar": "كل واحد يحكي عن شي تغير للأحسن في حبه لشريكه من أول سنة زواج للحين، إذا فيه شي على باله.",
+      "en": "Share something positive about how your love has changed since your first year together, if anything comes to mind."
+    }
+  },
+  "story-r12-t8-v2": {
+    "title": {
+      "ar": "عادة حب من بكرة",
+      "en": "A Little Habit for Tomorrow"
+    },
+    "text": {
+      "ar": "اختاروا عادة حب بسيطة تقدرون تبدون فيها من بكرة، إذا كانت مناسبة لكم الاثنين.",
+      "en": "Choose a little affectionate habit you could start tomorrow, if it suits you both."
+    }
+  },
+  "story-r12-t8-v3": {
+    "title": {
+      "ar": "شي أراعيه من اليوم",
+      "en": "Something I'll Keep in Mind"
+    },
+    "text": {
+      "ar": "كل واحد يقول شي فهمه عن شريكه الليلة وودّه يراعيه في الأيام الجاية.",
+      "en": "Share something you learned about your partner tonight that you'd like to be mindful of in the coming days."
+    }
+  },
+  "story-r12-t9-v1": {
+    "title": {
+      "ar": "شي اشتقنا له",
+      "en": "Something We Both Miss"
+    },
+    "text": {
+      "ar": "قولوا لبعض وش شي حلو اشتقتوا له في علاقتكم، وشوفوا إذا ودكم ترجعون له الليلة.",
+      "en": "Tell each other something lovely you've missed in your relationship and see if you'd like to bring it back tonight."
+    }
+  },
+  "story-r12-t9-v2": {
+    "title": {
+      "ar": "ختام يناسبنا الاثنين",
+      "en": "End on Our Own Terms"
+    },
+    "text": {
+      "ar": "كل واحد يختار وش يحتاج بعد اللعبة: راحة، سوالف أو وقت لحاله. اسمعوا بعض بدون محاولة تغيرون الإجابة.",
+      "en": "Choose what you need after the game: rest, conversation, or time alone. Listen without trying to change each other's minds."
+    }
+  },
+  "story-r12-t9-v3": {
+    "title": {
+      "ar": "إحساس من البدايات",
+      "en": "A Feeling From Our Early Days"
+    },
+    "text": {
+      "ar": "اختاروا لحظة من بداياتكم ودكم تتذكرون إحساسها الليلة، واحكوا وش تتذكرون منها.",
+      "en": "Choose an early moment whose feeling you'd love to revisit tonight and share what you remember about it."
+    }
+  },
+  "story-r12-t10-v1": {
+    "title": {
+      "ar": "نكمل السهرة؟",
+      "en": "Shall We Stay Up Together?"
+    },
+    "text": {
+      "ar": "اسألوا بعض إذا ودكم تكملون السهرة، ووش تحتاجون عشان تكون مريحة لكم الاثنين.",
+      "en": "Ask if you'd like to keep spending time together and what would make it comfortable for both of you."
+    }
+  },
+  "story-r12-t10-v2": {
+    "title": {
+      "ar": "سالفة بعد اللعبة",
+      "en": "One More Conversation"
+    },
+    "text": {
+      "ar": "كل واحد يقترح موضوع رومانسي وده يكمل سالفته بعد اللعبة، إذا ودكم.",
+      "en": "Suggest a romantic topic you'd love to continue talking about after the game, if you're both in the mood."
+    }
+  },
+  "story-r12-t10-v3": {
+    "title": {
+      "ar": "نهاية بدون استعجال",
+      "en": "An Unhurried Goodnight"
+    },
+    "text": {
+      "ar": "قولوا لبعض وش الطريقة اللي تحبون تختمون فيها الليلة على راحتكم.",
+      "en": "Tell each other how you'd enjoy ending the evening without feeling rushed."
+    }
+  },
+  "story-r12-t11-v1": {
+    "title": {
+      "ar": "وقت بعيد عن المسؤوليات",
+      "en": "A Break From Responsibilities"
+    },
+    "text": {
+      "ar": "إذا قدرتوا تخلون المسؤوليات على جنب شوي الليلة، وش الشي اللي ودكم تستمتعون فيه سوا؟",
+      "en": "If you can put your responsibilities aside tonight, what would you enjoy doing together?"
+    }
+  },
+  "story-r12-t11-v2": {
+    "title": {
+      "ar": "أهون عليك بكرة",
+      "en": "Let Me Help Tomorrow"
+    },
+    "text": {
+      "ar": "كل واحد يعرض على شريكه مساعدة بسيطة يقدر يسويها بكرة، بدون ما يوعد بشي فوق قدرته.",
+      "en": "Offer your partner one small way you could help tomorrow, without promising more than you can manage."
+    }
+  },
+  "story-r12-t11-v3": {
+    "title": {
+      "ar": "لفتة قبل الختام",
+      "en": "One Last Gesture of Care"
+    },
+    "text": {
+      "ar": "اختاروا نهاية هادية لليوم، واسألوا بعض إذا فيه لفتة حب تناسبكم قبلها.",
+      "en": "Choose a peaceful way to end the day and ask if there's an affectionate gesture you'd both enjoy beforehand."
+    }
+  },
+  "story-r12-t12-v1": {
+    "title": {
+      "ar": "وش أقدر أسوي لك؟",
+      "en": "Something Just for You"
+    },
+    "text": {
+      "ar": "كل واحد يسأل شريكه: «وش شي بسيط أقدر أسويه لك الحين ويكون على ذوقك؟».",
+      "en": "Ask your partner, “What's one little thing I could do for you right now that you'd enjoy?”"
+    }
+  },
+  "story-r12-t12-v2": {
+    "title": {
+      "ar": "شكر وأمنية",
+      "en": "A Thank You and a Wish"
+    },
+    "text": {
+      "ar": "كل واحد يشكر شريكه على شي من الليلة، وإذا وده يقول أمنية رومانسية. مو لازم تتحقق الحين.",
+      "en": "Thank your partner for something from tonight and share a romantic wish if you'd like. It doesn't have to happen now."
+    }
+  },
+  "story-r12-t12-v3": {
+    "title": {
+      "ar": "راحتك وراحتي",
+      "en": "Make Room for Both of Us"
+    },
+    "text": {
+      "ar": "كل واحد يختار شي يريحه الحين، وفكروا كيف تراعون الخيارين حتى لو كانت رغباتكم مختلفة.",
+      "en": "Choose something comforting each and find a way to respect both choices, even if your preferences differ."
+    }
+  },
+  "story-r12-t13-v1": {
+    "title": {
+      "ar": "أختارك اليوم",
+      "en": "Why I'd Choose You Today"
+    },
+    "text": {
+      "ar": "قولوا لبعض سبب يخليكم تقدرون اختياركم لبعض اليوم، بطريقتكم ومن غير تكلف.",
+      "en": "Tell your partner one reason you appreciate choosing each other today, in your own words."
+    }
+  },
+  "story-r12-t13-v2": {
+    "title": {
+      "ar": "وعد صغير نقدر عليه",
+      "en": "A Promise We Can Keep"
+    },
+    "text": {
+      "ar": "إذا ودكم، كل واحد يقدم وعد صغير لشريكه يقدر يلتزم فيه هالأسبوع.",
+      "en": "If you'd like, make a small promise to your partner that you know you can keep this week."
+    }
+  },
+  "story-r12-t13-v3": {
+    "title": {
+      "ar": "أمنية لسنيننا الجاية",
+      "en": "A Hope for Our Future"
+    },
+    "text": {
+      "ar": "شاركوا أمنية لكل واحد منكم لسنينكم الجاية، وإذا ودكم امسكوا يدين بعض وأنتم تتكلمون.",
+      "en": "Share a hope for your coming years, and hold hands while you talk if you'd both like to."
+    }
+  },
+  "story-r12-t14-v1": {
+    "title": {
+      "ar": "نحتفل بحبنا اليوم",
+      "en": "Celebrate Who We Are Now"
+    },
+    "text": {
+      "ar": "خططوا لموعد بسيط يحتفل بعلاقتكم اليوم وبالشي اللي تحبونه فيها الحين، مو بس ذكرياتكم القديمة.",
+      "en": "Plan a simple date to celebrate your relationship as it is today, not only the memories you share."
+    }
+  },
+  "story-r12-t14-v2": {
+    "title": {
+      "ar": "لو عندنا وقت زيادة",
+      "en": "If We Had More Time Together"
+    },
+    "text": {
+      "ar": "لو عندكم وقت زيادة للسهرة، وش الشي اللي بيختار كل واحد يضيفه لها؟",
+      "en": "If you had more time together tonight, what would each of you add to the evening?"
+    }
+  },
+  "story-r12-t14-v3": {
+    "title": {
+      "ar": "آخر كلمة من القلب",
+      "en": "One Last Thing I Want You to Know"
+    },
+    "text": {
+      "ar": "اختموا اللعبة بكلام من القلب: «بعد هالسنين، الليلة أبيك تعرف…» وكل واحد يكملها بطريقته.",
+      "en": "Close the game with something heartfelt: “After all these years, tonight I want you to know…” Each finish in your own words."
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
