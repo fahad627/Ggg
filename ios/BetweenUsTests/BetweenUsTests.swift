@@ -231,6 +231,63 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertFalse(NativeRules.hasPlayableCards(game: .mind, settings: settings, library: library, unlocked: false))
     }
 
+    func testLinkedStoryRoundRespectsStageHistoryAndFreeAccess() throws {
+        let library = try NativeRules.library()
+        let previous = try XCTUnwrap(library.first { $0.id == "story-r1-t1-v1" })
+        let current = try XCTUnwrap(library.first { $0.id == "story-r2-t1-v1" })
+        let linked = try XCTUnwrap(library.first { $0.id == "story-r2-t2-v3" })
+        var session = NativeSession(game: .story, settings: PlayerSettings(), cards: [previous, current])
+        session.index = 1
+        session.reserve = [previous, current, linked]
+        NativeRules.linkNextRound(&session, previous: previous, history: [])
+        XCTAssertEqual(session.card?.id, linked.id)
+        XCTAssertNotNil(session.roundBridge)
+        XCTAssertTrue(NativeRules.canResume(session, unlocked: false))
+        session.cards[1] = current
+        session.roundBridge = nil
+        NativeRules.linkNextRound(&session, previous: previous, history: [linked.id])
+        XCTAssertEqual(session.card?.id, current.id)
+        XCTAssertNil(session.roundBridge)
+        session.reserve = [previous, current]
+        NativeRules.linkNextRound(&session, previous: previous, history: [])
+        XCTAssertEqual(session.card?.id, current.id)
+    }
+
+    func testWeeklySessionIsShortFreeAndHonorsContentCeiling() throws {
+        let library = try NativeRules.library()
+        var settings = PlayerSettings()
+        settings.level = 1
+        settings.rounds = 10
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        for offset in 0..<5 {
+            let week = date.addingTimeInterval(Double(offset) * 7 * 86400)
+            let session = try XCTUnwrap(NativeRules.weeklySession(settings: settings, library: library, history: [], date: week))
+            XCTAssertEqual(session.cards.count, 3)
+            XCTAssertEqual(session.weeklyKey, WeeklyInvitation.key(at: week))
+            XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard))
+            XCTAssertTrue(session.cards.allSatisfy { $0.stage <= 1 })
+        }
+        XCTAssertEqual(settings.rounds, 10)
+    }
+
+    func testGiftTwistIsOptionalAndDoesNotAffectDailyOrConsentRounds() throws {
+        let library = try NativeRules.library()
+        let card = try XCTUnwrap(library.first { $0.id == "timed-003" })
+        var session = NativeSession(game: .timed, settings: PlayerSettings(), cards: [card, card, card])
+        session.index = 2
+        session.completed = 2
+        session.phase = "prompt"
+        XCTAssertNotNil(NativeRules.giftTwist(session))
+        session.phase = "consent"
+        XCTAssertNil(NativeRules.giftTwist(session))
+        session.phase = "prompt"
+        session.weeklyKey = "1"
+        XCTAssertNil(NativeRules.giftTwist(session))
+        session.weeklyKey = nil
+        session.dailyKey = "1"
+        XCTAssertNil(NativeRules.giftTwist(session))
+    }
+
     func testMysteryBoxesStayWithinCurrentStage() throws {
         let library = try NativeRules.library()
         for unlocked in [false, true] {
