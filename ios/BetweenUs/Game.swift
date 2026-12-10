@@ -36,16 +36,16 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
     }
     var summary: Localized {
         switch self {
-        case .story: return .init(ar: "خمس جزر. نبدأ بضحكة ونوصل للحظتنا.", en: "Five islands. Start with a laugh and find your moment.")
-        case .mind: return .init(ar: "اختر بسرّك، وخل شريكك يتوقع وش على بالك.", en: "Make a secret choice. See whether your partner can guess it.")
+        case .story: return .init(ar: "أسئلة وتحديات ومواقف تضحككم، وذكريات ترجعكم للبدايات. رحلة من خمس جزر.", en: "Playful questions, challenges and shared memories across five islands.")
+        case .mind: return .init(ar: "كل واحد يختار بالسر، والثاني يخمّن. شوفوا مين يعرف الثاني أكثر!", en: "Take turns choosing in secret and guessing each other’s answers.")
         case .lines: return .init(ar: "نص جملة منك، وحكاية كاملة بينكم.", en: "Finish a thought. Discover the story between your words.")
         case .moments: return .init(ar: "نفس الذكرى، وتفاصيل يشوفها كل واحد بطريقته.", en: "One shared past, remembered in two different ways.")
         case .unspoken: return .init(ar: "مثّلها بدون كلام، وشوف مين يفهم الإشارة.", en: "Act it out. Let a look or a gesture do the talking.")
         case .sync: return .init(ar: "اختيارات سرية تلتقي على موجة وحدة.", en: "Choose in private and see where your answers meet.")
-        case .timed: return .init(ar: "تحدٍّ مخفي، ولحظة تختارون تعيشونها.", en: "A hidden challenge. A moment you choose to share.")
+        case .timed: return .init(ar: "اختاروا صندوق مفاجأة واكشفوا تحديكم: تقليد، تمثيل وضحك من قلب.", en: "Pick a mystery gift and reveal a playful challenge: impressions, acting and shared laughs.")
         case .curtain: return .init(ar: "باب تختاره، وطريق جديد كل مرة.", en: "Choose a door. Discover a different path each time.")
         case .messages: return .init(ar: "كلام لك وحدك، ينفتح بالوقت اللي تتفقون عليه.", en: "Words just for you, opened at a time you both choose.")
-        case .afterhours: return .init(ar: "نهدّي العالم، ونخلي باقي الليلة لنا.", en: "Let the world grow quiet. The rest of tonight is yours.")
+        case .afterhours: return .init(ar: "غزل وسوالف حلوة ولحظات رومانسية، على راحتكم وبطريقتكم.", en: "Flirt, share sweet conversations and enjoy romantic moments at your own pace.")
         }
     }
     var symbol: String {
