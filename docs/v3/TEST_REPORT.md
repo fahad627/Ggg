@@ -30,3 +30,20 @@ Native baseline: two StoreKit failures on iOS 26.5, unrelated to the 12 passing 
 ## External tests not performed
 
 Physical iPhone Safari/PWA/native, actual App Store Sandbox with configured account, signed TestFlight install, real-couple usability study, independent security audit and sustained device battery/thermal tests. No claim of a 9.5 quality score or commercial readiness follows from automation.
+
+## Hosted verification completed — 10 December 2026
+
+Validated application head: `e3a5ec5feb021dde22a3a0571bcfd5425fca133e`, merged by PR #2 at `0a678d0e0c41758826e7ebcb57603479f4eda93d`.
+
+| Hosted suite | Actual result | Evidence |
+|---|---|---|
+| Engines/content/rooms | 80 tests passed; content/build checks passed | [Web run 48486315263](https://github.com/fahad627/Ggg/actions/runs/48486315263) |
+| Review Chromium + WebKit | 66 passed, 6 intentional skips, no failures | Same run; review-browser-evidence artifact |
+| Production Chromium + WebKit | 19 passed, 53 review/paid-only skips, no failures | Same run; browser-evidence artifact |
+| Native logic / StoreKit | 18 passed, no failures | [Native run 48486315186](https://github.com/fahad627/Ggg/actions/runs/48486315186) |
+| Native Arabic hidden/reveal UI | 1 passed, no failures | Same native run; screenshots and xcresult artifact |
+| Unsigned iPhone release archive | Succeeded; no test StoreKit configuration in release app | Same native run; unsigned-ios-release artifact |
+
+The real StoreKitTest scenarios for successful purchase, cancellation, failure, pending approval, restore, persistence and refund/revocation passed on the pinned simulator. This does not close the separate signed Apple Sandbox or physical-device gates. A separate local smoke also started a private choice game with both WebGL and IndexedDB disabled.
+
+The publication workflow repeats verification on main, then verifies the live root and asset digests. Its final result is linked from PR #2 and GitHub Actions; successful PR tests alone do not establish that the site has been published.

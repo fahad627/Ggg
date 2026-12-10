@@ -1,12 +1,12 @@
 {
-  "buildId": "26be12e53965",
+  "buildId": "ffdc5afed45e",
   "reviewBuild": false,
   "browser": "158.0.8127.0",
   "scenario": "Linux software-rendered Chromium, 390x844, 4x CPU slowdown, 150ms latency, 200000 bytes/sec downstream, reduced motion, no service worker, three cold contexts. Not an iPhone battery or human usability result.",
   "sizes": {
-    "world-A52BR7GD.mjs": {
+    "world-3OQPG7A6.mjs": {
       "bytes": 115450,
-      "gzipBytes": 33686
+      "gzipBytes": 33684
     },
     "chunks/scenes-CQZ4B5SQ.mjs": {
       "bytes": 539765,
@@ -16,9 +16,9 @@
       "bytes": 25784,
       "gzipBytes": 6667
     },
-    "content/library-bb6c0144f5b5.json": {
-      "bytes": 421628,
-      "gzipBytes": 84712
+    "content/library-18e5661f16a1.json": {
+      "bytes": 421714,
+      "gzipBytes": 84732
     },
     "index.html": {
       "bytes": 2146,
@@ -26,26 +26,26 @@
     },
     "sw.js": {
       "bytes": 1990,
-      "gzipBytes": 951
+      "gzipBytes": 952
     }
   },
   "runs": [
     {
-      "interactiveMs": 4426,
-      "heapInitialBytes": 2975948,
-      "heapAfter20NavigationsBytes": 3761220,
+      "interactiveMs": 4322,
+      "heapInitialBytes": 2726812,
+      "heapAfter20NavigationsBytes": 3731480,
       "errors": []
     },
     {
-      "interactiveMs": 4334,
-      "heapInitialBytes": 2715256,
-      "heapAfter20NavigationsBytes": 3748764,
+      "interactiveMs": 4309,
+      "heapInitialBytes": 2720404,
+      "heapAfter20NavigationsBytes": 3740084,
       "errors": []
     },
     {
-      "interactiveMs": 4336,
-      "heapInitialBytes": 2722444,
-      "heapAfter20NavigationsBytes": 3670144,
+      "interactiveMs": 4317,
+      "heapInitialBytes": 2723608,
+      "heapAfter20NavigationsBytes": 3759984,
       "errors": []
     }
   ]

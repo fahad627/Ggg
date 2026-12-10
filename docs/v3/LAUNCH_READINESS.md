@@ -7,7 +7,7 @@
 | All ten mechanics playable | Engine/full-round browser tests pass in review build; production free boundaries retained |
 | No core web P0/P1 | Tested flows repaired; final hosted CI must be green before publishing |
 | Correct published release | Require build ID, commit and complete runtime digest match; record in DELIVERY.md |
-| Native build/tests | Final Xcode run must be green; no purchase-test exclusions allowed |
+| Native build/tests | PASSED on application head e3a5ec5: 18 native tests + 1 UI test, StoreKit scenarios and unsigned release archive; see TEST_REPORT.md |
 | Physical iPhone | OPEN: Safari normal/installed old edition, switcher privacy, keyboard, safe areas, offline, save/resume |
 | Store purchase and restore | OPEN: configured Apple product, signed app, Sandbox success/cancel/pending/failure/restore/refund and relaunch |
 | Content bilingual | Structure complete; 90 individually revised; specialist semantic/cultural review remains OPEN |

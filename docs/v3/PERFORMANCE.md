@@ -4,14 +4,14 @@ Reproducible evidence: `evidence/performance.json`; command `node scripts/measur
 
 | Measurement | Observed |
 |---|---:|
-| Ready start control, three cold runs | 4,426 / 4,334 / 4,336 ms |
-| Median ready control | 4,336 ms |
-| Main JS raw / gzip | 115,450 / 33,686 bytes |
+| Ready start control, three cold runs | 4,322 / 4,309 / 4,317 ms |
+| Median ready control | 4,317 ms |
+| Main JS raw / gzip | 115,450 / 33,684 bytes |
 | Deferred 3D chunk raw / gzip | 539,765 / 139,897 bytes |
-| Content raw / gzip | 421,628 / 84,712 bytes |
+| Content raw / gzip | 421,714 / 84,732 bytes |
 | CSS raw / gzip | 25,784 / 6,667 bytes |
-| Initial JS heap via CDP | 2.72–2.98 MB |
-| Heap after 20 settings/discover navigations | 3.67–3.76 MB |
+| Initial JS heap via CDP | 2.72–2.73 MB |
+| Heap after 20 settings/discover navigations | 3.73–3.76 MB |
 | Uncaught errors in measured runs | 0 |
 
 Graphics now load after the first functional render. Unchanged reduced-motion/progress values no longer force reconstruction. Reduced motion and a lightweight graphics fallback remain available. Three.js is still downloaded after startup, and the full bilingual catalog remains an initial dependency; no claim of true on-demand content chunks is made.
