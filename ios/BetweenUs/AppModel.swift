@@ -87,12 +87,12 @@ final class AppModel: ObservableObject {
     func reveal() {
         guard var session = archive.session, !session.isFinished, session.phase == "hidden" else { return }
         if session.index == 0 && session.answers.isEmpty && session.activityConsents.isEmpty { log("first_reveal_completed", game: session.game, stage: session.stage) }
-        if session.game == .curtain { session.phase = "doors" }
+        if session.game == .curtain || session.game == .timed { session.phase = NativeRules.doorCards(session).isEmpty ? "prompt" : "doors" }
         else if session.game == .mind { session.phase = session.answers.isEmpty ? "answer" : "guess" }
         else if session.game == .sync || session.card?.kind == "choice" { session.phase = "answer" }
         else if session.game == .lines || session.game == .messages { session.phase = "write" }
         else if session.game == .moments { session.phase = "memory" }
-        else if session.game == .unspoken || session.game == .timed { session.phase = "timerReady" }
+        else if session.game == .unspoken { session.phase = "timerReady" }
         else if (session.game == .afterhours || session.game == .story && session.stage >= 4) && session.card?.kind == "action" { session.phase = "consent" }
         else { session.phase = session.card?.kind == "action" ? "timerReady" : "prompt" }
         if session.phase != "doors" { remember(session.card) }
@@ -112,7 +112,7 @@ final class AppModel: ObservableObject {
         } else { session.cards[session.index] = chosen }
         session.route.append(choice)
         session.journeyPath = ["play", "heart", "wonder"][choice]
-        session.phase = session.card?.kind == "action" ? "timerReady" : "prompt"
+        session.phase = session.game == .timed ? "prompt" : (session.card?.kind == "action" ? "timerReady" : "prompt")
         remember(session.card)
         archive.session = session
         persist()
