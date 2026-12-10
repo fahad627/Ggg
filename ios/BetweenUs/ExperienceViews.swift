@@ -48,8 +48,10 @@ struct NativeSessionView: View {
                                     Text("\(roleName("wife", session: session)): \(language.number(session.guessPoints?["wife"] ?? 0))")
                                 }.font(.footnote.weight(.medium)).foregroundStyle(.secondary)
                             }
-                            Button(t("نتجاوز هالدور", "Skip this round")) { model.next(done: false) }
-                                .frame(maxWidth: .infinity, minHeight: 46).foregroundStyle(.secondary)
+                            if session.phase != "mindBonus" {
+                                Button(t("نتجاوز هالدور", "Skip this round")) { model.next(done: false) }
+                                    .frame(maxWidth: .infinity, minHeight: 46).foregroundStyle(.secondary)
+                            }
                         }
                     }
                     .padding(22)
@@ -120,7 +122,7 @@ struct NativeSessionView: View {
     private func revealed(_ session: NativeSession) -> some View {
         if let card = session.card {
             VStack(alignment: .leading, spacing: 16) {
-                if !["result", "sealed", "schedule", "timeline"].contains(session.phase) && !(session.game == .unspoken && session.phase == "running") {
+                if !["result", "mindBonus", "sealed", "schedule", "timeline"].contains(session.phase) && !(session.game == .unspoken && session.phase == "running") {
                     if session.game == .mind {
                         let owner = ["guess", "mindReveal"].contains(session.phase) ? session.otherRole : session.actor
                         Text(t("اختيار \(roleName(owner, session: session))", "\(roleName(owner, session: session))’s choice"))
@@ -183,6 +185,11 @@ struct NativeSessionView: View {
                     Button(t("\(roleName(session.actor, session: session)) · موافق على الوقت", "\(roleName(session.actor, session: session)) · I agree to this time")) { model.agreeToRevealTime() }
                         .buttonStyle(WorldButton())
                 case "sealed": sealed(session)
+                case "mindBonus":
+                    Text(t("باقي جولة حماس؟", "Up for a little more?")).font(.title2.bold())
+                    Text(t("لكم جولتين إضافيتين، وحدة لكل طرف. إذا اكتفيتوا، شوفوا النتيجة.", "Two bonus guesses, one for each of you. Or see your results now.")).foregroundStyle(.secondary)
+                    Button(t("يلا جولتين", "Two more rounds")) { model.bonus() }.buttonStyle(WorldButton())
+                    Button(t("نشوف النتيجة", "See our results")) { model.finishMindBonus() }.buttonStyle(WorldButton(filled: false))
                 case "result": pairResult(session)
                 case "followup":
                     Text(session.followup == "plan" ? t("اختاروا خطوة صغيرة من كلامكم واتفقوا متى تجربونها.", "Choose one small action from your answers and a time to try it.") : session.followup == "play" ? t("حوّلوا جملة من إجاباتكم لمشهد مدته عشرين ثانية. التمثيل اختياري.", "Turn a sentence from your answers into a twenty-second scene. Acting is optional.") : t("كل واحد يعيد بطريقته اللي فهمه من شريكه ويسأله إذا فهمه صح.", "Each reflect back what you heard and ask whether you understood."))
@@ -400,12 +407,12 @@ struct NativeSessionView: View {
                 }
             }
             if session.completed > 0 {
-                Button(t("جولة ثانية بأسئلة جديدة", "Play again with new cards")) {
+                Button(t("جولة ثانية", "Play another round")) {
                     model.start(session.game, unlocked: storefront.unlocked)
                     if model.issue == "filtered" { replayUnavailable = true }
                 }.buttonStyle(WorldButton())
                 if !storefront.unlocked {
-                    Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { showPurchase = true }
+                    Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { model.log("paywall_viewed"); showPurchase = true }
                         .buttonStyle(WorldButton(filled: false))
                 }
             }
