@@ -60,7 +60,7 @@ const selectedGame = () => games[selectedIndex];
 const gameById = id => games.find(game => game.id === id);
 const reducedMotion = () => preferences().reduceMotion || systemMotion.matches;
 const fullAccess = () => reviewBuild;
-const canPlay = game => fullAccess() || game.free === true || game.free === 'preview';
+const canPlay = game => !!game && (fullAccess() || game.free === true || game.free === 'preview');
 
 function recordEvent(name, properties = {}, onceKey) {
   if (!preferences().analyticsEnabled || onceKey && data.eventMarks.includes(onceKey)) return;
@@ -241,7 +241,7 @@ function discoverView() {
   const copy = h('div',{className:'scene-copy'},
     h('h1',{},loc(game.name)),
     h('p',{className:'description'},loc(game.line)),
-    h('div',{className:'scene-meta'},h('span',{className:'availability'},t(availability)),h('span',{},game.minutes+' '+t('minutes'))),
+    h('div',{className:'scene-meta'},h('span',{className:'availability'},t(availability)),h('span',{},say('على راحتكم','At your own pace'))),
     h('div',{className:'cta-row'},startButton,data.sessions[game.id] ? button(t('resume'),() => resumeGame(game.id),{className:'secondary',id:'resume-experience'}) : null),
     h('div',{className:'scene-navigation'},
       button(t('previous'),() => switchExperience(selectedIndex-1),{className:'scene-switch'}),
@@ -250,12 +250,13 @@ function discoverView() {
     ),
   );
   const weekly = weeklyExperience();
-  const lastSaved = Object.keys(data.sessions).at(-1);
+  const weeklyGame = gameById(weekly.game) ?? gameById('story');
+  const lastSaved = Object.keys(data.sessions).filter(id => gameById(id)).at(-1);
   const section = h('section',{className:'discover','aria-label':loc(game.name)},
     h('div',{className:'world-intro'},h('p',{className:'wordmark'},language() === 'ar' ? 'عالم خاص لشخصين' : 'A world for two'),h('p',{},t('slogan')),
       lastSaved ? button(say('نكمّل جلستنا المحفوظة','Continue our saved session'),() => resumeGame(lastSaved),{className:'resume-ribbon',id:'resume-last'}) : null),copy,
     h('aside',{className:'weekly-invitation'},h('div',{},h('p',{className:'small muted'},say('دعوتكم هالأسبوع','Your invitation this week')),h('h2',{},loc(weekly.title))),
-      button(say('خمس دقايق لنا','Five minutes for us'),() => setupGame(gameById(weekly.game),{rounds:5,durationMinutes:5,preferredTags:weekly.tags}),{className:'secondary',id:'weekly-start'})),
+      button(say('لحظة لنا','A moment for us'),() => setupGame(weeklyGame,{preferredTags:weekly.tags}),{className:'secondary',id:'weekly-start'})),
   );
   let pointerStart = null;
   section.addEventListener('pointerdown',event => { if (!event.target.closest('button,a,input')) pointerStart = {x:event.clientX,y:event.clientY}; });
@@ -280,22 +281,13 @@ function checkbox(label,checked,onchange,attributes = {}) {
 }
 
 function setupGame(game, overrides = {}) {
-  if (roomSnapshot) return toast(t('leaveRoom'));
+  if (!canPlay(game)) return purchaseModal();
   launchOverrides = overrides;
-  recordEvent('onboarding_started',{game:game.id});
-  const adults = h('input',{type:'checkbox',required:true,id:'adult-consent'});
-  const form = h('form',{id:'setup-form'},
-    h('label',{className:'checkbox-line'},adults,h('span',{},t('adults'))),
-    h('div',{className:'game-actions'},h('button',{type:'submit',className:'primary warm',id:'begin-game'},t('go'))),
-  );
-  form.addEventListener('submit',event => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    recordEvent('onboarding_completed',{game:game.id,elapsedSeconds:(Date.now()-openedAt)/1000});
-    modal.close();
-    launchGame(game);
-  });
-  showModal(loc(game.name),form);
+  if (data.sessions[game.id]) {
+    showModal(loc(game.name),button(say('نكمل جلستنا','Continue our session'),()=>{modal.close();resumeGame(game.id);},{className:'primary'}),button(say('ابدأ اللعب من جديد','Start a new session'),()=>{modal.close();launchGame(game);},{className:'secondary'}));
+    return;
+  }
+  launchGame(game);
 }
 
 function sessionPreferencesPanel() {
@@ -318,9 +310,8 @@ function sessionPreferencesPanel() {
     preferences().mood = mood.value;
   }
   const form = h('form',{id:'session-preferences'},
-    h('div',{className:'two-cols'},field(t('husbandName'),husband),field(t('wifeName'),wife)),
+    h('div',{className:'two-cols'},field(say('اسم الزوج (اختياري)','Husband’s name (optional)'),husband),field(say('اسم الزوجة (اختياري)','Wife’s name (optional)'),wife)),
     field(t('length'),age),
-    h('div',{className:'two-cols'},field(t('duration'),duration),field(t('rounds'),rounds)),
     field(say('أعلى مستوى يناسب الزوج','Husband’s comfort ceiling'),level),
     field(say('أعلى مستوى يناسب الزوجة','Wife’s comfort ceiling'),partnerLevel),
     h('p',{className:'small muted'},say('نمشي على المستوى الأقل بينكم، والتخطي متاح دائمًا.','We follow the lower of your two limits. Skipping is always available.')),
@@ -340,6 +331,9 @@ function sessionSettings(game) {
   return {
     ...preferences(),
     ...launchOverrides,
+    durationMinutes:0,
+    rounds:60,
+    untimed:true,
     journeyEnabled:true,
     players:{husband:preferences().players.husband || t('husband'),wife:preferences().players.wife || t('wife')},
     maxStage:!fullAccess() && game.id === 'story' ? 1 : game.id === 'afterhours' ? preferences().level : 5,
@@ -365,6 +359,7 @@ function launchGame(game) {
 
 function resumeGame(id) {
   const game = gameById(id);
+  if (!game) return navigate('discover');
   if (!canPlay(game)) return purchaseModal();
   try {
     session = restoreSession(data.sessions[id]);
@@ -606,7 +601,7 @@ function gameView() {
     h('div',{className:'progress-track',role:'progressbar','aria-valuenow':view.roundIndex+1,'aria-valuemin':0,'aria-valuemax':view.rounds,'aria-label':loc(game.name)},h('span',{style:'width:'+((view.roundIndex+1)/view.rounds*100)+'%'})),
     view.gameId === 'story' ? islandMap(view) : null,
     h('div',{className:'play-space'},...content,h('div',{className:'game-actions'},...actionButtons),
-      ['mind','sync','moments'].includes(view.gameId) ? h('p',{className:'game-note'},t('score')+' · '+view.score.matches+' / '+view.score.attempts) : null,
+      view.gameId === 'mind' ? h('p',{className:'game-note'},t('score')+' · '+view.score.matches+' / '+view.score.attempts) : null,
       h('div',{className:'game-footer'},button(t('end'),() => endModal(),{className:'text-button'}),view.gameId === 'messages' ? button(t('deleteMessages'),() => dispatch({type:'delete-messages'}),{className:'text-button'}) : null),
     ),
   );
@@ -668,7 +663,7 @@ function customCardModal() {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const id = 'custom-'+crypto.randomUUID();
-    data.customCards.push({id,game:gameSelect.value,stage:Math.max(gameSelect.value === 'afterhours' ? 3 : 1,Number(level.value)),age:0,kind:gameSelect.value === 'lines' ? 'prompt' : gameSelect.value === 'timed' ? 'action' : 'question',title:{ar:title.value.trim(),en:englishTitle.value.trim()},text:{ar:arabic.value.trim(),en:english.value.trim()},tags:['custom'],role:'either',premium:false,duration:30});
+    data.customCards.push({id,game:gameSelect.value,stage:Math.max(gameSelect.value === 'afterhours' ? 3 : 1,Number(level.value)),age:0,kind:gameSelect.value === 'lines' ? 'prompt' : gameSelect.value === 'timed' ? 'action' : 'question',title:{ar:title.value.trim(),en:englishTitle.value.trim()},text:{ar:arabic.value.trim(),en:english.value.trim()},tags:['custom'],role:'either',premium:false});
     void persist();
     modal.close();
     render();
