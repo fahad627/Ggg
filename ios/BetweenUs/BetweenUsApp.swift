@@ -271,7 +271,7 @@ struct BetweenUsRoot: View {
                 }
             }
             Section(t("المحتوى", "Content")) {
-                NavigationLink(t("المواضيع اللي نفضّل نتجاوزها", "Topics we prefer to skip")) {
+                NavigationLink(t("تفضيلات المحتوى", "Content preferences")) {
                     TopicSettings(model: model, language: language)
                 }
             }
@@ -283,9 +283,11 @@ struct BetweenUsRoot: View {
             Section(t("الخصوصية", "Privacy")) {
                 Toggle(t("قفل التطبيق بتحقق الجهاز", "Lock app with device authentication"), isOn: Binding(get: { appLock }, set: { enabled in
                     if enabled && gate.available {
-                        appLock = true
                         gate.unlocked = false
-                        Task { await gate.unlock(language: language) }
+                        Task {
+                            await gate.unlock(language: language)
+                            if gate.unlocked { appLock = true }
+                        }
                     } else if !enabled { appLock = false; gate.unlocked = false }
                 })).disabled(!gate.available)
                 Button(t("مسح سجل البطاقات", "Clear card history")) { historyConfirmation = true }
