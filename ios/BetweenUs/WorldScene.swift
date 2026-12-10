@@ -12,6 +12,7 @@ extension Color {
 struct WorldScene: View {
     let game: NativeGame
     var stage = 1
+    var giftChoice: Int? = nil
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var scene: SCNScene?
 
@@ -24,10 +25,11 @@ struct WorldScene: View {
             .onAppear { rebuild() }
             .onChange(of: game) { _, _ in rebuild() }
             .onChange(of: stage) { _, _ in rebuild() }
+            .onChange(of: giftChoice) { _, _ in rebuild() }
             .onChange(of: reduceMotion) { _, _ in rebuild() }
     }
 
-    private func rebuild() { scene = WorldBuilder.make(game, stage: stage, animated: !reduceMotion) }
+    private func rebuild() { scene = WorldBuilder.make(game, stage: stage, animated: !reduceMotion, giftChoice: giftChoice) }
 }
 
 enum WorldBuilder {
@@ -36,7 +38,7 @@ enum WorldBuilder {
     private static let mint = UIColor(red: 168 / 255, green: 213 / 255, blue: 186 / 255, alpha: 1)
     private static let cream = UIColor(red: 248 / 255, green: 244 / 255, blue: 234 / 255, alpha: 1)
 
-    static func make(_ game: NativeGame, stage: Int, animated: Bool) -> SCNScene {
+    static func make(_ game: NativeGame, stage: Int, animated: Bool, giftChoice: Int? = nil) -> SCNScene {
         let scene = SCNScene()
         scene.background.contents = UIColor(red: 16 / 255, green: 28 / 255, blue: 53 / 255, alpha: 1)
         scene.fogColor = UIColor(red: 16 / 255, green: 28 / 255, blue: 53 / 255, alpha: 1)
@@ -80,6 +82,9 @@ enum WorldBuilder {
                 let marker = node(SCNSphere(radius: 0.12), color: orange, glow: true)
                 marker.position = SCNVector3(x, y + 0.95, Float(index % 2) * -0.7)
                 world.addChildNode(marker)
+                if animated && index == stage - 1 {
+                    marker.runAction(.repeatForever(.sequence([.scale(to: 1.5, duration: 0.8), .scale(to: 1.0, duration: 0.8)])))
+                }
                 if index < 4 {
                     let bridge = node(SCNBox(width: 1.1, height: 0.08, length: 0.32, chamferRadius: 0.04), color: cream)
                     bridge.position = SCNVector3(x + 0.9, y + 0.68, -0.35)
@@ -137,18 +142,31 @@ enum WorldBuilder {
                 }
             }
         case .timed:
-            for index in 0..<2 {
-                let cone = node(SCNCone(topRadius: 1.1, bottomRadius: 0.06, height: 1.6), color: index == 0 ? blue : orange)
-                cone.position.y = index == 0 ? 1 : -0.6
-                cone.eulerAngles.z = index == 0 ? 0 : .pi
-                world.addChildNode(cone)
-                let rim = node(SCNTorus(ringRadius: 1.25, pipeRadius: 0.08), color: cream)
-                rim.position.y = index == 0 ? 1.82 : -1.42
-                world.addChildNode(rim)
+            for index in 0..<3 {
+                let x = Float(index - 1) * 2.0
+                let color = [blue, orange, mint][index]
+                let gift = node(SCNBox(width: 1.55, height: 1.1, length: 1.45, chamferRadius: 0.09), color: color)
+                gift.position = SCNVector3(x, 0, 0)
+                world.addChildNode(gift)
+                let ribbon = node(SCNBox(width: 0.23, height: 1.13, length: 1.48, chamferRadius: 0.025), color: cream)
+                ribbon.position = gift.position
+                world.addChildNode(ribbon)
+                let lid = node(SCNBox(width: 1.68, height: 0.28, length: 1.57, chamferRadius: 0.06), color: color)
+                lid.position = SCNVector3(x, 0.68, 0)
+                world.addChildNode(lid)
+                let bow = node(SCNTorus(ringRadius: 0.26, pipeRadius: 0.075), color: cream, glow: true)
+                bow.position = SCNVector3(0, 0.27, 0)
+                bow.eulerAngles.x = .pi / 2
+                lid.addChildNode(bow)
+                if giftChoice == index {
+                    if animated {
+                        lid.runAction(.group([.moveBy(x: 0, y: 0.95, z: -0.25, duration: 0.45), .rotateBy(x: -0.3, y: 0, z: 0.18, duration: 0.45)]))
+                    } else { lid.position.y += 0.95 }
+                    let sparkle = node(SCNSphere(radius: 0.22), color: cream, glow: true)
+                    sparkle.position = SCNVector3(x, 1.08, 0)
+                    world.addChildNode(sparkle)
+                }
             }
-            let sand = node(SCNCylinder(radius: 0.025, height: 0.8), color: orange, glow: true)
-            sand.position.y = 0.2
-            world.addChildNode(sand)
         case .curtain:
             for index in 0..<3 {
                 let door = node(SCNBox(width: 1.4, height: 2.6, length: 0.3, chamferRadius: 0.12), color: [blue, orange, mint][index])
