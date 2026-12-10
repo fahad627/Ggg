@@ -156,6 +156,7 @@ struct NativeSession: Codable, Identifiable {
     var guessPoints: [String: Int]? = nil
     var guessAttempts: [String: Int]? = nil
     var dailyKey: String? = nil
+    var openedGiftCount: Int? = nil
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -848,6 +849,28 @@ enum NativeRules {
         return nil
     }
 
+    // Story variants belong to the same editorial idea, even when their words differ.
+    static func ideaFamily(_ card: LibraryCard) -> String {
+        if card.game == "story" && card.id.hasPrefix("story-r") {
+            return card.id.split(separator: "-").dropLast().joined(separator: "-")
+        }
+        return card.id
+    }
+
+    static func giftStyle(_ card: LibraryCard) -> String {
+        if card.tags.contains("acting") { return "acting" }
+        if card.tags.contains("invention") { return "invention" }
+        return "conversation"
+    }
+
+    private static func variedIdeas(_ candidates: [LibraryCard], after chosen: [LibraryCard], recent: Set<String>) -> [LibraryCard] {
+        let used = Set(chosen.map(ideaFamily))
+        let distinct = candidates.filter { !used.contains(ideaFamily($0)) }
+        let pool = distinct.isEmpty ? candidates : distinct
+        let freshIdeas = pool.filter { !recent.contains(ideaFamily($0)) }
+        return freshIdeas.isEmpty ? pool : freshIdeas
+    }
+
     static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
         guard unlocked || NativeGame.activeGames.contains(game) || game.isFree else { return nil }
         let age = settings.relationshipAge
@@ -858,6 +881,8 @@ enum NativeRules {
         }
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         let preferred = Set(settings.preferredTags)
+        let recentIDs = Set(history.suffix(20))
+        let recentIdeas = Set(library.filter { recentIDs.contains($0.id) }.map(ideaFamily))
         let ordered = cards.shuffled().sorted { left, right in
             if (seen[left.id] == nil) != (seen[right.id] == nil) { return seen[left.id] == nil }
             if game == .story && (left.intro == true) != (right.intro == true) { return left.intro == true }
@@ -905,6 +930,7 @@ enum NativeRules {
                             }
                         }
                     }
+                    if game == .story { candidates = variedIdeas(candidates, after: chosen, recent: recentIdeas) }
                     // Prefer a change of interaction and emotional theme, without crossing stages.
                     let next = candidates.max { left, right in
                         rhythmScore(left, after: previous, game: game) + (preferred.isDisjoint(with: left.tags) ? 0 : 2) <
@@ -964,9 +990,16 @@ enum NativeRules {
             let preference = preferred.isDisjoint(with: card.tags) ? 0 : 2
             return freshness + rhythm + preference + (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 2) - avoided * 3
         }
+        let playedFamilies = Set(session.cards.prefix(session.index).map(ideaFamily))
+        let recentIDs = Set(history.suffix(20))
+        let recentFamilies = Set((session.reserve ?? []).filter { recentIDs.contains($0.id) }.map(ideaFamily))
+        func diversity(_ card: LibraryCard) -> Int {
+            guard session.game == .story else { return 0 }
+            return (playedFamilies.contains(ideaFamily(card)) ? -30 : 0) + (recentFamilies.contains(ideaFamily(card)) ? -8 : 0)
+        }
         var best = current
         for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) && (session.game != .story || card.kind == current.kind) {
-            if score(card) > score(best) { best = card }
+            if score(card) + diversity(card) > score(best) + diversity(best) { best = card }
         }
         session.cards[session.index] = best
     }
@@ -982,10 +1015,13 @@ enum NativeRules {
             var result: [LibraryCard] = []
             // Prefer three distinct activities, not just the first three reserve entries.
             while !available.isEmpty && result.count < 3 {
-                let candidate = available.max { lhs, rhs in
-                    let left = rhythmScore(lhs, after: result.last, game: .timed) + (seen.contains(lhs.id) ? 0 : 12)
-                    let right = rhythmScore(rhs, after: result.last, game: .timed) + (seen.contains(rhs.id) ? 0 : 12)
-                    return left < right
+                let styles = Set(result.map(giftStyle))
+                let fresh = available.filter { !seen.contains($0.id) }
+                let pool = fresh.isEmpty ? available : fresh
+                let different = pool.filter { !styles.contains(giftStyle($0)) }
+                let candidates = different.isEmpty ? pool : different
+                let candidate = candidates.max { lhs, rhs in
+                    rhythmScore(lhs, after: result.last, game: .timed) < rhythmScore(rhs, after: result.last, game: .timed)
                 } ?? available[0]
                 result.append(candidate)
                 available.removeAll { $0.id == candidate.id }
