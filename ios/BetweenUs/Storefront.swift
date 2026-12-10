@@ -9,6 +9,7 @@ final class Storefront: ObservableObject {
     @Published private(set) var unlocked = false
     @Published private(set) var busy = false
     @Published private(set) var loaded = false
+    @Published private(set) var entitlementsReady = false
     @Published var status: String?
     private var observer: Task<Void, Never>?
     var recordEvent: ((String) -> Void)?
@@ -29,6 +30,7 @@ final class Storefront: ObservableObject {
     deinit { observer?.cancel() }
 
     func load() async {
+        await refreshEntitlements()
         do {
             fullProduct = try await Product.products(for: [Self.fullProductID]).first
             status = fullProduct == nil ? "unavailable" : nil
@@ -49,6 +51,7 @@ final class Storefront: ObservableObject {
             }
         }
         unlocked = entitlement
+        entitlementsReady = true
         if entitlement && status == "pending" { status = nil }
     }
 
