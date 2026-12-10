@@ -4645,6 +4645,426 @@ const patches = {
       "ar": "رغم السنين اللي قضيناها سوا، وش شي جديد ودك أتعلمه عنك؟",
       "en": "After all the years we've shared, what's something new you'd love me to learn about you?"
     }
+  },
+  "story-r7-t1-v1": {
+    "title": {
+      "ar": "كلمة أول ما أشوفك",
+      "en": "The First Words I Hear"
+    },
+    "text": {
+      "ar": "وش الكلمة اللي تفرحك لو قلتها لك أول ما أشوفك؟",
+      "en": "What would you love to hear me say when I first see you?"
+    }
+  },
+  "story-r7-t1-v2": {
+    "title": {
+      "ar": "استقبال على ذوقك",
+      "en": "Your Kind of Welcome"
+    },
+    "text": {
+      "ar": "إذا التقينا بعد يوم طويل، وش يفرحك أكثر: أستقبلك بحماس أو أقرب منك بهدوء؟",
+      "en": "When we reunite after a long day, would you prefer an excited welcome or some quiet closeness?"
+    }
+  },
+  "story-r7-t1-v3": {
+    "title": {
+      "ar": "تحية خاصة بيننا",
+      "en": "Our Own Hello"
+    },
+    "text": {
+      "ar": "وش تحية بسيطة ودك تصير عادة خاصة فينا كل ما التقينا؟",
+      "en": "What little greeting would you love us to make our own whenever we see each other?"
+    }
+  },
+  "story-r7-t2-v1": {
+    "title": {
+      "ar": "تكشخت عشاني",
+      "en": "Dressed Up for Our Date"
+    },
+    "text": {
+      "ar": "إذا تكشخت لموعدنا، وش المجاملة اللي تفرحك تسمعها مني؟",
+      "en": "When you dress up for our date, what compliment would make you happiest?"
+    }
+  },
+  "story-r7-t2-v2": {
+    "title": {
+      "ar": "تفصيل يعجبك",
+      "en": "A Detail You Like"
+    },
+    "text": {
+      "ar": "وش تفصيل في لبسي أو ستايلي يعجبك ويمكن للحين ما قلت لي عنه؟",
+      "en": "What detail about my style do you like but haven't mentioned yet?"
+    }
+  },
+  "story-r7-t2-v3": {
+    "title": {
+      "ar": "أحس إنك شايفني",
+      "en": "Feeling Seen"
+    },
+    "text": {
+      "ar": "وش تصرف مني يخليك تحس إني منتبه لك من جد وإحنا جالسين سوا؟",
+      "en": "What little gesture from me makes you feel truly noticed when we're together?"
+    }
+  },
+  "story-r7-t3-v1": {
+    "title": {
+      "ar": "موعد كأنه الأول",
+      "en": "Coffee Like Our First Date"
+    },
+    "text": {
+      "ar": "تخيل إني جالس قدامك في مقهى وكأننا في أول موعد لنا. وش أول شي بتقوله لي؟",
+      "en": "Imagine we're sitting across from each other in a café as if it were our first date. What would you say to me?"
+    }
+  },
+  "story-r7-t3-v2": {
+    "title": {
+      "ar": "غزل يضحكك",
+      "en": "Flirting With a Smile"
+    },
+    "text": {
+      "ar": "وش كلمة غزل مني ممكن تضحكك وتفرحك بنفس الوقت؟",
+      "en": "What playful compliment from me could make you laugh and feel loved at the same time?"
+    }
+  },
+  "story-r7-t3-v3": {
+    "title": {
+      "ar": "قهوتي معك غير",
+      "en": "Coffee Is Better With You"
+    },
+    "text": {
+      "ar": "وش أكثر شي تحبه في جلسات القهوة اللي تجمعنا؟",
+      "en": "What do you enjoy most about the coffee breaks we share?"
+    }
+  },
+  "story-r7-t4-v1": {
+    "title": {
+      "ar": "أودعك بطريقتك",
+      "en": "Your Favorite Goodbye"
+    },
+    "text": {
+      "ar": "إذا بطلع من البيت، وش الطريقة اللي تحب أودعك فيها؟",
+      "en": "When I'm heading out, how do you like me to say goodbye?"
+    }
+  },
+  "story-r7-t4-v2": {
+    "title": {
+      "ar": "رسالة بعد الوداع",
+      "en": "A Message After Goodbye"
+    },
+    "text": {
+      "ar": "وش رسالة بسيطة تفرحك لو وصلتك مني بعد ما افترقنا؟",
+      "en": "What little message from me would make you smile after we've said goodbye?"
+    }
+  },
+  "story-r7-t4-v3": {
+    "title": {
+      "ar": "ودي نبقى شوي",
+      "en": "A Little Longer Together"
+    },
+    "text": {
+      "ar": "فيه وقت ودعتني فيه وكنت تتمنى لو جلسنا سوا شوي زيادة؟ احك لي عنه إذا ودك.",
+      "en": "Can you remember a goodbye when you wished we'd had a little more time together?"
+    }
+  },
+  "story-r7-t5-v1": {
+    "title": {
+      "ar": "يوم تلتقي عيوننا",
+      "en": "When Our Eyes Meet"
+    },
+    "text": {
+      "ar": "إذا تلاقت عيوننا وابتسمنا لبعض، وش يخطر ببالك عادة؟",
+      "en": "When our eyes meet and we smile at each other, what usually goes through your mind?"
+    }
+  },
+  "story-r7-t5-v2": {
+    "title": {
+      "ar": "غزل بدون إحراج",
+      "en": "Flirting That Feels Easy"
+    },
+    "text": {
+      "ar": "كيف تحب أغازلك بطريقة تفرحك وما تحرجك؟",
+      "en": "How would you like me to flirt with you in a way that feels fun and comfortable?"
+    }
+  },
+  "story-r7-t5-v3": {
+    "title": {
+      "ar": "مجاملة ما قلتها",
+      "en": "A Compliment I've Kept to Myself"
+    },
+    "text": {
+      "ar": "إذا فيه مجاملة للحين تستحي تقولها لي، وش هي؟ عادي تحتفظ فيها لنفسك إذا ما ودك.",
+      "en": "Is there a compliment you've felt shy about giving me? You can keep it to yourself if you'd rather."
+    }
+  },
+  "story-r7-t6-v1": {
+    "title": {
+      "ar": "ألمح لك أو أفاجئك؟",
+      "en": "A Hint or a Surprise?"
+    },
+    "text": {
+      "ar": "إذا رتبت لنا موعد، تحب ألمح لك عن تفاصيله أو أخليه مفاجأة؟ وليه؟",
+      "en": "If I planned a date for us, would you prefer a little hint or a complete surprise? Why?"
+    }
+  },
+  "story-r7-t6-v2": {
+    "title": {
+      "ar": "دعوة تفرحك",
+      "en": "The Invitation You'd Love"
+    },
+    "text": {
+      "ar": "وش الطريقة الرومانسية اللي تتمنى أعزمك فيها على موعد سوا؟",
+      "en": "How would you love me to invite you on a romantic date?"
+    }
+  },
+  "story-r7-t6-v3": {
+    "title": {
+      "ar": "كرت موعدنا",
+      "en": "An Invitation in My Own Words"
+    },
+    "text": {
+      "ar": "لو كتبت لك كرت أعزمك فيه على موعد، وش أول جملة ودك تقراها؟",
+      "en": "If I wrote you a date invitation, what would you love its opening line to say?"
+    }
+  },
+  "story-r7-t7-v1": {
+    "title": {
+      "ar": "غزل من أيام أول",
+      "en": "Bring Back the Early-Day Flirting"
+    },
+    "text": {
+      "ar": "وش أسلوب كنت أغازلك فيه أول علاقتنا وودك أرجع له؟",
+      "en": "What way of flirting from our early days would you love me to bring back?"
+    }
+  },
+  "story-r7-t7-v2": {
+    "title": {
+      "ar": "مكان يرجع الحماس",
+      "en": "Back to That Excitement"
+    },
+    "text": {
+      "ar": "وش مكان يذكرك بالحماس اللي كنت تحسه وإحنا نتعرف على بعض؟",
+      "en": "What place reminds you of how exciting it was when we were getting to know each other?"
+    }
+  },
+  "story-r7-t7-v3": {
+    "title": {
+      "ar": "كلمة من البدايات",
+      "en": "Words Worth Bringing Back"
+    },
+    "text": {
+      "ar": "وش كلمة أو عبارة كنت أقولها لك في بداياتنا وللحين تحب تسمعها؟",
+      "en": "What did I used to say in our early days that you'd still love to hear?"
+    }
+  },
+  "story-r7-t8-v1": {
+    "title": {
+      "ar": "أغنية تشبهنا",
+      "en": "A Song That Sounds Like Us"
+    },
+    "text": {
+      "ar": "وش أغنية تحس إنها تشبه جزء من حكايتنا؟ قل لي وش يربطها فينا.",
+      "en": "Which song feels like part of our story, and what connects it to us?"
+    }
+  },
+  "story-r7-t8-v2": {
+    "title": {
+      "ar": "أرسلها بدل الكلام",
+      "en": "Say It With a Song"
+    },
+    "text": {
+      "ar": "لو بتغازلني بأغنية بدل الكلام، وش الأغنية اللي بترسلها لي؟",
+      "en": "If you wanted to flirt with me through a song, which one would you send?"
+    }
+  },
+  "story-r7-t8-v3": {
+    "title": {
+      "ar": "أغنية ترجع ذكرى",
+      "en": "A Song That Takes Us Back"
+    },
+    "text": {
+      "ar": "وش ذكرى بيننا ترجع لك بتفاصيلها إذا سمعت أغنية معينة؟",
+      "en": "What shared memory comes back to you when you hear a particular song?"
+    }
+  },
+  "story-r7-t9-v1": {
+    "title": {
+      "ar": "عفويتك تعجبني",
+      "en": "Your Little Charms"
+    },
+    "text": {
+      "ar": "وش حركة عفوية مني للحين تعجبك كل ما سويتها؟",
+      "en": "What little thing I do naturally do you still find charming?"
+    }
+  },
+  "story-r7-t9-v2": {
+    "title": {
+      "ar": "شعور أول الإعجاب",
+      "en": "That Early Spark"
+    },
+    "text": {
+      "ar": "وش تصرف مني يذكرك بشعور الإعجاب اللي كان في بداياتنا؟",
+      "en": "What do I do that reminds you of that spark from our early days?"
+    }
+  },
+  "story-r7-t9-v3": {
+    "title": {
+      "ar": "وسط يوم عادي",
+      "en": "A Little Flirting on an Ordinary Day"
+    },
+    "text": {
+      "ar": "كيف تحب أعبر عن إعجابي فيك وسط مشاغل يوم عادي؟",
+      "en": "How would you love me to show that I'm attracted to you in the middle of an ordinary day?"
+    }
+  },
+  "story-r7-t10-v1": {
+    "title": {
+      "ar": "سالفة على المشي",
+      "en": "A Walking Conversation"
+    },
+    "text": {
+      "ar": "إذا طلعنا نتمشى لحالنا، وش الموضوع اللي ودك نفتح سالفته؟",
+      "en": "When we go for a walk together, what would you love to talk about?"
+    }
+  },
+  "story-r7-t10-v2": {
+    "title": {
+      "ar": "تمشية بطعم موعد",
+      "en": "A Walk That Feels Like a Date"
+    },
+    "text": {
+      "ar": "وش تفصيل بسيط ممكن يحول تمشيتنا العادية لموعد رومانسي؟",
+      "en": "What little detail could turn an ordinary walk into a romantic date?"
+    }
+  },
+  "story-r7-t10-v3": {
+    "title": {
+      "ar": "كلام في الطريق",
+      "en": "Sweet Words Along the Way"
+    },
+    "text": {
+      "ar": "وش كلمة حب تستانس لو سمعتها مني وإحنا نتمشى سوا؟",
+      "en": "What loving words would you enjoy hearing while we walk together?"
+    }
+  },
+  "story-r7-t11-v1": {
+    "title": {
+      "ar": "نخلي الوقت لنا",
+      "en": "Make This Moment Ours"
+    },
+    "text": {
+      "ar": "كيف تحب أدعوك نترك الأشغال شوي ونقضي وقت لنا إحنا؟",
+      "en": "How would you like me to invite you to set things aside and spend time together?"
+    }
+  },
+  "story-r7-t11-v2": {
+    "title": {
+      "ar": "من الزحمة للوناسة",
+      "en": "Switching Into Date Mode"
+    },
+    "text": {
+      "ar": "وش لفتة بسيطة مني تساعدك تطلع من جو المسؤوليات وتستانس بموعدنا؟",
+      "en": "What little gesture helps you switch off from responsibilities and enjoy our date?"
+    }
+  },
+  "story-r7-t11-v3": {
+    "title": {
+      "ar": "أمدحك أنت",
+      "en": "More Than What You Do"
+    },
+    "text": {
+      "ar": "وش مجاملة ودك تسمعها عن شخصيتك أنت، بعيد عن الشغل والمسؤوليات؟",
+      "en": "What would you love me to compliment about who you are, beyond your work and responsibilities?"
+    }
+  },
+  "story-r7-t12-v1": {
+    "title": {
+      "ar": "صفة تستاهل أمدحها",
+      "en": "A Quality Worth Celebrating"
+    },
+    "text": {
+      "ar": "وش صفة فيك ودك ألاحظها وأمدحها أكثر؟",
+      "en": "Which quality of yours would you like me to notice and compliment more often?"
+    }
+  },
+  "story-r7-t12-v2": {
+    "title": {
+      "ar": "كلام من القلب",
+      "en": "When a Compliment Means More"
+    },
+    "text": {
+      "ar": "وش يخلي المجاملة بالنسبة لك صادقة ولها معنى، بدل ما تكون كلمة عابرة؟",
+      "en": "What makes a compliment feel sincere and meaningful rather than something said in passing?"
+    }
+  },
+  "story-r7-t12-v3": {
+    "title": {
+      "ar": "غازلني بطريقتي",
+      "en": "Flirt With Me My Way"
+    },
+    "text": {
+      "ar": "لو بتعلمني الطريقة اللي تحب أغازلك فيها، وش بتقول لي؟",
+      "en": "If you could show me how you enjoy being flirted with, what would you tell me?"
+    }
+  },
+  "story-r7-t13-v1": {
+    "title": {
+      "ar": "كلمة للحين أثرها",
+      "en": "A Compliment That Stayed With You"
+    },
+    "text": {
+      "ar": "وش مجاملة مني من زمان للحين تفرحك كل ما تذكرتها؟",
+      "en": "Which compliment I gave you years ago still makes you smile when you remember it?"
+    }
+  },
+  "story-r7-t13-v2": {
+    "title": {
+      "ar": "غزل يتغير معنا",
+      "en": "Flirting Through the Years"
+    },
+    "text": {
+      "ar": "كيف تغير أسلوب الغزل اللي يعجبك من أول زواجنا للحين؟",
+      "en": "How has the way you enjoy flirting changed since we first got married?"
+    }
+  },
+  "story-r7-t13-v3": {
+    "title": {
+      "ar": "أحبك بنفس الطريقة",
+      "en": "A Familiar I Love You"
+    },
+    "text": {
+      "ar": "وش طريقة معتادة أعبر فيها عن حبي لك وللحين تحبها مثل أول؟",
+      "en": "What's a familiar way I show my love that you still enjoy as much as ever?"
+    }
+  },
+  "story-r7-t14-v1": {
+    "title": {
+      "ar": "كل ما عرفتك أكثر",
+      "en": "The More I Know You"
+    },
+    "text": {
+      "ar": "وش شي فيني صرت تقدره وتشوفه أجمل كل ما عرفتني أكثر؟",
+      "en": "What about me have you grown to appreciate as you've gotten to know me better?"
+    }
+  },
+  "story-r7-t14-v2": {
+    "title": {
+      "ar": "لحظة إعجاب جديدة",
+      "en": "A Recent Spark"
+    },
+    "text": {
+      "ar": "تتذكر موقف قريب حسيت فيه بإعجابك فيني من جديد؟ شاركني إذا ودك.",
+      "en": "Can you recall a recent moment when you felt drawn to me again? Share it if you'd like."
+    }
+  },
+  "story-r7-t14-v3": {
+    "title": {
+      "ar": "كأننا تو نغازل بعض",
+      "en": "Like We're Flirting for the First Time"
+    },
+    "text": {
+      "ar": "لو بنرجع لجو أول الغزل بيننا، وش ودك أقول لك اليوم؟",
+      "en": "If we could revisit that feeling of flirting for the first time, what would you love to hear me say today?"
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
