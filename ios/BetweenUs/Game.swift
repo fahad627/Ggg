@@ -18,6 +18,7 @@ enum Language: String, Codable {
 
 enum NativeGame: String, CaseIterable, Codable, Identifiable {
     case story, mind, lines, moments, unspoken, sync, timed, curtain, messages, afterhours
+    static let activeGames: [NativeGame] = [.story, .mind, .timed, .afterhours]
     var id: String { rawValue }
     var title: Localized {
         switch self {
@@ -192,7 +193,7 @@ enum WeeklyInvitation {
         let week = Int(floor((date.timeIntervalSince(monday) + 3 * 3600) / (7 * 86400)))
         return ((week % 5) + 5) % 5
     }
-    static var game: NativeGame { [.unspoken, .mind, .story, .mind, .story][index()] }
+    static var game: NativeGame { [.timed, .mind, .story, .afterhours, .story][index()] }
     static func title(_ language: Language) -> String {
         let ar = ["ليلة الضحك", "تحدي معرفة الشريك", "حكاية من أول وجديد", "ليلة المفاجآت الصغيرة", "خمس لحظات لنا"]
         let en = ["A night for laughter", "How well do you know each other?", "A story worth returning to", "Little surprises tonight", "Five moments for us"]
