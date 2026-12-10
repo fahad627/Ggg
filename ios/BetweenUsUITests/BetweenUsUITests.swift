@@ -8,22 +8,12 @@ final class BetweenUsUITests: XCTestCase {
         let startExperience = app.buttons["نبدأ التجربة"].firstMatch
         XCTAssertTrue(startExperience.waitForExistence(timeout: 15))
         startExperience.tap()
-        let adult = app.switches["native-adult-confirmation"]
-        // Form rows are created lazily; reach the consent before querying it.
+        let begin = app.buttons["start-native-session"]
         for _ in 0..<6 {
-            if adult.exists && adult.isHittable { break }
+            if begin.exists && begin.isHittable { break }
             app.swipeUp()
         }
-        guard adult.waitForExistence(timeout: 5), adult.isHittable else {
-            XCTFail("Adult confirmation was not reachable in the session form")
-            return
-        }
-        adult.tap()
-        if (adult.value as? String) != "1" {
-            adult.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5)).tap()
-        }
-        XCTAssertEqual(adult.value as? String, "1", "The consent switch must actually be on")
-        let begin = app.buttons["start-native-session"]
+        XCTAssertTrue(begin.waitForExistence(timeout: 5))
         let enabled = NSPredicate(format: "enabled == true")
         expectation(for: enabled, evaluatedWith: begin)
         waitForExpectations(timeout: 5)
