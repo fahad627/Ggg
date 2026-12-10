@@ -2827,6 +2827,984 @@ const patches = {
       "ar": "لو يومكم العادي صار مسلسل كوميدي، وش العنوان اللي بتختارونه له؟",
       "en": "If your everyday life became a sitcom, what title would you give it?"
     }
+  },
+  "story-r3-t1-v1": {
+    "title": {
+      "ar": "مشوار بشروطنا",
+      "en": "A Walk With a Twist"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم بتتمشون في الحي وتبون تضيفون للمشوار فكرة مرحة. كل واحد يختار بالسر، وبعد الكشف قرروا إذا ودكم تجربونها.",
+      "en": "Imagine taking a neighborhood walk with a playful twist. Choose privately, then decide together if you'd like to try it."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "نلاحظ ثلاث تفاصيل ما انتبهنا لها قبل",
+          "en": "Spot three details we've never noticed before"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نخترع أسامي للشوارع",
+          "en": "Make up names for the streets"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "واحد يختار الطريق والثاني يخمن وين بنروح",
+          "en": "One leads the way while the other guesses where we're going"
+        }
+      }
+    ]
+  },
+  "story-r3-t1-v2": {
+    "title": {
+      "ar": "إعلان من خيالنا",
+      "en": "Sell Me Anything"
+    },
+    "text": {
+      "ar": "اختاروا غرض عادي من حولكم، وكل واحد يختار بالسر كيف يسوي له إعلان. بعد الكشف جربوا الإعلان إذا ودكم.",
+      "en": "Pick an everyday object nearby and secretly choose how you'd advertise it. After revealing your choices, try making the ad if you're in the mood."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "وثائقي بصوت جاد",
+          "en": "A serious documentary"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "إعلان بحماس مبالغ فيه",
+          "en": "An over-the-top commercial"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "إعلان بصوت غامض",
+          "en": "A mysterious voice-over"
+        }
+      }
+    ]
+  },
+  "story-r3-t1-v3": {
+    "title": {
+      "ar": "سالفة صارت تضحك",
+      "en": "Funny Looking Back"
+    },
+    "text": {
+      "ar": "وش موقف عادي صار بيننا، وكل ما تذكرناه الحين ضحكنا؟",
+      "en": "What ordinary moment between us has become funny in hindsight?"
+    }
+  },
+  "story-r3-t2-v1": {
+    "title": {
+      "ar": "أحس إنك معي",
+      "en": "Really Here With Me"
+    },
+    "text": {
+      "ar": "وش أكثر تصرف يخليك تحس إني حاضر معك ومو مشغول عنك؟ اختاروا لحالكم، وبعد الكشف سولفوا عن السبب.",
+      "en": "What makes you feel I'm really there with you? Choose separately, then talk about why."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "شريكي يسمعني بدون استعجال",
+          "en": "My partner listens without rushing me"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "يتذكر تفصيل قلته له",
+          "en": "They remember a detail I shared"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "يشاركني شي من يومه",
+          "en": "They share something about their day"
+        }
+      }
+    ]
+  },
+  "story-r3-t2-v2": {
+    "title": {
+      "ar": "شعور نحتفظ فيه",
+      "en": "A Feeling Worth Keeping"
+    },
+    "text": {
+      "ar": "لو نقدر نحفظ شعور حلو من يوم عادي في ظرف ونرجع له، وش الشعور اللي بتختارونه؟ جاوبوا بالسر.",
+      "en": "If you could tuck one good feeling from an ordinary day into an envelope and revisit it, which would you choose? Keep your choices hidden until you both answer."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "راحة إني مفهوم",
+          "en": "The comfort of feeling understood"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "ضحكة جت من غير ترتيب",
+          "en": "An unexpected laugh"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "الفخر بشي سويناه سوا",
+          "en": "Pride in something we did together"
+        }
+      }
+    ]
+  },
+  "story-r3-t2-v3": {
+    "title": {
+      "ar": "تفصيل من مشوارنا",
+      "en": "A Little Outing to Remember"
+    },
+    "text": {
+      "ar": "وش تفصيل حلو للحين تتذكره من مشوار بسيط طلعناه سوا؟",
+      "en": "What little detail from a simple outing together still makes you smile?"
+    }
+  },
+  "story-r3-t3-v1": {
+    "title": {
+      "ar": "أول علامة على الخريطة",
+      "en": "Our First Adventure Pin"
+    },
+    "text": {
+      "ar": "لو بنرسم خريطة لتجارب جديدة نسويها سوا، وش بتكون أول تجربة؟ اختاروا بالسر، وبعد الكشف اتفقوا على خطوة صغيرة تقدرون تبدون فيها.",
+      "en": "Imagine a map of new experiences to share. Secretly choose your first stop, then find one small step you could take toward it."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "نتعلم مهارة جديدة",
+          "en": "Learn a new skill"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نزور مكان قريب ما قد رحنا له",
+          "en": "Visit a nearby place we've never been to"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نسوي شي بأيدينا",
+          "en": "Make something with our own hands"
+        }
+      }
+    ]
+  },
+  "story-r3-t3-v2": {
+    "title": {
+      "ar": "تذكار من المستقبل",
+      "en": "A Souvenir From the Future"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم لقيتوا تذكار من مغامرة للحين ما عشتوها. وش ودكم يكون؟ اختاروا لحالكم، وبعدين اخترعوا قصة له.",
+      "en": "Imagine finding a souvenir from an adventure you haven't had yet. Pick one privately, then invent the story behind it together."
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "مفتاح قديم",
+          "en": "An old key"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "دفتر فيه رسمة سويناها سوا",
+          "en": "A notebook with a sketch we made together"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تذكرة بدون اسم الوجهة",
+          "en": "A ticket with no destination printed on it"
+        }
+      }
+    ]
+  },
+  "story-r3-t3-v3": {
+    "title": {
+      "ar": "فرحة كبرت معنا",
+      "en": "A Win We Shared"
+    },
+    "text": {
+      "ar": "وش إنجاز بسيط فرحت فيه أكثر يوم احتفلنا فيه سوا؟",
+      "en": "What little achievement felt even better because we celebrated it together?"
+    }
+  },
+  "story-r3-t4-v1": {
+    "title": {
+      "ar": "هدية للحين معي",
+      "en": "A Gift I Kept"
+    },
+    "text": {
+      "ar": "وش هدية بسيطة مني للحين محتفظ فيها؟ وإذا ودك، قل لي ليه تعني لك شي.",
+      "en": "What's a small gift from me that you've held on to? If you'd like, tell me why it matters."
+    }
+  },
+  "story-r3-t4-v2": {
+    "title": {
+      "ar": "هدية على ذوقك",
+      "en": "You Really Know Me"
+    },
+    "text": {
+      "ar": "تتذكر هدية مني حسيت وقتها إني منتبه لذوقك؟ وش اللي خلاها مميزة؟",
+      "en": "Do you remember a gift that made you feel I really knew your taste? What made it special?"
+    }
+  },
+  "story-r3-t4-v3": {
+    "title": {
+      "ar": "قيمتها في معناها",
+      "en": "More Than a Price Tag"
+    },
+    "text": {
+      "ar": "وش هدية بيننا تتذكر شعورك يوم أخذتها أكثر من قيمتها المادية؟",
+      "en": "Which gift between us do you remember for how it made you feel rather than what it cost?"
+    }
+  },
+  "story-r3-t5-v1": {
+    "title": {
+      "ar": "سالفة ما ملينا منها",
+      "en": "We Could Talk for Hours"
+    },
+    "text": {
+      "ar": "وش سالفة من بداياتنا اندمجنا فيها لدرجة ما حسينا بالوقت؟",
+      "en": "Which conversation from our early days made us lose track of time?"
+    }
+  },
+  "story-r3-t5-v2": {
+    "title": {
+      "ar": "للحين أتذكر كلامك",
+      "en": "You Remembered That?"
+    },
+    "text": {
+      "ar": "وش تفصيل قلته لي في بداياتنا وتفاجأت إني للحين أتذكره؟",
+      "en": "What little thing did you tell me early on that you were surprised I remembered?"
+    }
+  },
+  "story-r3-t5-v3": {
+    "title": {
+      "ar": "سؤال قربنا",
+      "en": "The Question That Broke the Ice"
+    },
+    "text": {
+      "ar": "تتذكر سؤال سألتك إياه في أول تعارفنا وخلاك ترتاح لي؟",
+      "en": "Can you remember an early question I asked that helped you feel at ease with me?"
+    }
+  },
+  "story-r3-t6-v1": {
+    "title": {
+      "ar": "أول مرة ارتحت معك",
+      "en": "The First Time I Felt at Home"
+    },
+    "text": {
+      "ar": "متى أول مرة حسيت إنك تقدر تكون على طبيعتك معي؟",
+      "en": "When did you first feel you could really be yourself around me?"
+    }
+  },
+  "story-r3-t6-v2": {
+    "title": {
+      "ar": "خففت عني التوتر",
+      "en": "You Put Me at Ease"
+    },
+    "text": {
+      "ar": "وش تصرف بسيط مني خفف توترك أو خجلك في بداياتنا؟",
+      "en": "What little thing did I do that helped ease your nerves in our early days?"
+    }
+  },
+  "story-r3-t6-v3": {
+    "title": {
+      "ar": "تفاصيل البدايات",
+      "en": "Our First Months"
+    },
+    "text": {
+      "ar": "وش ذكرى من أول شهورنا ودك نحافظ على تفاصيلها وما ننساها؟",
+      "en": "Which memory from our first months would you love us to remember in detail?"
+    }
+  },
+  "story-r3-t7-v1": {
+    "title": {
+      "ar": "مكان صار له معنى",
+      "en": "A Place That Became Ours"
+    },
+    "text": {
+      "ar": "وش مكان كان عادي بالنسبة لك، وصار له معنى خاص من يوم رحناه سوا؟",
+      "en": "What place used to be ordinary to you but became special after we went there together?"
+    }
+  },
+  "story-r3-t7-v2": {
+    "title": {
+      "ar": "أنت تتذكرها أكثر",
+      "en": "The Detail You Remember"
+    },
+    "text": {
+      "ar": "وش تفصيل من أول طلعاتنا تتوقع إنك تتذكره أوضح مني؟",
+      "en": "What detail from one of our first outings do you think you remember better than I do?"
+    }
+  },
+  "story-r3-t7-v3": {
+    "title": {
+      "ar": "ورني المكان من جديد",
+      "en": "Show Me Around Again"
+    },
+    "text": {
+      "ar": "لو رجعنا لمكان من بداياتنا، وش أول تفصيل بتوريني إياه؟",
+      "en": "If we went back to a place from our early days, what would you point out first?"
+    }
+  },
+  "story-r3-t8-v1": {
+    "title": {
+      "ar": "احتفال من بداياتنا",
+      "en": "An Early Celebration"
+    },
+    "text": {
+      "ar": "وش أكثر شي عجبك في أول احتفال رتبناه لبعض؟",
+      "en": "What did you enjoy most about one of the first celebrations we planned for each other?"
+    }
+  },
+  "story-r3-t8-v2": {
+    "title": {
+      "ar": "نعيد المفاجأة؟",
+      "en": "Let's Recreate the Surprise"
+    },
+    "text": {
+      "ar": "وش مفاجأة من أول سنتين لنا ودك نكرر فكرتها بطريقتنا الحين؟",
+      "en": "Which surprise from our first two years would you love to recreate in our own way now?"
+    }
+  },
+  "story-r3-t8-v3": {
+    "title": {
+      "ar": "عرفت إنك تعرفني",
+      "en": "You Know Me So Well"
+    },
+    "text": {
+      "ar": "وش موقف صار في مناسبة لنا وخلاك تحس إني أعرفك زين؟",
+      "en": "What moment at a celebration made you feel I knew you really well?"
+    }
+  },
+  "story-r3-t9-v1": {
+    "title": {
+      "ar": "يوم ودي أعيده",
+      "en": "A Day I'd Relive"
+    },
+    "text": {
+      "ar": "لو تقدر تعيش يوم واحد من سفراتنا مرة ثانية، وش اليوم اللي بتختاره؟",
+      "en": "If you could relive one day from our travels, which would you choose?"
+    }
+  },
+  "story-r3-t9-v2": {
+    "title": {
+      "ar": "طعم يذكرني فينا",
+      "en": "A Flavor That Takes Me Back"
+    },
+    "text": {
+      "ar": "وش أكلة جربناها في سفرة وللحين تذكرك فينا؟",
+      "en": "Which meal from a trip still reminds you of us?"
+    }
+  },
+  "story-r3-t9-v3": {
+    "title": {
+      "ar": "اكتشفت فيك شي",
+      "en": "Travel Taught Me This About You"
+    },
+    "text": {
+      "ar": "وش شي جديد اكتشفته عني وإحنا مسافرين سوا؟",
+      "en": "What did you discover about me while traveling together?"
+    }
+  },
+  "story-r3-t10-v1": {
+    "title": {
+      "ar": "قدرنا عليها سوا",
+      "en": "We Did It Together"
+    },
+    "text": {
+      "ar": "وش موقف تعاونّا فيه وللحين تفخر بالطريقة اللي تعاملنا معه فيها؟",
+      "en": "What did we tackle together that still makes you proud of how we handled it?"
+    }
+  },
+  "story-r3-t10-v2": {
+    "title": {
+      "ar": "كنت في صفي",
+      "en": "I Knew You Had My Back"
+    },
+    "text": {
+      "ar": "متى حسيت إني واقف معك من جد؟",
+      "en": "When did you truly feel I had your back?"
+    }
+  },
+  "story-r3-t10-v3": {
+    "title": {
+      "ar": "قرار نعتز فيه",
+      "en": "A Choice I'm Glad We Made"
+    },
+    "text": {
+      "ar": "وش قرار أخذناه سوا وللحين تحس إنه كان من أحسن قراراتنا؟",
+      "en": "Which decision we made together are you especially glad we made?"
+    }
+  },
+  "story-r3-t11-v1": {
+    "title": {
+      "ar": "ليلة وسط الزحمة",
+      "en": "An Evening Amid the Chaos"
+    },
+    "text": {
+      "ar": "وش ليلة وسط فترة انشغال تتذكر إننا قدرنا نستانس فيها سوا؟",
+      "en": "Which evening together stands out from a particularly busy time in our lives?"
+    }
+  },
+  "story-r3-t11-v2": {
+    "title": {
+      "ar": "غيّرنا خططنا لبعض",
+      "en": "Making Time for Each Other"
+    },
+    "text": {
+      "ar": "تتذكر مرة غيرنا فيها خططنا عشان بعض وحسيت إنها كانت تستاهل؟",
+      "en": "Can you remember a time we changed our plans for each other and felt it was worth it?"
+    }
+  },
+  "story-r3-t11-v3": {
+    "title": {
+      "ar": "لحظة تسوى إجازة",
+      "en": "A Little Moment, a Big Memory"
+    },
+    "text": {
+      "ar": "وش لحظة قصيرة عشناها سوا وحسيت بعدها براحة كأنك أخذت إجازة؟",
+      "en": "What brief moment together left you feeling as refreshed as if you'd taken a holiday?"
+    }
+  },
+  "story-r3-t12-v1": {
+    "title": {
+      "ar": "انتبهت لك قبل تقول",
+      "en": "You Noticed Before I Asked"
+    },
+    "text": {
+      "ar": "تتذكر مرة انتبهت فيها لشي تحتاجه قبل ما تطلبه؟ وش كان؟",
+      "en": "Can you remember a time I noticed something you needed before you asked?"
+    }
+  },
+  "story-r3-t12-v2": {
+    "title": {
+      "ar": "حركة ما نسيتها",
+      "en": "A Gesture That Stayed With Me"
+    },
+    "text": {
+      "ar": "وش تصرف عفوي مني للحين تتذكره بابتسامة؟",
+      "en": "Which spontaneous little gesture of mine still makes you smile?"
+    }
+  },
+  "story-r3-t12-v3": {
+    "title": {
+      "ar": "المناسبة من وجهة نظرك",
+      "en": "Your Side of the Story"
+    },
+    "text": {
+      "ar": "اختار ذكرى من مناسبة قديمة لنا، واحك لي تفصيل تتوقع إني ما أعرفه عنها.",
+      "en": "Pick a memory from an old celebration of ours and tell me a detail I might not know."
+    }
+  },
+  "story-r3-t13-v1": {
+    "title": {
+      "ar": "سالفة ما نمل منها",
+      "en": "A Story I Love Retelling"
+    },
+    "text": {
+      "ar": "وش سالفة قديمة عن علاقتنا للحين تحب تحكيها؟",
+      "en": "What's an old story about our relationship you still love to tell?"
+    }
+  },
+  "story-r3-t13-v2": {
+    "title": {
+      "ar": "تذكرتها الحين",
+      "en": "A Memory That Just Came Back"
+    },
+    "text": {
+      "ar": "وش ذكرى بيننا غابت عن بالك ورجعت لك وأنت معي الحين؟",
+      "en": "What's a memory of us that had slipped your mind but has just come back?"
+    }
+  },
+  "story-r3-t13-v3": {
+    "title": {
+      "ar": "يا ليت عندنا صورة",
+      "en": "The Photo We Never Took"
+    },
+    "text": {
+      "ar": "وش لحظة من سنيننا الأولى تتمنى لو كانت عندنا صورة منها؟",
+      "en": "Which moment from our early years do you wish we'd captured in a photo?"
+    }
+  },
+  "story-r3-t14-v1": {
+    "title": {
+      "ar": "عادة ما تغيرت",
+      "en": "A Tradition That's Stayed With Us"
+    },
+    "text": {
+      "ar": "وش عادة حلوة بيننا استمرت رغم تغير ظروف حياتنا؟",
+      "en": "Which lovely habit of ours has stayed with us as life has changed?"
+    }
+  },
+  "story-r3-t14-v2": {
+    "title": {
+      "ar": "شي للحين مثل أول",
+      "en": "Still Like the Early Days"
+    },
+    "text": {
+      "ar": "وش شي فينا للحين يشبه أيام بداياتنا؟",
+      "en": "What about us still feels just like the early days?"
+    }
+  },
+  "story-r3-t14-v3": {
+    "title": {
+      "ar": "ذكرى كبر معناها",
+      "en": "A Memory That Means More Now"
+    },
+    "text": {
+      "ar": "وش ذكرى قديمة صرت تقدرها أكثر مع مرور السنين؟",
+      "en": "Which old memory have you come to appreciate more over the years?"
+    }
+  },
+  "story-r4-t1-v1": {
+    "title": {
+      "ar": "وش طلبك إذا ضاق خلقك؟",
+      "en": "Your Comfort Food"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش الأكلة اللي يطلبها شريكه إذا كان وده يعدل مزاجه. بعدين تأكدوا من بعض.",
+      "en": "Guess what your partner likes to order when they need a little pick-me-up, then check with each other."
+    }
+  },
+  "story-r4-t1-v2": {
+    "title": {
+      "ar": "طبخة تفرحك",
+      "en": "A Homemade Favorite"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش الطبخة اللي بتفرح شريكه لو جهزها له بالبيت، وبعدها اسمعوا الإجابة.",
+      "en": "Guess which home-cooked meal would make your partner happiest, then hear their answer."
+    }
+  },
+  "story-r4-t1-v3": {
+    "title": {
+      "ar": "حلا ما ترفضه",
+      "en": "The Dessert You Can't Resist"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش الحلا اللي شريكه نادر يرفضه، وبعدين قارنوا توقعاتكم.",
+      "en": "Guess which dessert your partner rarely turns down, then compare your guesses."
+    }
+  },
+  "story-r4-t2-v1": {
+    "title": {
+      "ar": "ارفع الصوت!",
+      "en": "Turn It Up!"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش الأغنية اللي شريكه دايم يرفع الصوت إذا اشتغلت. تأكدوا من الإجابات.",
+      "en": "Guess which song always makes your partner turn up the volume, then see if you're right."
+    }
+  },
+  "story-r4-t2-v2": {
+    "title": {
+      "ar": "دندنها لي",
+      "en": "Hum It for Me"
+    },
+    "text": {
+      "ar": "إذا ودكم، كل واحد يدندن لحن يتوقع إن شريكه يحبه، والثاني يحاول يعرفه.",
+      "en": "If you're both in the mood, hum a tune you think your partner loves and see if they recognize it."
+    }
+  },
+  "story-r4-t2-v3": {
+    "title": {
+      "ar": "أغنية لها قصة",
+      "en": "The Story Behind Your Song"
+    },
+    "text": {
+      "ar": "كل واحد يخمن أغنية من المفضلات عند شريكه، وبعدها خلوه يقول ليه يحبها.",
+      "en": "Guess one of your partner's favorite songs, then let them tell you why they love it."
+    }
+  },
+  "story-r4-t3-v1": {
+    "title": {
+      "ar": "وين تروح عشان تروق؟",
+      "en": "Your Place to Unwind"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وين يحب شريكه يروح إذا احتاج يروق، وبعدها اسمعوا الإجابة.",
+      "en": "Guess where your partner likes to go to unwind, then hear their answer."
+    }
+  },
+  "story-r4-t3-v2": {
+    "title": {
+      "ar": "ركنك المفضل",
+      "en": "Your Favorite Corner"
+    },
+    "text": {
+      "ar": "خمّنوا أي ركن في البيت يحب شريككم يجلس فيه أكثر، وخلوه يقول ليه.",
+      "en": "Guess your partner's favorite spot at home and let them explain why."
+    }
+  },
+  "story-r4-t3-v3": {
+    "title": {
+      "ar": "مكان على مزاجك",
+      "en": "Somewhere You'd Love"
+    },
+    "text": {
+      "ar": "كل واحد يقترح مكان هادي يتوقع إن شريكه بينبسط فيه، والثاني يقول إذا وافق ذوقه.",
+      "en": "Suggest a peaceful place you think your partner would enjoy and see whether it's their kind of spot."
+    }
+  },
+  "story-r4-t4-v1": {
+    "title": {
+      "ar": "وش يضحكك أكثر؟",
+      "en": "What Makes You Laugh?"
+    },
+    "text": {
+      "ar": "خمّنوا نوع السوالف اللي تضحك شريككم أكثر شي، وبعدين جربوا تقولون مثال.",
+      "en": "Guess what kind of story makes your partner laugh the most, then try telling one."
+    }
+  },
+  "story-r4-t4-v2": {
+    "title": {
+      "ar": "ضحكة من كلمة",
+      "en": "Make You Smile"
+    },
+    "text": {
+      "ar": "كل واحد يقول عبارة يتوقع إنها بتضحك شريكه، بشرط تكون لطيفة وما تجرح.",
+      "en": "Try a line you think will make your partner laugh, keeping it light and kind."
+    }
+  },
+  "story-r4-t4-v3": {
+    "title": {
+      "ar": "كوميديان على ذوقك",
+      "en": "Your Favorite Funny Person"
+    },
+    "text": {
+      "ar": "كل واحد يخمن شخصية كوميدية أو ممثل كوميدي يحبه شريكه، وبعدها تأكدوا.",
+      "en": "Guess a comedian or funny character your partner enjoys, then check your guesses."
+    }
+  },
+  "story-r4-t5-v1": {
+    "title": {
+      "ar": "أول شي لفت نظرك",
+      "en": "What You First Noticed"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش أول شي لفت نظر شريكه فيه، وبعدين يسمع الجواب الحقيقي.",
+      "en": "Guess what your partner first noticed about you, then hear their real answer."
+    }
+  },
+  "story-r4-t5-v2": {
+    "title": {
+      "ar": "كلمة من أول لقاء",
+      "en": "Words You Remember"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش الجملة اللي قالها في أول لقاء وللحين عالقة في بال شريكه.",
+      "en": "Guess which thing you said at your first meeting still sticks in your partner's mind."
+    }
+  },
+  "story-r4-t5-v3": {
+    "title": {
+      "ar": "صوتك أول مرة",
+      "en": "That First Phone Call"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش أكثر شي عجب شريكه في أول مكالمة بينهم، وبعدها تأكدوا.",
+      "en": "Guess what your partner liked most about your first phone call together, then check."
+    }
+  },
+  "story-r4-t6-v1": {
+    "title": {
+      "ar": "سؤال استحيت تسأله",
+      "en": "The Question You Never Asked"
+    },
+    "text": {
+      "ar": "كل واحد يخمن سؤال كان شريكه وده يسأله في بداياتهم واستحى. عادي ما يشارك إذا ما وده.",
+      "en": "Guess a question your partner may have been shy to ask early on. They're free not to share it."
+    }
+  },
+  "story-r4-t6-v2": {
+    "title": {
+      "ar": "هواية فاجأتك",
+      "en": "That Interest Surprised You"
+    },
+    "text": {
+      "ar": "كل واحد يخمن أي هواية من هواياته فاجأت شريكه في البدايات، وبعدها يسمع الإجابة.",
+      "en": "Guess which of your own interests surprised your partner in the early days, then hear their answer."
+    }
+  },
+  "story-r4-t6-v3": {
+    "title": {
+      "ar": "كنت أبيك تعرفني",
+      "en": "What I Wanted You to Know"
+    },
+    "text": {
+      "ar": "كل واحد يخمن شي كان شريكه يتمنى إنه يعرفه عنه من البداية، وبعدين اسمعوا بعض.",
+      "en": "Guess what your partner hoped you'd understand about them early on, then hear each other out."
+    }
+  },
+  "story-r4-t7-v1": {
+    "title": {
+      "ar": "قهوتك بالضبط",
+      "en": "Your Exact Coffee Order"
+    },
+    "text": {
+      "ar": "كل واحد يخمن طلب قهوة شريكه بكل تفاصيله، وبعدين قارنوا الطلب الحقيقي.",
+      "en": "Guess your partner's exact coffee order, then compare it with the real one."
+    }
+  },
+  "story-r4-t7-v2": {
+    "title": {
+      "ar": "مطعم وقت الحيرة",
+      "en": "The Go-To Restaurant"
+    },
+    "text": {
+      "ar": "إذا احتار شريكك وين يأكل، وش أول مطعم تتوقع يقترحه؟ كل واحد يخمن ثم يسأل الثاني.",
+      "en": "When your partner can't decide where to eat, which restaurant do you think they'd suggest first? Guess, then ask."
+    }
+  },
+  "story-r4-t7-v3": {
+    "title": {
+      "ar": "إضافة ما تستغني عنها",
+      "en": "That Favorite Extra"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش الإضافة اللي شريكه دايم يطلبها مع أكلته المفضلة، ثم تأكدوا.",
+      "en": "Guess which extra your partner usually adds to their favorite meal, then compare."
+    }
+  },
+  "story-r4-t8-v1": {
+    "title": {
+      "ar": "ذكراك من أول سنة",
+      "en": "Your First-Year Favorite"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش الذكرى اللي بيختارها شريكه من أول سنة زواج، وبعدها اسمعوا قصتها.",
+      "en": "Guess your partner's favorite memory from your first year of marriage, then hear the story."
+    }
+  },
+  "story-r4-t8-v2": {
+    "title": {
+      "ar": "صورة تحبها",
+      "en": "Your Favorite Early Photo"
+    },
+    "text": {
+      "ar": "خمّنوا أي صورة من أول سنة زواج يحبها شريككم أكثر، وبعدين اسألوه.",
+      "en": "Guess which photo from your first year of marriage your partner loves most, then ask."
+    }
+  },
+  "story-r4-t8-v3": {
+    "title": {
+      "ar": "احتفال ودك نعيده",
+      "en": "Let's Celebrate Like That Again"
+    },
+    "text": {
+      "ar": "كل واحد يخمن أي احتفال من بداياتهم يتمنى شريكه يعيد فكرته.",
+      "en": "Guess which celebration from your early days your partner would love to recreate."
+    }
+  },
+  "story-r4-t9-v1": {
+    "title": {
+      "ar": "طلعة على بالك",
+      "en": "An Outing Worth Repeating"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش طلعة قديمة يتمنى شريكه يكررها هالشهر، وبعدها قارنوا.",
+      "en": "Guess which past outing your partner would love to repeat this month, then compare."
+    }
+  },
+  "story-r4-t9-v2": {
+    "title": {
+      "ar": "نرجع للسفرة",
+      "en": "Back to That Trip"
+    },
+    "text": {
+      "ar": "كل واحد يخمن أي مكان بيختاره شريكه لو قدروا يرجعون لسفرة من سفراتهم القديمة.",
+      "en": "Guess which spot your partner would revisit if you could return to a past trip together."
+    }
+  },
+  "story-r4-t9-v3": {
+    "title": {
+      "ar": "أحلى نشاط سويناه",
+      "en": "Your Favorite Shared Activity"
+    },
+    "text": {
+      "ar": "خمّنوا وش أكثر نشاط استمتع فيه شريككم من الأشياء اللي سويتوها سوا، وبعدين اسمعوا اختياره.",
+      "en": "Guess which shared activity your partner enjoyed most, then hear their choice."
+    }
+  },
+  "story-r4-t10-v1": {
+    "title": {
+      "ar": "هدية بدون مناسبة",
+      "en": "Just-Because Gift"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش هدية بسيطة بتفرح شريكه لو جابها له بدون مناسبة.",
+      "en": "Guess a little gift your partner would enjoy for no special occasion."
+    }
+  },
+  "story-r4-t10-v2": {
+    "title": {
+      "ar": "مفاجأة ما تكلف",
+      "en": "A Surprise That Costs Nothing"
+    },
+    "text": {
+      "ar": "كل واحد يقترح مفاجأة ما تحتاج شراء شي، ويتوقع ردة فعل شريكه. بعدين اسمعوا رأيه.",
+      "en": "Suggest a surprise that costs nothing, guess your partner's reaction, and then hear what they think."
+    }
+  },
+  "story-r4-t10-v3": {
+    "title": {
+      "ar": "مفاجأة أو اختيارك؟",
+      "en": "Surprise or Your Own Pick?"
+    },
+    "text": {
+      "ar": "كل واحد يخمن إذا شريكه يحب الهدية تكون مفاجأة أو يفضل يختارها بنفسه، وبعدين اسمعوا السبب.",
+      "en": "Guess whether your partner prefers a surprise gift or choosing it themselves, then hear why."
+    }
+  },
+  "story-r4-t11-v1": {
+    "title": {
+      "ar": "وقتك المفضل معي",
+      "en": "Your Favorite Time With Me"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش الوقت من اليوم اللي شريكه يحب يقضيه معه أكثر، وبعدين تأكدوا.",
+      "en": "Guess your partner's favorite time of day to spend with you, then check."
+    }
+  },
+  "story-r4-t11-v2": {
+    "title": {
+      "ar": "ساعة لنا",
+      "en": "An Hour to Ourselves"
+    },
+    "text": {
+      "ar": "لو فضينا ساعة من التزاماتنا، وش تتوقع شريكك يفضل نسوي فيها؟ خمّنوا ثم قارنوا.",
+      "en": "If we had an hour free from our commitments, what do you think your partner would enjoy doing? Guess, then compare."
+    }
+  },
+  "story-r4-t11-v3": {
+    "title": {
+      "ar": "وش تشتاق له إذا انشغلنا؟",
+      "en": "The Routine You Miss"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش العادة البسيطة بينكم اللي يشتاق لها شريكه إذا كثرت مشاغلكم.",
+      "en": "Guess which little shared routine your partner misses when life gets busy."
+    }
+  },
+  "story-r4-t12-v1": {
+    "title": {
+      "ar": "بعد أسبوع متعب",
+      "en": "After a Long Week"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش أول شي يريح شريكه بعد أسبوع متعب، وبعدين يتأكد منه.",
+      "en": "Guess what helps your partner unwind after a demanding week, then ask them."
+    }
+  },
+  "story-r4-t12-v2": {
+    "title": {
+      "ar": "نطلع أو نقعد؟",
+      "en": "Go Out or Stay In?"
+    },
+    "text": {
+      "ar": "كل واحد يخمن إذا شريكه وده بطلعة الليلة أو بجلسة هادية في البيت.",
+      "en": "Guess whether your partner would prefer going out tonight or staying in for a quiet evening."
+    }
+  },
+  "story-r4-t12-v3": {
+    "title": {
+      "ar": "مساعدة تفرق",
+      "en": "A Little Help That Matters"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش مساعدة بسيطة ممكن تفرق مع شريكه هالفترة، وبعدها اسألوه إذا فعلا يحتاجها.",
+      "en": "Guess one small way you could help your partner right now, then ask if they'd actually appreciate it."
+    }
+  },
+  "story-r4-t13-v1": {
+    "title": {
+      "ar": "كمل مزحتنا",
+      "en": "Finish Our Inside Joke"
+    },
+    "text": {
+      "ar": "كل واحد يبدأ بكلمة من مزحة قديمة بينكم، والثاني يحاول يكملها.",
+      "en": "Start an old inside joke with its first word and let your partner try to finish it."
+    }
+  },
+  "story-r4-t13-v2": {
+    "title": {
+      "ar": "موقف للحين يضحكك",
+      "en": "Still Makes You Laugh"
+    },
+    "text": {
+      "ar": "خمّنوا وش موقف قديم بينكم للحين يضحك شريككم، وبعدين احكوا السالفة.",
+      "en": "Guess which old moment still makes your partner laugh, then tell the story."
+    }
+  },
+  "story-r4-t13-v3": {
+    "title": {
+      "ar": "لقب من زمان",
+      "en": "An Old Nickname"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش لقب قديم بينكم للحين يحبه شريكه، وبعدها اسألوه.",
+      "en": "Guess which old nickname your partner still likes, then ask."
+    }
+  },
+  "story-r4-t14-v1": {
+    "title": {
+      "ar": "سالفة بداياتنا",
+      "en": "The Story We'd Tell"
+    },
+    "text": {
+      "ar": "إذا أحد سأل شريكك عن بداياتكم، وش السالفة اللي تتوقع بيختار يحكيها؟",
+      "en": "If someone asked your partner about your early days, which story do you think they'd tell?"
+    }
+  },
+  "story-r4-t14-v2": {
+    "title": {
+      "ar": "حلم تغير",
+      "en": "A Dream That Changed"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش حلم قديم تغير عند شريكه مع مرور السنين، وبعدها اسمعوا وش تغير فيه.",
+      "en": "Guess which old dream of your partner's has changed over the years, then listen to how it's evolved."
+    }
+  },
+  "story-r4-t14-v3": {
+    "title": {
+      "ar": "اهتمام ما لاحظته",
+      "en": "A New Interest I Might Have Missed"
+    },
+    "text": {
+      "ar": "كل واحد يخمن وش شي جديد صار يعجب شريكه ويمكن ما انتبه له للحين، ثم اسألوه.",
+      "en": "Guess a new interest your partner may have picked up without you noticing, then ask them."
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
