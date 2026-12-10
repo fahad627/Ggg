@@ -87,7 +87,7 @@ struct NativeSessionView: View {
     private func hidden(_ session: NativeSession) -> some View {
         VStack(spacing: 18) {
             Image(systemName: session.game.symbol).font(.system(size: 44, weight: .ultraLight)).foregroundStyle(Color.sky)
-            Text(roleName(session.actor, session: session)).font(.title2.bold())
+            Text(t("دور \(roleName(session.actor, session: session))", "\(roleName(session.actor, session: session))’s turn")).font(.title2.bold())
             Text(!session.activityConsents.isEmpty ? t("سلّموا الجوال للطرف الثاني. يفتح بطاقته ويختار إذا ودّه يشارك.", "Pass the phone. Your partner opens the card and chooses whether to join.") : session.answers.isEmpty ? t("صاحب الدور يفتح البطاقة ويبدأ بالإجابة أو تنفيذ التحدي. شريكك يسمع، وتقدرون تشاركون بعدها.", "The player whose turn it is opens the card and answers or performs first. Your partner listens and may share afterwards.") : t("سلّموا الجوال للطرف الثاني. جوابه أو تخمينه هو المطلوب الحين، والجواب الأول مخفي.", "Pass the phone. Your partner answers or guesses now, while the first answer stays hidden."))
                 .multilineTextAlignment(.center).foregroundStyle(.secondary)
             Button(roleName(session.actor, session: session)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { model.reveal() } }
@@ -126,23 +126,26 @@ struct NativeSessionView: View {
                         Text(t("اختيار \(roleName(owner, session: session))", "\(roleName(owner, session: session))’s choice"))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Color.sunset)
                     } else if NativeGame.activeGames.contains(session.game) {
-                        Text(card.role == "together" ? t("لكم الاثنين", "For both of you") : t("دور \(roleName(session.actor, session: session))", "\(roleName(session.actor, session: session))’s turn"))
+                        Text(card.role == "together" ? t("لكم الاثنين", "For both of you") : card.kind == "question" ? t("يُوجّه السؤال إلى \(roleName(session.actor, session: session))", "Question for \(roleName(session.actor, session: session))") : t("دور \(roleName(session.actor, session: session))", "\(roleName(session.actor, session: session))’s turn"))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Color.sunset)
                     }
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
+                    if session.game != .mind && card.kind == "question" && card.role == "either" {
+                        Text(t("الشريك يسأل وصاحب الدور يجاوب.", "One partner asks; the other answers.")).font(.caption).foregroundStyle(.secondary)
+                    }
                     Text(card.text.text(language)).font(.title3).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("native-card-prompt")
                 }
                 switch session.phase {
                 case "answer", "guess":
                     if session.game == .mind && session.phase == "guess" {
-                        Text(t("\(roleName(session.actor, session: session))، خمّن بصوتك وش اختار شريكك.", "\(roleName(session.actor, session: session)), say your guess out loud."))
+                        Text(t("دور \(roleName(session.actor, session: session)) في التخمين بصوت عالٍ، بدون لمس الشاشة.", "\(roleName(session.actor, session: session)) guesses aloud, without touching the screen."))
                             .font(.subheadline).foregroundStyle(.secondary)
                         spokenOptions(card)
                         Button(t("نكشف الاختيار", "Reveal the choice")) { model.revealMindChoice() }
                             .buttonStyle(WorldButton()).accessibilityIdentifier("native-mind-reveal")
                     } else {
-                        Text(session.game == .mind ? t("اقرأ السؤال بصوت عالٍ، واختر بسرّك بدون ما يشوف شريكك.", "Read the question aloud and choose without showing your partner.") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
+                        Text(session.game == .mind ? t("صاحب الاختيار يقرأ السؤال بصوته ويختار بالسر.", "The chooser reads the question aloud and selects privately.") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
                             .font(.subheadline).foregroundStyle(.secondary)
                         ForEach(card.options ?? []) { option in
                             Button(option.label.text(language)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { model.answer(option.id) } }
@@ -156,9 +159,9 @@ struct NativeSessionView: View {
                         .padding(12).frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color.sky.opacity(0.15), in: RoundedRectangle(cornerRadius: 14))
                     HStack(spacing: 10) {
-                        Button(t("جابها!", "Got it!")) { model.judgeMind(correct: true) }.buttonStyle(WorldButton())
+                        Button(t("تخمين صحيح!", "Correct guess!")) { model.judgeMind(correct: true) }.buttonStyle(WorldButton())
                             .accessibilityIdentifier("native-mind-correct")
-                        Button(t("ما جابها", "Not this time")) { model.judgeMind(correct: false) }.buttonStyle(WorldButton(filled: false))
+                        Button(t("تخمين مختلف", "Different guess")) { model.judgeMind(correct: false) }.buttonStyle(WorldButton(filled: false))
                             .accessibilityIdentifier("native-mind-incorrect")
                     }
                 case "write":
@@ -413,8 +416,8 @@ struct NativeSessionView: View {
 
     private func roleName(_ role: String, session: NativeSession) -> String {
         let name = role == "husband" ? session.settings.husband : session.settings.wife
-        if !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return t("دور \(name)", "\(name)’s turn") }
-        return role == "husband" ? t("دور الزوج", "Husband’s turn") : t("دور الزوجة", "Wife’s turn")
+        if !name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { return name }
+        return role == "husband" ? t("الزوج", "Husband") : t("الزوجة", "Wife")
     }
     private func answerText(_ answer: String, card: LibraryCard?) -> String {
         card?.options?.first(where: { $0.id == answer })?.label.text(language) ?? answer
