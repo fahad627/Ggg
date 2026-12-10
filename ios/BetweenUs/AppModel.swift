@@ -117,6 +117,10 @@ final class AppModel: ObservableObject {
     // On a shared phone, only the secret choice or mystery gift is concealed.
     private func openActiveRound(_ session: inout NativeSession) {
         guard !session.isFinished, NativeGame.activeGames.contains(session.game) else { return }
+        if session.game != .mind {
+            session.actor = session.firstRole
+            if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
+        }
         switch session.game {
         case .mind:
             session.phase = session.answers.isEmpty ? "answer" : "guess"
@@ -320,6 +324,7 @@ final class AppModel: ObservableObject {
               session.phase == "consent" else { return }
         session.activityConsents = ["husband", "wife"]
         session.actor = session.firstRole
+        if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
         session.phase = "prompt"
         archive.session = session
         persist()
