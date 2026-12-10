@@ -740,6 +740,7 @@ function settingsView() {
 function eraseModal() {
   showModal(t('clearData'),h('p',{className:'muted'},t('eraseConfirm')),button(t('delete'),async () => {
     data.sessions = {};
+    data.legacySessions = {};
     data.customCards = [];
     data.history = [];
     data.achievements = [];
@@ -873,11 +874,15 @@ async function boot() {
     library=await response.json();
     if(!Array.isArray(library) || library.length<1000) throw new Error('Incomplete content');
     library=localLibrary(library);
-    // Preserve the old history, but obsolete timer-based sessions cannot be resumed.
+    // Retain old sessions privately until users clear their data; only the four new games can resume.
     for (const [id,saved] of Object.entries(data.sessions)) {
       let supported=false;
       try { supported=!!gameById(id) && restoreSession(saved).settings.untimed===true; } catch {}
-      if (!supported) delete data.sessions[id];
+      if (!supported) {
+        data.legacySessions ??= {};
+        data.legacySessions[id] = saved;
+        delete data.sessions[id];
+      }
     }
     // Graphics are optional: never let a mobile GPU failure block local play.
     render();
