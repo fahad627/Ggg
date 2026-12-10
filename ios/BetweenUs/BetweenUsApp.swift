@@ -34,7 +34,6 @@ struct BetweenUsRoot: View {
     @State private var paywall = false
     @State private var custom = false
     @State private var legalDocument: NativeLegalDocument?
-    @State private var eraseConfirmation = false
     private var language: Language { Language(rawValue: languageCode) ?? .ar }
     private var tint: Color { colorScheme == .dark ? .sky : .night }
 
@@ -77,10 +76,6 @@ struct BetweenUsRoot: View {
                     .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
             }
         }
-        .alert(t("حذف بيانات الجهاز؟", "Delete local data?"), isPresented: $eraseConfirmation) {
-            Button(t("احذف البيانات", "Delete data"), role: .destructive) { model.eraseAll() }
-            Button(t("خلّها", "Keep it"), role: .cancel) {}
-        } message: { Text(t("تنحذف الجلسة والرسائل والأسماء والبطاقات الخاصة والإنجازات من الجهاز.", "This deletes the session, messages, names, custom cards, and achievements from this device.")) }
         .task {
             storefront.recordEvent = { name in model.log(name) }
             model.log("app_opened")
@@ -251,20 +246,6 @@ struct BetweenUsRoot: View {
             Section(t("المحتوى", "Content")) {
                 NavigationLink(t("المواضيع اللي نفضّل نتجاوزها", "Topics we prefer to skip")) {
                     TopicSettings(model: model, language: language)
-                }
-                Toggle(t("حذف الرسائل عند نهاية الجلسة", "Delete messages when the session ends"), isOn: setting(\.deleteMessagesAfterSession))
-            }
-            Section(t("خصوصيتكم", "Your privacy")) {
-                Button(t("مسح سجل البطاقات", "Clear card history")) { model.archive.history = []; model.persist() }
-                Button(t("حذف كل بيانات الجهاز", "Delete all local data"), role: .destructive) { eraseConfirmation = true }
-                Text(t("الرسائل والجلسة محفوظة محليًا بملف مشفّر، ومفتاحه في Keychain.", "Messages and the session are stored locally in an encrypted file with a Keychain key."))
-                    .font(.footnote).foregroundStyle(.secondary)
-            }
-            Section(t("سجل تجربة اختياري", "Optional experience log")) {
-                Toggle(t("نحفظ أحداث اللعب على الجهاز", "Keep gameplay events on this device"), isOn: Binding(get: { model.archive.settings.analyticsEnabled == true }, set: model.analyticsConsent))
-                Text(t("بدون أسماء أو إجابات. ما ينرسل أي شي. أوقفوا الخيار لحذف السجل.", "No names or answers. Nothing is sent. Turn this off to erase the log.")).font(.footnote).foregroundStyle(.secondary)
-                if model.archive.settings.analyticsEnabled == true {
-                    ShareLink(item: model.analyticsExport) { Label(t("تصدير السجل باختياركم", "Export only if you choose"), systemImage: "square.and.arrow.up") }
                 }
             }
             Section(t("النسخة الكاملة", "Full access")) {
