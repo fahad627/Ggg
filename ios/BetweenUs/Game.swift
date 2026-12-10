@@ -213,13 +213,34 @@ enum NativeRules {
         return cards
     }
 
+    private static let previewIDs: Set<String> = [
+        "mind-001", "mind-002", "mind-003", "mind-004", "mind-006", "mind-007",
+        "mind-009", "mind-010", "mind-011", "mind-012", "mind-013", "mind-014",
+        "mind-015", "mind-016", "mind-017", "mind-019", "mind-020", "mind-021",
+        "mind-022", "mind-024", "mind-026", "mind-028", "mind-030", "mind-032",
+        "timed-001", "timed-002", "timed-003", "timed-004", "timed-005", "timed-006",
+        "timed-008", "timed-009", "timed-010", "timed-012", "timed-013", "timed-014",
+        "timed-019", "timed-020", "timed-021", "timed-022", "afterhours-001", "afterhours-002",
+        "afterhours-003", "afterhours-004", "afterhours-005", "afterhours-006", "afterhours-007", "afterhours-008",
+        "afterhours-009", "afterhours-010", "afterhours-011", "afterhours-012", "afterhours-014", "afterhours-015",
+        "afterhours-018", "afterhours-019"
+    ]
+
+    static func isPreviewCard(_ card: LibraryCard) -> Bool {
+        switch card.game {
+        case "story": return !card.premium && card.stage == 1
+        case "mind", "timed", "afterhours": return previewIDs.contains(card.id)
+        default: return !card.premium && card.game == "unspoken"
+        }
+    }
+
     static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
-        guard unlocked || game.isFree || game == .story else { return nil }
+        guard unlocked || NativeGame.activeGames.contains(game) || game.isFree else { return nil }
         let age = settings.relationshipAge
         let cards = library.filter {
             $0.game == game.rawValue && ($0.age == 0 || $0.age == age) &&
             !$0.tags.contains(where: settings.excludedTags.contains) &&
-            (unlocked || !$0.premium) && $0.stage <= settings.effectiveLevel
+            (unlocked || isPreviewCard($0)) && $0.stage <= settings.effectiveLevel
         }
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         let preferred = Set(settings.preferredTags)
