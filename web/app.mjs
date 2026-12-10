@@ -239,11 +239,13 @@ function discoverView() {
   const game = selectedGame();
   const availability = game.free === true ? 'free' : game.free === 'preview' ? 'preview' : 'full';
   const startButton = button(t(canPlay(game) ? 'start' : 'startLocked'),() => canPlay(game) ? setupGame(game) : purchaseModal(),{className:'primary warm',id:'start-experience'});
+  const lastSaved = Object.keys(data.sessions).filter(id => gameById(id)).at(-1);
   const copy = h('div',{className:'scene-copy'},
     h('h1',{},loc(game.name)),
     h('p',{className:'description'},loc(game.line)),
     h('div',{className:'scene-meta'},h('span',{className:'availability'},t(availability)),h('span',{},say('على راحتكم','At your own pace'))),
     h('div',{className:'cta-row'},startButton,data.sessions[game.id] ? button(t('resume'),() => resumeGame(game.id),{className:'secondary',id:'resume-experience'}) : null),
+    lastSaved ? button(say('نكمّل جلستنا المحفوظة','Continue our saved session'),() => resumeGame(lastSaved),{className:'resume-ribbon',id:'resume-last'}) : null,
     h('div',{className:'scene-navigation'},
       button(t('previous'),() => switchExperience(selectedIndex-1),{className:'scene-switch'}),
       h('div',{className:'scene-pagination','aria-label':t('experiences')},...games.map((item,index) => button('',() => switchExperience(index),{'aria-label':loc(item.name),'aria-current':String(index === selectedIndex)}))),
@@ -252,10 +254,8 @@ function discoverView() {
   );
   const weekly = weeklyExperience();
   const weeklyGame = gameById(weekly.game) ?? gameById('story');
-  const lastSaved = Object.keys(data.sessions).filter(id => gameById(id)).at(-1);
   const section = h('section',{className:'discover','aria-label':loc(game.name)},
-    h('div',{className:'world-intro'},h('p',{className:'wordmark'},language() === 'ar' ? 'عالم خاص لشخصين' : 'A world for two'),h('p',{},t('slogan')),
-      lastSaved ? button(say('نكمّل جلستنا المحفوظة','Continue our saved session'),() => resumeGame(lastSaved),{className:'resume-ribbon',id:'resume-last'}) : null),copy,
+    h('div',{className:'world-intro'},h('p',{className:'wordmark'},language() === 'ar' ? 'عالم خاص لشخصين' : 'A world for two'),h('p',{},t('slogan'))),copy,
     h('aside',{className:'weekly-invitation'},h('div',{},h('p',{className:'small muted'},say('دعوتكم هالأسبوع','Your invitation this week')),h('h2',{},loc(weekly.title))),
       button(say('لحظة لنا','A moment for us'),() => setupGame(weeklyGame,{preferredTags:weekly.tags}),{className:'secondary',id:'weekly-start'})),
   );
