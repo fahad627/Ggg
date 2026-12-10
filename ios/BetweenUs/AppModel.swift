@@ -21,6 +21,12 @@ final class AppModel: ObservableObject {
             let existed = store.exists
             if persistLocally { archive = try store.read() }
             else { archive = UserArchive() }
+            if archive.version < 3 {
+                if archive.settings.rounds == 5 { archive.settings.rounds = 10 }
+                archive.settings.durationMinutes = 0
+                archive.version = 3
+                if persistLocally { try store.write(archive) }
+            }
             if persistLocally && !existed {
                 archive.history = UserDefaults.standard.stringArray(forKey: "baynana.history.v2") ?? []
                 archive.settings.sound = UserDefaults.standard.bool(forKey: "baynana-sound")
@@ -71,15 +77,37 @@ final class AppModel: ObservableObject {
             issue = "filtered"
             return
         }
+        prepare(session)
+    }
+
+    func startDaily(date: Date = Date()) {
+        guard let session = NativeRules.dailySession(settings: archive.settings, library: library, date: date) else {
+            issue = "filtered"
+            return
+        }
+        prepare(session)
+    }
+
+    func resume(unlocked: Bool) -> Bool {
+        guard let session = archive.session, NativeRules.canResume(session, unlocked: unlocked) else { return false }
+        showSession = true
+        log("session_resumed", game: session.game)
+        return true
+    }
+
+    private func prepare(_ session: NativeSession) {
         var prepared = session
+        let starter = archive.completedSessions.isMultiple(of: 2) ? "husband" : "wife"
+        prepared.actor = starter
+        prepared.firstRole = starter
         if let role = prepared.card?.role, ["husband", "wife"].contains(role) {
             prepared.actor = role
             prepared.firstRole = role
         }
         archive.session = prepared
         if issue == "filtered" { issue = nil }
-        log("game_selected", game: game)
-        log("session_started", game: game)
+        log("game_selected", game: prepared.game)
+        log("session_started", game: prepared.game)
         showSession = true
         persist()
         feedback()
@@ -88,13 +116,16 @@ final class AppModel: ObservableObject {
     func reveal() {
         guard var session = archive.session, !session.isFinished, session.phase == "hidden" else { return }
         if session.index == 0 && session.answers.isEmpty && session.activityConsents.isEmpty { log("first_reveal_completed", game: session.game, stage: session.stage) }
-        if session.game == .curtain || session.game == .timed { session.phase = NativeRules.doorCards(session).isEmpty ? "prompt" : "doors" }
+        if NativeRules.requiresConsent(session.card) && !session.activityConsents.isEmpty { session.phase = "consent" }
+        else if session.game == .timed && session.dailyKey != nil { session.phase = NativeRules.requiresConsent(session.card) ? "consent" : "prompt" }
+        else if session.game == .curtain || session.game == .timed { session.phase = NativeRules.doorCards(session, history: archive.history).isEmpty ? "prompt" : "doors" }
         else if session.game == .mind { session.phase = session.answers.isEmpty ? "answer" : "guess" }
         else if session.game == .sync || session.card?.kind == "choice" { session.phase = "answer" }
         else if session.game == .lines || session.game == .messages { session.phase = "write" }
         else if session.game == .moments { session.phase = "memory" }
         else if session.game == .unspoken { session.phase = "timerReady" }
-        else if (session.game == .afterhours || session.game == .story && session.stage >= 4) && session.card?.kind == "action" { session.phase = "consent" }
+        else if NativeRules.requiresConsent(session.card) { session.phase = "consent" }
+        else if NativeGame.activeGames.contains(session.game) { session.phase = "prompt" }
         else { session.phase = session.card?.kind == "action" ? "timerReady" : "prompt" }
         if session.phase != "doors" { remember(session.card) }
         session.updatedAt = Date()
@@ -105,7 +136,7 @@ final class AppModel: ObservableObject {
 
     func door(_ choice: Int) {
         guard var session = archive.session, session.phase == "doors" else { return }
-        let choices = NativeRules.doorCards(session)
+        let choices = NativeRules.doorCards(session, history: archive.history)
         guard choices.indices.contains(choice) else { return }
         let chosen = choices[choice]
         if let target = session.cards.indices.dropFirst(session.index).first(where: { session.cards[$0].id == chosen.id }) {
@@ -113,7 +144,7 @@ final class AppModel: ObservableObject {
         } else { session.cards[session.index] = chosen }
         session.route.append(choice)
         session.journeyPath = ["play", "heart", "wonder"][choice]
-        session.phase = session.game == .timed ? "prompt" : (session.card?.kind == "action" ? "timerReady" : "prompt")
+        session.phase = session.game == .timed ? (NativeRules.requiresConsent(chosen) ? "consent" : "prompt") : (session.card?.kind == "action" ? "timerReady" : "prompt")
         remember(session.card)
         archive.session = session
         persist()
@@ -144,6 +175,14 @@ final class AppModel: ObservableObject {
                 if session.game == .mind || session.game == .sync || session.card?.kind == "choice" {
                     let matched = session.answers["husband"] == session.answers["wife"]
                     if matched { session.score += 1 }
+                    if session.game == .mind {
+                        var attempts = session.guessAttempts ?? [:]
+                        var correct = session.guessPoints ?? [:]
+                        attempts[session.actor, default: 0] += 1
+                        if matched { correct[session.actor, default: 0] += 1 }
+                        session.guessAttempts = attempts
+                        session.guessPoints = correct
+                    }
                     session.streak = matched ? (session.streak ?? 0) + 1 : 0
                     session.bestStreak = max(session.bestStreak ?? 0, session.streak ?? 0)
                     session.points = (session.points ?? 0) + (matched ? 10 + min((session.streak ?? 1) - 1, 3) * 5 : 0)
@@ -208,12 +247,12 @@ final class AppModel: ObservableObject {
     }
 
     func consentToActivity() {
-        guard var session = archive.session, [.afterhours, .story].contains(session.game),
+        guard var session = archive.session, NativeRules.requiresConsent(session.card),
               session.phase == "consent", !session.activityConsents.contains(session.actor) else { return }
         session.activityConsents.append(session.actor)
         if session.activityConsents.count == 2 {
             session.actor = session.firstRole
-            session.phase = "timerReady"
+            session.phase = "prompt"
         } else {
             session.actor = session.otherRole
             session.phase = "hidden"
@@ -223,7 +262,7 @@ final class AppModel: ObservableObject {
     }
 
     func timer() {
-        guard var session = archive.session, session.phase == "timerReady" else { return }
+        guard var session = archive.session, session.phase == "timerReady", !NativeGame.activeGames.contains(session.game) else { return }
         if (session.game == .afterhours || session.game == .story && session.stage >= 4) && session.card?.kind == "action" && session.activityConsents.count != 2 { return }
         session.deadline = Date().addingTimeInterval(TimeInterval(session.card?.duration ?? 30))
         session.phase = "running"
@@ -277,6 +316,7 @@ final class AppModel: ObservableObject {
         session.followup = nil
         session.updatedAt = Date()
         if session.isFinished {
+            if let dailyKey = session.dailyKey, session.completed > 0 { archive.completedDailyKey = dailyKey }
             archive.completedSessions += 1
             if !archive.playedGames.contains(session.game.rawValue) { archive.playedGames.append(session.game.rawValue) }
             if session.settings.deleteMessagesAfterSession { session.memories = []; session.savedLetters = [] }
@@ -291,8 +331,17 @@ final class AppModel: ObservableObject {
 
     // Continue sessions saved by older versions at the removed route-selection screen.
     func resumeLegacyStoryPath() {
-        guard var session = archive.session, session.phase == "path" else { return }
-        session.phase = "hidden"
+        guard var session = archive.session else { return }
+        if session.phase == "path" {
+            session.phase = "hidden"
+        } else if NativeGame.activeGames.contains(session.game) && ["timerReady", "running"].contains(session.phase) {
+            session.deadline = nil
+            if NativeRules.requiresConsent(session.card) && session.activityConsents.count != 2 {
+                session.phase = "hidden"
+            } else {
+                session.phase = "prompt"
+            }
+        } else { return }
         archive.session = session
         persist()
     }
@@ -304,7 +353,7 @@ final class AppModel: ObservableObject {
     }
 
     func bonus() {
-        guard var session = archive.session, session.game == .mind, session.phase == "result",
+        guard var session = archive.session, session.game == .mind, session.dailyKey == nil, session.phase == "result",
               (session.bestStreak ?? 0) >= 3, session.bonusAccepted != true, session.cards.count < 60,
               let card = session.reserve?.first(where: { candidate in !session.cards.contains(where: { $0.id == candidate.id }) }) else { return }
         session.cards.append(card); session.bonusAccepted = true
@@ -335,9 +384,14 @@ final class AppModel: ObservableObject {
         persist()
     }
 
+    func clearHistory() {
+        archive.history = []
+        persist()
+    }
+
     func eraseAll() {
         do {
-            try store.erase()
+            if persistLocally { try store.erase() }
             archive = UserArchive()
             canSave = true
             showSession = false
