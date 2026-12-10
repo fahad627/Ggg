@@ -6,7 +6,6 @@ struct SetupSheet: View {
     let language: Language
     let unlocked: Bool
     let dismiss: () -> Void
-    @State private var adults = false
     @State private var replacing = false
 
     var body: some View {
@@ -59,8 +58,6 @@ struct SetupSheet: View {
                     }
                 }
                 Section {
-                    Toggle(t("كلنا بالغين، وكل تفاعل على راحتنا.", "We are both adults. Every interaction is optional."), isOn: $adults)
-                        .accessibilityIdentifier("native-adult-confirmation")
                     if game == .story && !unlocked {
                         Text(t("تجربون الجزيرة الأولى مجانًا. باقي الجزر ضمن النسخة الكاملة.", "The first island is free. The remaining islands are included with full access."))
                             .font(.footnote).foregroundStyle(.secondary)
@@ -74,7 +71,7 @@ struct SetupSheet: View {
                         else { begin() }
                     }
                     .buttonStyle(WorldButton())
-                    .disabled(!adults || model.library.isEmpty)
+                    .disabled(model.library.isEmpty)
                     .accessibilityIdentifier("start-native-session")
                     if model.issue == "filtered" {
                         Text(t("ما لقينا بطاقات تناسب هالمستوى. اختاروا مستوى أعلى أو غيّروا المواضيع المستبعدة.", "No cards match this level. Choose a higher level or change your excluded topics."))
