@@ -118,7 +118,9 @@ final class AppModel: ObservableObject {
         if session.index == 0 && session.answers.isEmpty && session.activityConsents.isEmpty { log("first_reveal_completed", game: session.game, stage: session.stage) }
         if NativeRules.requiresConsent(session.card) && !session.activityConsents.isEmpty { session.phase = "consent" }
         else if session.game == .timed && session.dailyKey != nil { session.phase = NativeRules.requiresConsent(session.card) ? "consent" : "prompt" }
-        else if session.game == .curtain || session.game == .timed { session.phase = NativeRules.doorCards(session, history: archive.history).isEmpty ? "prompt" : "doors" }
+        else if session.game == .curtain || session.game == .timed {
+            session.phase = NativeRules.doorCards(session, history: archive.history).isEmpty ? (NativeRules.requiresConsent(session.card) ? "consent" : "prompt") : "doors"
+        }
         else if session.game == .mind { session.phase = session.answers.isEmpty ? "answer" : "guess" }
         else if session.game == .sync || session.card?.kind == "choice" { session.phase = "answer" }
         else if session.game == .lines || session.game == .messages { session.phase = "write" }
@@ -275,6 +277,7 @@ final class AppModel: ObservableObject {
         guard var session = archive.session, !session.isFinished else { return }
         if done {
             guard ["prompt", "result", "running", "timeline", "followup"].contains(session.phase) else { return }
+            if NativeRules.requiresConsent(session.card) && session.activityConsents.count != 2 { return }
             if session.phase == "timeline" && !session.timelineChecked { return }
             if session.phase == "running" && session.game != .unspoken {
                 guard let deadline = session.deadline, deadline <= Date() else { return }
@@ -354,9 +357,14 @@ final class AppModel: ObservableObject {
 
     func bonus() {
         guard var session = archive.session, session.game == .mind, session.dailyKey == nil, session.phase == "result",
-              (session.bestStreak ?? 0) >= 3, session.bonusAccepted != true, session.cards.count < 60,
-              let card = session.reserve?.first(where: { candidate in !session.cards.contains(where: { $0.id == candidate.id }) }) else { return }
-        session.cards.append(card); session.bonusAccepted = true
+              (session.bestStreak ?? 0) >= 3, session.bonusAccepted != true, session.cards.count <= 58 else { return }
+        let used = Set(session.cards.map(\.id))
+        let candidates = (session.reserve ?? []).filter { !used.contains($0.id) }
+        let fresh = candidates.filter { !archive.history.contains($0.id) }
+        let choices = Array((fresh + candidates.filter { archive.history.contains($0.id) }).prefix(2))
+        guard choices.count == 2 else { return }
+        session.cards.append(contentsOf: choices)
+        session.bonusAccepted = true
         archive.session = session; persist()
     }
 
