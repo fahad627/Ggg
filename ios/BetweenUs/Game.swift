@@ -683,6 +683,28 @@ enum NativeRules {
         "afterhours-052": (.init(ar: "من الليلة", en: "From tonight"), .init(ar: "كل واحد يقول للثاني وش تفصيل حلو في جلستهم الليلة وده يتكرر. مو لازم يكون شي كبير.", en: "Each tell your partner one lovely little detail from tonight you'd like to repeat. It doesn't have to be anything big."))
     ]
 
+    private static let naturalV2: [String: (Localized, Localized, String)] = [
+        "timed-005": (.init(ar: "مين قالها؟", en: "Who said that?"), .init(ar: "كل واحد يقول عبارة يستخدمها الثاني كثير. خمنوا متى غالبًا يقولها واحكوا الموقف.", en: "Each quote a phrase your partner often uses. Guess when they usually say it and tell the story."), "conversation"),
+        "timed-012": (.init(ar: "وش بالشنطة؟", en: "What's in the bag?"), .init(ar: "كل واحد يخمّن غرضًا غير متوقع ممكن يلقاه بشنطة الثاني ويقول ليه توقعه. بعدين تأكدوا.", en: "Each guess an unexpected item you might find in your partner's bag and explain why. Then check."), "conversation"),
+        "timed-013": (.init(ar: "مكالمة مستعجلة", en: "A quick call"), .init(ar: "مثّلوا مكالمة واحد مستعجل يطلب من الثاني يجيب غرضًا من البيت لكنه ناسي اسمه. خمنوا الغرض من الوصف وبدّلوا.", en: "Act out a hurried call asking your partner to bring something from home when you've forgotten its name. Guess the object, then switch."), "acting"),
+        "timed-017": (.init(ar: "تحدي الأسلوب", en: "Say it differently"), .init(ar: "كل واحد يقول جملة يومية مثل «وين المفاتيح؟» بأسلوب رسمي جدًا، وبعدها بطريقة طفل متحمس. بدّلوا الجمل.", en: "Each say an everyday line such as 'Where are the keys?' in a very formal voice, then like an excited child. Swap lines."), "acting"),
+        "timed-020": (.init(ar: "إجازة غريبة", en: "An odd holiday"), .init(ar: "واحد يسمي مكانًا قريبًا، والثاني يحاول يقنعه إنه أفضل مكان لإجازة كاملة. بدّلوا واخترعوا سببًا طريفًا.", en: "One names a nearby place; the other tries to sell it as the best place for an entire holiday. Swap and invent a funny reason."), "invention"),
+        "timed-038": (.init(ar: "لغز البيت", en: "Household riddle"), .init(ar: "كل واحد يختار غرضًا حولكم ويوصفه بثلاث تلميحات من دون ما يسميه أو يشير له. الثاني يخمّن.", en: "Each choose an object nearby and describe it with three clues without naming or pointing at it. Your partner guesses."), "acting"),
+        "timed-043": (.init(ar: "بدّلوا الجملة", en: "Switch the line"), .init(ar: "واحد يبدأ جملة يتوقع يسمعها من الثاني عند الخروج، والثاني يكملها بنهاية ما كانت على البال. بدّلوا.", en: "One starts a line you expect to hear from your partner when leaving home. The other finishes it unexpectedly. Switch."), "invention"),
+        "timed-051": (.init(ar: "حركة الإنقاذ", en: "Save the day"), .init(ar: "كل واحد يحكي موقفًا بسيطًا ساعده فيه الثاني، ويخليه يكمل تفصيلًا نسيه. إذا ما تذكروا، خذوا موقفًا من اليوم.", en: "Each recall a little time your partner helped you and let them fill in a missing detail. If nothing comes to mind, use a moment from today."), "conversation"),
+        "afterhours-014": (.init(ar: "يومنا العادي", en: "An ordinary day"), .init(ar: "تذكروا لحظة عادية اليوم كنتوا مرتاحين فيها سوا. كل واحد يكمل تفصيلًا يتذكره الثاني بطريقته.", en: "Recall an ordinary moment today when you felt at ease together. Each add a detail the other remembers in their own way."), ""),
+        "afterhours-019": (.init(ar: "شي ودي أسويه", en: "Something I'd love to do"), .init(ar: "كل واحد يعرض لفتة صغيرة يقدر يقدمها لشريكه بكرة، ويسأله إذا تناسبه. عادي تقولون مو الحين.", en: "Each offer a small gesture you could do for your partner tomorrow and ask if it would suit them. Not now is fine."), ""),
+        "afterhours-026": (.init(ar: "أحلى خبر", en: "Good news"), .init(ar: "كل واحد يشارك خبرًا صغيرًا فرحه مؤخرًا، والثاني يسأله وش أكثر شي فرحه فيه. احتفلوا بكلمة من القلب.", en: "Each share a little piece of recent good news. Your partner asks what made it special. Celebrate with a warm word."), ""),
+        "afterhours-031": (.init(ar: "رسالة بسيطة", en: "A simple message"), .init(ar: "قولوا لبعض وش الجملة اللي تفرحكم لو وصلت وسط يوم طويل. كل واحد يقولها للثاني الحين إذا ودّه.", en: "Tell each other what line you'd love to hear during a long day. Say it to your partner now if you like."), ""),
+        "afterhours-035": (.init(ar: "لحظة هدوء", en: "A quiet moment"), .init(ar: "إذا ودكم الاثنين، اجلسوا بهدوء لحظة. بعدها كل واحد يقول وش حسّن مزاجه في هالجلسة، بدون ما يحتاج يشرح أكثر.", en: "If you both like, sit quietly for a moment. Then each say what lifted your mood tonight, without needing to explain further."), ""),
+        "afterhours-037": (.init(ar: "موعد صغير", en: "A little ritual"), .init(ar: "اختاروا وقتًا عاديًا في أسبوعكم ممكن يكون لكم فيه عادة حلوة، مثل قهوة سوا. مو لازم تتفقون على تنفيذها الآن.", en: "Choose an ordinary time in your week for a possible shared ritual, such as coffee together. No commitment is needed now."), ""),
+        "afterhours-046": (.init(ar: "كلمة وصلت", en: "I heard you"), .init(ar: "كل واحد يكمل «الشي اللي أبيك تعرفه عني الليلة هو…». الثاني يسمع ويقول وش فهم من الكلام، إذا ودكم.", en: "Each finish 'One thing I want you to know about me tonight is…'. Your partner listens and reflects what they heard, if you like."), ""),
+        "story-r6-t6-v3": (.init(ar: "خطوة على راحتك", en: "At your pace"), .init(ar: "وش شي متحمس له هالفترة؟ قل لي وش أكثر شي يشجعك إني أسويه معك، أو إذا تفضل تسويه لحالك.", en: "What are you excited about lately? Tell me what support from me would encourage you, or whether you'd rather do it yourself."), ""),
+        "story-r8-t5-v2": (.init(ar: "أكلة من ذاكرتنا", en: "A meal we remember"), .init(ar: "تذكروا أكلة أكلتوها سوا بمناسبة أو طلعة. كل واحد يقول وش الشي اللي يتذكره غير طعم الأكل.", en: "Recall a meal you shared on an occasion or outing. Each name something you remember besides the taste."), ""),
+        "story-r8-t10-v2": (.init(ar: "الطلب اللي ما ننساه", en: "An unforgettable order"), .init(ar: "تذكروا طلبًا من مطعم فاجأكم مرة، حلو أو مضحك. كل واحد يقول وش توقعه قبل ما يوصله.", en: "Remember a restaurant order that surprised you once, in a good or funny way. Each say what you expected before it arrived."), ""),
+        "story-r12-t2-v2": (.init(ar: "مزاجنا الحين", en: "How we feel now"), .init(ar: "اختاروا كلمة واحدة توصف مزاجكم الحين، وكل واحد يقول للثاني ليه اختارها. بعدها خذوا راحتكم.", en: "Choose one word describing how you feel right now and tell your partner why. Then enjoy your own time."), "")
+    ]
+
     static func editedCard(_ original: LibraryCard) -> LibraryCard {
         var card = original
         if let edit = playfulEdits[card.id] {
@@ -764,6 +786,20 @@ enum NativeRules {
         if let edit = naturalPlayEdits[card.id] {
             card.title = edit.0
             card.text = edit.1
+        }
+        if let edit = naturalV2[card.id] {
+            card.title = edit.0
+            card.text = edit.1
+            if card.game == "timed" {
+                card.role = "together"
+                card.tags.removeAll { ["acting", "invention", "conversation"].contains($0) }
+                card.tags.append(edit.2)
+            }
+            if card.game == "afterhours" {
+                card.kind = "action"
+                card.role = "together"
+                if !card.tags.contains("spoken") { card.tags.append("spoken") }
+            }
         }
         // The guessing prompts are light preferences, not escalation levels.
         if card.game == "mind" { card.stage = 1 }
@@ -907,6 +943,10 @@ enum NativeRules {
         "story-r1-t1-v1": ("story-r2-t2-v3", .init(ar: "حوّلوا اختياركم قبل شوي إلى إعلان للسهرة.", en: "Turn your previous choice into an advert for tonight.")),
         "story-r1-t2-v1": ("story-r2-t1-v1", .init(ar: "خلّوا لغة العيون تصير لقطة مضحكة.", en: "Turn that look into a funny snapshot.")),
         "story-r1-t3-v1": ("story-r2-t2-v1", .init(ar: "بعد الجائزة، حان وقت تقديم صاحبها!", en: "After the award, introduce its winner!")),
+        "story-r1-t1-v3": ("story-r2-t2-v1", .init(ar: "قدّموا فريقكم بعد ما اخترتوا اسمه.", en: "Introduce your team after choosing its name.")),
+        "story-r1-t4-v1": ("story-r2-t3-v1", .init(ar: "الحين جرّبوا توصلون طلبكم بالإشارة.", en: "Now try communicating a request without words.")),
+        "story-r1-t4-v2": ("story-r2-t2-v2", .init(ar: "من فكرة البرنامج إلى أول فقرة فيه.", en: "From your show idea to its first segment.")),
+        "story-r3-t2-v1": ("story-r4-t11-v1", .init(ar: "عرفتوا وش يخلي الوقت لكم؛ الحين خمّنوا أنسب وقت.", en: "You explored what makes time feel shared; now guess when your partner prefers it.")),
         "story-r3-t1-v1": ("story-r4-t3-v1", .init(ar: "قبل ما تختارون المشوار، شوفوا إذا تعرفون وين يروق الثاني.", en: "Before picking an outing, see if you know where your partner unwinds.")),
         "story-r6-t2-v1": ("story-r5-t2-v1", .init(ar: "الحين خلوا التقدير يصير موقفًا حقيقيًا تتذكرونه.", en: "Now bring that appreciation to life with a real memory.")),
         "story-r9-t4-v1": ("story-r10-t3-v1", .init(ar: "حوّلوا الكلام إلى طريقة استقبال تعجبكم الاثنين.", en: "Turn those words into a welcome you both enjoy.")),
@@ -942,6 +982,35 @@ enum NativeRules {
         return nil
     }
 
+    // Curated concept groups across the four games; not a claim of complete semantic coverage.
+    private static let reviewedConcepts: [String: String] = {
+        let groups: [(String, [String])] = [
+            ("funny-faces", ["story-r2-t1-v1", "story-r2-t1-v2", "story-r2-t1-v3", "timed-009", "timed-007"]),
+            ("partner-food", ["story-r4-t1-v1", "story-r8-t3-v3", "story-r2-t8-v1", "mind-053"]),
+            ("quiet-ritual", ["story-r1-t8-v2", "story-r8-t1-v1", "afterhours-037", "mind-027"]),
+            ("comfort-place", ["story-r4-t3-v1", "mind-002", "mind-009"]),
+            ("love-line", ["story-r12-t3-v1", "afterhours-005", "afterhours-018", "afterhours-031"]),
+            ("little-thanks", ["story-r5-t2-v1", "afterhours-004", "afterhours-extra-002", "timed-010"]),
+            ("daily-mood", ["mind-extra-016", "timed-011", "timed-041"]),
+            ("remembered-outing", ["story-r3-t7-v1", "story-r3-t9-v1", "mind-037", "mind-extra-017"]),
+            ("funny-story", ["timed-004", "timed-042", "mind-006"]),
+            ("fictional-outing", ["timed-001", "timed-008", "timed-002", "timed-026"]),
+            ("shared-greeting", ["story-r2-t6-v1", "story-r10-t3-v1", "mind-024"]),
+            ("nicknames", ["story-r2-t6-v3", "afterhours-extra-001", "afterhours-042"]),
+            ("word-guessing", ["timed-extra-012", "timed-038", "timed-013"]),
+            ("performance-award", ["story-r1-t3-v1", "timed-extra-016", "mind-050"])
+        ]
+        var result: [String: String] = [:]
+        for (concept, ids) in groups { for id in ids { result[id] = concept } }
+        return result
+    }()
+
+    static func conceptID(_ id: String) -> String {
+        if let concept = reviewedConcepts[id] { return concept }
+        if id.hasPrefix("story-r") { return id.split(separator: "-").dropLast().joined(separator: "-") }
+        return id
+    }
+
     static func ideaFamily(_ card: LibraryCard) -> String {
         if card.game == "story" && card.id.hasPrefix("story-r") {
             return card.id.split(separator: "-").dropLast().joined(separator: "-")
@@ -963,6 +1032,11 @@ enum NativeRules {
         case "timed-042": return .init(ar: "لفة مفاجئة: قولوا وش كان أغرب توقع قبل النهاية.", en: "Plot twist: share the strangest ending you imagined.")
         case "timed-extra-002": return .init(ar: "لفة مفاجئة: الترجمة تكون عن طلب قهوة.", en: "Plot twist: the translation is about ordering coffee.")
         case "timed-extra-004": return .init(ar: "لفة مفاجئة: أعلنوا عن الفائز بالجولة.", en: "Plot twist: announce the winner of the round.")
+        case "timed-005": return .init(ar: "قولوا العبارة في موقف جديد تمامًا.", en: "Use the phrase in a completely new situation.")
+        case "timed-012": return .init(ar: "اختاروا أغرب غرض ممكن تحتاجونه.", en: "Invent the strangest thing you might need.")
+        case "timed-013": return .init(ar: "آخر تلميح يكون كلمة وحدة.", en: "Make the final clue just one word.")
+        case "timed-038": return .init(ar: "خلّوا آخر تلميح صوت الغرض إذا تقدرون.", en: "Make the final clue the sound of the object if you can.")
+        case "timed-043": return .init(ar: "جرّبوا النهاية وكأنكم بالمطار.", en: "Try the ending as if you were at an airport.")
         default: return nil
         }
     }
@@ -975,9 +1049,12 @@ enum NativeRules {
 
     private static func variedIdeas(_ candidates: [LibraryCard], after chosen: [LibraryCard], recent: Set<String>) -> [LibraryCard] {
         let used = Set(chosen.map(ideaFamily))
+        let concepts = Set(chosen.map { conceptID($0.id) })
         let distinct = candidates.filter { !used.contains(ideaFamily($0)) }
-        let pool = distinct.isEmpty ? candidates : distinct
-        let freshIdeas = pool.filter { !recent.contains(ideaFamily($0)) }
+        let familyPool = distinct.isEmpty ? candidates : distinct
+        let newConcepts = familyPool.filter { !concepts.contains(conceptID($0.id)) }
+        let pool = newConcepts.isEmpty ? familyPool : newConcepts
+        let freshIdeas = pool.filter { !recent.contains(conceptID($0.id)) }
         return freshIdeas.isEmpty ? pool : freshIdeas
     }
 
@@ -999,8 +1076,7 @@ enum NativeRules {
         let cards = playableCards(game: game, settings: settings, library: library, unlocked: unlocked)
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         let preferred = Set(settings.preferredTags)
-        let recentIDs = Set(history.suffix(20))
-        let recentIdeas = Set(library.filter { recentIDs.contains($0.id) }.map(ideaFamily))
+        let recentIdeas = Set(history.suffix(30).map(conceptID))
         let ordered = cards.shuffled().sorted { left, right in
             if (seen[left.id] == nil) != (seen[right.id] == nil) { return seen[left.id] == nil }
             if game == .story && (left.intro == true) != (right.intro == true) { return left.intro == true }
@@ -1048,7 +1124,11 @@ enum NativeRules {
                             }
                         }
                     }
-                    if game == .story { candidates = variedIdeas(candidates, after: chosen, recent: recentIdeas) }
+                    candidates = variedIdeas(candidates, after: chosen, recent: recentIdeas)
+                    if game == .story, let previous, let link = storyLinks[previous.id],
+                       let linked = candidates.first(where: { $0.id == link.0 }) {
+                        candidates = [linked]
+                    }
                     // Prefer a change of interaction and emotional theme, without crossing stages.
                     let next = candidates.max { left, right in
                         rhythmScore(left, after: previous, game: game) + (preferred.isDisjoint(with: left.tags) ? 0 : 2) <
@@ -1064,7 +1144,7 @@ enum NativeRules {
             var picks: [LibraryCard] = []
             while !remaining.isEmpty && picks.count < max(1, settings.rounds) {
                 let fresh = remaining.filter { seen[$0.id] == nil }
-                let candidates = fresh.isEmpty ? remaining : fresh
+                let candidates = variedIdeas(fresh.isEmpty ? remaining : fresh, after: picks, recent: recentIdeas)
                 let next = candidates.max { rhythmScore($0, after: picks.last, game: game) < rhythmScore($1, after: picks.last, game: game) } ?? remaining[0]
                 picks.append(next)
                 remaining.removeAll { $0.id == next.id }
@@ -1109,11 +1189,13 @@ enum NativeRules {
             return freshness + rhythm + preference + (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 2) - avoided * 3
         }
         let playedFamilies = Set(session.cards.prefix(session.index).map(ideaFamily))
-        let recentIDs = Set(history.suffix(20))
-        let recentFamilies = Set((session.reserve ?? []).filter { recentIDs.contains($0.id) }.map(ideaFamily))
+        let playedConcepts = Set(session.cards.prefix(session.index).map { conceptID($0.id) })
+        let recentConcepts = Set(history.suffix(30).map(conceptID))
         func diversity(_ card: LibraryCard) -> Int {
-            guard session.game == .story else { return 0 }
-            return (playedFamilies.contains(ideaFamily(card)) ? -30 : 0) + (recentFamilies.contains(ideaFamily(card)) ? -8 : 0)
+            guard NativeGame.activeGames.contains(session.game) else { return 0 }
+            return (playedFamilies.contains(ideaFamily(card)) ? -30 : 0) +
+                (playedConcepts.contains(conceptID(card.id)) ? -18 : 0) +
+                (recentConcepts.contains(conceptID(card.id)) ? -8 : 0)
         }
         var best = current
         for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) && (session.game != .story || card.kind == current.kind) {
@@ -1137,7 +1219,8 @@ enum NativeRules {
                 let fresh = available.filter { !seen.contains($0.id) }
                 let pool = fresh.isEmpty ? available : fresh
                 let different = pool.filter { !styles.contains(giftStyle($0)) }
-                let candidates = different.isEmpty ? pool : different
+                let diverse = different.isEmpty ? pool : different
+                let candidates = variedIdeas(diverse, after: Array(session.cards.prefix(session.index)) + result, recent: Set(history.suffix(30).map(conceptID)))
                 let candidate = candidates.max { lhs, rhs in
                     rhythmScore(lhs, after: result.last, game: .timed) < rhythmScore(rhs, after: result.last, game: .timed)
                 } ?? available[0]
