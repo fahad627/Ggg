@@ -2107,6 +2107,726 @@ const patches = {
       "ar": "إذا ودكم، كل واحد يقول أمنية رومانسية لختام الليلة. اسمعوا بعض واختاروا سوا اللي يناسبكم، وعادي تختمون بدون أي طلب.",
       "en": "If you'd both like to, share one romantic wish for the end of the evening. Listen to each other and choose what feels right. Ending without a request is fine too."
     }
+  },
+  "story-r1-t5-v1": {
+    "title": {
+      "ar": "شي ما تعرفه عني",
+      "en": "Something You Don't Know"
+    },
+    "text": {
+      "ar": "وش شي تحبه وتتوقع إني للحين ما اكتشفته عنك؟",
+      "en": "What's something you enjoy that I probably haven't discovered about you yet?"
+    }
+  },
+  "story-r1-t5-v2": {
+    "title": {
+      "ar": "عادة لها سبب",
+      "en": "There's a Reason"
+    },
+    "text": {
+      "ar": "وش عادة تسويها وودك أسمع منك قصتها أو أفهم سببها؟",
+      "en": "Which habit of yours would you like me to understand better, and why?"
+    }
+  },
+  "story-r1-t5-v3": {
+    "title": {
+      "ar": "اسألني أكثر",
+      "en": "Ask Me More Often"
+    },
+    "text": {
+      "ar": "وش سؤال بسيط يفرحك لو سألتك إياه أكثر؟",
+      "en": "What little question would you love me to ask you more often?"
+    }
+  },
+  "story-r1-t6-v1": {
+    "title": {
+      "ar": "نتعلم سوا",
+      "en": "Learn Something Together"
+    },
+    "text": {
+      "ar": "وش مهارة بسيطة ودك نتعلمها سوا هالسنة؟",
+      "en": "What new skill would you love us to learn together this year?"
+    }
+  },
+  "story-r1-t6-v2": {
+    "title": {
+      "ar": "أول صورة هناك",
+      "en": "A New Place, a New Photo"
+    },
+    "text": {
+      "ar": "وش مكان ما قد رحنا له سوا وودك نتصور فيه أول ما نزوره؟",
+      "en": "Where haven't we been together yet that you'd love us to visit and take a photo?"
+    }
+  },
+  "story-r1-t6-v3": {
+    "title": {
+      "ar": "أبيك معي",
+      "en": "Come Along With Me"
+    },
+    "text": {
+      "ar": "وش تجربة ودك تخوضها وتستانس أكثر لو كنت معك فيها؟",
+      "en": "What experience would be even more exciting if I shared it with you?"
+    }
+  },
+  "story-r1-t7-v1": {
+    "title": {
+      "ar": "أكلة حبيتها بسببي",
+      "en": "A Taste I Picked Up From You"
+    },
+    "text": {
+      "ar": "فيه أكلة صرت تحبها من يوم عرفتك؟ وش هي؟",
+      "en": "Is there a dish you've grown to love since we got together? Which one?"
+    }
+  },
+  "story-r1-t7-v2": {
+    "title": {
+      "ar": "وجهتنا المعتادة",
+      "en": "Our Go-To Place"
+    },
+    "text": {
+      "ar": "إذا احترنا وين نطلع، وش المكان اللي غالبًا نختاره؟",
+      "en": "When we can't decide where to go, where do we usually end up?"
+    }
+  },
+  "story-r1-t7-v3": {
+    "title": {
+      "ar": "اتفقنا بالنهاية",
+      "en": "We Both Loved It"
+    },
+    "text": {
+      "ar": "تتذكر شي اختلفنا على اختياره وبالنهاية عجبنا الاثنين؟",
+      "en": "Can you remember something we disagreed about at first but both ended up loving?"
+    }
+  },
+  "story-r1-t8-v1": {
+    "title": {
+      "ar": "عادة أحبها",
+      "en": "A Little Routine I Love"
+    },
+    "text": {
+      "ar": "وش عادة بسيطة صارت بيننا وتستانس كل ما سويناها؟",
+      "en": "Which little routine of ours do you always look forward to?"
+    }
+  },
+  "story-r1-t8-v2": {
+    "title": {
+      "ar": "يوم خاص فينا",
+      "en": "Our Weekly Tradition"
+    },
+    "text": {
+      "ar": "لو بنختار يوم من الأسبوع نخلي فيه عادة خاصة لنا، وش اليوم ووش العادة؟",
+      "en": "If we picked one day each week for a little tradition of our own, what would it be?"
+    }
+  },
+  "story-r1-t8-v3": {
+    "title": {
+      "ar": "هنا بيتنا",
+      "en": "This Feels Like Home"
+    },
+    "text": {
+      "ar": "وش تفصيل في بيتنا يخليك تحس إنه مكاننا إحنا؟",
+      "en": "What little detail makes our home feel like it's truly ours?"
+    }
+  },
+  "story-r1-t9-v1": {
+    "title": {
+      "ar": "طلعة غير",
+      "en": "A Different Weekend"
+    },
+    "text": {
+      "ar": "لو بنغير طلعتنا المعتادة نهاية هالأسبوع، وش تقترح؟",
+      "en": "If we switched up our usual weekend plans, what would you suggest?"
+    }
+  },
+  "story-r1-t9-v2": {
+    "title": {
+      "ar": "نرجع لها؟",
+      "en": "Pick It Up Again"
+    },
+    "text": {
+      "ar": "فيه هواية كنا نسويها وتركناها وودك نرجع لها؟",
+      "en": "Is there a hobby we used to share that you'd love to pick up again?"
+    }
+  },
+  "story-r1-t9-v3": {
+    "title": {
+      "ar": "جربها معي",
+      "en": "Give It a Try With Me"
+    },
+    "text": {
+      "ar": "وش شي تحبه وودك أجربه معك حتى لو مو من اهتماماتي المعتادة؟",
+      "en": "What's something you enjoy that you'd love me to try, even if it isn't usually my thing?"
+    }
+  },
+  "story-r1-t10-v1": {
+    "title": {
+      "ar": "ذوق جديد",
+      "en": "A Change in Taste"
+    },
+    "text": {
+      "ar": "وش شي كنت ما تحبه قبل وصرت تستمتع فيه هالفترة؟",
+      "en": "What's something you never used to enjoy but have grown to like lately?"
+    }
+  },
+  "story-r1-t10-v2": {
+    "title": {
+      "ar": "مكان جديد لنا",
+      "en": "Find a New Favorite"
+    },
+    "text": {
+      "ar": "وش مكان تعودنا نروحه وودك نجرب مكان جديد بداله؟",
+      "en": "Which place we visit regularly would you like us to swap for somewhere new?"
+    }
+  },
+  "story-r1-t10-v3": {
+    "title": {
+      "ar": "ما توقعت يعجبك",
+      "en": "That Surprised Me"
+    },
+    "text": {
+      "ar": "وش شي اكتشفته عن ذوقي مؤخرًا وما كنت تتوقعه؟",
+      "en": "What have you recently discovered about my tastes that surprised you?"
+    }
+  },
+  "story-r1-t11-v1": {
+    "title": {
+      "ar": "مشوار يروقنا",
+      "en": "A Mini Getaway"
+    },
+    "text": {
+      "ar": "وش مشوار بسيط لو طلعناه سوا تحس كأنك أخذت إجازة؟",
+      "en": "What little outing together feels like a mini vacation to you?"
+    }
+  },
+  "story-r1-t11-v2": {
+    "title": {
+      "ar": "فرصة لنا",
+      "en": "Find a Moment for Us"
+    },
+    "text": {
+      "ar": "متى نقدر نفضي نفسنا من مشاغل اليوم ونقضي وقت حلو سوا؟",
+      "en": "When could we make a little space in our busy day to enjoy each other's company?"
+    }
+  },
+  "story-r1-t11-v3": {
+    "title": {
+      "ar": "نفصل عن الزحمة",
+      "en": "Switch Off Together"
+    },
+    "text": {
+      "ar": "وش نشاط بسيط يساعدك تفصل عن زحمة الأسبوع؟",
+      "en": "What simple activity helps you switch off after a busy week?"
+    }
+  },
+  "story-r1-t12-v1": {
+    "title": {
+      "ar": "ودني مكان",
+      "en": "Take Me Somewhere"
+    },
+    "text": {
+      "ar": "لو فضينا من التزاماتنا وصار عندنا وقت لنا، وين ودك نروح؟",
+      "en": "If we had some time free from obligations, where would you take us?"
+    }
+  },
+  "story-r1-t12-v2": {
+    "title": {
+      "ar": "شي يستاهل التخطيط",
+      "en": "Worth Planning For"
+    },
+    "text": {
+      "ar": "وش تجربة ودك نسويها سوا حتى لو تحتاج ترتيب من بدري؟",
+      "en": "What would you love us to do together, even if it takes a little planning?"
+    }
+  },
+  "story-r1-t12-v3": {
+    "title": {
+      "ar": "نخليها دايم",
+      "en": "Keep This Little Thing"
+    },
+    "text": {
+      "ar": "وش شي في جلساتنا تحب يظل موجود كل مرة نجلس فيها سوا؟",
+      "en": "What's one thing you hope we always keep doing when we spend time together?"
+    }
+  },
+  "story-r1-t13-v1": {
+    "title": {
+      "ar": "نرجع للمكان",
+      "en": "Back to an Old Favorite"
+    },
+    "text": {
+      "ar": "وش مكان من بداياتنا ودك نرجع نزوره ونشوف وش تغير فيه؟",
+      "en": "Which place from our early days would you love to revisit and see how it's changed?"
+    }
+  },
+  "story-r1-t13-v2": {
+    "title": {
+      "ar": "طلب من زمان",
+      "en": "A Taste of the Old Days"
+    },
+    "text": {
+      "ar": "وش أكلة كنت تطلبها زمان وودك ترجع تجربها معي؟",
+      "en": "What did you love ordering years ago that you'd like to try with me again?"
+    }
+  },
+  "story-r1-t13-v3": {
+    "title": {
+      "ar": "عادة من زمان",
+      "en": "That Old Habit"
+    },
+    "text": {
+      "ar": "وش عادة قديمة كانت بيننا وللحين تضحكك إذا تذكرتها؟",
+      "en": "Which old habit of ours still makes you laugh when you think about it?"
+    }
+  },
+  "story-r1-t14-v1": {
+    "title": {
+      "ar": "تجربة ما قد سويناها",
+      "en": "Still Trying New Things"
+    },
+    "text": {
+      "ar": "وش تجربة للحين ما قد جربناها سوا وودك نبدأ فيها؟",
+      "en": "What haven't we tried together yet that you'd love us to explore?"
+    }
+  },
+  "story-r1-t14-v2": {
+    "title": {
+      "ar": "اهتمام جديد",
+      "en": "Let Me Into Your World"
+    },
+    "text": {
+      "ar": "وش اهتمام جديد صار عندك وودك تشاركني فيه؟",
+      "en": "What new interest of yours would you love to share with me?"
+    }
+  },
+  "story-r1-t14-v3": {
+    "title": {
+      "ar": "ذوقي تغير",
+      "en": "I've Changed My Mind"
+    },
+    "text": {
+      "ar": "وش شي في ذوقك تغير وتتوقع إني للحين أحسبك تحبه مثل قبل؟",
+      "en": "Which of your tastes has changed without me realizing it?"
+    }
+  },
+  "story-r2-t1-v1": {
+    "title": {
+      "ar": "ابتسامة للصورة",
+      "en": "Smile for the Camera"
+    },
+    "text": {
+      "ar": "سووا كأنكم بتتصورون، وكل واحد يحاول يضحك الثاني بتعابير وجهه.",
+      "en": "Pretend you're posing for a photo and try to make each other laugh using only facial expressions."
+    }
+  },
+  "story-r2-t1-v2": {
+    "title": {
+      "ar": "صورة رسمية وصورة على طبيعتنا",
+      "en": "The Posed and the Candid"
+    },
+    "text": {
+      "ar": "مثلوا وقفتكم في صورة رسمية، وبعدين سووا وقفة ثانية كأن محد يشوفكم.",
+      "en": "Pose for a formal photo, then strike the pose you'd use if nobody were watching."
+    }
+  },
+  "story-r2-t1-v3": {
+    "title": {
+      "ar": "وقفتك من اختياري",
+      "en": "Strike a Silly Pose"
+    },
+    "text": {
+      "ar": "كل واحد يقترح للثاني وقفة صورة مضحكة، وجربوها إذا ودكم.",
+      "en": "Choose a silly photo pose for each other and try it if you're both up for it."
+    }
+  },
+  "story-r2-t2-v1": {
+    "title": {
+      "ar": "ضيفنا المشهور",
+      "en": "Tonight's Special Guest"
+    },
+    "text": {
+      "ar": "كل واحد يقدم شريكه كأنه ضيف مشهور في برنامج، ويذكر عنه شي حلو.",
+      "en": "Introduce your partner as a celebrity guest on a show and mention something wonderful about them."
+    }
+  },
+  "story-r2-t2-v2": {
+    "title": {
+      "ar": "خبر عاجل",
+      "en": "Breaking News"
+    },
+    "text": {
+      "ar": "اختاروا موقف طريف من يومكم وقدموه بصوت مذيع أخبار جاد.",
+      "en": "Report a funny moment from your day in the voice of a very serious newsreader."
+    }
+  },
+  "story-r2-t2-v3": {
+    "title": {
+      "ar": "إعلان سهرتنا",
+      "en": "Tonight's Trailer"
+    },
+    "text": {
+      "ar": "تخيلوا إن سهرتكم لها إعلان مثل الأفلام. كل واحد يقول جملة تشوق الناس لها.",
+      "en": "Imagine tonight has a movie trailer. Take turns delivering a line to get the audience excited."
+    }
+  },
+  "story-r2-t3-v1": {
+    "title": {
+      "ar": "قهوة بدون كلام",
+      "en": "Coffee Without Words"
+    },
+    "text": {
+      "ar": "واحد يمثل إنه يطلب قهوة بدون كلام، والثاني يخمن وش يبي. بعدين بدّلوا الأدوار.",
+      "en": "Mime ordering a coffee while your partner guesses what you want, then swap roles."
+    }
+  },
+  "story-r2-t3-v2": {
+    "title": {
+      "ar": "بكرة إجازة!",
+      "en": "Tomorrow's a Day Off!"
+    },
+    "text": {
+      "ar": "كل واحد يمثل ردة فعله لو جاه خبر إن بكرة إجازة، بدون ما يتكلم.",
+      "en": "Without speaking, act out how you'd react to finding out tomorrow is a day off."
+    }
+  },
+  "story-r2-t3-v3": {
+    "title": {
+      "ar": "مستعجل على البطيء",
+      "en": "In a Hurry, in Slow Motion"
+    },
+    "text": {
+      "ar": "مثلوا كيف تتجهزون لطلعة مستعجلة، بس بحركات بطيئة ومبالغ فيها.",
+      "en": "Act out getting ready in a rush, but do everything in exaggerated slow motion."
+    }
+  },
+  "story-r2-t4-v1": {
+    "title": {
+      "ar": "أربع جمل بس",
+      "en": "A Four-Sentence Adventure"
+    },
+    "text": {
+      "ar": "اخترعوا قصة عن طلعة خيالية. كل واحد يضيف جملة بالتناوب لين تصير أربع جمل.",
+      "en": "Invent a story about an imaginary outing, taking turns until you've told it in four sentences."
+    }
+  },
+  "story-r2-t4-v2": {
+    "title": {
+      "ar": "طبخة بخمس نجوم",
+      "en": "A Five-Star Disaster"
+    },
+    "text": {
+      "ar": "تخيلوا إن طبختكم خربت. كل واحد يخترع لها اسم كأنها طبق في مطعم فاخر.",
+      "en": "Imagine a cooking disaster. Each give it a name worthy of a fancy restaurant menu."
+    }
+  },
+  "story-r2-t4-v3": {
+    "title": {
+      "ar": "عذر ما يصدق",
+      "en": "The Most Ridiculous Excuse"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم تأخرتوا عن موعد، واخترعوا عذر مضحك من جملتين.",
+      "en": "Pretend you're late for an imaginary appointment and invent a funny two-sentence excuse."
+    }
+  },
+  "story-r2-t5-v1": {
+    "title": {
+      "ar": "أول سلام",
+      "en": "The Way We Said Hello"
+    },
+    "text": {
+      "ar": "إذا تذكرون، مثلوا كيف سلمتوا على بعض في أول لقاء، وقولوا وش كان يدور في بالكم.",
+      "en": "If you remember, recreate your first greeting and tell each other what was going through your mind."
+    }
+  },
+  "story-r2-t5-v2": {
+    "title": {
+      "ar": "قبل أول مكالمة",
+      "en": "Before That First Call"
+    },
+    "text": {
+      "ar": "تذكرون شي كنتوا ناوين تقولونه قبل أول مكالمة؟ كل واحد يشارك اللي يتذكره.",
+      "en": "Do you remember something you planned to say before your first phone call? Share what you recall."
+    }
+  },
+  "story-r2-t5-v3": {
+    "title": {
+      "ar": "أول خجل",
+      "en": "That Shy Little Moment"
+    },
+    "text": {
+      "ar": "إذا فيه موقف استحيتوا فيه من بعض في بداياتكم، مثلوه بخفة إذا كنتوا مرتاحين.",
+      "en": "If you remember a shy moment from your early days, recreate it playfully if you're both comfortable."
+    }
+  },
+  "story-r2-t6-v1": {
+    "title": {
+      "ar": "تحية ما يعرفها إلا إحنا",
+      "en": "Our Secret Handshake"
+    },
+    "text": {
+      "ar": "اخترعوا تحية خاصة بينكم من حركتين، تقدرون تستخدمونها متى ما ودكم.",
+      "en": "Invent a secret two-gesture greeting that belongs just to the two of you."
+    }
+  },
+  "story-r2-t6-v2": {
+    "title": {
+      "ar": "اسم طبختنا",
+      "en": "Name Our Signature Dish"
+    },
+    "text": {
+      "ar": "اختاروا طبخة ودكم تتقنونها سوا، واخترعوا لها اسم طريف.",
+      "en": "Choose a dish you'd love to master together and give it a playful name."
+    }
+  },
+  "story-r2-t6-v3": {
+    "title": {
+      "ar": "اسم لفريقنا",
+      "en": "A Name for Our Team"
+    },
+    "text": {
+      "ar": "كل واحد يقترح اسم لطيف لكم كفريق، وبعدين اختاروا اللي يعجبكم.",
+      "en": "Suggest a fun team name for the two of you, then pick your favorite."
+    }
+  },
+  "story-r2-t7-v1": {
+    "title": {
+      "ar": "وش هالصوت؟",
+      "en": "Guess That Household Sound"
+    },
+    "text": {
+      "ar": "كل واحد يقلد صوت شي في البيت، والثاني يحاول يعرف وش هو.",
+      "en": "Imitate the sound of something in your home and let your partner guess what it is."
+    }
+  },
+  "story-r2-t7-v2": {
+    "title": {
+      "ar": "جولة في بيتنا",
+      "en": "The Home Tour"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم مرشدين سياحيين، وكل واحد يقدم للثاني جولة في ركن يحبه من البيت.",
+      "en": "Pretend you're tour guides and give each other a tour of your favorite spot at home."
+    }
+  },
+  "story-r2-t7-v3": {
+    "title": {
+      "ar": "اختراع يستاهل التصفيق",
+      "en": "The Greatest Invention Ever"
+    },
+    "text": {
+      "ar": "كل واحد يختار غرض عادي من البيت ويسوق له كأنه أعظم اختراع في العالم.",
+      "en": "Pick an everyday object and pitch it as if it were the greatest invention in the world."
+    }
+  },
+  "story-r2-t8-v1": {
+    "title": {
+      "ar": "خمن طلبي",
+      "en": "Guess My Order"
+    },
+    "text": {
+      "ar": "كل واحد يمثل طلب شريكه المعتاد من المطعم بدون ما يقول اسم الأكلة، والثاني يخمن.",
+      "en": "Act out your partner's usual restaurant order without naming the dish, and let them guess."
+    }
+  },
+  "story-r2-t8-v2": {
+    "title": {
+      "ar": "جائزة القهوة",
+      "en": "And the Coffee Award Goes To…"
+    },
+    "text": {
+      "ar": "قولوا طلب قهوتكم المعتاد بصوت مقدم حفل يعلن اسم الفائز بجائزة.",
+      "en": "Announce your usual coffee order as if you were revealing the winner of a prestigious award."
+    }
+  },
+  "story-r2-t8-v3": {
+    "title": {
+      "ar": "مطعم على ذوقنا",
+      "en": "Our Imaginary Restaurant"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم بتفتحون مطعم يجمع أكلاتكم المفضلة. اخترعوا له اسم سوا.",
+      "en": "Imagine opening a restaurant serving all your favorite foods. Come up with a name together."
+    }
+  },
+  "story-r2-t9-v1": {
+    "title": {
+      "ar": "حماسك يضحكني",
+      "en": "That Excited Look"
+    },
+    "text": {
+      "ar": "إذا ودكم، كل واحد يقلد حماس شريكه قبل الطلعة بطريقة لطيفة ما تضايقه.",
+      "en": "If you're both up for it, affectionately imitate how your partner gets excited before an outing."
+    }
+  },
+  "story-r2-t9-v2": {
+    "title": {
+      "ar": "أنا أخطط لك",
+      "en": "I'll Plan for You"
+    },
+    "text": {
+      "ar": "بدلوا أدوار التخطيط. كل واحد يقترح طلعة يتوقع إنها على ذوق الثاني.",
+      "en": "Swap planning roles: each suggest an outing you think your partner would love."
+    }
+  },
+  "story-r2-t9-v3": {
+    "title": {
+      "ar": "صوت كرتوني",
+      "en": "A Cartoon Voice"
+    },
+    "text": {
+      "ar": "اختاروا عبارة دايم تقولونها لبعض، وكل واحد يقولها بصوت شخصية كرتونية من خياله.",
+      "en": "Pick a familiar phrase you say to each other and deliver it in your own cartoon voice."
+    }
+  },
+  "story-r2-t10-v1": {
+    "title": {
+      "ar": "فندق غريب",
+      "en": "The Strangest Hotel"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم وصلتم لفندق وغرفتكم شكلها غريب. مثلوا ردة فعلكم واخترعوا وش فيها.",
+      "en": "Imagine arriving at a hotel with a bizarre room. Act out your reactions and invent what's inside."
+    }
+  },
+  "story-r2-t10-v2": {
+    "title": {
+      "ar": "مدينة من خيالنا",
+      "en": "A City of Our Own"
+    },
+    "text": {
+      "ar": "كل واحد يخترع اسم مضحك لمدينة خيالية ممكن نسافر لها سوا.",
+      "en": "Invent a funny name for an imaginary city you'd travel to together."
+    }
+  },
+  "story-r2-t10-v3": {
+    "title": {
+      "ar": "شنطة مستحيلة",
+      "en": "The Impossible Packing List"
+    },
+    "text": {
+      "ar": "كل واحد يختار غرض عادي من حوله. تخيلوا إن هالغرضين كل اللي أخذتوه معكم في سفرة، وش بتسوون؟",
+      "en": "Choose one everyday object each. Imagine those are all you've packed for a trip. How would you manage?"
+    }
+  },
+  "story-r2-t11-v1": {
+    "title": {
+      "ar": "طلعة على آخر لحظة",
+      "en": "The Last-Minute Outing"
+    },
+    "text": {
+      "ar": "مثلوا كيف تتجهزون لطلعة جاية فجأة، وخلو التقليد لطيف ومضحك بدون إحراج.",
+      "en": "Act out getting ready for a surprise outing. Keep the imitation playful and kind."
+    }
+  },
+  "story-r2-t11-v2": {
+    "title": {
+      "ar": "بطل البيت",
+      "en": "Everyday Superheroes"
+    },
+    "text": {
+      "ar": "كل واحد يخترع لشريكه لقب بطل خارق يناسب شغلة يسويها كل يوم.",
+      "en": "Give your partner a superhero name based on something they do every day."
+    }
+  },
+  "story-r2-t11-v3": {
+    "title": {
+      "ar": "نشرة مزاجنا",
+      "en": "Today's Mood Forecast"
+    },
+    "text": {
+      "ar": "سووا نشرة جوية مضحكة عن مزاجكم اليوم، وكل واحد يضيف توقع حلو للثاني.",
+      "en": "Make a playful weather forecast for your moods today, including a kind prediction for each other."
+    }
+  },
+  "story-r2-t12-v1": {
+    "title": {
+      "ar": "خمن اللحن",
+      "en": "Name That Tune"
+    },
+    "text": {
+      "ar": "إذا ودكم، دندنوا لحن تعرفونه بصوت طريف وخلوا الثاني يخمنه.",
+      "en": "If you're both up for it, hum a familiar tune in a silly voice and let your partner guess it."
+    }
+  },
+  "story-r2-t12-v2": {
+    "title": {
+      "ar": "مشية الفائز",
+      "en": "The Victory Walk"
+    },
+    "text": {
+      "ar": "كل واحد يمثل كيف بيمشي لو جاه خبر إنه فاز بإجازة مفاجئة.",
+      "en": "Act out your victory walk after finding out you've won an unexpected vacation."
+    }
+  },
+  "story-r2-t12-v3": {
+    "title": {
+      "ar": "جائزة هالأسبوع",
+      "en": "This Week's Little Award"
+    },
+    "text": {
+      "ar": "كل واحد يخترع جائزة طريفة لإنجاز بسيط سواه شريكه هالأسبوع.",
+      "en": "Invent a playful award for a little achievement your partner made this week."
+    }
+  },
+  "story-r2-t13-v1": {
+    "title": {
+      "ar": "كيف كنا نتجهز؟",
+      "en": "Getting Ready Back Then"
+    },
+    "text": {
+      "ar": "إذا ودكم، مثلوا كيف كنتوا تتجهزون للطلعات في أول زواجكم.",
+      "en": "If you're in the mood, act out how you used to get ready for outings early in your marriage."
+    }
+  },
+  "story-r2-t13-v2": {
+    "title": {
+      "ar": "عبارة لها قصة",
+      "en": "The Story Behind Our Saying"
+    },
+    "text": {
+      "ar": "كل واحد يقول عبارة قديمة خاصة بينكم، والثاني يحاول يتذكر قصتها.",
+      "en": "Share an old phrase that's special to you both and let your partner recall the story behind it."
+    }
+  },
+  "story-r2-t13-v3": {
+    "title": {
+      "ar": "كأننا تو تعارفنا",
+      "en": "Nice to Meet You Again"
+    },
+    "text": {
+      "ar": "تخيلوا إنكم تو تعارفتوا، وكل واحد يسأل الثاني سؤال خفيف كأنه أول لقاء.",
+      "en": "Pretend you've just met and ask each other a playful first-meeting question."
+    }
+  },
+  "story-r2-t14-v1": {
+    "title": {
+      "ar": "مزحة للحين تضحكنا",
+      "en": "Still Funny After All This Time"
+    },
+    "text": {
+      "ar": "كل واحد يذكر مزحة قديمة بينكم ويقول ليه للحين تضحكه.",
+      "en": "Share an old inside joke and explain why it still makes you laugh."
+    }
+  },
+  "story-r2-t14-v2": {
+    "title": {
+      "ar": "نعيد اللقطة",
+      "en": "Recreate the Photo"
+    },
+    "text": {
+      "ar": "تذكروا صورة قديمة لكم وحاولوا تعيدون وقفتها من الذاكرة، بدون ما تحتاجون تتصورون.",
+      "en": "Remember an old photo of yourselves and try recreating the pose from memory. No camera needed."
+    }
+  },
+  "story-r2-t14-v3": {
+    "title": {
+      "ar": "مسلسل يومنا",
+      "en": "Our Everyday Sitcom"
+    },
+    "text": {
+      "ar": "لو يومكم العادي صار مسلسل كوميدي، وش العنوان اللي بتختارونه له؟",
+      "en": "If your everyday life became a sitcom, what title would you give it?"
+    }
   }
 };
 const playable = new Set(['story','mind','timed','afterhours']);
