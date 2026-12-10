@@ -117,6 +117,7 @@ struct NativeSessionView: View {
     @State private var endConfirmation = false
     @State private var privacyPaused = false
     @AccessibilityFocusState private var revealFocused: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -144,6 +145,8 @@ struct NativeSessionView: View {
                             else if session.phase == "doors" { doors(session) }
                             else if session.phase == "path" { pathChoice(session) }
                             else { revealed(session) }
+                            ProgressView(value: session.progress).tint(Color.sunset)
+                                .accessibilityLabel(t("تقدم الجولة", "Round progress"))
                             HStack {
                                 Text(t("مكتملة \(language.number(session.completed))", "\(session.completed) completed"))
                                 Spacer()
@@ -209,15 +212,15 @@ struct NativeSessionView: View {
 
     private func doors(_ session: NativeSession) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(t("أي باب نفتح؟", "Which door shall we open?")).font(.title2.bold())
-            Text(t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
+            Text(session.game == .timed ? t("اختاروا هديتكم", "Pick your mystery gift") : t("أي باب نفتح؟", "Which door shall we open?")).font(.title2.bold())
+            Text(session.game == .timed ? t("كل صندوق يخفي تحديًا مختلفًا. اختاروا واحد وخلّوا الباقي مفاجأة.", "Each box hides a different challenge. Pick one and leave the rest a mystery.") : t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
                 .foregroundStyle(.secondary)
             HStack {
                 ForEach(0..<NativeRules.doorCards(session).count, id: \.self) { choice in
-                    Button { model.door(choice) } label: {
+                    Button { withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.8)) { model.door(choice) } } label: {
                         VStack(spacing: 14) {
-                            Image(systemName: "door.left.hand.closed").font(.system(size: 45, weight: .ultraLight))
-                            Text([t("نلعب", "Play"), t("نسمع", "Listen"), session.completed >= 2 && session.index % 3 == 2 ? t("ضوء نادر", "Starlight") : t("نكتشف", "Discover")][choice])
+                            Image(systemName: session.game == .timed ? "gift.fill" : "door.left.hand.closed").font(.system(size: 45, weight: .ultraLight))
+                            Text(session.game == .timed ? language.number(choice + 1) : [t("نلعب", "Play"), t("نسمع", "Listen"), session.completed >= 2 && session.index % 3 == 2 ? t("ضوء نادر", "Starlight") : t("نكتشف", "Discover")][choice])
                         }.frame(maxWidth: .infinity, minHeight: 130)
                     }.buttonStyle(WorldButton(filled: false))
                 }
@@ -240,7 +243,7 @@ struct NativeSessionView: View {
                     Text(session.phase == "guess" ? t("وش تتوقع اختار شريكك؟", "What do you think your partner chose?") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
                         .font(.subheadline).foregroundStyle(.secondary)
                     ForEach(card.options ?? []) { option in
-                        Button(option.label.text(language)) { model.answer(option.id) }.buttonStyle(WorldButton(filled: false))
+                        Button(option.label.text(language)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.3)) { model.answer(option.id) } }.buttonStyle(WorldButton(filled: false))
                     }
                 case "write":
                     TextEditor(text: $draft).frame(minHeight: 100).padding(10)
@@ -321,7 +324,13 @@ struct NativeSessionView: View {
         VStack(alignment: .leading, spacing: 16) {
             if session.game == .mind || session.game == .sync {
                 let match = session.answers["husband"] == session.answers["wife"]
-                Text(match ? t("على نفس الموجة!", "On the same wave!") : t("اكتشفنا اختيارين", "Two choices to discover")).font(.title2.bold())
+                HStack(spacing: 12) {
+                    Image(systemName: match ? "sparkles" : "lightbulb").font(.system(size: 34)).foregroundStyle(Color.sunset)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(match ? t("عرفتها!", "You guessed it!") : t("طلعت مفاجأة!", "What a surprise!")).font(.title2.bold())
+                        Text(match ? t("تخمين صحيح", "Correct guess") : t("فرصة تعرفون بعض أكثر", "A chance to discover more")).font(.caption).foregroundStyle(.secondary)
+                    }
+                }
                 if session.game == .sync {
                     Text(t("هذي نتيجة اختيارات اللعبة، مو تقييم لعلاقتكم.", "This compares game choices. It is not an assessment of your relationship."))
                         .font(.footnote).foregroundStyle(.secondary)
@@ -331,7 +340,9 @@ struct NativeSessionView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(roleName(role, session: session)).font(.headline)
                     Text(answerText(session.answers[role] ?? "", card: session.card)).fixedSize(horizontal: false, vertical: true)
-                }
+                }.frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(12)
+                    .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
             }
             if session.game == .mind {
                 Text(t("نقاطكم \(language.number(session.points ?? 0)) · متتالية \(language.number(session.streak ?? 0))", "Your points: \(session.points ?? 0) · Streak: \(session.streak ?? 0)")).font(.subheadline).foregroundStyle(Color.sunset)
