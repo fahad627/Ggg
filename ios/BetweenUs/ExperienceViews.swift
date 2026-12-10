@@ -77,7 +77,10 @@ struct SetupSheet: View {
 
 struct NativeSessionView: View {
     @ObservedObject var model: AppModel
+    @ObservedObject var storefront: Storefront
     let language: Language
+    @State private var showPurchase = false
+    @State private var replayUnavailable = false
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     @State private var draft = ""
@@ -129,6 +132,7 @@ struct NativeSessionView: View {
                     .frame(maxWidth: 580)
                     .frame(maxWidth: .infinity)
                 }
+                .id(session.id + "-" + String(session.index))
                 .accessibilityHidden(scenePhase != .active || privacyPaused)
                 .allowsHitTesting(scenePhase == .active && !privacyPaused)
             }
@@ -147,6 +151,9 @@ struct NativeSessionView: View {
             Button(t("نُنهي ونحذف", "End and delete"), role: .destructive) { model.end() }
             Button(t("نكمّل", "Keep playing"), role: .cancel) {}
         }
+        .sheet(isPresented: $showPurchase) { PurchaseSheet(storefront: storefront, library: model.library, language: language) }
+        .alert(t("ما لقينا بطاقات مناسبة", "No matching cards"), isPresented: $replayUnavailable) { Button(t("تمام", "OK"), role: .cancel) {} }
+        .onChange(of: model.archive.session?.id) { _, _ in draft = ""; revealFocused = true; privacyPaused = false }
         .onChange(of: model.archive.session?.index) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.actor) { _, _ in draft = ""; revealFocused = true }
         .onChange(of: model.archive.session?.phase) { _, phase in if phase == "hidden" { draft = ""; revealFocused = true } }
@@ -158,9 +165,9 @@ struct NativeSessionView: View {
         VStack(spacing: 18) {
             Image(systemName: session.game.symbol).font(.system(size: 44, weight: .ultraLight)).foregroundStyle(Color.sky)
             Text(roleName(session.actor, session: session)).font(.title2.bold())
-            Text(session.game == .afterhours && !session.activityConsents.isEmpty ? t("سلّموا الجوال للطرف الثاني. يفتح بطاقته ويختار إذا ودّه يشارك.", "Pass the phone. Your partner opens the card and chooses whether to join.") : session.answers.isEmpty ? t("صاحب الدور يفتح البطاقة ويبدأ بالإجابة أو تنفيذ التحدي. شريكك يسمع، وتقدرون تشاركون بعدها.", "The player whose turn it is opens the card and answers or performs first. Your partner listens and may share afterwards.") : t("سلّموا الجوال للطرف الثاني. جوابه أو تخمينه هو المطلوب الحين، والجواب الأول مخفي.", "Pass the phone. Your partner answers or guesses now, while the first answer stays hidden."))
+            Text(!session.activityConsents.isEmpty ? t("سلّموا الجوال للطرف الثاني. يفتح بطاقته ويختار إذا ودّه يشارك.", "Pass the phone. Your partner opens the card and chooses whether to join.") : session.answers.isEmpty ? t("صاحب الدور يفتح البطاقة ويبدأ بالإجابة أو تنفيذ التحدي. شريكك يسمع، وتقدرون تشاركون بعدها.", "The player whose turn it is opens the card and answers or performs first. Your partner listens and may share afterwards.") : t("سلّموا الجوال للطرف الثاني. جوابه أو تخمينه هو المطلوب الحين، والجواب الأول مخفي.", "Pass the phone. Your partner answers or guesses now, while the first answer stays hidden."))
                 .multilineTextAlignment(.center).foregroundStyle(.secondary)
-            Button(roleName(session.actor, session: session)) { model.reveal() }
+            Button(roleName(session.actor, session: session)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { model.reveal() } }
                 .buttonStyle(WorldButton())
                 .accessibilityFocused($revealFocused)
                 .accessibilityIdentifier("native-reveal-card")
@@ -173,7 +180,7 @@ struct NativeSessionView: View {
             Text(session.game == .timed ? t("كل صندوق يخفي تحديًا مختلفًا. اختاروا واحد وخلّوا الباقي مفاجأة.", "Each box hides a different challenge. Pick one and leave the rest a mystery.") : t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
                 .foregroundStyle(.secondary)
             HStack {
-                ForEach(0..<NativeRules.doorCards(session).count, id: \.self) { choice in
+                ForEach(0..<NativeRules.doorCards(session, history: model.archive.history).count, id: \.self) { choice in
                     Button { withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.8)) { model.door(choice) } } label: {
                         VStack(spacing: 14) {
                             Image(systemName: session.game == .timed ? "gift.fill" : "door.left.hand.closed").font(.system(size: 45, weight: .ultraLight))
@@ -182,7 +189,7 @@ struct NativeSessionView: View {
                     }.buttonStyle(WorldButton(filled: false))
                 }
             }
-            if !session.route.isEmpty { Text(t("طريقكم تغيّر \(language.number(session.route.count)) مرة", "Your route has changed \(session.route.count) times")).font(.footnote).foregroundStyle(.secondary) }
+            if session.game != .timed && !session.route.isEmpty { Text(t("طريقكم تغيّر \(language.number(session.route.count)) مرة", "Your route has changed \(session.route.count) times")).font(.footnote).foregroundStyle(.secondary) }
         }.worldPanel()
     }
 
@@ -244,7 +251,7 @@ struct NativeSessionView: View {
                         .buttonStyle(WorldButton())
                 case "running": running(session)
                 default:
-                    Button(t("خلصنا هاللحظة", "We shared this moment")) { model.next(done: true) }.buttonStyle(WorldButton())
+                    Button(t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
                 }
             }.worldPanel()
         }
@@ -284,6 +291,20 @@ struct NativeSessionView: View {
         }.frame(maxWidth: .infinity)
     }
 
+    private func individualScores(_ session: NativeSession) -> some View {
+        HStack(spacing: 12) {
+            ForEach(["husband", "wife"], id: \.self) { role in
+                VStack(spacing: 4) {
+                    Text(roleName(role, session: session)).font(.subheadline.weight(.semibold))
+                    Text("\(language.number(session.guessPoints?[role] ?? 0)) / \(language.number(session.guessAttempts?[role] ?? 0))")
+                        .font(.title2.bold()).monospacedDigit()
+                    Text(t("تخمين صحيح", "Correct guesses")).font(.caption).foregroundStyle(.secondary)
+                }.frame(maxWidth: .infinity).padding(10)
+                    .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
+            }
+        }
+    }
+
     private func pairResult(_ session: NativeSession) -> some View {
         VStack(alignment: .leading, spacing: 16) {
             if session.game == .mind || session.game == .sync {
@@ -295,11 +316,11 @@ struct NativeSessionView: View {
                         Text(match ? t("تخمين صحيح", "Correct guess") : t("فرصة تعرفون بعض أكثر", "A chance to discover more")).font(.caption).foregroundStyle(.secondary)
                     }
                 }
-                if session.game == .sync {
+                if session.game == .sync || session.game == .mind {
                     Text(t("هذي نتيجة اختيارات اللعبة، مو تقييم لعلاقتكم.", "This compares game choices. It is not an assessment of your relationship."))
                         .font(.footnote).foregroundStyle(.secondary)
                 }
-            } else { Text(t("كلامكم سوا", "Your words together")).font(.title2.bold()) }
+            } else { Text(t("اختياراتكم سوا", "Your choices together")).font(.title2.bold()) }
             ForEach(["husband", "wife"], id: \.self) { role in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(roleName(role, session: session)).font(.headline)
@@ -312,8 +333,9 @@ struct NativeSessionView: View {
                     .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
             }
             if session.game == .mind {
+                individualScores(session)
                 Text(t("نقاطكم \(language.number(session.points ?? 0)) · متتالية \(language.number(session.streak ?? 0))", "Your points: \(session.points ?? 0) · Streak: \(session.streak ?? 0)")).font(.subheadline).foregroundStyle(Color.sunset)
-                if (session.bestStreak ?? 0) >= 3 && session.bonusAccepted != true && session.cards.count < (session.reserve?.count ?? 0) {
+                if session.dailyKey == nil && (session.bestStreak ?? 0) >= 3 && session.bonusAccepted != true && session.cards.count < (session.reserve?.count ?? 0) {
                     Button(t("نضيف جولة مكافأة؟", "Add a bonus round?")) { model.bonus() }.buttonStyle(WorldButton(filled: false))
                 }
             }
@@ -398,7 +420,27 @@ struct NativeSessionView: View {
                 Button(t("امسحوا الرسائل المحفوظة", "Delete saved messages")) { model.erasePrivateAnswers() }
                     .buttonStyle(WorldButton(filled: false))
             }
-            Button(t("نرجع لعالمنا", "Back to our world")) { model.pause() }.buttonStyle(WorldButton())
+            if session.game == .mind {
+                individualScores(session)
+                if let attempts = session.guessAttempts, (attempts["husband"] ?? 0) > 0,
+                   attempts["husband"] == attempts["wife"] {
+                    let husband = session.guessPoints?["husband"] ?? 0
+                    let wife = session.guessPoints?["wife"] ?? 0
+                    Text(husband == wife ? t("تعادل جميل! فزتوا بالوناسة.", "A lovely tie! Fun wins.") : t("الفائز بالتخمين: \(roleName(husband > wife ? "husband" : "wife", session: session))", "Guessing winner: \(roleName(husband > wife ? "husband" : "wife", session: session))")).font(.headline)
+                    Text(t("نتيجة لعب فقط، مو مقياس لعلاقتكم.", "Just a game score, not a measure of your relationship.")).font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            if session.completed > 0 {
+                Button(t("جولة ثانية بأسئلة جديدة", "Play again with new cards")) {
+                    model.start(session.game, unlocked: storefront.unlocked)
+                    if model.issue == "filtered" { replayUnavailable = true }
+                }.buttonStyle(WorldButton())
+                if !storefront.unlocked {
+                    Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { showPurchase = true }
+                        .buttonStyle(WorldButton(filled: false))
+                }
+            }
+            Button(t("نرجع لعالمنا", "Back to our world")) { model.pause() }.buttonStyle(WorldButton(filled: false))
             Button(t("نحذف تفاصيل الجلسة", "Delete session details")) { model.end() }.buttonStyle(WorldButton(filled: false))
         }.multilineTextAlignment(.center)
     }
