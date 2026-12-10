@@ -491,14 +491,36 @@ enum NativeRules {
             let stages = Set(ordered.map(\.stage)).sorted()
             guard !stages.isEmpty else { return nil }
             let target = min(ordered.count, max(settings.rounds, stages.count))
-            var buckets = stages.map { stage in ordered.filter { $0.stage == stage } }
-            var chosen: [LibraryCard] = []
-            while chosen.count < target {
-                for index in buckets.indices where !buckets[index].isEmpty && chosen.count < target {
-                    chosen.append(buckets[index].removeFirst())
+            var quotas = stages.map { _ in 0 }
+            let capacities = stages.map { stage in ordered.filter { $0.stage == stage }.count }
+            var remaining = target
+            while remaining > 0 {
+                for index in stages.indices where quotas[index] < capacities[index] && remaining > 0 {
+                    quotas[index] += 1
+                    remaining -= 1
                 }
             }
-            selected = chosen.sorted { $0.stage < $1.stage }
+            var chosen: [LibraryCard] = []
+            for index in stages.indices {
+                var available = ordered.filter { $0.stage == stages[index] }
+                for _ in 0..<quotas[index] {
+                    let previous = chosen.last
+                    let fresh = available.filter { seen[$0.id] == nil }
+                    var candidates = fresh.isEmpty ? available : fresh
+                    // Each new story opens with a playful private choice when possible.
+                    if chosen.isEmpty && game == .story {
+                        let introductions = candidates.filter { $0.intro == true }
+                        if !introductions.isEmpty { candidates = introductions }
+                    }
+                    // Prefer a change of interaction and emotional theme, without crossing stages.
+                    let next = candidates.max { left, right in
+                        rhythmScore(left, after: previous, game: game) < rhythmScore(right, after: previous, game: game)
+                    } ?? available[0]
+                    chosen.append(next)
+                    available.removeAll { $0.id == next.id }
+                }
+            }
+            selected = chosen
         } else {
             selected = Array(ordered.prefix(max(1, settings.rounds)))
         }
@@ -508,14 +530,30 @@ enum NativeRules {
         return session
     }
 
+    private static func rhythmScore(_ card: LibraryCard, after previous: LibraryCard?, game: NativeGame) -> Int {
+        guard let previous else {
+            return game == .story && card.intro == true ? 8 : (card.kind == "question" ? 2 : 0)
+        }
+        let shared = Set(card.tags).intersection(previous.tags)
+        var score = card.kind == previous.kind ? 0 : 4
+        if shared.isEmpty { score += 3 }
+        // Romance and appreciation stay warm, but avoid a run of identical prompts.
+        if card.tags.contains("play") && !previous.tags.contains("play") { score += 2 }
+        if card.tags.contains("appreciation") && !previous.tags.contains("appreciation") { score += 2 }
+        if card.tags.contains("romance") && !previous.tags.contains("romance") && card.stage >= 3 { score += 1 }
+        return score
+    }
+
     static func prioritize(_ session: inout NativeSession) {
         guard let current = session.card, !(session.index == 0 && current.intro == true) else { return }
         let pathTags = session.journeyPath == "play" ? ["play", "adventure"] : session.journeyPath == "heart" ? ["memories", "appreciation", "support"] : session.journeyPath == "wonder" ? ["plans", "expression", "dreams"] : []
         let used = Set(session.cards.map(\.id))
-        let role = session.index % 2 == 0 ? "husband" : "wife"
+        let role = session.firstRole == "husband" ? "wife" : "husband"
+        let previous = session.index > 0 ? session.cards[session.index - 1] : nil
         func score(_ card: LibraryCard) -> Int {
             let avoided = card.tags.reduce(0) { $0 + (session.skippedTags?[$1] ?? 0) }
-            return (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 4) - avoided * 2
+            let rhythm = [.story, .afterhours].contains(session.game) ? rhythmScore(card, after: previous, game: session.game) : 0
+            return rhythm + (Set(card.tags).isDisjoint(with: pathTags) ? 0 : 2) - avoided * 3
         }
         var best = current
         for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) {
@@ -527,7 +565,8 @@ enum NativeRules {
     static func doorCards(_ session: NativeSession) -> [LibraryCard] {
         let used = Set(session.cards.prefix(session.index).map(\.id))
         var available = (session.reserve ?? Array(session.cards.dropFirst(session.index))).filter {
-            !used.contains($0.id) && ["either", "together", session.actor].contains($0.role)
+            !used.contains($0.id) && ["either", "together", session.actor].contains($0.role) &&
+            (session.game != .timed || $0.stage == session.stage)
         }
         var result: [LibraryCard] = []
         for kind in ["action", "question", "question"] {
