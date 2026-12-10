@@ -114,6 +114,7 @@ self.addEventListener('fetch',e=>{
  if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
  const url=new URL(e.request.url);
  if(!url.href.startsWith(self.registration.scope))return;
+ if(e.request.mode!=='navigate'&&(e.request.cache==='reload'||e.request.cache==='no-store'))return;
  if(e.request.mode==='navigate'){
    e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Navigation unavailable');return r}).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return;
  }

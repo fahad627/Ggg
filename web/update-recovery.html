@@ -8,6 +8,15 @@
   const expected = document.documentElement.dataset.build;
   const status = document.getElementById('status'), retry = document.getElementById('retry');
   let running = false;
+  async function openCurrent() {
+    const abort = new AbortController(), timer=setTimeout(() => abort.abort(),8000);
+    try {
+      // Refresh the HTTP cache too, including browsers with workers disabled.
+      const response=await fetch('./',{cache:'reload',signal:abort.signal});
+      if(!response.ok || !(await response.text()).includes('data-build="'+expected+'"')) throw Error('shell-not-current');
+      location.replace(new URL('./',location.href));
+    } finally {clearTimeout(timer);}
+  }
   function version(worker) {
     return new Promise(resolve => {
       if (!worker) return resolve(null);
@@ -23,18 +32,18 @@
     status.textContent = 'نحدّث ملفات اللعبة، وبيانات لعبكم تبقى محفوظة.';
     try {
       if (!navigator.onLine) throw Error('offline');
-      if (!('serviceWorker' in navigator)) {location.replace(new URL('./', location.href));return;}
+      if (!('serviceWorker' in navigator)) {await openCurrent();return;}
       let registration, timer;
       try {registration = await Promise.race([
         navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'}).then(async item => {await item.update();return item;}),
         new Promise((_, reject) => {timer=setTimeout(() => reject(Error('registration-timeout')),20000);})
       ]);}
-      catch (error) {if (!navigator.serviceWorker.controller) {location.replace(new URL('./', location.href));return;}throw error;}
+      catch (error) {if (!navigator.serviceWorker.controller) {await openCurrent();return;}throw error;}
       finally {clearTimeout(timer);}
       const deadline = Date.now() + 20000;
       while (Date.now() < deadline) {
         registration.waiting?.postMessage({type: 'BETWEEN_SKIP_WAITING'});
-        if (await version(registration.active) === expected) {location.replace(new URL('./', location.href));return;}
+        if (await version(registration.active) === expected) {await openCurrent();return;}
         await new Promise(resolve => setTimeout(resolve, 200));
       }
       throw Error('update-timeout');
