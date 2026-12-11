@@ -783,7 +783,7 @@ enum NativeRules {
         "afterhours-044": (.init(ar: "تفصيل منّك", en: "A little detail"), .init(ar: "كل واحد يقول للثاني تفصيل صغير لاحظه فيه الليلة وعجبه، ويقول ليه. خلوها ملاحظة صادقة تخصه هو.", en: "Each tell your partner one small detail you noticed and liked about them tonight, and why. Make it something sincere and personal.")),
         "afterhours-045": (.init(ar: "أقول لك على راحتي", en: "Speaking freely"), .init(ar: "وش يخلّيك ترتاح وتقول لي وش ودك فيه، من غير ما تشيل هم ردة فعلي؟", en: "What helps you feel comfortable telling me what you want without worrying about my reaction?")),
         "afterhours-054": (.init(ar: "نطوّل شوي؟", en: "Stay a little longer?"), .init(ar: "كيف ودك أسألك إذا تبي نطوّل جلستنا شوي، من غير ما تحس إنك لازم توافق؟", en: "How would you like me to ask if you want to stay together a little longer, without feeling you have to say yes?")),
-        "afterhours-055": (.init(ar: "عنوان لليلتنا", en: "A title for tonight"), .init(ar: "لو هالليلة لها عنوان من كلمتين، وش بتسميها؟ قول لي ليه اخترته.", en: "If tonight had a two-word title, what would you call it? Tell me why."))
+        "afterhours-055": (.init(ar: "شي يذكّرك فيني", en: "A little reminder of me"), .init(ar: "وش غرض من أغراض البيت يذكّرك فيني حتى وإحنا بعيد عن بعض؟ وش سالفته؟", en: "What ordinary thing at home reminds you of me when we’re apart? What’s the story behind it?"))
     ]
 
     private static let saudiChoices: [String: (Localized, Localized, [Localized])] = [
@@ -1085,7 +1085,7 @@ enum NativeRules {
     // Story variants belong to the same editorial idea, even when their words differ.
     // These pairs are editorially authored, not generated from the couple's answers.
     private static let storyLinks: [String: (String, Localized)] = [
-        "story-r1-t1-v1": ("story-r2-t2-v3", .init(ar: "حوّلوا اختياركم قبل شوي إلى إعلان للسهرة.", en: "Turn your previous choice into an advert for tonight.")),
+        "story-r1-t1-v1": ("story-r2-t2-v3", .init(ar: "بعد ما طلعتوا من جو الاجتماع، سوّوا إعلان للسهرة.", en: "Now that you’ve escaped the meeting, make an advert for tonight.")),
         "story-r1-t2-v1": ("story-r2-t1-v1", .init(ar: "خلّوا لغة العيون تصير لقطة مضحكة.", en: "Turn that look into a funny snapshot.")),
         "story-r1-t3-v1": ("story-r2-t2-v1", .init(ar: "بعد الجائزة، حان وقت تقديم صاحبها!", en: "After the award, introduce its winner!")),
         "story-r1-t1-v3": ("story-r2-t2-v1", .init(ar: "قدّموا فريقكم بعد ما اخترتوا اسمه.", en: "Introduce your team after choosing its name.")),
@@ -1095,7 +1095,12 @@ enum NativeRules {
         "story-r3-t1-v1": ("story-r4-t3-v1", .init(ar: "قبل ما تختارون المشوار، شوفوا إذا تعرفون وين يروق الثاني.", en: "Before picking an outing, see if you know where your partner unwinds.")),
         "story-r6-t2-v1": ("story-r5-t2-v1", .init(ar: "الحين خلوا التقدير يصير موقفًا حقيقيًا تتذكرونه.", en: "Now bring that appreciation to life with a real memory.")),
         "story-r9-t4-v1": ("story-r10-t3-v1", .init(ar: "حوّلوا الكلام إلى طريقة استقبال تعجبكم الاثنين.", en: "Turn those words into a welcome you both enjoy.")),
-        "story-r11-t1-v1": ("story-r12-t3-v1", .init(ar: "من الكلام عن الحب إلى كلمة تقولونها لبعض.", en: "From talking about love to saying it to each other."))
+        "story-r11-t1-v1": ("story-r12-t3-v1", .init(ar: "من الكلام عن الحب إلى كلمة تقولونها لبعض.", en: "From talking about love to saying it to each other.")),
+        "story-r6-t5-v1": ("story-r5-t10-v1", .init(ar: "بعد ما عرفتوا وش يشجع كل واحد، تذكروا مرة جربتوا شي سوا.", en: "Now that you know what encourages each of you, recall a time you tried something together.")),
+        "story-r6-t2-v2": ("story-r5-t5-v3", .init(ar: "من موقف حسّيتوا فيه إنكم مسموعين، خلّونا ننتبه لطريقة سماع بعض.", en: "From a moment of feeling heard, notice how you each listen.")),
+        "story-r9-t2-v2": ("story-r10-t7-v3", .init(ar: "بعد إشارة الجلسة سوا، قولوا لبعض وش لفتة حنان تحبونها.", en: "After choosing a signal for time together, share a caring gesture you each enjoy.")),
+        "story-r11-t6-v3": ("story-r12-t9-v2", .init(ar: "خلّوا راحتكم واختياركم يمتد حتى بعد اللعبة.", en: "Keep that same freedom of choice after the game ends.")),
+        "story-r11-t2-v2": ("story-r12-t4-v2", .init(ar: "عرفتوا وش يوصل الشوق؛ الحين اسألوا بعض وش يناسب هاللحظة.", en: "You’ve talked about what makes you feel missed; now ask what feels right in this moment."))
     ]
 
     static func linkNextRound(_ session: inout NativeSession, previous: LibraryCard, history: [String]) {
