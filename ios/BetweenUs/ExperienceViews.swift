@@ -161,7 +161,7 @@ struct NativeSessionView: View {
                         Button(t("نكشف الاختيار", "Reveal the choice")) { model.revealMindChoice() }
                             .buttonStyle(WorldButton()).accessibilityIdentifier("native-mind-reveal")
                     } else {
-                        Text(session.game == .mind ? t("\(roleName(session.actor, session: session)) يختار بالسر، والثاني لا يطالع.", "\(roleName(session.actor, session: session)) reads the question as their own and chooses in secret. No peeking!") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
+                        Text(session.game == .mind ? t("\(roleName(session.actor, session: session)) يقرأ السؤال كأنه عن نفسه ويختار بالسر. الثاني لا يطالع.", "\(roleName(session.actor, session: session)) reads the question as their own and chooses in secret. No peeking!") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
                             .font(.subheadline).foregroundStyle(.secondary)
                         ForEach(card.options ?? []) { option in
                             Button(option.label.text(language)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { model.answer(option.id) } }
