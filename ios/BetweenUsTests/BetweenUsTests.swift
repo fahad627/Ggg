@@ -307,6 +307,25 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertTrue(NativeRules.requiresConsent(cards["afterhours-012"]))
     }
 
+    func testNativeQualityReplacementsAndStoryLink() throws {
+        let library = try NativeRules.library()
+        let cards = Dictionary(uniqueKeysWithValues: library.map { ($0.id, $0) })
+        XCTAssertTrue(cards["story-r2-t3-v3"]?.text.ar.contains("رقم زوجي") == true)
+        XCTAssertEqual(cards["story-r11-t2-v1"]?.stage, 5)
+        XCTAssertTrue(NativeRules.requiresConsent(cards["story-r10-t12-v1"]))
+        XCTAssertTrue(NativeRules.requiresConsent(cards["afterhours-012"]))
+        let previous = try XCTUnwrap(cards["story-r11-t6-v3"])
+        let current = try XCTUnwrap(cards["story-r12-t3-v1"])
+        let linked = try XCTUnwrap(cards["story-r12-t9-v2"])
+        var session = NativeSession(game: .story, settings: PlayerSettings(), cards: [previous, current])
+        session.index = 1
+        session.reserve = [previous, current, linked]
+        NativeRules.linkNextRound(&session, previous: previous, history: [])
+        XCTAssertEqual(session.card?.id, linked.id)
+        XCTAssertNotNil(session.roundBridge)
+        XCTAssertTrue(NativeRules.requiresConsent(session.card))
+    }
+
     func testCrossGameConceptGroupsUseExistingCards() throws {
         let library = try NativeRules.library()
         let ids = Set(library.map(\.id))
@@ -372,6 +391,25 @@ final class BetweenUsTests: XCTestCase {
         model.analyticsConsent(false)
         XCTAssertNil(model.archive.session?.funFeedback)
         XCTAssertTrue(model.archive.events?.isEmpty == true)
+    }
+
+    @MainActor
+    func testNeutralFeedbackDoesNotCountAsNegative() throws {
+        let model = AppModel(persistLocally: false)
+        model.analyticsConsent(true)
+        model.archive.settings.rounds = 1
+        model.start(.mind, unlocked: false)
+        let option = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
+        model.answer(option)
+        model.revealMindChoice()
+        model.judgeMind(correct: true)
+        model.rateFun("invalid")
+        XCTAssertNil(model.archive.session?.funFeedback)
+        model.rateFun("neutral")
+        model.rateFun("low")
+        XCTAssertEqual(model.archive.session?.funFeedback, "neutral")
+        XCTAssertEqual(model.archive.events?.filter { $0.name == "session_fun_neutral" }.count, 1)
+        XCTAssertEqual(model.archive.events?.filter { $0.name == "session_fun_low" }.count, 0)
     }
 
     func testMysteryBoxesStayWithinCurrentStage() throws {
