@@ -58,12 +58,15 @@ final class AppModel: ObservableObject {
         persist()
     }
 
-    func rateFun(_ enjoyable: Bool) {
-        guard archive.settings.analyticsEnabled == true, var session = archive.session,
+    func rateFun(_ enjoyable: Bool) { rateFun(enjoyable ? "high" : "low") }
+
+    func rateFun(_ rating: String) {
+        guard ["high", "neutral", "low"].contains(rating),
+              archive.settings.analyticsEnabled == true, var session = archive.session,
               session.isFinished, session.completed > 0, session.funFeedback == nil else { return }
-        session.funFeedback = enjoyable ? "high" : "low"
+        session.funFeedback = rating
         archive.session = session
-        log(enjoyable ? "session_fun_high" : "session_fun_low", game: session.game)
+        log("session_fun_" + rating, game: session.game)
         persist()
     }
 
