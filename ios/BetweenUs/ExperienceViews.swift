@@ -147,7 +147,7 @@ struct NativeSessionView: View {
                     }
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
                     if session.game != .mind && card.kind == "question" && card.role == "either" {
-                        Text(t("\(roleName(session.otherRole, session: session)) يقرأ السؤال، و\(roleName(session.actor, session: session)) يجاوب أول. إذا ودكم بدّلوا.", "\(roleName(session.otherRole, session: session)) reads the question; \(roleName(session.actor, session: session)) answers first. Swap if you like.")).font(.caption).foregroundStyle(.secondary)
+                        Text(t("السؤال بصوت \(roleName(session.otherRole, session: session))، والجواب أول من \(roleName(session.actor, session: session)).", "\(roleName(session.otherRole, session: session)) asks; \(roleName(session.actor, session: session)) answers first.")).font(.caption).foregroundStyle(.secondary)
                     }
                     Text(card.text.text(language)).font(.title3).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("native-card-prompt")
@@ -161,7 +161,7 @@ struct NativeSessionView: View {
                         Button(t("نكشف الاختيار", "Reveal the choice")) { model.revealMindChoice() }
                             .buttonStyle(WorldButton()).accessibilityIdentifier("native-mind-reveal")
                     } else {
-                        Text(session.game == .mind ? t("اقروا السؤال كأنه على لسان صاحب الاختيار. صاحب الاختيار يضغط جوابه بالسر، والثاني ينتظر.", "Read the question from the chooser’s perspective. The chooser taps their answer privately while their partner waits.") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
+                        Text(session.game == .mind ? t("\(roleName(session.actor, session: session)) يختار بالسر، والثاني لا يطالع.", "\(roleName(session.actor, session: session)) reads the question as their own and chooses in secret. No peeking!") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
                             .font(.subheadline).foregroundStyle(.secondary)
                         ForEach(card.options ?? []) { option in
                             Button(option.label.text(language)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { model.answer(option.id) } }
@@ -238,7 +238,7 @@ struct NativeSessionView: View {
                         }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
                             .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                     }
-                    Button(t("اللي بعده", "Next")) { model.next(done: true) }.buttonStyle(WorldButton())
+                    Button(card.kind == "action" ? t("خلصنا التحدي", "Challenge done") : t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
                         .accessibilityIdentifier("native-next-round")
                 }
             }.worldPanel()
@@ -458,7 +458,7 @@ struct NativeSessionView: View {
                     }
                 }
                 if !storefront.unlocked && session.weeklyKey == nil && session.dailyKey == nil {
-                    Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { model.log("paywall_viewed"); showPurchase = true }
+                    Button(t("افتحوا باقي البطاقات · شراء مرة وحدة", "Unlock more cards · One-time purchase")) { model.log("paywall_viewed"); showPurchase = true }
                         .buttonStyle(WorldButton(filled: false))
                 }
             }
@@ -484,7 +484,7 @@ struct NativeSessionView: View {
         switch session.game {
         case .story:
             if session.completed == session.cards.count && Set(session.cards.map(\.stage)).count == 5 {
-                return t("وصلتوا لنهاية الجزر الخمس! إذا ودكم، كل واحد يقول للثاني شي جديد عرفه عنه الليلة، وبعدها خذوا وقتكم سوا.", "You reached the end of all five islands! If you like, each share one new thing you learned about your partner tonight, then enjoy your time together.")
+                return t("وصلتوا آخر جزيرة. إذا ودكم، كل واحد يقول للثاني: أحلى شي اكتشفته فيك الليلة هو… وبعدها خلّوا الجوال على جنب.", "You made it through all five islands. If you like, each finish this sentence: The loveliest thing I discovered about you tonight was… Then put the phone aside.")
             }
             return t("قبل تقفلون الجوال، إذا ودكم كل واحد يختار لحظة من حكايتكم الليلة ويقول ليه علقت معه.", "Before putting the phone away, each pick a moment from tonight’s story and say why it stayed with you, if you like.")
         case .mind:
