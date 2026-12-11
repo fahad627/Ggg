@@ -147,7 +147,7 @@ struct NativeSessionView: View {
                     }
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
                     if session.game != .mind && card.kind == "question" && card.role == "either" {
-                        Text(t("\(roleName(session.actor, session: session)) يبدأ بالإجابة، والطرف الثاني يسمع. تقدرون تبدّلون بعدها.", "\(roleName(session.actor, session: session)) answers first while their partner listens. Then you can swap.")).font(.caption).foregroundStyle(.secondary)
+                        Text(t("\(roleName(session.otherRole, session: session)) يقرأ السؤال، و\(roleName(session.actor, session: session)) يجاوب أول. إذا ودكم بدّلوا.", "\(roleName(session.otherRole, session: session)) reads the question; \(roleName(session.actor, session: session)) answers first. Swap if you like.")).font(.caption).foregroundStyle(.secondary)
                     }
                     Text(card.text.text(language)).font(.title3).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("native-card-prompt")
@@ -456,8 +456,6 @@ struct NativeSessionView: View {
                             if model.issue == "filtered" { replayUnavailable = true }
                         }.buttonStyle(WorldButton(filled: false))
                     }
-                } else {
-                    Text(t("إذا اكتفيتوا، خلّوا الجوال على جنب واستمتعوا بباقي الليلة.", "If you've had enough, put the phone aside and enjoy the rest of your evening.")).font(.footnote).foregroundStyle(.secondary)
                 }
                 if !storefront.unlocked && session.weeklyKey == nil && session.dailyKey == nil {
                     Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { model.log("paywall_viewed"); showPurchase = true }
@@ -468,8 +466,9 @@ struct NativeSessionView: View {
                 if session.funFeedback == nil {
                     Text(t("استانستوا؟", "Did you have fun?")).font(.subheadline.weight(.semibold))
                     HStack {
-                        Button(t("وناسة", "Fun")) { model.rateFun(true) }.buttonStyle(WorldButton(filled: false))
-                        Button(t("عادية", "Just okay")) { model.rateFun(false) }.buttonStyle(WorldButton(filled: false))
+                        Button(t("وناسة", "Fun")) { model.rateFun("high") }.buttonStyle(WorldButton(filled: false))
+                        Button(t("عادية", "Just okay")) { model.rateFun("neutral") }.buttonStyle(WorldButton(filled: false))
+                        Button(t("ما ناسبتنا", "Not for us")) { model.rateFun("low") }.buttonStyle(WorldButton(filled: false))
                     }
                     Text(t("اختياري · محفوظ على جهازكم فقط", "Optional · stays on this device")).font(.caption).foregroundStyle(.secondary)
                 } else {
