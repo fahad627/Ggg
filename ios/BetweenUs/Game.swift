@@ -809,6 +809,22 @@ enum NativeRules {
         "mind-054": (.init(ar: "أي طريق؟", en: "Which route?"), .init(ar: "إذا قدامنا ثلاث طرق لنفس المكان، وش غالبًا بختار؟", en: "If we had three routes to the same place, which one would I usually choose?"), [.init(ar: "أسرع طريق", en: "The quickest route"), .init(ar: "الطريق اللي منظره أحلى", en: "The most scenic route"), .init(ar: "الطريق اللي زحمته أقل", en: "The least congested route")])
     ]
 
+    // Reviewed cross-game overlap replacements. Preserve existing metadata and access.
+    private static let distinctExperienceEdits: [String: (Localized, Localized)] = [
+        "timed-025": (.init(ar: "مذيع الجو", en: "Weather reporter"), .init(ar: "كل واحد يقدّم نشرة جوية عن مزاجه اليوم، كأنه مذيع: وش السحب اللي راحت وش الشي اللي خلّى يومه يصفى؟ خلّوها خفيفة.", en: "Each give a weather report for your mood today, like a presenter: what clouds have passed and what brightened your day? Keep it light.")),
+        "afterhours-022": (.init(ar: "تفاصيل ما تنقال", en: "The little things"), .init(ar: "وش تفصيل في يومي تحب تسمع عنه حتى لو أشوفه شي عادي؟", en: "What detail of my day do you enjoy hearing about, even when I think it’s nothing special?")),
+        "story-r11-t2-v1": (.init(ar: "غزل بلا مناسبة", en: "Just because"), .init(ar: "وش كلمة أو اسم دلع تحب تسمعه مني فجأة من غير مناسبة؟ وش يخليه مميز عندك؟", en: "What affectionate word or nickname would you love to hear from me unexpectedly, for no particular reason? What makes it special to you?")),
+        "story-r10-t12-v1": (.init(ar: "شي نخليه لنا", en: "Something just for us"), .init(ar: "إذا ودكم، اختاروا ذكرى رومانسية تخصكم ما تحتاجون تحكون تفاصيلها لأحد. كل واحد يقول للثاني وش يحب في هالذكرى.", en: "If you both like, choose a romantic memory that belongs just to you. Each say what you love about it, without sharing any details you prefer to keep private.")),
+        "story-r12-t8-v3": (.init(ar: "رسالة للمرة الجاية", en: "For next time"), .init(ar: "كل واحد يقترح سؤال ما انسأل الليلة ووده يسمع جوابه بالمرة الجاية. قولوا السؤال بس، وخلو الجواب لوقته.", en: "Each suggest a question you wish had come up tonight. Say only the question, and save the answer for another time.")),
+        "story-r12-t12-v1": (.init(ar: "خاتمة بنظرة", en: "One last look"), .init(ar: "إذا يناسبكم الاثنين، طالعوا بعض شوي وقولوا كلمة توصف اللي ودكم يبقى من هاللحظة. عادي تكتفون بالكلام.", en: "If you both feel comfortable, share a look and say one word for what you hope stays with you from this moment. Words alone are fine.")),
+        "story-r2-t3-v3": (.init(ar: "ترجمة فورية", en: "Live translation"), .init(ar: "واحد يسوي أصوات كأنه يتكلم لغة من اختراعه، والثاني يترجمها بجملة مضحكة من عنده. بعدها بدّلوا.", en: "One speaks a made-up language using silly sounds; the other invents a funny translation. Then switch.")),
+        "afterhours-044": (.init(ar: "آخر قطعة حلى", en: "The last dessert"), .init(ar: "تخيلوا قدامكم آخر قطعة من حلى تحبونه. كل واحد يحاول يقنع الثاني ياخذها بجملة غزل من عنده، وشوفوا مين يقنع الثاني.", en: "Imagine there’s one piece of a dessert you both love left. Each try to persuade your partner to take it with a playful romantic line.")),
+        "story-r11-t12-v1": (.init(ar: "وقت ما ننساه", en: "A moment worth keeping"), .init(ar: "وش موقف بسيط بيننا تحب نحتفظ بذكراه حتى لو ما عندنا صورة له؟", en: "What little moment between us would you love to remember, even without a photo of it?")),
+        "story-r7-t12-v1": (.init(ar: "كلمة قديمة", en: "A compliment I remember"), .init(ar: "وش مدحة قلتها لك من زمان وللحين تذكرها؟ وش خلاها تعلق ببالك؟", en: "What compliment from me do you still remember after all this time? What made it stick with you?")),
+        "story-r9-t4-v2": (.init(ar: "أول ما أشوفك", en: "When I see you"), .init(ar: "وش أول تفصيل تلاحظه فيني إذا تقابلنا بعد يوم طويل؟", en: "What’s the first little thing you notice about me when we see each other after a long day?")),
+        "afterhours-029": (.init(ar: "دلع من اختيارك", en: "A playful treat"), .init(ar: "لو نسمي لك اليوم باسم دلع على حسب مزاجك الحين، وش بتختار؟ خلني أعرف سالفة الاسم.", en: "If we gave you a playful nickname based on your mood today, what would you choose? Tell me the story behind it."))
+    ]
+
     // Narrow, meaning-preserving wording substitutions throughout the native catalog.
     private static func conversationalArabic(_ text: String) -> String {
         let changes: [(String, String)] = [
@@ -944,6 +960,10 @@ enum NativeRules {
             card.text = edit.1
             for index in options.indices { options[index].label = edit.2[index] }
             card.options = options
+        }
+        if let edit = distinctExperienceEdits[card.id] {
+            card.title = edit.0
+            card.text = edit.1
         }
         if card.id == "story-r1-t3-v1" { card.role = "either" }
         // The guessing prompts are light preferences, not escalation levels.
@@ -1096,9 +1116,9 @@ enum NativeRules {
         "story-r6-t2-v1": ("story-r5-t2-v1", .init(ar: "الحين خلوا التقدير يصير موقفًا حقيقيًا تتذكرونه.", en: "Now bring that appreciation to life with a real memory.")),
         "story-r9-t4-v1": ("story-r10-t3-v1", .init(ar: "حوّلوا الكلام إلى طريقة استقبال تعجبكم الاثنين.", en: "Turn those words into a welcome you both enjoy.")),
         "story-r11-t1-v1": ("story-r12-t3-v1", .init(ar: "من الكلام عن الحب إلى كلمة تقولونها لبعض.", en: "From talking about love to saying it to each other.")),
-        "story-r6-t5-v1": ("story-r5-t10-v1", .init(ar: "بعد ما عرفتوا وش يشجع كل واحد، تذكروا مرة جربتوا شي سوا.", en: "Now that you know what encourages each of you, recall a time you tried something together.")),
+        "story-r6-t5-v1": ("story-r5-t10-v1", .init(ar: "بعد سوالف التشجيع، تذكروا مرة جربتوا شي سوا.", en: "After talking about encouragement, recall a time you tried something together.")),
         "story-r6-t2-v2": ("story-r5-t5-v3", .init(ar: "من موقف حسّيتوا فيه إنكم مسموعين، خلّونا ننتبه لطريقة سماع بعض.", en: "From a moment of feeling heard, notice how you each listen.")),
-        "story-r9-t2-v2": ("story-r10-t7-v3", .init(ar: "بعد إشارة الجلسة سوا، قولوا لبعض وش لفتة حنان تحبونها.", en: "After choosing a signal for time together, share a caring gesture you each enjoy.")),
+        "story-r9-t2-v2": ("story-r10-t7-v3", .init(ar: "بعد فكرة الإشارة، قولوا لبعض وش لفتة حنان تحبونها.", en: "After talking about a signal for time together, share a caring gesture you each enjoy.")),
         "story-r11-t6-v3": ("story-r12-t9-v2", .init(ar: "خلّوا راحتكم واختياركم يمتد حتى بعد اللعبة.", en: "Keep that same freedom of choice after the game ends.")),
         "story-r11-t2-v2": ("story-r12-t4-v2", .init(ar: "عرفتوا وش يوصل الشوق؛ الحين اسألوا بعض وش يناسب هاللحظة.", en: "You’ve talked about what makes you feel missed; now ask what feels right in this moment."))
     ]
