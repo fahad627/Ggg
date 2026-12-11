@@ -160,6 +160,7 @@ struct NativeSession: Codable, Identifiable {
     var roundBridge: Localized? = nil
     var weeklyKey: String? = nil
     var funFeedback: String? = nil
+    var firstRevealRecorded: Bool? = nil
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -193,7 +194,7 @@ struct ProductEvent: Codable {
     var at: Date
     var game: NativeGame?
     var stage: Int?
-    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "session_fun_high", "session_fun_low", "achievement_unlocked", "paywall_viewed", "purchase_started", "purchase_completed", "purchase_cancelled", "purchase_restored"]
+    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "session_fun_high", "session_fun_neutral", "session_fun_low", "achievement_unlocked", "paywall_viewed", "purchase_started", "purchase_completed", "purchase_cancelled", "purchase_restored"]
 }
 
 enum WeeklyInvitation {
@@ -737,7 +738,7 @@ enum NativeRules {
         "story-r6-t14-v3": (.init(ar: "شي ما أعرفه", en: "Something I don't know"), .init(ar: "وش شي عنك للحين ما أعرفه وودك تسولف لي عنه؟", en: "What's something about you I still don't know and you'd like to tell me?")),
         "story-r7-t2-v3": (.init(ar: "منتبه لك", en: "Noticing you"), .init(ar: "وش حركة مني تخليك تحس إني منتبه لك من جد وإنت قدامي؟", en: "What do I do that makes you feel I'm really paying attention when you're with me?")),
         "story-r7-t6-v2": (.init(ar: "خلنا نطلع", en: "Let's go out"), .init(ar: "كيف ودك أعزمك على طلعة لنا لحالنا؟", en: "How would you like me to invite you on a date just for us?")),
-        "story-r7-t6-v3": (.init(ar: "عزيمة غير", en: "An unusual invitation"), .init(ar: "لو بعزمك على طلعة بطريقة تضحكك، وش أقول عشان تتحمس؟", en: "If I invited you out in a way that made you laugh, what could I say to get you excited?")),
+        "story-r7-t6-v3": (.init(ar: "ثلاث تلميحات", en: "Three clues"), .init(ar: "لو مخطط لنا طلعة مفاجأة، وش ثلاث تلميحات ممكن تعطيني إياها من غير ما تكشف المكان؟ خلني أخمّن.", en: "If you planned a surprise outing for us, what three clues could you give me without revealing the destination? Let me guess.")),
         "story-r7-t11-v2": (.init(ar: "من الشغل لنا", en: "From busy to together"), .init(ar: "بعد يوم طويل، وش حركة مني تخلّيك تروق وتستانس بجلستنا؟", en: "After a long day, what could I do to help you unwind and enjoy our time together?")),
         "story-r7-t12-v1": (.init(ar: "مدح من القلب", en: "A heartfelt compliment"), .init(ar: "وش صفة فيك تحب أمدحك عليها أكثر؟", en: "What quality of yours would you love me to compliment more often?")),
         "story-r8-t1-v1": (.init(ar: "ساعة بدون جوال", en: "An hour without phones"), .init(ar: "كل واحد يقترح شي حلو نسويه ساعة من غير جوالات. اختاروا فكرة تعجبكم الاثنين، وإذا ودكم اتفقوا على وقتها.", en: "Each suggest something fun to do for an hour without phones. Pick an idea you both like, and agree on a time if you want.")),
@@ -764,25 +765,25 @@ enum NativeRules {
         "story-r12-t13-v2": (.init(ar: "وعد بسيط", en: "A little promise"), .init(ar: "كل واحد يقترح شي بسيط يقدر يسويه للثاني هالأسبوع، وإذا ناسبكم خلّوه وعد بينكم.", en: "Each suggest one little thing you could do for your partner this week, and make it a promise if you both want to.")),
         "timed-005": (.init(ar: "مين قالها؟", en: "Who said that?"), .init(ar: "كل واحد يقول جملة دايم يسمعها من الثاني. خلوا الثاني يحزر بأي موقف يقولها، وبعدها سولفوا عن الموقف.", en: "Each quote something you often hear from your partner. Let them guess when they say it, then tell the story.")),
         "timed-007": (.init(ar: "قبل الطلعة", en: "Before heading out"), .init(ar: "سووا وقفة صورة وإنتوا مستعجلين على طلعة، وبعدين نفس الصورة بعد ما عرفتوا إن الموعد تأجل. مين يتغير وجهه أسرع؟", en: "Pose like you're rushing out, then pose again as if you've learned the appointment was postponed. Who changes expression faster?")),
-        "timed-009": (.init(ar: "لا تضحك", en: "Don't laugh"), .init(ar: "طالعوا بعض وسوّوا أغرب ملامح تقدرون عليها. أول واحد يضحك يختار لنفسه اسم دلع يضحك.", en: "Look at each other and make your funniest faces. The first to laugh picks a silly nickname for themselves.")),
+        "timed-009": (.init(ar: "ممنوع إيه ولا لا", en: "No yes or no"), .init(ar: "واحد يسأل الثاني ثلاث أسئلة سريعة عن يومه، والثاني يجاوب من غير ما يقول إيه أو لا. بعدها بدّلوا وشوفوا مين قدر يكمل.", en: "Ask your partner three quick questions about their day. They must answer without saying yes or no. Switch roles and see who makes it through.")),
         "timed-031": (.init(ar: "وش نسيت؟", en: "What did you forget?"), .init(ar: "كل واحد يمثل إنه وصل الباب وتذكر إنه ناسي شي، من غير ما يسميه. الثاني يخمّن وش نسي.", en: "Each act out getting to the door and realizing you forgot something, without naming it. Your partner guesses what it was.")),
         "timed-034": (.init(ar: "فهمت غلط", en: "Wrong end of the stick"), .init(ar: "واحد يقول جملة عادية عن يومه، والثاني يرد كأنه فهمها فهم ثاني يضحك. بعدين بدّلوا.", en: "One says an everyday line about their day; the other responds with a funny misunderstanding. Then switch.")),
         "timed-038": (.init(ar: "خمن الغرض", en: "Guess the object"), .init(ar: "كل واحد يختار شي قدامكم ويعطي الثاني ثلاث تلميحات من غير ما يسميه أو يأشر عليه. الثاني يخمّن.", en: "Each choose something nearby and give three clues without naming or pointing at it. Your partner guesses.")),
         "timed-048": (.init(ar: "وش الطبخة؟", en: "Guess the dish"), .init(ar: "واحد يشرح طريقة طبخة يعرفها من غير ما يقول اسمها، والثاني يحزر وش هي. بدّلوا بعد التخمين.", en: "One explains how to make a familiar dish without naming it, while the other guesses. Swap after the guess.")),
         "afterhours-001": (.init(ar: "وقتنا لنا", en: "Time for us"), .init(ar: "اختاروا شي واحد تخلونه على جنب الليلة عشان تروقون مع بعض. وابدؤوا بكلمة حلوة.", en: "Choose one thing to put aside tonight so you can enjoy your time together. Start with a sweet word.")),
-        "afterhours-007": (.init(ar: "أبي منك شي", en: "A little wish"), .init(ar: "لو بيدي أسوي لك شي رومانسي بسيط الليلة، وش ودك يكون؟", en: "If I could do one little romantic thing for you tonight, what would you like it to be?")),
+        "afterhours-007": (.init(ar: "أعرف من عيونك", en: "I can tell"), .init(ar: "وش اللي يبيّن لك إن وجودك مفرّحني، حتى لو ما قلت لك شي؟", en: "What tells you I'm happy you're here, even when I don't say a word?")),
         "afterhours-009": (.init(ar: "بصوت واطي", en: "A quiet word"), .init(ar: "إذا ودكم، كل واحد يقول كلمة حب للثاني بصوت واطي. خلوها من كلامكم الطبيعي.", en: "If you both feel like it, say an affectionate line to each other softly. Use your own words.")),
         "afterhours-010": (.init(ar: "بعد الغيبة", en: "After time apart"), .init(ar: "إذا رجعت لك بعد غيبة، وش أول شي ودك يصير بيننا؟", en: "When I come back after time apart, what's the first thing you'd love to happen between us?")),
-        "afterhours-011": (.init(ar: "بكرة لها حل", en: "Leave it until tomorrow"), .init(ar: "إذا ودكم، كل واحد يقول شغلة ودّه يخلّي همها لبكرة، وشي حلو يبي ينتبه له الحين. اسمعوا بعض، ما يحتاج حلول.", en: "If you like, each name something you'd rather leave until tomorrow and something nice you want to focus on now. Just listen; no solutions needed.")),
+        "afterhours-011": (.init(ar: "صوت من ذاكرتنا", en: "A sound we remember"), .init(ar: "كل واحد يتذكر صوت من لحظة حلوة جمعتكم، مثل ضحكة أو صوت المطر. وصفه للثاني وخله يخمّن الموقف.", en: "Each recall a sound from a lovely moment together, like a laugh or rain. Describe it and let your partner guess the memory.")),
         "afterhours-012": (.init(ar: "قرب على راحتنا", en: "Close at our pace"), .init(ar: "اسألوا بعض إذا ودكم بحضن أو جلسة قريبة، أو تكتفون بالسوالف. خلو الخيار على راحتكم الاثنين.", en: "Ask whether you'd like a hug, to sit close, or just talk. Let both of you choose what feels comfortable.")),
         "afterhours-014": (.init(ar: "يومنا العادي", en: "An ordinary day"), .init(ar: "تذكروا لحظة بسيطة اليوم كنتوا مرتاحين فيها سوا. كل واحد يضيف شي يتذكره عن هاللحظة.", en: "Recall a little moment today when you felt at ease together. Each add something you remember about it.")),
         "afterhours-019": (.init(ar: "بكرة أفكر فيك", en: "Thinking of you tomorrow"), .init(ar: "كل واحد يقترح شي صغير يقدر يسويه للثاني بكرة، ويسأله إذا يناسبه. عادي لو يقول مو الحين.", en: "Each offer something little you could do for your partner tomorrow and ask if it would suit them. Not now is fine.")),
-        "afterhours-033": (.init(ar: "قبل أسويها", en: "Before I do it"), .init(ar: "وش حركة حنان تحب أسألك عنها قبل أسويها؟", en: "What caring gesture would you like me to ask about before doing it?")),
+        "afterhours-033": (.init(ar: "صوتك له معنى", en: "Your voice"), .init(ar: "وش تفصيل في صوتي يخليك تبتسم حتى وإحنا بعيد عن بعض؟", en: "What is it about my voice that makes you smile even when we're apart?")),
         "afterhours-040": (.init(ar: "عادي نغيّر رأينا", en: "It's okay to change our minds"), .init(ar: "إذا غيرت رأيك بفكرة رومانسية، كيف ودك أرد عليك عشان تظل مرتاح معي؟", en: "If you change your mind about a romantic idea, how would you like me to respond so you still feel comfortable with me?")),
-        "afterhours-044": (.init(ar: "شي يفرحك", en: "Something to make you smile"), .init(ar: "كل واحد يقترح حركة حلوة يقدر يسويها للثاني الحين. خلو الثاني يختار إذا ودّه أو يقترح شي ثاني.", en: "Each suggest a sweet little gesture you could do now. Let your partner choose whether they'd like it or suggest something else.")),
+        "afterhours-044": (.init(ar: "تفصيل منّك", en: "A little detail"), .init(ar: "كل واحد يقول للثاني تفصيل صغير لاحظه فيه الليلة وعجبه، ويقول ليه. خلوها ملاحظة صادقة تخصه هو.", en: "Each tell your partner one small detail you noticed and liked about them tonight, and why. Make it something sincere and personal.")),
         "afterhours-045": (.init(ar: "أقول لك على راحتي", en: "Speaking freely"), .init(ar: "وش يخلّيك ترتاح وتقول لي وش ودك فيه، من غير ما تشيل هم ردة فعلي؟", en: "What helps you feel comfortable telling me what you want without worrying about my reaction?")),
         "afterhours-054": (.init(ar: "نطوّل شوي؟", en: "Stay a little longer?"), .init(ar: "كيف ودك أسألك إذا تبي نطوّل جلستنا شوي، من غير ما تحس إنك لازم توافق؟", en: "How would you like me to ask if you want to stay together a little longer, without feeling you have to say yes?")),
-        "afterhours-055": (.init(ar: "شي يبقى لبكرة", en: "Something for tomorrow"), .init(ar: "وش شي حلو من هالليلة ودك تتذكره بكرة؟", en: "What lovely little thing from tonight would you like to remember tomorrow?"))
+        "afterhours-055": (.init(ar: "شي يذكّرك فيني", en: "A little reminder of me"), .init(ar: "وش غرض من أغراض البيت يذكّرك فيني حتى وإحنا بعيد عن بعض؟ وش سالفته؟", en: "What ordinary thing at home reminds you of me when we’re apart? What’s the story behind it?"))
     ]
 
     private static let saudiChoices: [String: (Localized, Localized, [Localized])] = [
@@ -806,6 +807,22 @@ enum NativeRules {
         "mind-049": (.init(ar: "شكرك يفرق", en: "Your thanks matter"), .init(ar: "إذا بتشكرني، وش أكثر شي يخليني أحس إن شكرك من قلب؟", en: "When you thank me, what makes it feel most heartfelt?"), [.init(ar: "تقول بالضبط وش عجبك", en: "Say exactly what you appreciated"), .init(ar: "تساعدني بشي بالمقابل", en: "Help me with something in return"), .init(ar: "نقضي وقت حلو سوا", en: "Spend some lovely time together")]),
         "mind-052": (.init(ar: "صوت يذكرني", en: "A sound that takes me back"), .init(ar: "وش صوت عادي ممكن يرجع لي ذكرى حلوة بسرعة؟", en: "What ordinary sound can quickly bring back a lovely memory for me?"), [.init(ar: "ضحكة أعرفها", en: "A familiar laugh"), .init(ar: "صوت من مكان رحنا له", en: "A sound from somewhere we visited"), .init(ar: "بداية تسجيل قديم", en: "The start of an old recording")]),
         "mind-054": (.init(ar: "أي طريق؟", en: "Which route?"), .init(ar: "إذا قدامنا ثلاث طرق لنفس المكان، وش غالبًا بختار؟", en: "If we had three routes to the same place, which one would I usually choose?"), [.init(ar: "أسرع طريق", en: "The quickest route"), .init(ar: "الطريق اللي منظره أحلى", en: "The most scenic route"), .init(ar: "الطريق اللي زحمته أقل", en: "The least congested route")])
+    ]
+
+    // Reviewed cross-game overlap replacements. Preserve existing metadata and access.
+    private static let distinctExperienceEdits: [String: (Localized, Localized)] = [
+        "timed-025": (.init(ar: "مذيع الجو", en: "Weather reporter"), .init(ar: "كل واحد يقدّم نشرة جوية عن مزاجه اليوم، كأنه مذيع: وش السحب اللي راحت وش الشي اللي خلّى يومه يصفى؟ خلّوها خفيفة.", en: "Each give a weather report for your mood today, like a presenter: what clouds have passed and what brightened your day? Keep it light.")),
+        "afterhours-022": (.init(ar: "تفاصيل ما تنقال", en: "The little things"), .init(ar: "وش تفصيل في يومي تحب تسمع عنه حتى لو أشوفه شي عادي؟", en: "What detail of my day do you enjoy hearing about, even when I think it’s nothing special?")),
+        "story-r11-t2-v1": (.init(ar: "غزل بلا مناسبة", en: "Just because"), .init(ar: "وش كلمة أو اسم دلع تحب تسمعه مني فجأة من غير مناسبة؟ وش يخليه مميز عندك؟", en: "What affectionate word or nickname would you love to hear from me unexpectedly, for no particular reason? What makes it special to you?")),
+        "story-r10-t12-v1": (.init(ar: "شي نخليه لنا", en: "Something just for us"), .init(ar: "إذا ودكم، اختاروا ذكرى رومانسية تخصكم ما تحتاجون تحكون تفاصيلها لأحد. كل واحد يقول للثاني وش يحب في هالذكرى.", en: "If you both like, choose a romantic memory that belongs just to you. Each say what you love about it, without sharing any details you prefer to keep private.")),
+        "story-r12-t8-v3": (.init(ar: "رسالة للمرة الجاية", en: "For next time"), .init(ar: "كل واحد يقترح سؤال ما انسأل الليلة ووده يسمع جوابه بالمرة الجاية. قولوا السؤال بس، وخلو الجواب لوقته.", en: "Each suggest a question you wish had come up tonight. Say only the question, and save the answer for another time.")),
+        "story-r12-t12-v1": (.init(ar: "خاتمة بنظرة", en: "One last look"), .init(ar: "إذا يناسبكم الاثنين، طالعوا بعض شوي وقولوا كلمة توصف اللي ودكم يبقى من هاللحظة. عادي تكتفون بالكلام.", en: "If you both feel comfortable, share a look and say one word for what you hope stays with you from this moment. Words alone are fine.")),
+        "story-r2-t3-v3": (.init(ar: "العدّ المقلوب", en: "Counting with a twist"), .init(ar: "عدّوا من واحد لعشرة بالتناوب. بدل كل رقم زوجي قولوا كلمة اتفقتوا عليها. إذا لخبطتوا، جربوا من جديد مرة وحدة.", en: "Take turns counting from one to ten. Replace every even number with a word you agree on. If you mix it up, give it one more try.")),
+        "afterhours-044": (.init(ar: "آخر قطعة حلى", en: "The last dessert"), .init(ar: "تخيلوا قدامكم آخر قطعة من حلى تحبونه. كل واحد يحاول يقنع الثاني ياخذها بجملة غزل من عنده، وشوفوا مين يقنع الثاني.", en: "Imagine there’s one piece of a dessert you both love left. Each try to persuade your partner to take it with a playful romantic line.")),
+        "story-r11-t12-v1": (.init(ar: "وقت ما ننساه", en: "A moment worth keeping"), .init(ar: "وش موقف بسيط بيننا تحب نحتفظ بذكراه حتى لو ما عندنا صورة له؟", en: "What little moment between us would you love to remember, even without a photo of it?")),
+        "story-r7-t12-v1": (.init(ar: "كلمة قديمة", en: "A compliment I remember"), .init(ar: "وش مدحة قلتها لك من زمان وللحين تذكرها؟ وش خلاها تعلق ببالك؟", en: "What compliment from me do you still remember after all this time? What made it stick with you?")),
+        "story-r9-t4-v2": (.init(ar: "أول ما أشوفك", en: "When I see you"), .init(ar: "وش أول تفصيل تلاحظه فيني إذا تقابلنا بعد يوم طويل؟", en: "What’s the first little thing you notice about me when we see each other after a long day?")),
+        "afterhours-029": (.init(ar: "صورة من بعيد", en: "A picture from afar"), .init(ar: "لو بترسل لي صورة من غير ما تكون صورتك ولا صورتنا، وش بتصور عشان أفهم إنك تفكر فيني؟", en: "If you sent me a photo that wasn’t of either of us, what would you photograph to let me know you were thinking of me?"))
     ]
 
     // Narrow, meaning-preserving wording substitutions throughout the native catalog.
@@ -876,7 +893,7 @@ enum NativeRules {
         if NativeGame.activeGames.contains(where: { $0.rawValue == card.game }) { card.duration = nil }
         if card.game == "timed" {
             let number = Int(card.id.suffix(3)) ?? 0
-            let acting = [1, 2, 3, 5, 7, 9, 14, 15, 17, 22, 28, 29, 30, 31, 32, 39, 40, 43, 48, 50, 51, 55, 56]
+            let acting = [1, 2, 3, 5, 7, 14, 15, 17, 22, 28, 29, 30, 31, 32, 39, 40, 43, 48, 50, 51, 55, 56]
             let inventing = [4, 8, 11, 13, 16, 18, 20, 26, 27, 34, 35, 38, 41, 45, 46, 49, 52]
             let tag = acting.contains(number) ? "acting" : inventing.contains(number) ? "invention" : "conversation"
             if !card.tags.contains(tag) { card.tags.append(tag) }
@@ -943,6 +960,10 @@ enum NativeRules {
             card.text = edit.1
             for index in options.indices { options[index].label = edit.2[index] }
             card.options = options
+        }
+        if let edit = distinctExperienceEdits[card.id] {
+            card.title = edit.0
+            card.text = edit.1
         }
         if card.id == "story-r1-t3-v1" { card.role = "either" }
         // The guessing prompts are light preferences, not escalation levels.
@@ -1012,7 +1033,12 @@ enum NativeRules {
         guard let url = bundle.url(forResource: "library", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
         }
-        let cards = try JSONDecoder().decode([LibraryCard].self, from: Data(contentsOf: url))
+        return try library(data: Data(contentsOf: url))
+    }
+
+    // Shared decoding path lets an offline editorial audit inspect the exact native library.
+    static func library(data: Data) throws -> [LibraryCard] {
+        let cards = try JSONDecoder().decode([LibraryCard].self, from: data)
         guard cards.count >= 1_000, Set(cards.map(\.id)).count == cards.count else {
             throw CocoaError(.fileReadCorruptFile)
         }
@@ -1084,7 +1110,7 @@ enum NativeRules {
     // Story variants belong to the same editorial idea, even when their words differ.
     // These pairs are editorially authored, not generated from the couple's answers.
     private static let storyLinks: [String: (String, Localized)] = [
-        "story-r1-t1-v1": ("story-r2-t2-v3", .init(ar: "حوّلوا اختياركم قبل شوي إلى إعلان للسهرة.", en: "Turn your previous choice into an advert for tonight.")),
+        "story-r1-t1-v1": ("story-r2-t2-v3", .init(ar: "بعد ما طلعتوا من جو الاجتماع، سوّوا إعلان للسهرة.", en: "Now that you’ve escaped the meeting, make an advert for tonight.")),
         "story-r1-t2-v1": ("story-r2-t1-v1", .init(ar: "خلّوا لغة العيون تصير لقطة مضحكة.", en: "Turn that look into a funny snapshot.")),
         "story-r1-t3-v1": ("story-r2-t2-v1", .init(ar: "بعد الجائزة، حان وقت تقديم صاحبها!", en: "After the award, introduce its winner!")),
         "story-r1-t1-v3": ("story-r2-t2-v1", .init(ar: "قدّموا فريقكم بعد ما اخترتوا اسمه.", en: "Introduce your team after choosing its name.")),
@@ -1094,7 +1120,12 @@ enum NativeRules {
         "story-r3-t1-v1": ("story-r4-t3-v1", .init(ar: "قبل ما تختارون المشوار، شوفوا إذا تعرفون وين يروق الثاني.", en: "Before picking an outing, see if you know where your partner unwinds.")),
         "story-r6-t2-v1": ("story-r5-t2-v1", .init(ar: "الحين خلوا التقدير يصير موقفًا حقيقيًا تتذكرونه.", en: "Now bring that appreciation to life with a real memory.")),
         "story-r9-t4-v1": ("story-r10-t3-v1", .init(ar: "حوّلوا الكلام إلى طريقة استقبال تعجبكم الاثنين.", en: "Turn those words into a welcome you both enjoy.")),
-        "story-r11-t1-v1": ("story-r12-t3-v1", .init(ar: "من الكلام عن الحب إلى كلمة تقولونها لبعض.", en: "From talking about love to saying it to each other."))
+        "story-r11-t1-v1": ("story-r12-t3-v1", .init(ar: "من الكلام عن الحب إلى كلمة تقولونها لبعض.", en: "From talking about love to saying it to each other.")),
+        "story-r6-t5-v1": ("story-r5-t10-v1", .init(ar: "بعد سوالف التشجيع، تذكروا مرة جربتوا شي سوا.", en: "After talking about encouragement, recall a time you tried something together.")),
+        "story-r6-t2-v2": ("story-r5-t5-v3", .init(ar: "من موقف حسّيتوا فيه إنكم مسموعين، خلّونا ننتبه لطريقة سماع بعض.", en: "From a moment of feeling heard, notice how you each listen.")),
+        "story-r9-t2-v2": ("story-r10-t7-v3", .init(ar: "بعد فكرة الإشارة، قولوا لبعض وش لفتة حنان تحبونها.", en: "After talking about a signal for time together, share a caring gesture you each enjoy.")),
+        "story-r11-t6-v3": ("story-r12-t9-v2", .init(ar: "خلّوا راحتكم واختياركم يمتد حتى بعد اللعبة.", en: "Keep that same freedom of choice after the game ends.")),
+        "story-r11-t2-v2": ("story-r12-t4-v2", .init(ar: "عرفتوا وش يوصل الشوق؛ الحين اسألوا بعض وش يناسب هاللحظة.", en: "You’ve talked about what makes you feel missed; now ask what feels right in this moment."))
     ]
 
     static func linkNextRound(_ session: inout NativeSession, previous: LibraryCard, history: [String]) {
@@ -1129,7 +1160,7 @@ enum NativeRules {
     // Curated concept groups across the four games; not a claim of complete semantic coverage.
     private static let reviewedConcepts: [String: String] = {
         let groups: [(String, [String])] = [
-            ("funny-faces", ["story-r2-t1-v1", "story-r2-t1-v2", "story-r2-t1-v3", "timed-009", "timed-007"]),
+            ("funny-faces", ["story-r2-t1-v1", "story-r2-t1-v2", "story-r2-t1-v3", "timed-007"]),
             ("partner-food", ["story-r4-t1-v1", "story-r8-t3-v3", "story-r2-t8-v1", "mind-053"]),
             ("quiet-ritual", ["story-r1-t8-v2", "story-r8-t1-v1", "afterhours-037", "mind-027"]),
             ("comfort-place", ["story-r4-t3-v1", "mind-002", "mind-009"]),

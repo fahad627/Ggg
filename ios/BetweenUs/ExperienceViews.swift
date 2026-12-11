@@ -147,7 +147,7 @@ struct NativeSessionView: View {
                     }
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
                     if session.game != .mind && card.kind == "question" && card.role == "either" {
-                        Text(t("واحد يقرأ السؤال والثاني يجاوب.", "One partner reads the question; the other answers.")).font(.caption).foregroundStyle(.secondary)
+                        Text(t("\(roleName(session.otherRole, session: session)) يقرأ السؤال، و\(roleName(session.actor, session: session)) يجاوب أول. إذا ودكم بدّلوا.", "\(roleName(session.otherRole, session: session)) reads the question; \(roleName(session.actor, session: session)) answers first. Swap if you like.")).font(.caption).foregroundStyle(.secondary)
                     }
                     Text(card.text.text(language)).font(.title3).fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("native-card-prompt")
@@ -155,13 +155,13 @@ struct NativeSessionView: View {
                 switch session.phase {
                 case "answer", "guess":
                     if session.game == .mind && session.phase == "guess" {
-                        Text(t("الحين دور \(roleName(session.actor, session: session)) يخمّن بالكلام.", "\(roleName(session.actor, session: session)) guesses out loud now."))
+                        Text(t("\(roleName(session.actor, session: session)) يخمّن بصوت مسموع: وش اختار شريكه؟", "\(roleName(session.actor, session: session)) guesses aloud: what did their partner choose?"))
                             .font(.subheadline).foregroundStyle(.secondary)
                         spokenOptions(card)
                         Button(t("نكشف الاختيار", "Reveal the choice")) { model.revealMindChoice() }
                             .buttonStyle(WorldButton()).accessibilityIdentifier("native-mind-reveal")
                     } else {
-                        Text(session.game == .mind ? t("اقروا السؤال سوا، واللي عليه الدور يختار من غير ما الثاني يشوف.", "Read the question together. The chooser taps an answer without showing their partner.") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
+                        Text(session.game == .mind ? t("اقروا السؤال كأنه على لسان صاحب الاختيار. صاحب الاختيار يضغط جوابه بالسر، والثاني ينتظر.", "Read the question from the chooser’s perspective. The chooser taps their answer privately while their partner waits.") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
                             .font(.subheadline).foregroundStyle(.secondary)
                         ForEach(card.options ?? []) { option in
                             Button(option.label.text(language)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { model.answer(option.id) } }
@@ -415,7 +415,7 @@ struct NativeSessionView: View {
             Text(session.completed == 0 ? t("نجربها بوقت ثاني؟", "Try again another time?") : t("حلو وقتكم سوا", "Good times together")).font(.largeTitle.bold())
             Text(t("عشتوا \(language.number(session.completed)) لحظة سوا", "You shared \(session.completed) moments"))
             if session.completed > 0 {
-                Text(session.journeyPath == "play" ? t("حكايتكم فيها مساحة للضحك. اختاروا اسمًا طريفًا لها وقولوه سوا.", "You made room for laughter. Give tonight a playful name and say it together.") : session.journeyPath == "heart" ? t("عطيتوا بعض وقتًا يسمع فيه كل واحد الثاني. اختموا بكلمة تقدير إذا ودكم.", "You gave each other time to be heard. Close with a word of appreciation if you like.") : t("اتركوا لليلة الجاية مساحة لمفاجأة صغيرة، وخلو الشاشة ترتاح.", "Leave room for a little surprise next time, and let the screen rest."))
+                Text(closingLine(session))
                 ShareLink(item: "Between Us · A World for Two · \(session.completed) shared moments") { Label(t("تذكار بدون تفاصيل خاصة", "A keepsake without private details"), systemImage: "square.and.arrow.up") }
             }
             if !session.savedLetters.isEmpty {
@@ -456,8 +456,6 @@ struct NativeSessionView: View {
                             if model.issue == "filtered" { replayUnavailable = true }
                         }.buttonStyle(WorldButton(filled: false))
                     }
-                } else {
-                    Text(t("إذا اكتفيتوا، خلّوا الجوال على جنب واستمتعوا بباقي الليلة.", "If you've had enough, put the phone aside and enjoy the rest of your evening.")).font(.footnote).foregroundStyle(.secondary)
                 }
                 if !storefront.unlocked && session.weeklyKey == nil && session.dailyKey == nil {
                     Button(t("اكتشفوا باقي البطاقات", "Discover the full library")) { model.log("paywall_viewed"); showPurchase = true }
@@ -468,8 +466,9 @@ struct NativeSessionView: View {
                 if session.funFeedback == nil {
                     Text(t("استانستوا؟", "Did you have fun?")).font(.subheadline.weight(.semibold))
                     HStack {
-                        Button(t("وناسة", "Fun")) { model.rateFun(true) }.buttonStyle(WorldButton(filled: false))
-                        Button(t("عادية", "Just okay")) { model.rateFun(false) }.buttonStyle(WorldButton(filled: false))
+                        Button(t("وناسة", "Fun")) { model.rateFun("high") }.buttonStyle(WorldButton(filled: false))
+                        Button(t("عادية", "Just okay")) { model.rateFun("neutral") }.buttonStyle(WorldButton(filled: false))
+                        Button(t("ما ناسبتنا", "Not for us")) { model.rateFun("low") }.buttonStyle(WorldButton(filled: false))
                     }
                     Text(t("اختياري · محفوظ على جهازكم فقط", "Optional · stays on this device")).font(.caption).foregroundStyle(.secondary)
                 } else {
@@ -479,6 +478,24 @@ struct NativeSessionView: View {
             Button(t("نرجع لعالمنا", "Back to our world")) { model.pause() }.buttonStyle(WorldButton(filled: false))
             Button(t("نحذف تفاصيل الجلسة", "Delete session details")) { model.end() }.buttonStyle(WorldButton(filled: false))
         }.multilineTextAlignment(.center)
+    }
+
+    private func closingLine(_ session: NativeSession) -> String {
+        switch session.game {
+        case .story:
+            if session.completed == session.cards.count && Set(session.cards.map(\.stage)).count == 5 {
+                return t("وصلتوا لنهاية الجزر الخمس! إذا ودكم، كل واحد يقول للثاني شي جديد عرفه عنه الليلة، وبعدها خذوا وقتكم سوا.", "You reached the end of all five islands! If you like, each share one new thing you learned about your partner tonight, then enjoy your time together.")
+            }
+            return t("قبل تقفلون الجوال، إذا ودكم كل واحد يختار لحظة من حكايتكم الليلة ويقول ليه علقت معه.", "Before putting the phone away, each pick a moment from tonight’s story and say why it stayed with you, if you like.")
+        case .mind:
+            return t("وش اختيار فاجأكم أكثر؟ إذا ودكم سولفوا عنه شوي.", "Which choice surprised you most? Talk about it a little if you like.")
+        case .timed:
+            return t("وش هدية ضحكتكم أكثر؟ خلوها ذكرى حلوة بينكم.", "Which gift made you laugh the most? Keep it as a fun memory together.")
+        case .afterhours:
+            return t("ما يحتاج شي ثاني. إذا اكتفيتوا، خلّوا الشاشة ترتاح وكملوا ليلتكم على راحتكم.", "Nothing else is required. If you’re ready, put the screen aside and enjoy the rest of your evening at your own pace.")
+        default:
+            return t("حلو إنكم خصصتوا وقت لبعض.", "It’s lovely that you made time for each other.")
+        }
     }
 
     private func roleName(_ role: String, session: NativeSession) -> String {

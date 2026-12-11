@@ -22,6 +22,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: xcodebuild -version
+      - name: Audit exact native bilingual catalog
+        run: |
+          set -euo pipefail
+          xcrun swiftc -O ios/BetweenUs/Game.swift scripts/native-content-audit/main.swift -o "$RUNNER_TEMP/native-content-audit"
+          "$RUNNER_TEMP/native-content-audit" content/library.json "$RUNNER_TEMP/native-content-report"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-content-report
+          path: ${{ runner.temp }}/native-content-report
       - name: Build unsigned iPhone simulator app
         run: >
           xcodebuild -project ios/BetweenUs.xcodeproj -scheme BetweenUs

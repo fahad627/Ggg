@@ -58,12 +58,15 @@ final class AppModel: ObservableObject {
         persist()
     }
 
-    func rateFun(_ enjoyable: Bool) {
-        guard archive.settings.analyticsEnabled == true, var session = archive.session,
+    func rateFun(_ enjoyable: Bool) { rateFun(enjoyable ? "high" : "low") }
+
+    func rateFun(_ rating: String) {
+        guard ["high", "neutral", "low"].contains(rating),
+              archive.settings.analyticsEnabled == true, var session = archive.session,
               session.isFinished, session.completed > 0, session.funFeedback == nil else { return }
-        session.funFeedback = enjoyable ? "high" : "low"
+        session.funFeedback = rating
         archive.session = session
-        log(enjoyable ? "session_fun_high" : "session_fun_low", game: session.game)
+        log("session_fun_" + rating, game: session.game)
         persist()
     }
 
@@ -158,14 +161,25 @@ final class AppModel: ObservableObject {
             prepared.actor = role
             prepared.firstRole = role
         }
+        prepared.firstRevealRecorded = false
         openActiveRound(&prepared)
+        let firstVisible = recordFirstVisibleCard(&prepared)
         archive.session = prepared
         if issue == "filtered" { issue = nil }
         log("game_selected", game: prepared.game)
         log("session_started", game: prepared.game)
+        if firstVisible { log("first_reveal_completed", game: prepared.game, stage: prepared.stage) }
         showSession = true
         persist()
         feedback()
+    }
+
+    // Only new sessions opt into the marker; legacy archives are not backfilled.
+    private func recordFirstVisibleCard(_ session: inout NativeSession) -> Bool {
+        guard !session.isFinished, session.firstRevealRecorded == false,
+              !["hidden", "doors", "path"].contains(session.phase) else { return false }
+        session.firstRevealRecorded = true
+        return true
     }
 
     // On a shared phone, only the secret choice or mystery gift is concealed.
@@ -192,14 +206,16 @@ final class AppModel: ObservableObject {
 
     func reveal() {
         guard var session = archive.session, !session.isFinished, session.phase == "hidden" else { return }
-        if session.index == 0 && session.answers.isEmpty && session.activityConsents.isEmpty { log("first_reveal_completed", game: session.game, stage: session.stage) }
         if NativeGame.activeGames.contains(session.game) {
             openActiveRound(&session)
+            let firstVisible = recordFirstVisibleCard(&session)
             archive.session = session
+            if firstVisible { log("first_reveal_completed", game: session.game, stage: session.stage) }
             persist()
             feedback()
             return
         }
+        if session.index == 0 && session.answers.isEmpty && session.activityConsents.isEmpty { log("first_reveal_completed", game: session.game, stage: session.stage) }
         if NativeRules.requiresConsent(session.card) && !session.activityConsents.isEmpty { session.phase = "consent" }
         else if session.game == .timed && session.dailyKey != nil { session.phase = NativeRules.requiresConsent(session.card) ? "consent" : "prompt" }
         else if session.game == .curtain || session.game == .timed {
@@ -241,7 +257,9 @@ final class AppModel: ObservableObject {
         }
         session.phase = session.game == .timed ? (NativeRules.requiresConsent(chosen) ? "consent" : "prompt") : (session.card?.kind == "action" ? "timerReady" : "prompt")
         remember(session.card)
+        let firstVisible = recordFirstVisibleCard(&session)
         archive.session = session
+        if firstVisible { log("first_reveal_completed", game: session.game, stage: session.stage) }
         persist()
         feedback()
     }
@@ -479,7 +497,9 @@ final class AppModel: ObservableObject {
             }
         }
         if done && (session.isFinished || session.stage != previousStage) { log("stage_completed", game: session.game, stage: previousStage) }
+        let firstVisible = recordFirstVisibleCard(&session)
         archive.session = session
+        if firstVisible { log("first_reveal_completed", game: session.game, stage: session.stage) }
         persist()
         feedback(finish: session.isFinished)
     }
