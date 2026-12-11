@@ -46,6 +46,20 @@ func csv(_ value: String) -> String {
     let safe = first.map { "=+-@".contains($0) } == true ? "'" + value : value
     return "\"" + safe.replacingOccurrences(of: "\"", with: "\"\"") + "\""
 }
+// Editorial routing only: a topic tag suggests a reference for human review.
+// This is not evidence that a specific card was derived from or validated by a book.
+func referenceThemes(_ card: LibraryCard) -> [String] {
+    let tags = Set(card.tags)
+    var themes: [String] = []
+    if card.game == "mind" || !tags.isDisjoint(with: ["preferences", "memories", "dreams"]) { themes.append("Gottman: love maps") }
+    if tags.contains("appreciation") { themes.append("Gottman: fondness; Algoe: gratitude") }
+    if !tags.isDisjoint(with: ["support", "care", "conversation", "expression"]) { themes.append("Gottman: turning toward; Johnson: emotional responsiveness") }
+    if !tags.isDisjoint(with: ["plans", "dreams", "time-together", "home"]) { themes.append("Gottman: shared meaning; Eight Dates") }
+    if !tags.isDisjoint(with: ["play", "adventure", "acting", "invention", "travel"]) { themes.append("Eight Dates: fun/adventure; Aron: shared novelty") }
+    if !tags.isDisjoint(with: ["romance", "closeness"]) { themes.append("Eight Dates: intimacy; Johnson: safe connection") }
+    return themes.isEmpty ? ["manual topic classification required"] : themes
+}
+
 func run() throws {
     guard CommandLine.arguments.count == 3 else {
         throw NSError(domain: "NativeAudit", code: 1, userInfo: [NSLocalizedDescriptionKey: "Usage: audit <library.json> <output-directory>"])
@@ -63,6 +77,13 @@ func run() throws {
         if [card.title.ar, card.title.en, card.text.ar, card.text.en].contains(where: { normalized($0).isEmpty }) { errors.append("\(card.id): missing bilingual text") }
         if !(1...5).contains(card.stage) || !["husband", "wife", "either", "together"].contains(card.role) { errors.append("\(card.id): invalid stage/role") }
         if card.kind == "choice" && (card.options?.count != 3 || Set(card.options?.map(\.id) ?? []).count != 3 || card.options?.contains(where: { normalized($0.label.ar).isEmpty || normalized($0.label.en).isEmpty }) == true) { errors.append("\(card.id): invalid choice options") }
+    }
+    for card in active where card.kind == "choice" {
+        if let options = card.options {
+            let arLabels = Set(options.map { normalized($0.label.ar) })
+            let enLabels = Set(options.map { normalized($0.label.en) })
+            if arLabels.count != options.count || enLabels.count != options.count { errors.append("\(card.id): repeated choice labels") }
+        }
     }
     let ar = active.map { tokens($0.text.ar) }, en = active.map { tokens($0.text.en) }
     let nar = active.map { normalized($0.text.ar) }, nen = active.map { normalized($0.text.en) }
@@ -86,9 +107,9 @@ func run() throws {
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
     try encoder.encode(report).write(to: output.appendingPathComponent("native-audit.json"))
     try encoder.encode(active).write(to: output.appendingPathComponent("native-library.json"))
-    var rows = ["id,game,stage,age,kind,role,preview,title_ar,text_ar,title_en,text_en,options_ar,options_en,review_status"]
+    var rows = ["id,game,stage,age,kind,role,preview,title_ar,text_ar,title_en,text_en,options_ar,options_en,reference_themes_suggested,reference_status,review_status"]
     for card in active {
-        rows.append([card.id, card.game, String(card.stage), String(card.age), card.kind, card.role, String(NativeRules.isPreviewCard(card)), card.title.ar, card.text.ar, card.title.en, card.text.en, card.options?.map { $0.label.ar }.joined(separator: " | ") ?? "", card.options?.map { $0.label.en }.joined(separator: " | ") ?? "", "needs_human_review"].map(csv).joined(separator: ","))
+        rows.append([card.id, card.game, String(card.stage), String(card.age), card.kind, card.role, String(NativeRules.isPreviewCard(card)), card.title.ar, card.text.ar, card.title.en, card.text.en, card.options?.map { $0.label.ar }.joined(separator: " | ") ?? "", card.options?.map { $0.label.en }.joined(separator: " | ") ?? "", referenceThemes(card).joined(separator: " | "), "suggested_not_verified", "needs_human_review"].map(csv).joined(separator: ","))
     }
     try ("\u{FEFF}" + rows.joined(separator: "\n") + "\n").write(to: output.appendingPathComponent("native-inventory.csv"), atomically: true, encoding: .utf8)
     print("Native cards: \(active.count)/\(all.count); exact candidates: \(exact.count); lexical candidates: \(lexical.count); structural errors: \(errors.count)")
