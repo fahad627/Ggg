@@ -817,12 +817,12 @@ enum NativeRules {
         "story-r10-t12-v1": (.init(ar: "شي نخليه لنا", en: "Something just for us"), .init(ar: "إذا ودكم، اختاروا ذكرى رومانسية تخصكم ما تحتاجون تحكون تفاصيلها لأحد. كل واحد يقول للثاني وش يحب في هالذكرى.", en: "If you both like, choose a romantic memory that belongs just to you. Each say what you love about it, without sharing any details you prefer to keep private.")),
         "story-r12-t8-v3": (.init(ar: "رسالة للمرة الجاية", en: "For next time"), .init(ar: "كل واحد يقترح سؤال ما انسأل الليلة ووده يسمع جوابه بالمرة الجاية. قولوا السؤال بس، وخلو الجواب لوقته.", en: "Each suggest a question you wish had come up tonight. Say only the question, and save the answer for another time.")),
         "story-r12-t12-v1": (.init(ar: "خاتمة بنظرة", en: "One last look"), .init(ar: "إذا يناسبكم الاثنين، طالعوا بعض شوي وقولوا كلمة توصف اللي ودكم يبقى من هاللحظة. عادي تكتفون بالكلام.", en: "If you both feel comfortable, share a look and say one word for what you hope stays with you from this moment. Words alone are fine.")),
-        "story-r2-t3-v3": (.init(ar: "ترجمة فورية", en: "Live translation"), .init(ar: "واحد يسوي أصوات كأنه يتكلم لغة من اختراعه، والثاني يترجمها بجملة مضحكة من عنده. بعدها بدّلوا.", en: "One speaks a made-up language using silly sounds; the other invents a funny translation. Then switch.")),
+        "story-r2-t3-v3": (.init(ar: "العدّ المقلوب", en: "Counting with a twist"), .init(ar: "عدّوا من واحد لعشرة بالتناوب. بدل كل رقم زوجي قولوا كلمة اتفقتوا عليها. إذا لخبطتوا، جربوا من جديد مرة وحدة.", en: "Take turns counting from one to ten. Replace every even number with a word you agree on. If you mix it up, give it one more try.")),
         "afterhours-044": (.init(ar: "آخر قطعة حلى", en: "The last dessert"), .init(ar: "تخيلوا قدامكم آخر قطعة من حلى تحبونه. كل واحد يحاول يقنع الثاني ياخذها بجملة غزل من عنده، وشوفوا مين يقنع الثاني.", en: "Imagine there’s one piece of a dessert you both love left. Each try to persuade your partner to take it with a playful romantic line.")),
         "story-r11-t12-v1": (.init(ar: "وقت ما ننساه", en: "A moment worth keeping"), .init(ar: "وش موقف بسيط بيننا تحب نحتفظ بذكراه حتى لو ما عندنا صورة له؟", en: "What little moment between us would you love to remember, even without a photo of it?")),
         "story-r7-t12-v1": (.init(ar: "كلمة قديمة", en: "A compliment I remember"), .init(ar: "وش مدحة قلتها لك من زمان وللحين تذكرها؟ وش خلاها تعلق ببالك؟", en: "What compliment from me do you still remember after all this time? What made it stick with you?")),
         "story-r9-t4-v2": (.init(ar: "أول ما أشوفك", en: "When I see you"), .init(ar: "وش أول تفصيل تلاحظه فيني إذا تقابلنا بعد يوم طويل؟", en: "What’s the first little thing you notice about me when we see each other after a long day?")),
-        "afterhours-029": (.init(ar: "دلع من اختيارك", en: "A playful treat"), .init(ar: "لو نسمي لك اليوم باسم دلع على حسب مزاجك الحين، وش بتختار؟ خلني أعرف سالفة الاسم.", en: "If we gave you a playful nickname based on your mood today, what would you choose? Tell me the story behind it."))
+        "afterhours-029": (.init(ar: "صورة من بعيد", en: "A picture from afar"), .init(ar: "لو بترسل لي صورة من غير ما تكون صورتك ولا صورتنا، وش بتصور عشان أفهم إنك تفكر فيني؟", en: "If you sent me a photo that wasn’t of either of us, what would you photograph to let me know you were thinking of me?"))
     ]
 
     // Narrow, meaning-preserving wording substitutions throughout the native catalog.
@@ -1033,7 +1033,12 @@ enum NativeRules {
         guard let url = bundle.url(forResource: "library", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
         }
-        let cards = try JSONDecoder().decode([LibraryCard].self, from: Data(contentsOf: url))
+        return try library(data: Data(contentsOf: url))
+    }
+
+    // Shared decoding path lets an offline editorial audit inspect the exact native library.
+    static func library(data: Data) throws -> [LibraryCard] {
+        let cards = try JSONDecoder().decode([LibraryCard].self, from: data)
         guard cards.count >= 1_000, Set(cards.map(\.id)).count == cards.count else {
             throw CocoaError(.fileReadCorruptFile)
         }
