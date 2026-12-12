@@ -145,7 +145,7 @@ struct BetweenUsRoot: View {
                 }.frame(minHeight: 44)
             }.padding(.horizontal, 24)
             TabView(selection: $selected) {
-                ForEach(NativeGame.activeGames) { game in
+                ForEach(NativeGame.presentedGames) { game in
                     VStack(alignment: .leading, spacing: 14) {
                         WorldScene(game: game)
                             .frame(maxHeight: .infinity)
@@ -344,7 +344,7 @@ struct BetweenUsRoot: View {
                 if !storefront.entitlementsReady { await storefront.refreshEntitlements() }
                 defer { starting = false }
                 guard scenePhase == .active else { return }
-                model.start(game, unlocked: storefront.unlocked)
+                model.start(game, unlocked: storefront.unlocked, presented: true)
                 if !model.showSession { resumeMessage = true }
             }
         }
@@ -401,9 +401,7 @@ struct AboutBetweenUs: View {
                     Text(t("تضحكون أكثر، وتعرفون بعض أكثر", "Laugh more. Discover more about each other.")).font(.largeTitle.bold())
                     Text(t("بيننا لعبة للزوجين تجمع الضحك والتخمين والمفاجآت والرومانسية. فكرتها إنكم تستمتعون بوقتكم سوا، وتكتشفون تفاصيل جديدة عن بعض من خلال اللعب، مو المحاضرات.", "Between Us is a game for couples built around laughter, guessing, surprises and romance. Enjoy time together and discover something new about each other through play, not lectures."))
                     VStack(alignment: .leading, spacing: 14) {
-                        idea("water.waves", "حكايتنا", "Our Story", "رحلة بين خمس جزر، من المرح ومعرفة التفضيلات إلى التقدير والقرب.", "A five-island journey from playful discovery to appreciation and closeness.")
-                        idea("circle.lefthalf.filled", "على بالك", "On Your Mind", "اختيارات سرية وتخمينات تكشف تفاصيل ذوقكم وتفضيلاتكم.", "Secret choices and guesses reveal each other's preferences.")
-                        idea("gift", "لحظة لك", "Your Moment", "مفاجآت وتحديات مشتركة تكسر الروتين وتخلق لحظات جديدة.", "Surprises and shared challenges break routine and create new moments.")
+                        idea("water.waves", "سوا", "Together", "سوالف وتخمين وتحديات تضحكون وتكتشفون فيها بعض.", "Talk, guess and laugh together through a shared journey.")
                         idea("moon.stars", "آخر السهرة", "After Hours", "غزل وكلام من القلب، بالأسلوب والحدود اللي تناسبكم.", "Affection and heartfelt conversation, on your own terms.")
                     }.worldPanel()
                     Text(t("وش وراء الفكرة؟", "The ideas behind the game")).font(.title2.bold())
@@ -416,7 +414,7 @@ struct AboutBetweenUs: View {
                     Text(t("أنتم أدرى بعلاقتكم", "You know your relationship best")).font(.title2.bold())
                     Text(t("اللعبة للترفيه وليست علاجًا أو اختبارًا للتوافق. النقاط تعني نتيجة التخمين داخل اللعبة فقط. تقدرون تتجاوزون أي بطاقة، وتوقفون متى ما ودكم. بيننا تطبيق مستقل، ولا يدّعي اعتماد المؤلفين أو المعاهد المذكورة.", "This is entertainment, not therapy or a compatibility test. Scores reflect in-game guesses only. Skip any card or stop whenever you wish. Between Us is independent and does not claim endorsement by the authors or organizations mentioned."))
                     Text(t("جربوا قبل ما تشترون", "Try before you buy")).font(.title2.bold())
-                    Text(t("الألعاب الأربع فيها محتوى مجاني. الشراء مرة واحدة يفتح كامل المكتبة المتاحة للألعاب الأربع والجزر الخمس، بدون اشتراك إجباري.", "All four games include free content. A one-time purchase unlocks the full available four-game library and all five islands, with no required subscription."))
+                    Text(t("التجربتين فيها محتوى مجاني. الشراء مرة واحدة يفتح محتوى سوا وآخر السهرة كامل، بدون اشتراك.", "Both experiences include free content. One purchase unlocks Together and After Hours, with no subscription."))
                     Button(t("يلا نلعب", "Let’s play")) { dismiss() }.buttonStyle(WorldButton())
                 }.padding(24)
             }

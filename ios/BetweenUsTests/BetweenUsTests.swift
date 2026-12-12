@@ -40,6 +40,24 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(model.archive.session?.index, index)
     }
 
+    @MainActor
+    func testPresentedJourneyUsesTwoExperiencesAndOpenConversation() throws {
+        XCTAssertEqual(NativeGame.presentedGames, [.story, .afterhours])
+        let library = try NativeRules.library()
+        let curated = NativeRules.presentationLibrary(library)
+        XCTAssertTrue(curated.allSatisfy { $0.game == "mind" || ($0.options == nil && $0.kind != "choice") })
+        XCTAssertTrue(curated.allSatisfy { !NativeRules.retiredPresentationIDs.contains($0.id) })
+        let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: PlayerSettings(), library: library, history: [], unlocked: true))
+        XCTAssertTrue(NativeRules.valid(session))
+        XCTAssertEqual(session.cards.first?.game, "story")
+        XCTAssertTrue(session.cards.contains { $0.game == "mind" })
+        XCTAssertTrue(session.cards.contains { $0.game == "timed" })
+        XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+        let model = AppModel(persistLocally: false)
+        model.start(.story, unlocked: true, presented: true)
+        XCTAssertEqual(model.archive.session?.combinedJourney, true)
+    }
+
     func testActiveCatalogMatchesFourExperiences() {
         XCTAssertEqual(NativeGame.activeGames, [.story, .mind, .timed, .afterhours])
         XCTAssertTrue(NativeGame.activeGames.contains(WeeklyInvitation.game))

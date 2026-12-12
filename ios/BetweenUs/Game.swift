@@ -19,10 +19,11 @@ enum Language: String, Codable {
 enum NativeGame: String, CaseIterable, Codable, Identifiable {
     case story, mind, lines, moments, unspoken, sync, timed, curtain, messages, afterhours
     static let activeGames: [NativeGame] = [.story, .mind, .timed, .afterhours]
+    static let presentedGames: [NativeGame] = [.story, .afterhours]
     var id: String { rawValue }
     var title: Localized {
         switch self {
-        case .story: return .init(ar: "حكايتنا", en: "Our Story")
+        case .story: return .init(ar: "سوا", en: "Together")
         case .mind: return .init(ar: "على بالك", en: "On Your Mind")
         case .lines: return .init(ar: "بين السطور", en: "Between the Lines")
         case .moments: return .init(ar: "أول مرة", en: "First Moments")
@@ -36,7 +37,7 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
     }
     var summary: Localized {
         switch self {
-        case .story: return .init(ar: "خمس جزر، من سوالف البدايات إلى ذكرياتكم ومشاعركم وأحلامكم سوا.", en: "Five islands of conversation, shared memories, feelings and dreams together.")
+        case .story: return .init(ar: "سوالف وضحك وتخمين وتحديات تعيشونها سوا.", en: "Talk, laugh, guess and play together in one shared journey.")
         case .mind: return .init(ar: "كل واحد يختار بالسر، والثاني يخمّن. شوفوا وش تعرفون عن بعض ووش يفاجئكم!", en: "Take turns choosing in secret and guessing each other’s answers. See what surprises you!")
         case .lines: return .init(ar: "نص جملة منك، وحكاية كاملة بينكم.", en: "Finish a thought. Discover the story between your words.")
         case .moments: return .init(ar: "نفس الذكرى، وتفاصيل يشوفها كل واحد بطريقته.", en: "One shared past, remembered in two different ways.")
@@ -161,6 +162,8 @@ struct NativeSession: Codable, Identifiable {
     var weeklyKey: String? = nil
     var funFeedback: String? = nil
     var firstRevealRecorded: Bool? = nil
+    var combinedJourney: Bool? = nil
+    var roundGame: NativeGame { combinedJourney == true && card?.game == "mind" ? .mind : game }
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -1604,7 +1607,7 @@ enum NativeRules {
 
     static func linkNextRound(_ session: inout NativeSession, previous: LibraryCard, history: [String]) {
         guard session.game == .story, session.dailyKey == nil, session.weeklyKey == nil,
-              let current = session.card, let link = storyLinks[previous.id],
+              let current = session.card, current.game == "story", previous.game == "story", let link = storyLinks[previous.id],
               let linked = session.reserve?.first(where: { $0.id == link.0 }),
               linked.stage == current.stage, linked.kind == current.kind,
               ["together", "either"].contains(linked.role),
@@ -1733,6 +1736,65 @@ enum NativeRules {
             !$0.tags.contains(where: settings.excludedTags.contains) &&
             (unlocked || isPreviewCard($0)) && $0.stage <= settings.effectiveLevel
         }
+    }
+
+    // Retain legacy card identities for saved sessions, but exclude these from new experiences.
+    static let retiredPresentationIDs: Set<String> = ["story-r1-t1-v1", "story-r1-t1-v3", "story-r1-t3-v1", "story-r1-t4-v2", "story-r3-t1-v2", "story-r3-t3-v2", "story-r1-t3-v3", "mind-extra-003", "mind-050", "timed-041", "afterhours-037"]
+    private static let openStoryPrompts: [String: Localized] = [
+        "story-r1-t1-v2": .init(ar: "لو عندنا روبوت بالبيت، وش أول شغلة بتخلونه يسويها عنكم؟ سولفوا ليه.", en: "If you had a robot at home, what job would you give it first, and why?"),
+        "story-r1-t2-v1": .init(ar: "ورّوا بعض النظرة اللي تقول «يلا نمشي» من غير ما تتكلمون.", en: "Show each other the look that says 'Let's go' without a word."),
+        "story-r1-t2-v2": .init(ar: "لو تقدرون تلغون شغلة وحدة مزعجة من يومكم، وش بتكون؟", en: "If you could make one annoying daily chore disappear, what would it be?"),
+        "story-r1-t2-v3": .init(ar: "لو شفتوا نفسكم بعد عشرين سنة، وش أول سؤال ودكم تسألونهم؟", en: "If you met your future selves twenty years from now, what would you ask first?"),
+        "story-r1-t3-v2": .init(ar: "اخترعوا كلمة إذا قالها واحد فيكم يضحك الثاني. جربوها الحين.", en: "Invent a silly word that could make your partner laugh. Try it now."),
+        "story-r1-t4-v1": .init(ar: "قولوا لبعض «أنا مستانس معك» بدون ولا كلمة.", en: "Tell each other 'I'm happy to be with you' without saying a word."),
+        "story-r1-t4-v3": .init(ar: "وش موقف صار لكم اليوم لو أحد شافه بيضحك؟ سولفوا عنه.", en: "What happened today that would make someone laugh if they saw it? Tell each other about it."),
+        "story-r3-t2-v1": .init(ar: "وش أكثر شي أسويه يخليك تحس إني مهتم فيك؟ قولوا لبعض.", en: "What do I do that makes you feel cared for? Tell each other."),
+        "story-r3-t2-v2": .init(ar: "وش إحساس تحب تعيشه معي أكثر في أيامنا العادية؟", en: "What feeling would you love to share more often in our everyday life?"),
+        "story-r3-t3-v1": .init(ar: "وش شي جديد ودكم تجربونه سوا؟ سولفوا عنه بدون ما ترتبون له الحين.", en: "What new thing would you enjoy trying together? Talk about it without making plans now."),
+        "story-r3-t1-v1": .init(ar: "وش مشوار بسيط يغيّر جوكم إذا مليتوا من الروتين؟", en: "What simple outing helps you shake off the routine?")
+    ]
+
+    static func presentationCard(_ original: LibraryCard) -> LibraryCard? {
+        guard NativeGame.activeGames.contains(where: { $0.rawValue == original.game }),
+              !retiredPresentationIDs.contains(original.id) else { return nil }
+        var card = original
+        if card.game == "story" && card.kind == "choice" {
+            guard let prompt = openStoryPrompts[card.id] else { return nil }
+            card.text = prompt
+            card.kind = ["story-r1-t2-v1", "story-r1-t3-v2", "story-r1-t4-v1"].contains(card.id) ? "action" : "question"
+            card.role = "together"
+        }
+        if card.game != "mind" { card.options = nil }
+        return card
+    }
+
+    static func presentationLibrary(_ library: [LibraryCard]) -> [LibraryCard] {
+        library.compactMap(presentationCard)
+    }
+
+    static func makeCombinedSession(settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
+        let pool = presentationLibrary(library)
+        guard var session = makeSession(game: .story, settings: settings, library: pool, history: history, unlocked: unlocked) else { return nil }
+        let extras = playableCards(game: .mind, settings: settings, library: pool, unlocked: unlocked) +
+                     playableCards(game: .timed, settings: settings, library: pool, unlocked: unlocked)
+        let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
+        var used = Set(session.cards.map(\.id))
+        var sourceCounts: [String: Int] = [:]
+        for index in session.cards.indices.dropFirst() {
+            let current = session.cards[index]
+            guard index % 2 == 1 || (current.stage == 2 && sourceCounts["mind", default: 0] == 0) else { continue }
+            let eligible = extras.filter { $0.stage == current.stage && !used.contains($0.id) }
+            let prior = Array(session.cards.prefix(index))
+            let varied = variedIdeas(eligible, after: prior, recent: Set(history.suffix(30).map(conceptID)))
+            let fresh = replayPool(varied, seen: seen)
+            guard let chosen = fresh.min(by: { (sourceCounts[$0.game, default: 0]) < (sourceCounts[$1.game, default: 0]) }) else { continue }
+            session.cards[index] = chosen
+            used.insert(chosen.id)
+            sourceCounts[chosen.game, default: 0] += 1
+        }
+        session.reserve = (session.reserve ?? []) + extras
+        session.combinedJourney = true
+        return session
     }
 
     static func hasPlayableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], unlocked: Bool) -> Bool {
@@ -1867,7 +1929,7 @@ enum NativeRules {
                 (recentConcepts.contains(conceptID(card.id)) ? -8 : 0)
         }
         var best = current
-        for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) && (session.game != .story || card.kind == current.kind) {
+        for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) && (session.game != .story || card.kind == current.kind) && (session.combinedJourney != true || card.game == current.game) {
             if score(card) + diversity(card) > score(best) + diversity(best) { best = card }
         }
         session.cards[session.index] = best
@@ -1911,7 +1973,7 @@ enum NativeRules {
         Set(session.cards.map(\.id)).count == session.cards.count &&
         ["husband", "wife"].contains(session.actor) &&
         ["husband", "wife"].contains(session.firstRole) &&
-        session.cards.allSatisfy { $0.game == session.game.rawValue && (1...5).contains($0.stage) }
+        session.cards.allSatisfy { ($0.game == session.game.rawValue || (session.combinedJourney == true && session.game == .story && ["mind", "timed"].contains($0.game))) && (1...5).contains($0.stage) }
     }
 }
 
