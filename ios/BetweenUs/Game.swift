@@ -1249,6 +1249,79 @@ enum NativeRules {
         "story-r4-t14-v3": (.init(ar: "شي جديد فيني", en: "Something new about me"), .init(ar: "كل واحد يسولف عن شي جديد صار يعجبه مؤخرًا، ويحكي للثاني كيف اكتشفه.", en: "Each tell your partner about something new you've come to enjoy lately and how you discovered it."))
     ]
 
+    private static let finalEditorialPrompts: [String: (Localized, Localized)] = [
+        "afterhours-005": (.init(ar: "ضحكتك", en: "Your laugh"), .init(ar: "كل واحد يذكر للثاني شي في ضحكته يحبه، ويقول له متى يفرح بسماعها.", en: "Tell each other what you love about your partner's laugh and when you enjoy hearing it.")),
+        "afterhours-009": (.init(ar: "بصوتك الطبيعي", en: "In your own voice"), .init(ar: "إذا ودكم، نادوا بعض باسمكم المحبب وخلّوا بعدها لحظة هدوء، بدون حاجة للرد.", en: "If you both like, use each other's favorite name and enjoy a quiet moment, with no need to reply.")),
+        "afterhours-extra-010": (.init(ar: "ركن دافي", en: "A cozy corner"), .init(ar: "كل واحد يصف تفصيل يخلي جلستكم الحين أريح، واختاروا شي تقدرون تسوونه بدون تجهيز.", en: "Each describe a detail that would make your time together cozier and choose something you can do without preparation.")),
+        "afterhours-012": (.init(ar: "قرب يناسبنا", en: "Closeness that suits us"), .init(ar: "إذا ودكم الاثنين، اختاروا حضن أو جلسة قريبة أو كلمة حلوة. عادي تغيّرون رأيكم بأي لحظة.", en: "If you both want, choose a hug, sitting close or a kind word. Either of you can change your mind anytime.")),
+        "afterhours-extra-014": (.init(ar: "تفصيل جميل", en: "A beautiful detail"), .init(ar: "كل واحد يلاحظ تفصيل في الثاني يعجبه الحين، ويقوله له بكلام بسيط من عنده.", en: "Notice something you like about your partner right now and tell them in your own words.")),
+        "afterhours-extra-016": (.init(ar: "أحب حضورك", en: "I love your presence"), .init(ar: "كل واحد يقول للثاني وش يضيف حضوره لهاللحظة، بدون تشبيهات أو مقارنات.", en: "Tell each other what your partner's presence brings to this moment, without comparisons.")),
+        "afterhours-018": (.init(ar: "قبل ما تروح", en: "Before you go"), .init(ar: "تخيلوا إن واحد منكم بيطلع من البيت. قولوا لبعض كلمة وداع حلوة بطريقتكم، إذا ودكم.", en: "Imagine one of you is heading out. If you like, share a sweet goodbye in your own way.")),
+        "afterhours-026": (.init(ar: "أفرح لك", en: "Happy for you"), .init(ar: "كل واحد يشارك شي فرحه مؤخرًا، والثاني يحتفل معه بكلمة يحب يسمعها، بدون نصائح.", en: "Share something that made you happy recently. Your partner celebrates with a kind word, without advice.")),
+        "afterhours-031": (.init(ar: "رسالة بصوتي", en: "A message in my voice"), .init(ar: "كل واحد يقول للثاني رسالة قصيرة كأنها توصله بنص يوم زحمة: كلمة تخليه يبتسم.", en: "Each say a short message as if your partner heard it in the middle of a busy day: something that makes them smile.")),
+        "afterhours-035": (.init(ar: "سكينة", en: "Quiet together"), .init(ar: "إذا ودكم، خذوا لحظة هادية بدون كلام. ما يلزم تفسرون شعوركم بعدها.", en: "If you both like, share a quiet moment without talking. No need to explain how you felt afterward.")),
+        "afterhours-038": (.init(ar: "ذكرى هاللحظة", en: "Remember this moment"), .init(ar: "كل واحد يختار تفصيل حلو من جلستكم الحين ويقول للثاني: ودي أتذكر هالشي.", en: "Each pick a lovely detail from your time together now and tell your partner you'd like to remember it.")),
+        "afterhours-056": (.init(ar: "آخر كلمة", en: "One final thought"), .init(ar: "كل واحد يتمنى للثاني شي حلو لباقي ليلته ويقوله له. بعدها خذوا راحتكم بدون أي التزام.", en: "Offer your partner a kind wish for the rest of their evening. Then enjoy your own time without obligations.")),
+        "timed-extra-004": (.init(ar: "أوامر معكوسة", en: "Reverse commands"), .init(ar: "واحد يقول ثلاث أوامر بسيطة لليد مثل فوق وتحت. الثاني يسوي العكس. بدّلوا بعد ثلاث محاولات.", en: "One gives three simple hand directions such as up or down; the other does the opposite. Swap after three tries.")),
+        "timed-extra-012": (.init(ar: "جملة ناقصة", en: "Missing word"), .init(ar: "واحد يبدأ جملة مضحكة ويوقف قبل آخر كلمة. الثاني يكملها بكلمة غير متوقعة. بدّلوا أربع مرات.", en: "Start a funny sentence and stop before the last word. Your partner supplies an unexpected word. Swap four times.")),
+        "timed-extra-018": (.init(ar: "لقطة مجمدة", en: "Freeze frame"), .init(ar: "واحد يمثل مشهد بسيط ويثبت فجأة. الثاني يكمل المشهد بحركة من عنده. بدّلوا ثلاث مرات.", en: "One acts out a simple scene and freezes. The other continues it with a movement of their own. Swap three times.")),
+        "timed-020": (.init(ar: "الحروف الثلاثة", en: "Three letters"), .init(ar: "اختاروا حرف. كل واحد يقول ثلاث كلمات تبدأ فيه، بدون تكرار كلمات الثاني. جربوا حرف ثاني.", en: "Pick a letter. Each say three words beginning with it, without repeating the other's words. Try another letter.")),
+        "timed-022": (.init(ar: "كلام روبوت", en: "Robot talk"), .init(ar: "واحد يقول جملة عادية بصوت روبوت والثاني يرد بكلمتين بس. بدّلوا ثلاث مرات.", en: "One says an ordinary line in a robot voice, the other replies using just two words. Swap three times.")),
+        "timed-031": (.init(ar: "حركة وتوقف", en: "Move and freeze"), .init(ar: "واحد يسوي حركة يد بسيطة ويقول «وقف» فجأة. الثاني يقلده ويتوقف بنفس اللحظة. بدّلوا ثلاث مرات.", en: "One makes a simple hand movement and suddenly says 'stop'. The other copies it and freezes at the same time. Swap three times.")),
+        "timed-035": (.init(ar: "ترتيب الكلمات", en: "Word order"), .init(ar: "واحد يقول ثلاث كلمات مالها علاقة ببعض. الثاني يرتبها في جملة مفهومة ومضحكة. بدّلوا.", en: "One says three unrelated words. The other fits them into a coherent, funny sentence. Swap.")),
+        "timed-038": (.init(ar: "ألوان بسرعة", en: "Quick colors"), .init(ar: "اختاروا لون. قولوا بالتناوب شي من هاللون ما قاله الثاني. سووا ست جولات بدون تكرار.", en: "Pick a color. Alternate naming something of that color that hasn't been said. Play six turns without repeats.")),
+        "timed-046": (.init(ar: "تعليق من كلمة", en: "One-word commentary"), .init(ar: "واحد يوصف مشهد خيالي بكلمة والثاني يضيف كلمة، لين تكونون جملة كاملة وغريبة.", en: "One describes an imaginary scene with one word, then the other adds one. Build a complete, unusual sentence together.")),
+        "mind-001": (.init(ar: "سالفة بيننا", en: "A story between us"), .init(ar: "إذا جلسنا نسولف بعد يوم طويل، وش غالبًا أبدأ فيه؟", en: "When we talk after a long day, what do I usually bring up first?")),
+        "mind-extra-006": (.init(ar: "جلسة بيت", en: "A night in"), .init(ar: "لو بنقضي ساعة بالبيت سوا، وش غالبًا بجهز قبلها؟", en: "If we're spending an hour together at home, what am I most likely to get ready first?")),
+        "mind-007": (.init(ar: "أول شي بالويكند", en: "Weekend first"), .init(ar: "لو صحينا يوم إجازة سوا، وش غالبًا أقترح أول شي؟", en: "When we wake up on a day off together, what do I tend to suggest first?")),
+        "mind-extra-007": (.init(ar: "موقف يومي", en: "An everyday moment"), .init(ar: "لو تعطّل شي بالبيت فجأة، وش غالبًا ردة فعلي؟", en: "If something at home suddenly breaks, how do I usually react?")),
+        "mind-extra-008": (.init(ar: "ترتيب المكان", en: "Setting up our space"), .init(ar: "لو بنغير شكل جلستنا، وش أول شي يلفت انتباهي؟", en: "If we change our seating area, what catches my attention first?")),
+        "mind-009": (.init(ar: "وقت هادي", en: "Quiet time"), .init(ar: "إذا احتجت أروق شوي، وش غالبًا أختار؟", en: "When I need to unwind, what do I usually choose?")),
+        "mind-extra-015": (.init(ar: "مزاجي إذا فرحت", en: "When I'm happy"), .init(ar: "إذا جاني خبر حلو وأنا معك، وش غالبًا أسوي؟", en: "If I get good news while I'm with you, what do I usually do?")),
+        "mind-extra-017": (.init(ar: "شي أحتفظ فيه", en: "Something I'd keep"), .init(ar: "لو بنحتفظ بتذكار من يوم حلو سوا، وش غالبًا بختار؟", en: "If we keep a memento from a lovely day together, what would I pick?")),
+        "mind-018": (.init(ar: "علمني", en: "Teach me"), .init(ar: "إذا بتعلمني شي جديد، وش الطريقة اللي تضبط معي أكثر؟", en: "If you're teaching me something new, which approach works best for me?")),
+        "mind-019": (.init(ar: "فرحة إنجاز", en: "Celebrating a win"), .init(ar: "إذا خلصت شي كان شاغل بالي، وش ودي تسوي؟", en: "When I finish something that's been on my mind, what would I love you to do?")),
+        "mind-031": (.init(ar: "سوالف السيارة", en: "Car conversations"), .init(ar: "إذا ركبنا السيارة سوا، وش أستمتع فيه أكثر؟", en: "When we're in the car together, what do I enjoy most?")),
+        "mind-033": (.init(ar: "خطة اليوم", en: "Our day's plan"), .init(ar: "إذا فضينا فجأة بعد موعد تأجل، وش غالبًا بسوي؟", en: "If we suddenly have free time because an appointment was postponed, what would I do?")),
+        "mind-043": (.init(ar: "إذا احتجت دعم", en: "When I need support"), .init(ar: "إذا قلت لك إني متضايق، وش الطريقة اللي غالبًا تريحني؟", en: "If I tell you I'm upset, what kind of support usually helps me?")),
+        "mind-051": (.init(ar: "شي يضيع مني", en: "Things I misplace"), .init(ar: "إذا كنت أجهز للخروج، وش الغرض اللي غالبًا أشيك عليه مرتين؟", en: "When getting ready to leave, what am I most likely to double-check?")),
+        "mind-053": (.init(ar: "اختيار العشاء", en: "Choosing dinner"), .init(ar: "إذا قلنا نطلب عشاء وإحنا محتارين، وش غالبًا أسوي؟", en: "When we can't decide what to order for dinner, what do I usually do?")),
+        "mind-055": (.init(ar: "بداية يومي", en: "Starting my day"), .init(ar: "إذا عندي يوم مهم بكرة، وش غالبًا أسوي الليلة؟", en: "If I have an important day tomorrow, what am I likely to do tonight?"))
+    ]
+    private static let finalEditorialOptions: [String: [Localized]] = [
+        "mind-001": [.init(ar: "موقف ضحكني", en: "Something that made me laugh"), .init(ar: "شي شغل بالي", en: "Something on my mind"), .init(ar: "شي ودي نسويه سوا", en: "Something I'd like us to do")],
+        "mind-extra-006": [.init(ar: "سناك", en: "Snacks"), .init(ar: "إضاءة هادية", en: "Soft lighting"), .init(ar: "لعبة", en: "A game")],
+        "mind-007": [.init(ar: "نفطر بالبيت", en: "Breakfast at home"), .init(ar: "نتمشى شوي", en: "Go for a little walk"), .init(ar: "نكمل نوم", en: "Sleep a little longer")],
+        "mind-extra-007": [.init(ar: "أجرب أصلحه", en: "Try to fix it"), .init(ar: "أدور حل من أحد", en: "Look for someone's help"), .init(ar: "أضحك على التوقيت", en: "Laugh at the timing")],
+        "mind-extra-008": [.init(ar: "ترتيب الأثاث", en: "Furniture arrangement"), .init(ar: "الإضاءة", en: "Lighting"), .init(ar: "الألوان", en: "Colors")],
+        "mind-009": [.init(ar: "أجلس بمكاني بهدوء", en: "Sit quietly"), .init(ar: "أتمشى شوي", en: "Go for a walk"), .init(ar: "أشغل شي أسمعه", en: "Listen to something")],
+        "mind-extra-015": [.init(ar: "أقول لك التفاصيل كلها", en: "Tell you all the details"), .init(ar: "أضحك من الفرحة", en: "Laugh with joy"), .init(ar: "أقترح نحتفل بشي بسيط", en: "Suggest a little celebration")],
+        "mind-extra-017": [.init(ar: "صورة", en: "A photo"), .init(ar: "ورقة أو تذكرة", en: "A note or ticket"), .init(ar: "غرض صغير له سالفة", en: "A little object with a story")],
+        "mind-018": [.init(ar: "توريني مرة وأنا أجرب", en: "Show me once, then let me try"), .init(ar: "نجرب خطوة خطوة", en: "Try it together step by step"), .init(ar: "أجرب لحالي وأسألك إذا احتجت", en: "Let me try alone and ask if needed")],
+        "mind-019": [.init(ar: "تمدح جهدي", en: "Praise my effort"), .init(ar: "نحتفل بسناك", en: "Celebrate with a snack"), .init(ar: "تعطيني وقت أروق", en: "Give me time to unwind")],
+        "mind-031": [.init(ar: "نسولف", en: "Talking"), .init(ar: "نسمع شي يعجبنا", en: "Listening to something we like"), .init(ar: "هدوء ونطالع الطريق", en: "Quietly watching the road")],
+        "mind-033": [.init(ar: "أرتب شي بداله", en: "Arrange something else"), .init(ar: "أستغل الوقت بالراحة", en: "Use the time to rest"), .init(ar: "أقترح شي عفوي سوا", en: "Suggest something spontaneous together")],
+        "mind-043": [.init(ar: "تسمعني بدون حلول", en: "Listen without offering solutions"), .init(ar: "نسولف عن حل سوا", en: "Talk through a solution together"), .init(ar: "تعطيني شوي مساحة", en: "Give me some space")],
+        "mind-051": [.init(ar: "المفاتيح", en: "Keys"), .init(ar: "الجوال", en: "Phone"), .init(ar: "المحفظة", en: "Wallet")],
+        "mind-053": [.init(ar: "أختار شي مجرب", en: "Pick something familiar"), .init(ar: "أدور مطعم جديد", en: "Look for a new restaurant"), .init(ar: "أخليك تختار", en: "Let you choose")],
+        "mind-055": [.init(ar: "أجهز أغراضي", en: "Get my things ready"), .init(ar: "أنام بدري", en: "Go to bed early"), .init(ar: "أراجع خطتي", en: "Review my plan")]
+    ]
+    private static func applyFinalEditorial(_ original: LibraryCard) -> LibraryCard {
+        guard let edit = finalEditorialPrompts[original.id] else { return original }
+        var card = original
+        card.title = edit.0
+        card.text = edit.1
+        if let labels = finalEditorialOptions[card.id], var options = card.options, options.count == labels.count {
+            for index in options.indices { options[index].label = labels[index] }
+            card.options = options
+        }
+        if card.game == "timed" {
+            card.tags.removeAll { ["acting", "invention", "conversation"].contains($0) }
+            card.tags.append(["timed-extra-004", "timed-extra-018", "timed-022", "timed-031"].contains(card.id) ? "acting" : "invention")
+        }
+        return card
+    }
+
     private static func applyExperienceIdentity(_ original: LibraryCard) -> LibraryCard {
         var card = original
         if let edit = storyConversationEdits[card.id] {
@@ -1286,7 +1359,7 @@ enum NativeRules {
         guard cards.count >= 1_000, Set(cards.map(\.id)).count == cards.count else {
             throw CocoaError(.fileReadCorruptFile)
         }
-        let expanded = (cards.map(editedCard) + additionalCards.map(polishArabic)).map(applyCardReview).map(applyExperienceIdentity)
+        let expanded = (cards.map(editedCard) + additionalCards.map(polishArabic)).map(applyCardReview).map(applyExperienceIdentity).map(applyFinalEditorial)
         guard Set(expanded.map(\.id)).count == expanded.count else { throw CocoaError(.fileReadCorruptFile) }
         return expanded
     }
