@@ -1,4 +1,4 @@
-# V3 beta evidence — بيننا
+# V3 beta evidence — وايفي
 
 This is a development beta, not a commercial-readiness claim. The target 9.5/10 and proposed business metrics remain targets. No real-couple study, physical iPhone session or Apple Sandbox purchase has been invented.
 

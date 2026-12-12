@@ -201,7 +201,7 @@ struct BetweenUsRoot: View {
                 Text(t("تجاربنا", "Our experiences")).font(.largeTitle.bold())
                 if let session = model.archive.session, NativeGame.activeGames.contains(session.game) {
                     VStack(alignment: .leading, spacing: 12) {
-                        Text(session.game.title.text(language)).font(.title2.bold())
+                        Text(session.game.presentedGame.title.text(language)).font(.title2.bold())
                         Text(t("وصلتوا للدور \(language.number(min(session.index + 1, session.cards.count))) من \(language.number(session.cards.count))", "Round \(min(session.index + 1, session.cards.count)) of \(session.cards.count)"))
                         Button(t(session.isFinished ? "شوفوا ختام الجلسة" : "نكمّل من مكاننا", session.isFinished ? "View the ending" : "Continue where we left off")) { resumeSaved() }
                             .buttonStyle(WorldButton())
@@ -230,8 +230,8 @@ struct BetweenUsRoot: View {
                 }
                 if !model.archive.playedGames.isEmpty {
                     Text(t("عوالم زرناها", "Worlds we have visited")).font(.title2.bold())
-                    ForEach(model.archive.playedGames, id: \.self) { raw in
-                        if let game = NativeGame(rawValue: raw), NativeGame.activeGames.contains(game) {
+                    ForEach(NativeGame.presentedGames.filter { game in model.archive.playedGames.contains { NativeGame(rawValue: $0)?.presentedGame == game } }) { game in
+                        if NativeGame.presentedGames.contains(game) {
                             Label(game.title.text(language), systemImage: game.symbol).font(.headline)
                         }
                     }

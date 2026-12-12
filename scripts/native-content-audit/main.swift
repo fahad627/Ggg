@@ -102,10 +102,8 @@ func run() throws {
     }
     lexical.sort { $0.score > $1.score }
     func counts(_ values: [String]) -> [String: Int] { values.reduce(into: [:]) { $0[$1, default: 0] += 1 } }
-    let report = AuditReport(fullCount: all.count, activeCount: active.count, freeCount: active.filter(NativeRules.isPreviewCard).count, byGame: counts(active.map(\.game)), byStage: counts(active.map { "\($0.game):\($0.stage)" }), byRole: counts(active.map(\.role)), errors: errors, exactCandidates: exact, lexicalCandidates: lexical, limitation: "Lexical candidates are not confirmed semantic duplicates. Native source is evaluated, but human review of meaning, dialect, choice quality and emotional pacing remains required.")
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
-    try encoder.encode(report).write(to: output.appendingPathComponent("native-audit.json"))
     try encoder.encode(active).write(to: output.appendingPathComponent("native-library.json"))
     var rows = ["id,game,stage,age,kind,role,preview,title_ar,text_ar,title_en,text_en,options_ar,options_en,reference_themes_suggested,reference_status,review_status"]
     for card in active {
@@ -121,9 +119,25 @@ func run() throws {
         rows.append(fields.map(csv).joined(separator: ","))
     }
     try ("\u{FEFF}" + rows.joined(separator: "\n") + "\n").write(to: output.appendingPathComponent("native-inventory.csv"), atomically: true, encoding: .utf8)
-    let curated = NativeRules.presentationLibrary(all)
+    let curated = NativeRules.presentationLibrary(all).map { original in
+        var card = original
+        card.premium = !NativeRules.isPreviewCard(card)
+        return card
+    }.sorted { $0.id < $1.id }
     try encoder.encode(curated).write(to: output.appendingPathComponent("native-presentation-library.json"))
+    let checkedIn = try JSONDecoder().decode([LibraryCard].self, from: Data(contentsOf: file.deletingLastPathComponent().appendingPathComponent("presentation-library.json")))
+    if curated != checkedIn.sorted(by: { $0.id < $1.id }) { errors.append("Rendered native catalog differs from content/presentation-library.json; regenerate and review before release") }
     for card in curated where card.game != "mind" && (card.options != nil || card.kind == "choice") { errors.append("\(card.id): closed prompt in new presentation") }
+    for language in [Language.ar, .en] {
+        var seen: [String: String] = [:]
+        for card in curated {
+            let text = normalized(card.text.text(language))
+            if let other = seen[text] { errors.append("\(card.id): presentation duplicate of \(other) in \(language)") }
+            seen[text] = card.id
+        }
+    }
+    let report = AuditReport(fullCount: all.count, activeCount: active.count, freeCount: active.filter(NativeRules.isPreviewCard).count, byGame: counts(active.map(\.game)), byStage: counts(active.map { "\($0.game):\($0.stage)" }), byRole: counts(active.map(\.role)), errors: errors, exactCandidates: exact, lexicalCandidates: lexical, limitation: "Lexical candidates are not confirmed semantic duplicates. Native source is evaluated, but human review of meaning, dialect, choice quality and emotional pacing remains required.")
+    try encoder.encode(report).write(to: output.appendingPathComponent("native-audit.json"))
     print("Native cards: \(active.count)/\(all.count); curated presentation: \(curated.count); exact candidates: \(exact.count); lexical candidates: \(lexical.count); structural errors: \(errors.count)")
     if !errors.isEmpty { throw NSError(domain: "NativeAudit", code: 2, userInfo: [NSLocalizedDescriptionKey: errors.joined(separator: "\n")]) }
 }

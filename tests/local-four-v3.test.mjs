@@ -4,46 +4,81 @@ import {readFileSync} from 'node:fs';
 import {localLibrary} from '../web/local-library.mjs';
 import {games} from '../web/catalog.mjs';
 import {createSession,transition,publicView,serializeSession,restoreSession} from '../core/game-engine.mjs';
-const deck=localLibrary(JSON.parse(readFileSync(new URL('../content/library.json',import.meta.url),'utf8')));
+const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+const rendered=read('../content/presentation-library.json');
+const review=read('../content/presentation-review.json');
+const deck=localLibrary(rendered);
 const settings={untimed:true,durationMinutes:0,rounds:60,level:5,maxStage:5,journeyEnabled:true};
 const event=(state,type,extras={})=>transition(state,{type,role:state.activeRole,...extras});
-test('canonical local library and free allocations',()=>{
-  assert.deepEqual(games.map(g=>g.id),['story','mind','timed','afterhours']);
-  assert.equal(deck.length,672);
-  assert.equal(deck.filter(c=>!c.premium).length,200);
+test('release presents Together and After Hours with a reviewed bilingual catalog',()=>{
+  assert.deepEqual(games.map(g=>g.id),['story','afterhours']);
+  assert.ok(deck.every(c=>games.some(g=>g.id===c.game)));
   assert.ok(deck.every(c=>!Object.hasOwn(c,'duration')));
-  assert.equal(deck.filter(c=>c.game==='timed').length,56);
+  assert.ok(deck.every(c=>c.kind==='choice'?c.tags.includes('guessing')&&c.options.length===3:!c.options));
   for(const game of games)assert.ok(deck.some(c=>c.game===game.id&&!c.premium));
+  for(const language of ['ar','en']) {
+    const texts = deck.map(c=>c.text[language].normalize('NFKC').replace(/[\u064b-\u065f\u0670\u0640]/g,'').replace(/[^\p{L}\p{N}]/gu,'').toLowerCase());
+    assert.equal(new Set(texts).size,deck.length);
+  }
+});
+test('editorial decisions remove their targets and keep the stronger counterparts',()=>{
+  const ids=new Set(rendered.map(c=>c.id));
+  for(const [id,decision] of Object.entries(review.retired)) {
+    assert.ok(!ids.has(id),id);
+    if(decision.retainedID)assert.ok(ids.has(decision.retainedID),decision.retainedID);
+  }
+  for(const [id,edit] of Object.entries(review.rewrites)) {
+    const card=rendered.find(c=>c.id===id);assert.ok(card,id);
+    assert.deepEqual(card.text,edit.text,id);
+  }
+  assert.ok(rendered.some(c=>c.text.ar.includes('بيننا')),'Natural uses of بيننا remain');
 });
 for(const game of games)test('local game starts without names or deadline: '+game.id,()=>{
   const s=createSession(game.id,{...settings,maxStage:game.id==='story'?1:5},deck.filter(c=>!c.premium));
-  assert.equal(s.sessionDeadline,null);
-  assert.equal(s.phase,'hidden');
+  assert.equal(s.sessionDeadline,null);assert.equal(s.phase,'hidden');
   assert.equal(restoreSession(serializeSession(s)).id,s.id);
   assert.ok(publicView(s,s.activeRole).availableActions.includes('reveal'));
 });
-test('challenge can be completed without a timer',()=>{
-  let s=createSession('timed',settings,deck);
-  s=event(s,'reveal');
-  assert.equal(s.phase,'answer');
-  assert.equal(s.timer,null);
-  assert.ok(publicView(s,s.activeRole).availableActions.includes('done'));
-  s=event(s,'done');
-  assert.equal(s.roundIndex,1);
-  assert.equal(s.activeRole,'wife');
+test('Together contains open conversation, secret guessing and direct challenges',()=>{
+  const s=createSession('story',settings,deck,[],()=>0.5);
+  assert.equal(s.deck[0].kind,'question');
+  assert.ok(s.deck.some(c=>c.tags.includes('guessing')));
+  assert.ok(s.deck.some(c=>c.tags.includes('playful-challenge')));
+  assert.deepEqual(s.deck.map(c=>c.stage),s.deck.map(c=>c.stage).sort((a,b)=>a-b));
 });
-test('romantic action requires two agreements, then completes without a timer',()=>{
-  const card=deck.find(c=>c.game==='afterhours'&&c.stage===3&&c.kind==='action');
-  let s=createSession('afterhours',{...settings,maxStage:3},[card]);
-  s=event(s,'reveal');assert.equal(s.phase,'consent');
-  s=event(s,'consent');assert.equal(s.phase,'hidden');
-  s=event(s,'reveal');assert.equal(s.phase,'consent');
-  s=event(s,'consent');assert.equal(s.phase,'answer');assert.equal(s.timer,null);
-  s=event(s,'done');assert.equal(s.status,'complete');
+test('a guessing answer remains private across restore and cannot be replaced by an open question',()=>{
+  let s=createSession('story',{...settings,maxStage:1},deck,[],()=>0.5);
+  while(!s.current.tags.includes('guessing'))s=event(s,'skip');
+  s=event(s,'reveal');s=event(s,'answer',{value:s.current.options[0].id});
+  assert.equal(s.phase,'hidden');
+  s=restoreSession(serializeSession(s));
+  const view=publicView(s,s.activeRole);
+  assert.equal(view.current,null);assert.deepEqual(view.answers,{});
+  s=event(s,'reveal');assert.equal(s.phase,'guess');
+  s=event(s,'guess',{value:s.current.options[0].id});
+  assert.equal(s.result.match,true);
+  s=transition(s,{type:'next',role:s.role});assert.equal(s.score.completed,1);
 });
-test('open-ended deck exceeding 60 rounds restores safely',()=>{
-  const pool=deck.filter(c=>c.game==='story'&&c.stage===1).map(c=>({...c,age:0}));
-  const s=createSession('story',{...settings,maxStage:1},pool);
-  assert.ok(s.rounds>60);
-  assert.equal(restoreSession(serializeSession(s)).rounds,s.rounds);
-});
+for(const age of [1,2,3,4,5])for(const level of [1,3,5])for(const paid of [false,true]) {
+  test(`both experiences finish with age ${age}, ceiling ${level}, paid ${paid}`,()=>{
+    for(const game of games) {
+      let s=createSession(game.id,{...settings,relationshipAge:age,level,maxStage:level},deck.filter(c=>paid||!c.premium),[],()=>0.4);
+      const ids=new Set();let guard=0;
+      while(s.status==='active'&&guard++<5000) {
+        if(s.phase==='hidden')s=event(s,'reveal');
+        else if(s.phase==='path-choice')s=event(s,'choose-path',{path:'heart'});
+        else if(s.phase==='consent')s=event(s,'consent');
+        else if(s.phase==='guess')s=event(s,'guess',{value:s.current.options[0].id});
+        else if(s.phase==='answer'&&s.current.kind==='choice')s=event(s,'answer',{value:s.current.options[0].id});
+        else {
+          assert.ok(!ids.has(s.current.id));ids.add(s.current.id);
+          assert.ok(s.current.stage<=level);
+          assert.ok(s.current.age===0||s.current.age===age);
+          if(!paid)assert.equal(s.current.premium,false);
+          s=transition(s,{type:s.phase==='result'?'next':'done',role:s.role});
+        }
+      }
+      assert.equal(s.status,'complete');assert.equal(ids.size,s.score.completed);
+    }
+  });
+}

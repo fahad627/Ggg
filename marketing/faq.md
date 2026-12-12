@@ -1,73 +1,65 @@
 # أسئلة شائعة | Frequently Asked Questions
 
-## هل نحتاج حسابًا؟
+## وش وايفي؟
 
-تقدرون تبدأون اللعب المحلي دون حساب. اختاروا أسماء مستعارة إذا ودكم.
+لعبتان للزوجين: «سوا» للسوالف والضحك والتخمين والتحديات، و«آخر السهرة» للغزل واللحظات الرومانسية على راحتكم.
+
+## هل نحتاج حسابًا أو جوالين؟
+
+تقدرون تلعبون من جوال واحد بدون حساب. الأسماء اختيارية، واختيارات التخمين تبقى سرية لين وقت الكشف.
 
 ## وش المجاني؟
 
-«على بالك» و«نظرة تكفي» متاحتان كاملتين، مع معاينة المرحلة الأولى من «حكايتنا». شاشة كل تجربة توضح إتاحتها.
+في اللعبتين محتوى مجاني للتجربة. شاشة الشراء توضح المحتوى المجاني وما تضيفه النسخة الكاملة.
 
-## وش يشمل الفتح الكامل؟
+## وش يشمل الشراء؟
 
-التجارب والمراحل والمحتوى المحدد في شاشة الشراء. الشراء لمرة واحدة عبر Apple. السعر النهائي يظهر من المتجر قبل التأكيد. أي باقة مستقبلية اختيارية تُعرض منفصلة.
+محتوى سوا وآخر السهرة كاملًا بشراء واحد عبر Apple، بدون اشتراك. السعر النهائي يظهر من المتجر قبل التأكيد. أي باقة مستقبلية اختيارية يُوضح محتواها وسعرها بشكل منفصل.
 
 ## هل لازم نتصل بالإنترنت؟
 
-تطبيق iOS يضم محتوى اللعب المحلي. نسخة الويب تحتاج تحميلًا أوليًا. شراء المحتوى واستعادته وخدمة الغرف تحتاج اتصالًا مناسبًا.
+تطبيق iPhone يضم محتوى اللعب المحلي. الويب يحتاج تحميلًا أوليًا، والشراء واستعادة المشتريات يحتاجان اتصالًا.
 
-## نقدر نلعب من جوالين؟
+## نقدر نتخطى أو نوقف؟
 
-تحتاجون عنوان خدمة غرف مهيأ ومتصلًا. في التنفيذ الحالي، الغرف متاحة للألعاب المجانية ومعاينة أول مرحلة من حكايتنا. الغرف مؤقتة، وتحتاج موافقة على إرسال بيانات الجلسة للمزامنة. يوضح التطبيق حالة الاتصال قبل بدء التجربة.
+كل سؤال وتحدٍ اختياري. تقدرون تتخطون بدون خصم نقاط، أو تحفظون الجلسة وتكملونها بعدين. القرب والأنشطة المشتركة على راحتكم الاثنين.
 
-## نقدر نتخطى؟
+## وين تروح إجاباتنا؟
 
-كل سؤال وتحدٍ اختياري، والتخطي متاح دون خصم نقاط. تقدرون توقفون الجلسة في أي وقت.
-
-## هل نتيجة التوافق تقييم لعلاقتنا؟
-
-النتيجة تخص اختيارات الجولة التي لعبتوها. خذوها بداية سالفة ووقت ممتع.
-
-## وين تروح رسائلنا؟
-
-في اللعب المحلي، تحفظ البيانات التي تختارون إبقاءها على جهازكم. خدمة الغرف تحتاج إرسال المحتوى اللازم للمزامنة بعد الموافقة. تقدرون حذف الرسائل أو الجلسة من أدوات اللعبة. اقرأوا الخصوصية قبل استخدام الخدمة.
+اللعب المحلي يحفظ البيانات على جهازكم. تقدرون تحذفون بيانات اللعب من الإعدادات. لا تشاركون إجاباتكم الخاصة في بلاغات الدعم العامة.
 
 ## الشراء ما ظهر عندي
 
-تأكدوا من حساب Apple المستخدم، ثم جرّبوا «استعادة المشتريات». إذا كانت العملية معلقة، ينتظر التطبيق تأكيد Apple. لبلاغ الدعم، اذكروا إصدار التطبيق والخطوات دون مشاركة رسائلكم الخاصة.
+تأكدوا من حساب Apple المستخدم، ثم جرّبوا «استعادة المشتريات». العمليات المعلقة تنتظر تأكيد Apple.
 
-## Do we need an account?
+## What is WIFEE?
 
-You can start local play without an account. Nicknames are welcome.
+Two games for couples: Together blends conversation, memories, guessing and playful challenges; After Hours offers romantic moments at your own pace.
+
+## Do we need an account or two phones?
+
+Play together on one device with no account. Names are optional. Guessing choices stay private until the reveal.
 
 ## What is free?
 
-On Your Mind and Unspoken are complete free games. You can also preview the first stage of Our Story. Each experience shows its availability.
+Both games include free content to try. The purchase screen explains what is included and what full access adds.
 
-## What does the full unlock include?
+## What does the purchase include?
 
-The experiences, stages, and content listed in the purchase screen. It is a one-time Apple In-App Purchase. Apple shows the final storefront price before confirmation. Any future optional pack will be offered separately.
+One Apple In-App Purchase unlocks both complete experiences, with no subscription. Apple shows the final price before confirmation. Any future optional pack will have a separate, clearly described offer.
 
 ## Does it work offline?
 
-The iOS app includes local game content. The web edition needs an initial download. Purchases, restoration, and room play need an appropriate connection.
+The iPhone app includes local content. The web edition needs an initial download. Purchases and restoration need a connection.
 
-## Can we play on two phones?
+## Can we skip or stop?
 
-A configured, reachable room service is required. The current server supports the free games and the first-stage Our Story preview. Rooms are temporary and require consent to transmit session data for synchronization. The app explains connection availability before play.
+Every prompt and activity is optional. Skip without losing points, or save your session for later. Shared activities and affection are always on both partners' terms.
 
-## Can we skip?
+## Where do our answers go?
 
-Every prompt and activity is optional. Skipping does not deduct points, and you can stop whenever you like.
-
-## Is our matching score a relationship assessment?
-
-The score reflects choices in the round you played. Enjoy it as a conversation starter.
-
-## Where do our messages go?
-
-Local play keeps the data you choose to retain on your device. Room play sends the content needed for synchronization after consent. Use the game’s controls to delete messages or the session, and read the privacy policy before using rooms.
+Local play keeps data on your device. Erase play data in Settings, and keep private answers out of public support reports.
 
 ## My purchase has not appeared
 
-Check your Apple Account and try Restore Purchases. Pending transactions wait for Apple’s confirmation. For support, share the app version and steps you took without including private messages.
+Check your Apple Account and try Restore Purchases. Pending transactions wait for Apple's confirmation.

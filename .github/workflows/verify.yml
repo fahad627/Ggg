@@ -25,11 +25,12 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: node content/build-library.mjs --check
       - run: node scripts/audit-content.mjs
+      - run: node scripts/build-presentation-review.mjs --check
       - run: npm test
       - name: Build production web edition
         run: npm run build
       - name: Check real production access configuration
-        run: node -e "const fs=require('fs');const b=JSON.parse(fs.readFileSync('dist/build-info.json'));if(b.reviewBuild||b.contentCount<1000)process.exit(1)"
+        run: node -e "const fs=require('fs');const b=JSON.parse(fs.readFileSync('dist/build-info.json'));if(b.reviewBuild||b.contentCount!==JSON.parse(fs.readFileSync('content/presentation-library.json')).length)process.exit(1)"
       - uses: actions/upload-artifact@v4
         with:
           name: production-web

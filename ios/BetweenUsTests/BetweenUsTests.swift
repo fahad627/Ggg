@@ -56,8 +56,12 @@ final class BetweenUsTests: XCTestCase {
         let model = AppModel(persistLocally: false)
         model.start(.story, unlocked: true, presented: true)
         XCTAssertEqual(model.archive.session?.combinedJourney, true)
-        for _ in 0..<session.cards.count {
+        var guesses = 0
+        for _ in 0..<100 {
             guard let round = model.archive.session, !round.isFinished else { break }
+            XCTAssertTrue(NativeRules.valid(round))
+            let encoded = try JSONEncoder().encode(round)
+            model.archive.session = try JSONDecoder().decode(NativeSession.self, from: encoded)
             if round.roundGame == .mind {
                 XCTAssertEqual(round.phase, "answer")
                 let choice = try XCTUnwrap(round.card?.options?.first?.id)
@@ -67,11 +71,78 @@ final class BetweenUsTests: XCTestCase {
                 XCTAssertEqual(model.archive.session?.phase, "mindReveal")
                 model.judgeMind(correct: true)
                 XCTAssertEqual(model.archive.session?.index, round.index + 1)
-                return
+                guesses += 1
+            } else {
+                if round.phase == "consent" { model.consentToActivity() }
+                model.next(done: true)
+                XCTAssertEqual(model.archive.session?.index, round.index + 1)
             }
-            model.next(done: false)
         }
-        XCTFail("Combined journey did not exercise a guessing round")
+        XCTAssertGreaterThan(guesses, 0)
+        XCTAssertTrue(model.archive.session?.isFinished == true)
+        XCTAssertEqual(model.archive.session?.completed, model.archive.session?.cards.count)
+    }
+
+    func testCuratedSessionsRespectBothLimitsAndFreeEntitlement() throws {
+        let library = try NativeRules.library()
+        let curated = NativeRules.presentationLibrary(library)
+        for age in 1...5 {
+            for level in [1, 3, 5] {
+                for unlocked in [false, true] {
+                    var settings = PlayerSettings()
+                    settings.relationshipAge = age
+                    settings.partnerLevel = level
+                    let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: library, history: [], unlocked: unlocked))
+                    XCTAssertTrue(NativeRules.valid(session))
+                    XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+                    XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
+                    XCTAssertTrue(session.cards.allSatisfy { curated.contains($0) })
+                    XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+                    if !unlocked {
+                        XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard))
+                        XCTAssertTrue((session.reserve ?? []).allSatisfy(NativeRules.isPreviewCard))
+                        XCTAssertTrue(NativeRules.canResume(session, unlocked: false))
+                    }
+                }
+            }
+        }
+    }
+
+    @MainActor
+    func testCuratedResumeDropsRetiredPromptAndItsSecretAnswer() throws {
+        let model = AppModel(persistLocally: false)
+        let retired = try XCTUnwrap(model.library.first { $0.id == "mind-007" })
+        let retained = try XCTUnwrap(model.library.first { $0.id == "mind-003" })
+        var saved = NativeSession(game: .story, settings: PlayerSettings(), cards: [retired, retained])
+        saved.curatedPresentation = true
+        saved.combinedJourney = true
+        saved.reserve = [retired, retained]
+        saved.phase = "guess"
+        saved.answers = ["husband": "a"]
+        model.archive.session = saved
+        XCTAssertTrue(model.resume(unlocked: true))
+        let restored = try XCTUnwrap(model.archive.session)
+        XCTAssertEqual(restored.card?.id, retained.id)
+        XCTAssertTrue(restored.answers.isEmpty)
+        XCTAssertEqual(restored.phase, "answer")
+        XCTAssertFalse(restored.reserve?.contains { $0.id == retired.id } == true)
+    }
+
+    @MainActor
+    func testPresentedInvitationsNeverUseRetiredOrClosedConversationCards() throws {
+        let model = AppModel(persistLocally: false)
+        let curatedIDs = Set(NativeRules.presentationLibrary(model.library).map(\.id))
+        for day in 0..<28 {
+            let date = Date(timeIntervalSince1970: Double(day * 86400))
+            model.startDaily(date: date, presented: true)
+            let daily = try XCTUnwrap(model.archive.session)
+            XCTAssertTrue(NativeGame.presentedGames.contains(daily.game))
+            XCTAssertTrue(daily.cards.allSatisfy { curatedIDs.contains($0.id) && NativeRules.isPreviewCard($0) })
+            model.startWeekly(date: date, presented: true)
+            let weekly = try XCTUnwrap(model.archive.session)
+            XCTAssertTrue(NativeGame.presentedGames.contains(weekly.game))
+            XCTAssertTrue(weekly.cards.allSatisfy { curatedIDs.contains($0.id) && NativeRules.isPreviewCard($0) })
+        }
     }
 
     func testActiveCatalogMatchesFourExperiences() {

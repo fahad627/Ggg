@@ -1,4 +1,4 @@
-# Between Us original assets
+# WIFEE original assets
 
 `brand-mark.svg` is an original geometric mark composed of two open paths and a shared horizon. It represents two people keeping their individuality while meeting. `app-icon.svg` adds the night-blue field. The PNG app icons are opaque RGB images, including the 1024-pixel App Store source.
 

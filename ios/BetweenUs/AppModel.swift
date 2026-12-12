@@ -139,9 +139,18 @@ final class AppModel: ObservableObject {
         guard var session = archive.session, !session.isFinished,
               NativeGame.activeGames.contains(session.game), !library.isEmpty else { return }
         let current = session.card
-        let refreshedLibrary = session.curatedPresentation == true || session.combinedJourney == true ? NativeRules.presentationLibrary(library) : library
+        let curated = session.curatedPresentation == true || session.combinedJourney == true
+        let refreshedLibrary = curated ? NativeRules.presentationLibrary(library) : library
         let latest = Dictionary(uniqueKeysWithValues: refreshedLibrary.map { ($0.id, $0) })
         var changed = false
+        if curated {
+            // Keep completed rounds and custom cards; retired shipped prompts stay retired on resume.
+            let bundledIDs = Set(library.map(\.id))
+            let prefix = Array(session.cards.prefix(session.index))
+            let remaining = session.cards.dropFirst(session.index).filter { !bundledIDs.contains($0.id) || latest[$0.id] != nil }
+            let cards = prefix + remaining
+            if cards != session.cards { session.cards = cards; changed = true }
+        }
         for index in session.cards.indices where index >= session.index {
             if let replacement = latest[session.cards[index].id], replacement != session.cards[index] {
                 session.cards[index] = replacement
@@ -149,7 +158,8 @@ final class AppModel: ObservableObject {
             }
         }
         if let reserve = session.reserve {
-            let refreshed = reserve.map { latest[$0.id] ?? $0 }
+            let bundledIDs = Set(library.map(\.id))
+            let refreshed = reserve.filter { !curated || !bundledIDs.contains($0.id) || latest[$0.id] != nil }.map { latest[$0.id] ?? $0 }
             if refreshed != reserve {
                 session.reserve = refreshed
                 changed = true

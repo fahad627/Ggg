@@ -2,7 +2,7 @@ import { HISTORY_KEY, readHistory, remember, selectSession } from './game.mjs';
 
 const copy = {
   ar: {
-    brand: 'بيننا', eyebrow: 'لعبة للزوجين', lead: 'خلّوا الدنيا شوي. الليلة لكم.',
+    brand: 'وايفي', eyebrow: 'لعبة للزوجين', lead: 'خلّوا الدنيا شوي. الليلة لكم.',
     metrics: '١٢ جولة · ٥٠٤ بطاقات', age: 'من متى وإنتوا مع بعض؟', adult: 'كلنا بالغين، وكل بطاقة على راحتنا.',
     choices: ['اختاروا مدة العلاقة', 'أقل من سنة', 'من سنة إلى ٣ سنوات', 'من ٤ إلى ٧ سنوات', 'من ٨ إلى ١٥ سنة', 'أكثر من ١٥ سنة'],
     start: 'يلا نبدأ', sound: 'الصوت', secret: 'بطاقتكم مخفية. اضغطوا على صاحب الدور عشان تنفتح.',
@@ -19,7 +19,7 @@ const copy = {
     summary: (done, skipped) => `خلّصتوا ${done} من ١٢ بطاقة · تخطّيتوا ${skipped}`,
   },
   en: {
-    brand: 'Between Us', eyebrow: 'A game for couples', lead: 'Let the world wait. Tonight is yours.',
+    brand: 'WIFEE', eyebrow: 'A game for couples', lead: 'Let the world wait. Tonight is yours.',
     metrics: '12 rounds · 504 cards', age: 'How long have you been together?', adult: 'We are both adults. Every card is optional.',
     choices: ['Choose relationship length', 'Under 1 year', '1 to 3 years', '4 to 7 years', '8 to 15 years', 'Over 15 years'],
     start: 'Start playing', sound: 'Sound', secret: 'Your card is hidden. Tap the turn button to open it.',

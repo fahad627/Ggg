@@ -65,6 +65,7 @@ test('a restored old document checks for a newer release on pageshow without man
 });
 test('focus and pageshow keep a current private handoff intact',async({page})=>{
   await page.goto('/');await page.locator('#start-experience').click();
+  await page.locator('#reveal-card').click();await page.locator('#done-card').click();
   await page.locator('#reveal-card').click();await page.locator('.option').first().click();
   await page.route('**/build-info.json',route=>route.fulfill({json:{...build,buildId:'stale-cdn-metadata'}}));
   const checkedShell=page.waitForResponse(response=>new URL(response.url()).pathname==='/index.html');
@@ -82,7 +83,7 @@ test('a cached V2 document loading the fixed-name module enters the current shel
 });
 test('an update does not interrupt a revealed private card',async({page})=>{
   test.skip(process.env.BETWEEN_UI_MODE==='production','Private writing is exercised with paid access in the review build.');
-  await page.goto('/');await page.locator('.scene-pagination').getByRole('button',{name:'On Your Mind',exact:true}).click();
+  await page.goto('/');await page.locator('.scene-pagination').getByRole('button',{name:'Together',exact:true}).click();
   await page.locator('#start-experience').click();await page.locator('#reveal-card').click();
   const revealed=await page.locator('#prompt-text').innerText();
   await page.evaluate(()=>window.dispatchEvent(new CustomEvent('between-update',{cancelable:true,detail:{recover:false}})));

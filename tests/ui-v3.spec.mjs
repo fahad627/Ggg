@@ -2,7 +2,7 @@ import {test,expect} from '@playwright/test';
 import {readFile} from 'node:fs/promises';
 import {createWebServer} from '../scripts/serve-web.mjs';
 const production=process.env.BETWEEN_UI_MODE==='production';
-async function start(page,name='Our Story') {
+async function start(page,name='Together') {
   if (page.url().startsWith('http://127.0.0.1:3100/')) await page.locator('#nav-discover').click();
   else await page.goto('/');
   await page.locator('.scene-pagination').getByRole('button',{name,exact:true}).click();
@@ -37,15 +37,16 @@ async function step(page) {
   if(await page.locator('#reveal-messages').isVisible())return page.locator('#reveal-messages').click();
   throw Error('No playable action: '+await page.locator('#main').innerText());
 }
-test('first secret reveal needs no names or expanded settings and is fast',async({page})=>{
+test('first open prompt needs no fixed choices or expanded settings and is fast',async({page})=>{
   const begin=Date.now();await start(page);await page.locator('#reveal-card').click();
-  await expect(page.locator('.option')).toHaveCount(3);
+  await expect(page.locator('.option')).toHaveCount(0);
   expect(Date.now()-begin).toBeLessThan(60000);
-  await page.locator('.option').first().click();await expect(page.locator('#prompt-text')).toHaveCount(0);
+  await expect(page.locator('#prompt-text')).not.toBeEmpty();
+  await page.locator('#done-card').click();await expect(page.locator('#prompt-text')).toHaveCount(0);
   await expect(page.locator('.answer-result')).toHaveCount(0);
 });
 test('background and browser history show a neutral privacy screen',async({page})=>{
-  await start(page,'On Your Mind');await page.locator('#reveal-card').click();
+  await start(page,'Together');await page.locator('#reveal-card').click();
   const text=await page.locator('#prompt-text').innerText();
   await page.evaluate(()=>window.dispatchEvent(new PopStateEvent('popstate')));
   await expect(page.locator('#privacy-cover')).toBeVisible();
@@ -57,7 +58,7 @@ test('analytics opt-in and privacy-safe export can be erased',async({page})=>{
   await page.goto('/');await page.locator('#nav-settings').click();
   await expect(page.locator('#analytics-consent')).not.toBeChecked();
   await page.locator('#analytics-consent').check();
-  await start(page,'On Your Mind');await page.locator('#reveal-card').click();
+  await start(page,'Together');await page.locator('#reveal-card').click();
   await page.locator('#nav-settings').click();
   const downloadPromise=page.waitForEvent('download');await page.locator('#export-analytics').click();
   const file=await (await downloadPromise).path();const exported=JSON.parse(await readFile(file,'utf8'));

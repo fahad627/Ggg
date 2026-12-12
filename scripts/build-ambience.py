@@ -1,4 +1,4 @@
-"""Render Between Us's original, optional ambient score. Requires Python and FFmpeg."""
+"""Render WIFEE's original, optional ambient score. Requires Python and FFmpeg."""
 from pathlib import Path
 import array
 import math
@@ -39,5 +39,5 @@ with tempfile.TemporaryDirectory() as folder:
         stream.writeframes(samples.tobytes())
     subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', str(wav),
                     '-codec:a', 'libmp3lame', '-b:a', '64k', '-ar', '22050',
-                    '-metadata', 'title=A World for Two', '-metadata', 'artist=Between Us', str(output)], check=True)
+                    '-metadata', 'title=A World for Two', '-metadata', 'artist=WIFEE', str(output)], check=True)
 print(f'Original ambient loop: {SECONDS}s, peak {peak:.3f}, {output.stat().st_size} bytes')

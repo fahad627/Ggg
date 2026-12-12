@@ -29,7 +29,7 @@ struct NativeSessionView: View {
                         if session.isFinished { ending(session) }
                         else {
                             HStack {
-                                Text(session.game.title.text(language)).font(.title2.bold())
+                                Text(session.game.presentedGame.title.text(language)).font(.title2.bold())
                                 Spacer()
                                 Text("\(language.number(session.index + 1)) / \(language.number(session.cards.count))").monospacedDigit().foregroundStyle(.secondary)
                             }

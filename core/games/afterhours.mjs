@@ -3,7 +3,7 @@ import { handoff, requireCondition, requirePhase, requireRole, textValue } from 
 
 export const afterhours = {
   reveal(state) {
-    state.phase = state.current.kind === 'action' ? 'consent' : 'answer';
+    state.phase = state.current.kind === 'action' && !(state.settings.untimed && state.current.tags.includes('spoken')) ? 'consent' : 'answer';
   },
   handle(state, event) {
     if (event.type === 'consent') {
