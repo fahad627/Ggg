@@ -19,10 +19,12 @@ enum Language: String, Codable {
 enum NativeGame: String, CaseIterable, Codable, Identifiable {
     case story, mind, lines, moments, unspoken, sync, timed, curtain, messages, afterhours
     static let activeGames: [NativeGame] = [.story, .mind, .timed, .afterhours]
+    static let presentedGames: [NativeGame] = [.story, .afterhours]
+    var presentedGame: NativeGame { self == .mind || self == .timed ? .story : self }
     var id: String { rawValue }
     var title: Localized {
         switch self {
-        case .story: return .init(ar: "حكايتنا", en: "Our Story")
+        case .story: return .init(ar: "سوا", en: "Together")
         case .mind: return .init(ar: "على بالك", en: "On Your Mind")
         case .lines: return .init(ar: "بين السطور", en: "Between the Lines")
         case .moments: return .init(ar: "أول مرة", en: "First Moments")
@@ -36,7 +38,7 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
     }
     var summary: Localized {
         switch self {
-        case .story: return .init(ar: "خمس جزر، من سوالف البدايات إلى ذكرياتكم ومشاعركم وأحلامكم سوا.", en: "Five islands of conversation, shared memories, feelings and dreams together.")
+        case .story: return .init(ar: "سوالف وضحك وتخمين وتحديات تعيشونها سوا.", en: "Talk, laugh, guess and play together in one shared journey.")
         case .mind: return .init(ar: "كل واحد يختار بالسر، والثاني يخمّن. شوفوا وش تعرفون عن بعض ووش يفاجئكم!", en: "Take turns choosing in secret and guessing each other’s answers. See what surprises you!")
         case .lines: return .init(ar: "نص جملة منك، وحكاية كاملة بينكم.", en: "Finish a thought. Discover the story between your words.")
         case .moments: return .init(ar: "نفس الذكرى، وتفاصيل يشوفها كل واحد بطريقته.", en: "One shared past, remembered in two different ways.")
@@ -161,6 +163,9 @@ struct NativeSession: Codable, Identifiable {
     var weeklyKey: String? = nil
     var funFeedback: String? = nil
     var firstRevealRecorded: Bool? = nil
+    var curatedPresentation: Bool? = nil
+    var combinedJourney: Bool? = nil
+    var roundGame: NativeGame { combinedJourney == true && card?.game == "mind" ? .mind : game }
     var isFinished: Bool { index >= cards.count }
     var card: LibraryCard? { isFinished ? nil : cards[index] }
     var stage: Int { card?.stage ?? 5 }
@@ -1604,7 +1609,7 @@ enum NativeRules {
 
     static func linkNextRound(_ session: inout NativeSession, previous: LibraryCard, history: [String]) {
         guard session.game == .story, session.dailyKey == nil, session.weeklyKey == nil,
-              let current = session.card, let link = storyLinks[previous.id],
+              let current = session.card, current.game == "story", previous.game == "story", let link = storyLinks[previous.id],
               let linked = session.reserve?.first(where: { $0.id == link.0 }),
               linked.stage == current.stage, linked.kind == current.kind,
               ["together", "either"].contains(linked.role),
@@ -1733,6 +1738,282 @@ enum NativeRules {
             !$0.tags.contains(where: settings.excludedTags.contains) &&
             (unlocked || isPreviewCard($0)) && $0.stage <= settings.effectiveLevel
         }
+    }
+
+    // BEGIN GENERATED PRESENTATION REVIEW
+    private static let retiredEditorialIDs: Set<String> = [
+        "afterhours-011",
+        "afterhours-016",
+        "afterhours-017",
+        "afterhours-018",
+        "afterhours-022",
+        "afterhours-024",
+        "afterhours-027",
+        "afterhours-031",
+        "afterhours-033",
+        "afterhours-034",
+        "afterhours-036",
+        "afterhours-038",
+        "afterhours-040",
+        "afterhours-043",
+        "afterhours-045",
+        "afterhours-047",
+        "afterhours-049",
+        "afterhours-051",
+        "afterhours-052",
+        "afterhours-053",
+        "afterhours-056",
+        "afterhours-extra-002",
+        "afterhours-extra-005",
+        "afterhours-extra-008",
+        "afterhours-extra-010",
+        "afterhours-extra-011",
+        "afterhours-extra-013",
+        "afterhours-extra-014",
+        "afterhours-extra-015",
+        "afterhours-extra-016",
+        "afterhours-extra-018",
+        "mind-007",
+        "mind-015",
+        "mind-034",
+        "mind-extra-015",
+        "mind-extra-017",
+        "story-r1-t10-v2",
+        "story-r1-t5-v1",
+        "story-r1-t8-v1",
+        "story-r1-t8-v2",
+        "story-r1-t9-v2",
+        "story-r10-t1-v1",
+        "story-r10-t10-v2",
+        "story-r10-t13-v1",
+        "story-r10-t13-v2",
+        "story-r10-t3-v3",
+        "story-r10-t4-v1",
+        "story-r10-t4-v2",
+        "story-r10-t6-v2",
+        "story-r10-t7-v2",
+        "story-r11-t10-v1",
+        "story-r11-t12-v1",
+        "story-r11-t12-v2",
+        "story-r11-t12-v3",
+        "story-r11-t14-v1",
+        "story-r11-t2-v1",
+        "story-r11-t4-v3",
+        "story-r11-t5-v3",
+        "story-r11-t7-v2",
+        "story-r11-t9-v3",
+        "story-r12-t1-v1",
+        "story-r12-t1-v2",
+        "story-r12-t12-v2",
+        "story-r12-t13-v2",
+        "story-r12-t14-v2",
+        "story-r12-t3-v2",
+        "story-r12-t3-v3",
+        "story-r12-t4-v1",
+        "story-r12-t4-v2",
+        "story-r12-t5-v2",
+        "story-r12-t6-v2",
+        "story-r12-t7-v1",
+        "story-r12-t7-v2",
+        "story-r12-t7-v3",
+        "story-r12-t8-v1",
+        "story-r12-t8-v2",
+        "story-r12-t9-v1",
+        "story-r2-t1-v2",
+        "story-r2-t12-v3",
+        "story-r2-t14-v1",
+        "story-r2-t4-v3",
+        "story-r2-t5-v1",
+        "story-r2-t9-v3",
+        "story-r3-t1-v1",
+        "story-r3-t1-v3",
+        "story-r3-t10-v2",
+        "story-r3-t4-v1",
+        "story-r4-t1-v1",
+        "story-r4-t10-v1",
+        "story-r4-t10-v2",
+        "story-r4-t10-v3",
+        "story-r4-t11-v1",
+        "story-r4-t11-v2",
+        "story-r4-t12-v3",
+        "story-r4-t13-v1",
+        "story-r4-t13-v2",
+        "story-r4-t2-v3",
+        "story-r4-t3-v1",
+        "story-r4-t3-v3",
+        "story-r4-t5-v1",
+        "story-r4-t5-v2",
+        "story-r4-t6-v1",
+        "story-r4-t7-v1",
+        "story-r4-t7-v3",
+        "story-r4-t8-v1",
+        "story-r4-t8-v2",
+        "story-r4-t8-v3",
+        "story-r4-t9-v1",
+        "story-r4-t9-v2",
+        "story-r5-t1-v3",
+        "story-r5-t11-v2",
+        "story-r5-t12-v1",
+        "story-r5-t12-v2",
+        "story-r5-t13-v1",
+        "story-r5-t13-v2",
+        "story-r5-t13-v3",
+        "story-r5-t4-v3",
+        "story-r5-t7-v1",
+        "story-r5-t7-v2",
+        "story-r6-t13-v2",
+        "story-r6-t2-v2",
+        "story-r6-t3-v2",
+        "story-r6-t4-v2",
+        "story-r6-t4-v3",
+        "story-r6-t6-v2",
+        "story-r6-t9-v1",
+        "story-r7-t11-v1",
+        "story-r7-t14-v3",
+        "story-r7-t3-v3",
+        "story-r7-t4-v2",
+        "story-r7-t5-v2",
+        "story-r7-t6-v1",
+        "story-r7-t8-v2",
+        "story-r8-t10-v1",
+        "story-r8-t11-v3",
+        "story-r8-t12-v3",
+        "story-r8-t13-v1",
+        "story-r8-t13-v2",
+        "story-r8-t2-v2",
+        "story-r8-t3-v1",
+        "story-r8-t5-v2",
+        "story-r9-t1-v3",
+        "story-r9-t12-v1",
+        "story-r9-t13-v1",
+        "story-r9-t13-v3",
+        "story-r9-t14-v1",
+        "story-r9-t14-v2",
+        "story-r9-t3-v3",
+        "story-r9-t4-v1",
+        "story-r9-t4-v3",
+        "story-r9-t7-v1",
+        "story-r9-t8-v1",
+        "story-r9-t8-v2",
+        "story-r9-t9-v3",
+        "timed-027",
+        "timed-036",
+        "timed-047",
+        "timed-049",
+        "timed-050",
+        "timed-051",
+        "timed-054",
+        "timed-extra-003",
+        "timed-extra-004",
+        "timed-extra-005",
+        "timed-extra-006",
+        "timed-extra-010",
+        "timed-extra-012",
+        "timed-extra-016",
+    ]
+    private static let presentationEdits: [String: (title: Localized?, text: Localized, role: String?)] = [
+        "afterhours-003": (nil, .init(ar: "خلّوا الجوال على جنب لحظة. بعدها كل واحد يقول للثاني وش ودّه في باقي الليلة.", en: "Set the phone aside for a moment. Then tell each other what you would enjoy for the rest of tonight."), nil),
+        "afterhours-012": (nil, .init(ar: "كل واحد يقول وش لفتة الحنان اللي تناسبه الحين. جربوها إذا كانت تعجبكم الاثنين.", en: "Share the kind of affection that feels right now. Enjoy it only if you both want to."), nil),
+        "afterhours-013": (nil, .init(ar: "اختاروا سوا كلمة توصف الجو اللي تبونه الحين. كل واحد يقول وش خلاه يختارها.", en: "Choose a word together for the mood you would enjoy now. Each share why you chose it."), nil),
+        "afterhours-015": (nil, .init(ar: "كل واحد يعزم الثاني على لحظة رومانسية بطريقته. اختاروا اللي يعجبكم الاثنين، أو غيّروا الفكرة براحتكم.", en: "Invite each other to a romantic moment in your own way. Choose something you both enjoy, or change the idea freely."), nil),
+        "afterhours-020": (.init(ar: "كأننا هناك", en: "As if we were there"), .init(ar: "تخيلوا إن سهرتكم في مكان تحبونه. كل واحد يوصف تفصيل يحسّس الثاني إنه هناك.", en: "Imagine spending tonight somewhere you love. Each describe a detail that makes your partner feel they are there."), nil),
+        "afterhours-025": (nil, .init(ar: "كل واحد يكمل: «أحب اللي بيننا لأنه…». اسمعوا جواب بعض على راحتكم.", en: "Each finish: “I love what we share because…” Take your time listening to each other."), nil),
+        "afterhours-029": (nil, .init(ar: "لو بتهدي شريكك منظر حلو، وش بتختار له؟ اوصفه بالكلام وقول ليه اخترته له.", en: "If you could give your partner a beautiful view, what would it be? Describe it and explain why you chose it for them."), nil),
+        "afterhours-030": (nil, .init(ar: "كل واحد يقول للثاني جملة غزل عفوية كان ودّه يسمعها منه الليلة.", en: "Tell your partner the flirty line you would love to hear from them tonight."), nil),
+        "afterhours-048": (nil, .init(ar: "كل واحد يعبّر للثاني عن حبه بطريقته، إذا ودكم الاثنين. خذوا راحتكم في اللي يناسبكم.", en: "If you both want, express your love in your own way. Choose whatever feels comfortable together."), nil),
+        "afterhours-extra-007": (nil, .init(ar: "تخيلوا إنكم بتحطون ظرف على طاولة شريككم. وش جملة التقدير اللي بتكتبونها داخله؟ قولوها لبعض.", en: "Imagine leaving an envelope on your partner’s table. What appreciative note would you put inside? Say it to each other."), nil),
+        "afterhours-extra-009": (nil, .init(ar: "كل واحد يهدي الثاني شي ما ينشرى، ويوصف هديته بكلام من عنده.", en: "Give your partner something money cannot buy and describe your gift in your own words."), nil),
+        "story-r1-t1-v2": (.init(ar: "روبوت البيت", en: "Our home robot"), .init(ar: "لو عندكم روبوت بالبيت، وش أول شغلة بتخلونه يسويها عنكم؟ وليه؟", en: "If you had a robot at home, what job would you give it first, and why?"), nil),
+        "story-r1-t2-v3": (nil, .init(ar: "تخيلوا إنكم قابلتوا نفسكم بعد عشرين سنة. وش أول سؤال بتسألونه؟", en: "Imagine meeting your future selves twenty years from now. What would you ask first?"), nil),
+        "story-r1-t3-v2": (.init(ar: "كلمة من عندنا", en: "Our made-up word"), .init(ar: "اخترعوا كلمة مالها معنى، وحاولوا تستخدمونها في سالفة عادية بدون ما تضحكون.", en: "Invent a nonsense word and try using it in an ordinary conversation without laughing."), nil),
+        "story-r1-t4-v3": (.init(ar: "سالفة تضحك", en: "A funny little story"), .init(ar: "وش موقف خفيف صار لأحد فيكم مؤخرًا ويستاهل تسولفون عنه؟", en: "What funny little thing happened to either of you recently that is worth telling?"), nil),
+        "story-r10-t2-v1": (nil, .init(ar: "كل واحد يوصف لشريكه لحظة حلوة يتمنى يهديها له، كأنه يعيشها الحين.", en: "Describe a lovely moment you would give your partner, as though they were living it right now."), nil),
+        "story-r10-t5-v3": (nil, .init(ar: "اسألوا بعض وش أسلوب الغزل اللي تحبونه، وجربوه الحين بكلام من عندكم.", en: "Ask each other what kind of flirting you enjoy, then try it in your own words."), nil),
+        "story-r11-t11-v1": (nil, .init(ar: "وش تفصيل ودك يكون موجود في موعدنا الجاي؟ وليه يهمك؟", en: "What detail would you love to include on our next date, and why does it matter to you?"), nil),
+        "story-r11-t4-v1": (nil, .init(ar: "وش اختيار سويته اليوم ودك أمدحه فيك؟", en: "Which choice you made today would you like me to appreciate?"), nil),
+        "story-r12-t9-v2": (nil, .init(ar: "كل واحد يقول وش وده يسوي بعد اللعب. شوفوا كيف تراعون رغباتكم الاثنين.", en: "Each share what you would like to do after playing and how you can make room for both wishes."), nil),
+        "story-r3-t2-v1": (.init(ar: "اهتمام يوصلك", en: "Care you can feel"), .init(ar: "وش أكثر شي أسويه يخليك تحس إني مهتم فيك؟ قولوا لبعض.", en: "What do I do that makes you feel cared for? Tell each other."), nil),
+        "story-r3-t2-v2": (.init(ar: "إحساس ودك يزيد", en: "More of this feeling"), .init(ar: "وش إحساس تحب تعيشه معي أكثر في أيامنا العادية؟", en: "What feeling would you love to share more often in our everyday life?"), nil),
+        "story-r6-t11-v2": (nil, .init(ar: "كيف تحب تقول لي إنك تحتاج وقت لحالك، وأنت مرتاح إني فاهمك؟", en: "How would you like to tell me you need some time to yourself, knowing I understand?"), nil),
+        "story-r6-t7-v3": (nil, .init(ar: "كيف تحب أمدح إنجازك؟ وش يخلي المدح يوصل لك؟", en: "How do you like me to recognize your achievements? What makes that praise meaningful?"), nil),
+        "story-r7-t2-v1": (nil, .init(ar: "وش شي في اهتمامي بنفسي يعجبك ويمكن ما انتبهت له أنا؟", en: "What do you like about how I care for myself that I might not have noticed?"), nil),
+        "story-r7-t5-v1": (nil, .init(ar: "وش تحس لما تلتقي عيوننا ونبتسم لبعض؟", en: "How do you feel when our eyes meet and we smile at each other?"), nil),
+        "story-r7-t8-v3": (nil, .init(ar: "وش صوت يذكّرك بمرحلة حلوة من حياتنا؟ سولف لي عنه.", en: "What sound brings back a lovely chapter of our life? Tell me about it."), nil),
+        "story-r8-t9-v2": (.init(ar: "خارج الصورة", en: "Outside the frame"), .init(ar: "تذكروا سفرة أو طلعة لكم. كل واحد يحكي عن شي صار فيها وما انصور.", en: "Think of a trip or outing together. Each tell a story from it that never made it into a photo."), nil),
+        "story-r9-t2-v3": (.init(ar: "نظرة تسمعك", en: "A listening look"), .init(ar: "وش في طريقة نظراتي لك يخليك تحس إني أسمعك؟", en: "What about the way I look at you helps you feel heard?"), nil),
+        "story-r9-t9-v2": (.init(ar: "ما تمسك الضحكة", en: "You cannot help laughing"), .init(ar: "وش حركة بسيطة مني تضحكك حتى لو حاولت تمسك ضحكتك؟", en: "What little thing I do makes you laugh even when you try not to?"), nil),
+        "timed-001": (nil, .init(ar: "اختاروا كلمة تمنعونها في السالفة. كل واحد يقول أربع جمل عن الأكل بدون ما يستخدمها. اللي يغلط يعيد جملته بطريقة تضحك.", en: "Choose a word to ban from the conversation. Each say four sentences about food without using it. If you slip, repeat your sentence in a funny way."), "together"),
+        "timed-002": (nil, .init(ar: "واحد يحرك يده فوق أو تحت أو يمين أو يسار، والثاني يسوي العكس. بعد أربع حركات بدّلوا.", en: "One moves a hand up, down, left or right while the other moves in the opposite direction. Swap after four moves."), nil),
+        "timed-016": (nil, .init(ar: "قولوا أسماء أكلات بالتناوب، كل اسم يبدأ بآخر حرف مسموع من اللي قبله. جربوا خمس كلمات.", en: "Take turns naming foods. Each name starts with the last sound of the previous one. Try five words."), nil),
+        "timed-029": (nil, .init(ar: "اختاروا كلمة، وكل واحد يقول كلمة على نفس قافيتها. حاولوا توصلون خمس كلمات مختلفة.", en: "Choose a word and take turns finding rhyming words. Try to reach five different words."), "together"),
+        "timed-033": (nil, .init(ar: "اتفقوا على ثلاث حركات يد بسيطة. كل واحد يختار حركة في باله، وسوّوها بنفس اللحظة. جربوا ثلاث مرات وشوفوا متى تتطابقون.", en: "Agree on three simple hand moves. Privately pick one each and perform them at the same moment. Try three times and see when you match."), nil),
+        "timed-extra-009": (nil, .init(ar: "اخترعوا مهنة غريبة. واحد يمثل شغلها بدون كلام، والثاني يخمّن وش يسوي. بعدها بدّلوا.", en: "Invent an unusual job. One acts out the work without speaking while the other guesses what they do. Then swap."), nil),
+    ]
+    // END GENERATED PRESENTATION REVIEW
+
+    // Retain legacy card identities for saved sessions, but exclude these from new experiences.
+    static let retiredPresentationIDs: Set<String> = retiredEditorialIDs.union(["story-r1-t1-v1", "story-r1-t1-v3", "story-r1-t3-v1", "story-r1-t4-v2", "story-r3-t1-v2", "story-r3-t3-v2", "story-r1-t3-v3", "mind-extra-003", "mind-050", "timed-041", "afterhours-037"])
+    private static let openStoryPrompts: [String: Localized] = [
+        "story-r1-t1-v2": .init(ar: "لو عندنا روبوت بالبيت، وش أول شغلة بتخلونه يسويها عنكم؟ سولفوا ليه.", en: "If you had a robot at home, what job would you give it first, and why?"),
+        "story-r1-t2-v1": .init(ar: "ورّوا بعض النظرة اللي تقول «يلا نمشي» من غير ما تتكلمون.", en: "Show each other the look that says 'Let's go' without a word."),
+        "story-r1-t2-v2": .init(ar: "لو تقدرون تلغون شغلة وحدة مزعجة من يومكم، وش بتكون؟", en: "If you could make one annoying daily chore disappear, what would it be?"),
+        "story-r1-t2-v3": .init(ar: "لو شفتوا نفسكم بعد عشرين سنة، وش أول سؤال ودكم تسألونهم؟", en: "If you met your future selves twenty years from now, what would you ask first?"),
+        "story-r1-t3-v2": .init(ar: "اخترعوا كلمة إذا قالها واحد فيكم يضحك الثاني. جربوها الحين.", en: "Invent a silly word that could make your partner laugh. Try it now."),
+        "story-r1-t4-v1": .init(ar: "قولوا لبعض «أنا مستانس معك» بدون ولا كلمة.", en: "Tell each other 'I'm happy to be with you' without saying a word."),
+        "story-r1-t4-v3": .init(ar: "وش موقف صار لكم اليوم لو أحد شافه بيضحك؟ سولفوا عنه.", en: "What happened today that would make someone laugh if they saw it? Tell each other about it."),
+        "story-r3-t2-v1": .init(ar: "وش أكثر شي أسويه يخليك تحس إني مهتم فيك؟ قولوا لبعض.", en: "What do I do that makes you feel cared for? Tell each other."),
+        "story-r3-t2-v2": .init(ar: "وش إحساس تحب تعيشه معي أكثر في أيامنا العادية؟", en: "What feeling would you love to share more often in our everyday life?"),
+        "story-r3-t3-v1": .init(ar: "وش شي جديد ودكم تجربونه سوا؟ سولفوا عنه بدون ما ترتبون له الحين.", en: "What new thing would you enjoy trying together? Talk about it without making plans now."),
+        "story-r3-t1-v1": .init(ar: "وش مشوار بسيط يغيّر جوكم إذا مليتوا من الروتين؟", en: "What simple outing helps you shake off the routine?")
+    ]
+
+    static func presentationCard(_ original: LibraryCard) -> LibraryCard? {
+        guard NativeGame.activeGames.contains(where: { $0.rawValue == original.game }),
+              !retiredPresentationIDs.contains(original.id) else { return nil }
+        var card = original
+        if card.game == "story" && card.kind == "choice" {
+            guard let prompt = openStoryPrompts[card.id] else { return nil }
+            card.text = prompt
+            card.kind = ["story-r1-t2-v1", "story-r1-t3-v2", "story-r1-t4-v1"].contains(card.id) ? "action" : "question"
+            card.role = "together"
+        }
+        if let edit = presentationEdits[card.id] {
+            if let title = edit.title { card.title = title }
+            card.text = edit.text
+            if let role = edit.role { card.role = role }
+        }
+        if card.game != "mind" { card.options = nil }
+        return card
+    }
+
+    static func presentationLibrary(_ library: [LibraryCard]) -> [LibraryCard] {
+        library.compactMap(presentationCard)
+    }
+
+    static func makeCombinedSession(settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
+        let pool = presentationLibrary(library)
+        guard var session = makeSession(game: .story, settings: settings, library: pool, history: history, unlocked: unlocked) else { return nil }
+        let extras = playableCards(game: .mind, settings: settings, library: pool, unlocked: unlocked) +
+                     playableCards(game: .timed, settings: settings, library: pool, unlocked: unlocked)
+        let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
+        var used = Set(session.cards.map(\.id))
+        var sourceCounts: [String: Int] = [:]
+        for index in session.cards.indices.dropFirst() {
+            let current = session.cards[index]
+            guard index % 2 == 1 || (current.stage == 2 && sourceCounts["mind", default: 0] == 0) else { continue }
+            let eligible = extras.filter { $0.stage == current.stage && !used.contains($0.id) }
+            let prior = Array(session.cards.prefix(index))
+            let varied = variedIdeas(eligible, after: prior, recent: Set(history.suffix(30).map(conceptID)))
+            let fresh = replayPool(varied, seen: seen)
+            guard let chosen = fresh.min(by: { (sourceCounts[$0.game, default: 0]) < (sourceCounts[$1.game, default: 0]) }) else { continue }
+            session.cards[index] = chosen
+            used.insert(chosen.id)
+            sourceCounts[chosen.game, default: 0] += 1
+        }
+        session.reserve = (session.reserve ?? []) + extras
+        session.combinedJourney = true
+        session.curatedPresentation = true
+        return session
     }
 
     static func hasPlayableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], unlocked: Bool) -> Bool {
@@ -1867,7 +2148,7 @@ enum NativeRules {
                 (recentConcepts.contains(conceptID(card.id)) ? -8 : 0)
         }
         var best = current
-        for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) && (session.game != .story || card.kind == current.kind) {
+        for card in session.reserve ?? [] where !used.contains(card.id) && card.stage == current.stage && ["either", "together", role].contains(card.role) && (session.game != .story || card.kind == current.kind) && (session.combinedJourney != true || card.game == current.game) {
             if score(card) + diversity(card) > score(best) + diversity(best) { best = card }
         }
         session.cards[session.index] = best
@@ -1911,7 +2192,7 @@ enum NativeRules {
         Set(session.cards.map(\.id)).count == session.cards.count &&
         ["husband", "wife"].contains(session.actor) &&
         ["husband", "wife"].contains(session.firstRole) &&
-        session.cards.allSatisfy { $0.game == session.game.rawValue && (1...5).contains($0.stage) }
+        session.cards.allSatisfy { ($0.game == session.game.rawValue || (session.combinedJourney == true && session.game == .story && ["mind", "timed"].contains($0.game))) && (1...5).contains($0.stage) }
     }
 }
 

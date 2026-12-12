@@ -4,7 +4,7 @@ struct PurchaseSheet: View {
     @ObservedObject var storefront: Storefront
     let library: [LibraryCard]
     let language: Language
-    private var activeLibrary: [LibraryCard] { library.filter { card in NativeGame.activeGames.contains { $0.rawValue == card.game } } }
+    private var activeLibrary: [LibraryCard] { NativeRules.presentationLibrary(library) }
     private var count: Int { activeLibrary.count }
     private var freeCount: Int { activeLibrary.filter(NativeRules.isPreviewCard).count }
     @Environment(\.dismiss) private var dismiss
@@ -16,7 +16,7 @@ struct PurchaseSheet: View {
                 VStack(alignment: .leading, spacing: 20) {
                     WorldScene(game: .story, stage: 5).frame(height: 230).clipShape(RoundedRectangle(cornerRadius: 28))
                     Text(t("ضحك أكثر، لحظات أكثر", "More laughs, more moments")).font(.largeTitle.bold())
-                    Text(t("الألعاب الأربع متاحة للتجربة مجانًا. النسخة الكاملة تضيف أسئلة وتحديات وذكريات جديدة، وتفتح الجزر الخمس. دفعة واحدة، بدون اشتراك.", "Try all four games for free. Full access adds more questions, challenges and shared memories, and opens all five islands. One payment, no subscription."))
+                    Text(t("جربوا سوا وآخر السهرة مجانًا. النسخة الكاملة تفتح محتوى التجربتين بدفعة واحدة، بدون اشتراك.", "Try Together and After Hours for free. One payment unlocks both full experiences, with no subscription."))
                         .foregroundStyle(.secondary)
                     VStack(alignment: .leading, spacing: 14) {
                         if count > 0 {
@@ -28,12 +28,12 @@ struct PurchaseSheet: View {
                         Label(t("تنويع الأسئلة والتحديات حسب تفضيلاتكم", "Varied prompts and challenges based on your preferences"), systemImage: "slider.horizontal.3")
                         Label(t("خصوصية محلية، بدون إعلانات أو اشتراك إجباري", "Local privacy, no ads or required subscription"), systemImage: "lock.shield")
                     }.worldPanel()
-                    ForEach(NativeGame.activeGames) { game in
+                    ForEach(NativeGame.presentedGames) { game in
                         HStack {
                             Image(systemName: game.symbol).frame(width: 30).foregroundStyle(Color.sunset)
                             Text(game.title.text(language))
                             Spacer()
-                            let cards = activeLibrary.filter { $0.game == game.rawValue }
+                            let cards = activeLibrary.filter { game == .story ? $0.game != "afterhours" : $0.game == "afterhours" }
                             let free = cards.filter(NativeRules.isPreviewCard).count
                             if !cards.isEmpty {
                                 Text(t("\(language.number(free)) مجاني / \(language.number(cards.count)) كامل", "\(free) free / \(cards.count) total")).font(.caption).foregroundStyle(.secondary)

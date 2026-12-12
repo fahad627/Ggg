@@ -7,8 +7,8 @@
       "familyShareable": false,
       "internalID": "full-access-v2",
       "localizations": [
-        {"description": "الألعاب العشر والمحتوى المضمن، بدفعة واحدة.", "displayName": "عالم بيننا الكامل", "locale": "ar_SA"},
-        {"description": "All ten games and the included library with one payment.", "displayName": "Between Us Full Access", "locale": "en_US"}
+        {"description": "تجربتا سوا وآخر السهرة والمحتوى المشمول، بدفعة واحدة.", "displayName": "عالم وايفي الكامل", "locale": "ar_SA"},
+        {"description": "Together, After Hours and the included content with one payment.", "displayName": "WIFEE Full Access", "locale": "en_US"}
       ],
       "productID": "com.fahad627.betweenus.fullunlock",
       "referenceName": "Full access one-time unlock",

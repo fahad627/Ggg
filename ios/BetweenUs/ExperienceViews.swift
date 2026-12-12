@@ -29,7 +29,7 @@ struct NativeSessionView: View {
                         if session.isFinished { ending(session) }
                         else {
                             HStack {
-                                Text(session.game.title.text(language)).font(.title2.bold())
+                                Text(session.game.presentedGame.title.text(language)).font(.title2.bold())
                                 Spacer()
                                 Text("\(language.number(session.index + 1)) / \(language.number(session.cards.count))").monospacedDigit().foregroundStyle(.secondary)
                             }
@@ -137,7 +137,7 @@ struct NativeSessionView: View {
         if let card = session.card {
             VStack(alignment: .leading, spacing: 16) {
                 if !["result", "mindBonus", "sealed", "schedule", "timeline"].contains(session.phase) && !(session.game == .unspoken && session.phase == "running") {
-                    if session.game == .mind {
+                    if session.roundGame == .mind {
                         let owner = ["guess", "mindReveal"].contains(session.phase) ? session.otherRole : session.actor
                         Text(t("اختيار \(roleName(owner, session: session))", "\(roleName(owner, session: session))’s choice"))
                             .font(.subheadline.weight(.semibold)).foregroundStyle(Color.sunset)
@@ -149,7 +149,7 @@ struct NativeSessionView: View {
                         Text(bridge.text(language)).font(.subheadline).foregroundStyle(.secondary)
                     }
                     Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(Color.sky)
-                    if session.game != .mind && card.kind == "question" && card.role == "either" {
+                    if session.roundGame != .mind && card.kind == "question" && card.role == "either" {
                         Text(t("السؤال بصوت \(roleName(session.otherRole, session: session))، والجواب أول من \(roleName(session.actor, session: session)).", "\(roleName(session.otherRole, session: session)) asks; \(roleName(session.actor, session: session)) answers first.")).font(.caption).foregroundStyle(.secondary)
                     }
                     Text(card.text.text(language)).font(.title3).fixedSize(horizontal: false, vertical: true)
@@ -157,14 +157,14 @@ struct NativeSessionView: View {
                 }
                 switch session.phase {
                 case "answer", "guess":
-                    if session.game == .mind && session.phase == "guess" {
+                    if session.roundGame == .mind && session.phase == "guess" {
                         Text(t("\(roleName(session.actor, session: session)) يخمّن بصوت مسموع: وش اختار شريكه؟", "\(roleName(session.actor, session: session)) guesses aloud: what did their partner choose?"))
                             .font(.subheadline).foregroundStyle(.secondary)
                         spokenOptions(card)
                         Button(t("نكشف الاختيار", "Reveal the choice")) { model.revealMindChoice() }
                             .buttonStyle(WorldButton()).accessibilityIdentifier("native-mind-reveal")
                     } else {
-                        Text(session.game == .mind ? t("\(roleName(session.actor, session: session)) يقرأ السؤال كأنه عن نفسه ويختار بالسر. الثاني لا يطالع.", "\(roleName(session.actor, session: session)) reads the question as their own and chooses in secret. No peeking!") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
+                        Text(session.roundGame == .mind ? t("\(roleName(session.actor, session: session)) يقرأ السؤال كأنه عن نفسه ويختار بالسر. الثاني لا يطالع.", "\(roleName(session.actor, session: session)) reads the question as their own and chooses in secret. No peeking!") : t("اختيارك يبقى مخفي لين يجاوب الطرف الثاني.", "Your choice stays hidden until your partner answers."))
                             .font(.subheadline).foregroundStyle(.secondary)
                         ForEach(card.options ?? []) { option in
                             Button(option.label.text(language)) { withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.25)) { model.answer(option.id) } }
@@ -241,7 +241,7 @@ struct NativeSessionView: View {
                         }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
                             .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                     }
-                    Button(session.game == .timed ? t("خلصنا التحدي", "Challenge done") : session.game == .afterhours ? t("نكمل لحظتنا", "Continue our moment") : session.game == .story ? t("نكمل حكايتنا", "Continue our story") : card.kind == "action" ? t("خلصنا التحدي", "Challenge done") : t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
+                    Button(session.game == .timed ? t("خلصنا التحدي", "Challenge done") : session.game == .afterhours ? t("نكمل لحظتنا", "Continue our moment") : session.game == .story ? t("نكمل", "Continue") : card.kind == "action" ? t("خلصنا التحدي", "Challenge done") : t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
                         .accessibilityIdentifier("native-next-round")
                 }
             }.worldPanel()
@@ -419,7 +419,7 @@ struct NativeSessionView: View {
             Text(t("عشتوا \(language.number(session.completed)) لحظة سوا", "You shared \(session.completed) moments"))
             if session.completed > 0 {
                 Text(closingLine(session))
-                ShareLink(item: "Between Us · A World for Two · \(session.completed) shared moments") { Label(t("تذكار بدون تفاصيل خاصة", "A keepsake without private details"), systemImage: "square.and.arrow.up") }
+                ShareLink(item: "WIFEE · A World for Two · \(session.completed) shared moments") { Label(t("تذكار بدون تفاصيل خاصة", "A keepsake without private details"), systemImage: "square.and.arrow.up") }
             }
             if !session.savedLetters.isEmpty {
                 ForEach(session.savedLetters) { pair in
@@ -445,17 +445,17 @@ struct NativeSessionView: View {
             }
             if session.completed > 0 {
                 Button(t("جولة ثانية", "Play another round")) {
-                    model.start(session.game, unlocked: storefront.unlocked)
+                    model.start(session.game == .afterhours ? .afterhours : .story, unlocked: storefront.unlocked, presented: true)
                     if model.issue == "filtered" { replayUnavailable = true }
                 }.buttonStyle(WorldButton())
                 if session.game != .afterhours {
-                    let next = NativeGame.activeGames.filter { $0 != session.game }.filter { game in
+                    let next = NativeGame.presentedGames.filter { $0 != session.game }.filter { game in
                         NativeRules.hasPlayableCards(game: game, settings: model.archive.settings, library: model.library, unlocked: storefront.unlocked)
                     }
                     if !next.isEmpty {
                         let suggested = next[model.archive.completedSessions % next.count]
                         Button(t("نجرب \(suggested.title.ar)؟", "Try \(suggested.title.en)?")) {
-                            model.start(suggested, unlocked: storefront.unlocked)
+                            model.start(suggested, unlocked: storefront.unlocked, presented: true)
                             if model.issue == "filtered" { replayUnavailable = true }
                         }.buttonStyle(WorldButton(filled: false))
                     }
@@ -485,7 +485,7 @@ struct NativeSessionView: View {
 
     private func experienceEndingTitle(_ game: NativeGame) -> String {
         switch game {
-        case .story: return t("حكايتكم تكمل", "Your story continues")
+        case .story: return t("حلو وقتكم سوا", "Good times together")
         case .mind: return t("حصيلة التخمين", "Your guessing results")
         case .timed: return t("يا زين الوناسة!", "What a fun time!")
         case .afterhours: return t("اللحظة لكم", "This moment is yours")

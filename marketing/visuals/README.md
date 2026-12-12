@@ -1,6 +1,6 @@
 # Original campaign concept art
 
-These three landscape artworks were generated with the built-in image-generation tool for Between Us and visually reviewed on 8 December 2026. They are original promotional concept art. Use actual rendered app screens for App Store screenshots.
+These three landscape artworks were generated with the built-in image-generation tool for WIFEE and visually reviewed on 8 December 2026. They are original promotional concept art. Use actual rendered app screens for App Store screenshots.
 
 - `world-for-two.webp` shows five floating islands connected by sky-blue and sunset-lit bridges. Use it as a landing-page hero background.
 - `message-capsules.webp` illustrates two private-message capsules in the brand palette.

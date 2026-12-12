@@ -633,7 +633,7 @@ function purchaseModal() {
   recordEvent('paywall_viewed',{game:selectedGame().id}); void persist();
   showModal(t('purchase'),h('div',{className:'purchase-art','aria-hidden':true},h('span'),h('span')),
     h('p',{className:'prompt-text'},t('purchaseLine')),
-    h('div',{className:'access-comparison'},h('section',{},h('h3',{},say('نبدأ مجانًا','Start for free')),h('p',{},say('جربوا الألعاب الأربع مجانًا ببطاقات مختارة.','Try all four experiences with a selection of free cards.'))),h('section',{},h('h3',{},say('عالمكم كامل','Your whole world')),h('p',{},say('أربع تجارب، خمس جزر، ومسارات تتغير معكم. شراء مرة واحدة، بدون اشتراك.','Four experiences, five islands, and paths shaped by your choices. One purchase, no subscription.')))),
+    h('div',{className:'access-comparison'},h('section',{},h('h3',{},say('نبدأ مجانًا','Start for free')),h('p',{},say('جرّبوا سوا وآخر السهرة مجانًا ببطاقات مختارة.','Try Together and After Hours with a selection of free cards.'))),h('section',{},h('h3',{},say('عالمكم كامل','Your whole world')),h('p',{},say('محتوى سوا وآخر السهرة كاملًا. شراء مرة واحدة، بدون اشتراك.','All Together and After Hours content. One purchase, no subscription.')))),
     h('p',{className:'notice'},t('proposed')),
     h('p',{className:'muted'},t('noPurchaseWeb')),
     h('p',{className:'small muted'},t('futurePacks')),
@@ -697,7 +697,7 @@ function achievementsView() {
         h('div',{className:'achievement-progress',role:'progressbar','aria-label':say('الإنجازات المفتوحة','Unlocked achievements'),'aria-valuemin':'0','aria-valuemax':String(total),'aria-valuenow':String(earnedCount)},h('span',{style:'width:'+(earnedCount/total*100)+'%'})),
       ),
       unlockedRewards(data.achievements).starlight ? checkbox(say('إضاءة النجوم — مكافأتكم','Starlight — your reward'),preferences().starlight,event => {preferences().starlight=event.target.checked;void persist();render();},{id:'starlight-reward'}) : null,
-      unlockedRewards(data.achievements).hiddenPath ? h('p',{className:'reward-note'},say('تطابقاتكم فتحت دعوة لليلة اكتشاف جديدة.', 'Your shared choices unlocked a discovery invitation.'),button(say('نبدأ تحدي اكتشاف','Start a discovery challenge'),()=>setupGame(gameById('mind'),{preferredTags:['adventure'],rounds:5}),{className:'secondary'})) : null,
+      unlockedRewards(data.achievements).hiddenPath ? h('p',{className:'reward-note'},say('تطابقاتكم فتحت دعوة لليلة اكتشاف جديدة.', 'Your shared choices unlocked a discovery invitation.'),button(say('نبدأ تحدي اكتشاف','Start a discovery challenge'),()=>setupGame(gameById('story'),{preferredTags:['adventure'],rounds:5}),{className:'secondary'})) : null,
       h('div',{className:'achievement-list'},...badges),
     ),
   );
@@ -880,9 +880,9 @@ async function boot() {
     const response=await fetch(typeof __CONTENT_URL__ !== 'undefined' ? __CONTENT_URL__ : './content/library.json');
     if(!response.ok) throw new Error('Content unavailable');
     library=await response.json();
-    if(!Array.isArray(library) || library.length<1000) throw new Error('Incomplete content');
+    if(!Array.isArray(library) || !library.length) throw new Error('Incomplete content');
     library=localLibrary(library);
-    // Retain old sessions privately until users clear their data; only the four new games can resume.
+    // Retain old sessions privately until users clear their data; only the two presented games can resume.
     for (const [id,saved] of Object.entries(data.sessions)) {
       let supported=false;
       try { supported=!!gameById(id) && restoreSession(saved).settings.untimed===true; } catch {}
@@ -911,7 +911,7 @@ async function boot() {
     }
     document.addEventListener('visibilitychange',() => { if(document.hidden){coverPrivate();if(session)void saveSession();} });
   } catch (error) {
-    console.error('Between Us could not start:',error);
+    console.error('WIFEE could not start:',error);
     main.replaceChildren(h('section',{className:'page'},h('div',{className:'page-surface'},h('p',{className:'notice error',role:'alert'},t('loadError')),button(language()==='ar'?'تحديث':'Reload',() => location.reload(),{className:'primary'}))));
   }
 }

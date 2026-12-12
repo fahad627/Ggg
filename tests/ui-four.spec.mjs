@@ -1,9 +1,9 @@
 import {test,expect} from '@playwright/test';
-const names=['Our Story','On Your Mind','Your Moment','After Hours'];
+const names=['Together','After Hours'];
 async function start(page,name){
  await page.goto('/');
  await expect(page.locator('#start-experience')).toBeVisible();
- await expect(page.locator('.scene-pagination button')).toHaveCount(4);
+ await expect(page.locator('.scene-pagination button')).toHaveCount(2);
  await page.locator('.scene-pagination').getByRole('button',{name,exact:true}).click();
  await page.locator('#start-experience').click();
  await expect(page.locator('#game-page')).toBeVisible();
@@ -12,7 +12,7 @@ async function start(page,name){
  await page.locator('#reveal-card').click();
  await expect(page.locator('#prompt-text')).not.toBeEmpty();
 }
-for(const name of names)test('four-game local flow: '+name,async({page})=>{
+for(const name of names)test('two-game local flow: '+name,async({page})=>{
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await start(page,name);
  if(await page.locator('.option').first().isVisible()){
@@ -43,7 +43,8 @@ test('optional names and no duration or round selectors',async({page})=>{
  await expect(page.locator('#game-page')).toBeVisible();
 });
 test('hidden guess survives returning to the menu and reloading',async({page})=>{
- await start(page,'On Your Mind');
+ await start(page,'Together');
+ await page.locator('#done-card').click();await page.locator('#reveal-card').click();
  await page.locator('.option').first().click();
  await expect(page.locator('#prompt-text,.answer-result')).toHaveCount(0);
  await page.locator('#nav-discover').click();

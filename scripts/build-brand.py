@@ -1,4 +1,4 @@
-"""Rebuild Between Us geometric brand assets with Pillow. No external images."""
+"""Rebuild WIFEE geometric brand assets with Pillow. No external images."""
 from pathlib import Path
 from math import hypot
 from PIL import Image, ImageDraw, ImageFilter

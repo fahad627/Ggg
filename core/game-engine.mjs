@@ -118,9 +118,28 @@ function roleEligible(card, role) {
   return card.role === 'either' || card.role === 'together' || card.role === role;
 }
 
-function plannedDeck(pool, gameId, count, maxStage = 5) {
+function plannedDeck(pool, gameId, count, maxStage = 5, untimed = false) {
   const result = [];
   const remaining = [...pool];
+  if (untimed && ['story', 'afterhours'].includes(gameId)) {
+    const stages = [...new Set(pool.map(card => card.stage))].sort((a,b) => a-b);
+    const quotas = stages.map(() => 0);
+    let budget = count;
+    while (budget > 0) for (const [index, stage] of stages.entries()) {
+      if (budget && quotas[index] < pool.filter(card => card.stage === stage).length) { quotas[index]++; budget--; }
+    }
+    for (const [index, stage] of stages.entries()) for (let round = 0; round < quotas[index]; round++) {
+      const role = result.length % 2 === 0 ? 'husband' : 'wife';
+      const candidates = remaining.filter(card => card.stage === stage && roleEligible(card, role));
+      // Preserve the open conversation first, with guessing and challenges in the same experience.
+      const desired = result.length === 0 ? 'question' : result.length % 3 === 1 ? 'choice' : 'action';
+      const card = candidates.find(card => card.kind === desired) ?? candidates[0];
+      if (!card) return result;
+      result.push(card);
+      remaining.splice(remaining.indexOf(card), 1);
+    }
+    return result;
+  }
   const minimumStage = gameId === 'afterhours' ? 3 : 1;
   const stageCount = gameId === 'afterhours' ? maxStage - 2 : maxStage;
   const progressive = gameId === 'story' || gameId === 'afterhours';
@@ -274,17 +293,17 @@ export function createSession(gameId, settings, library, history = [], random = 
     !card.tags.some(tag => normalized.excludedTags.includes(tag)) &&
     card.stage <= normalized.maxStage &&
     (gameId === 'story' || card.stage <= normalized.level) &&
-    (gameId !== 'afterhours' || card.stage >= 3));
+    (normalized.untimed || gameId !== 'afterhours' || card.stage >= 3));
   requireCondition(eligible.length > 0, 'NO_CONTENT', 'No cards match these preferences. Choose more topics or another level.');
   const pool = rankCards(eligible, normalized, history, random);
   const progressive = gameId === 'story' || gameId === 'afterhours';
-  const minimum = gameId === 'story' ? normalized.maxStage : gameId === 'afterhours' ? normalized.maxStage - 2 : 1;
+  const minimum = normalized.untimed && progressive ? new Set(eligible.map(card => card.stage)).size : gameId === 'story' ? normalized.maxStage : gameId === 'afterhours' ? normalized.maxStage - 2 : 1;
   const requested = normalized.untimed ? eligible.length : Math.max(minimum, normalized.rounds);
   let count = Math.min(requested, eligible.length);
-  let deck = plannedDeck(pool, gameId, count, normalized.maxStage);
+  let deck = plannedDeck(pool, gameId, count, normalized.maxStage, normalized.untimed);
   while (progressive && deck.length < count && count > minimum) {
     count -= 1;
-    deck = plannedDeck(pool, gameId, count, normalized.maxStage);
+    deck = plannedDeck(pool, gameId, count, normalized.maxStage, normalized.untimed);
   }
   requireCondition(deck.length >= minimum && (!progressive || deck.length === count), 'NO_CONTENT',
     progressive ? 'Not enough matching cards to complete every stage.' : 'Not enough cards for these players.');

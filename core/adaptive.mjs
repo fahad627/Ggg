@@ -20,6 +20,7 @@ export function prioritizeRemaining(state) {
   if (!candidate) return;
   if (index === 0 && candidate.intro) return;
   const role = index % 2 === 0 ? 'husband' : 'wife';
+  const keepMechanic = state.settings.untimed && state.gameId === 'story' && state.pool.some(card => card.tags.includes('guessing'));
   let best = index;
   const path = state.journey?.paths?.length ? state.journey.path : undefined;
   const score = card => adaptationScore(card, state.settings, state.signals, path);
@@ -27,7 +28,7 @@ export function prioritizeRemaining(state) {
     const card = state.deck[next];
     const otherRole = next % 2 === 0 ? 'husband' : 'wife';
     const fits = (item, player) => ['either', 'together', player].includes(item.role);
-    if (card.stage === candidate.stage && fits(card, role) && fits(candidate, otherRole) && score(card) > score(state.deck[best])) best = next;
+    if ((!keepMechanic || card.kind === candidate.kind) && card.stage === candidate.stage && fits(card, role) && fits(candidate, otherRole) && score(card) > score(state.deck[best])) best = next;
   }
   [state.deck[index], state.deck[best]] = [state.deck[best], state.deck[index]];
   // Short journeys have one planned card per island. Select from the already
@@ -35,6 +36,7 @@ export function prioritizeRemaining(state) {
   const used = new Set([...state.shownIds, ...state.deck.map(card => card.id)]);
   for (const card of state.pool ?? []) {
     if (used.has(card.id) || card.stage !== candidate.stage || !['either', 'together', role].includes(card.role)) continue;
+    if (keepMechanic && card.kind !== candidate.kind) continue;
     if (!state.history.includes(state.deck[index].id) && state.history.includes(card.id)) continue;
     if (score(card) > score(state.deck[index])) state.deck[index] = card;
   }

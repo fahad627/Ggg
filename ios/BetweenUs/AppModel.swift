@@ -84,17 +84,34 @@ final class AppModel: ObservableObject {
         return String(decoding: encoded, as: UTF8.self)
     }
 
-    func start(_ game: NativeGame, unlocked: Bool) {
+    func start(_ game: NativeGame, unlocked: Bool, presented: Bool = false) {
         let all = library + archive.customCards
-        guard let session = NativeRules.makeSession(game: game, settings: archive.settings,
-                                                    library: all, history: archive.history, unlocked: unlocked) else {
+        let pool = presented ? NativeRules.presentationLibrary(all) : all
+        let candidate = presented && game == .story
+            ? NativeRules.makeCombinedSession(settings: archive.settings, library: all, history: archive.history, unlocked: unlocked)
+            : NativeRules.makeSession(game: game, settings: archive.settings, library: pool, history: archive.history, unlocked: unlocked)
+        guard var session = candidate else {
             issue = "filtered"
             return
         }
+        if presented { session.curatedPresentation = true }
         prepare(session)
     }
 
-    func startWeekly(date: Date = Date()) {
+    func startWeekly(date: Date = Date(), presented: Bool = false) {
+        if presented {
+            var settings = archive.settings
+            settings.rounds = 3
+            let pool = NativeRules.presentationLibrary(library)
+            let journey = NativeRules.makeCombinedSession(settings: settings, library: library, history: archive.history, unlocked: false)
+            let evening = NativeRules.makeSession(game: .afterhours, settings: settings, library: pool, history: archive.history, unlocked: false)
+            let candidate = WeeklyInvitation.game == .afterhours ? (evening ?? journey) : (journey ?? evening)
+            guard var session = candidate else { issue = "filtered"; return }
+            session.weeklyKey = WeeklyInvitation.key(at: date)
+            session.curatedPresentation = true
+            prepare(session)
+            return
+        }
         guard let session = NativeRules.weeklySession(settings: archive.settings, library: library, history: archive.history, date: date) else {
             issue = "filtered"
             return
@@ -102,10 +119,18 @@ final class AppModel: ObservableObject {
         prepare(session)
     }
 
-    func startDaily(date: Date = Date()) {
-        guard let session = NativeRules.dailySession(settings: archive.settings, library: library, date: date) else {
+    func startDaily(date: Date = Date(), presented: Bool = false) {
+        let pool = presented ? NativeRules.presentationLibrary(library) : library
+        guard var session = NativeRules.dailySession(settings: archive.settings, library: pool, date: date) else {
             issue = "filtered"
             return
+        }
+        if presented {
+            if session.game == .mind || session.game == .timed {
+                session.game = .story
+                session.combinedJourney = true
+            }
+            session.curatedPresentation = true
         }
         prepare(session)
     }
@@ -114,8 +139,18 @@ final class AppModel: ObservableObject {
         guard var session = archive.session, !session.isFinished,
               NativeGame.activeGames.contains(session.game), !library.isEmpty else { return }
         let current = session.card
-        let latest = Dictionary(uniqueKeysWithValues: library.map { ($0.id, $0) })
+        let curated = session.curatedPresentation == true || session.combinedJourney == true
+        let refreshedLibrary = curated ? NativeRules.presentationLibrary(library) : library
+        let latest = Dictionary(uniqueKeysWithValues: refreshedLibrary.map { ($0.id, $0) })
         var changed = false
+        if curated {
+            // Keep completed rounds and custom cards; retired shipped prompts stay retired on resume.
+            let bundledIDs = Set(library.map(\.id))
+            let prefix = Array(session.cards.prefix(session.index))
+            let remaining = session.cards.dropFirst(session.index).filter { !bundledIDs.contains($0.id) || latest[$0.id] != nil }
+            let cards = prefix + remaining
+            if cards != session.cards { session.cards = cards; changed = true }
+        }
         for index in session.cards.indices where index >= session.index {
             if let replacement = latest[session.cards[index].id], replacement != session.cards[index] {
                 session.cards[index] = replacement
@@ -123,7 +158,8 @@ final class AppModel: ObservableObject {
             }
         }
         if let reserve = session.reserve {
-            let refreshed = reserve.map { latest[$0.id] ?? $0 }
+            let bundledIDs = Set(library.map(\.id))
+            let refreshed = reserve.filter { !curated || !bundledIDs.contains($0.id) || latest[$0.id] != nil }.map { latest[$0.id] ?? $0 }
             if refreshed != reserve {
                 session.reserve = refreshed
                 changed = true
@@ -185,12 +221,18 @@ final class AppModel: ObservableObject {
     // On a shared phone, only the secret choice or mystery gift is concealed.
     private func openActiveRound(_ session: inout NativeSession) {
         guard !session.isFinished, NativeGame.activeGames.contains(session.game) else { return }
-        if session.game != .mind {
+        if session.roundGame != .mind {
             session.actor = session.firstRole
             if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
         }
-        switch session.game {
+        switch session.roundGame {
         case .mind:
+            if session.combinedJourney == true && session.answers.isEmpty {
+                let attempts = session.guessAttempts ?? [:]
+                let husband = attempts["husband", default: 0]
+                let wife = attempts["wife", default: 0]
+                session.actor = husband == wife ? session.firstRole : (husband < wife ? "wife" : "husband")
+            }
             session.phase = session.answers.isEmpty ? "answer" : "guess"
         case .timed:
             if session.dailyKey != nil || NativeRules.doorCards(session, history: archive.history).isEmpty {
@@ -267,7 +309,7 @@ final class AppModel: ObservableObject {
     func answer(_ value: String, year: Int? = nil) {
         guard var session = archive.session, !session.isFinished,
               ["answer", "guess", "write", "memory"].contains(session.phase) else { return }
-        if session.game == .mind && session.phase != "answer" { return }
+        if session.roundGame == .mind && session.phase != "answer" { return }
         let trimmed = String(value.trimmingCharacters(in: .whitespacesAndNewlines).prefix(1200))
         guard !trimmed.isEmpty else { return }
         if session.card?.kind == "choice", session.card?.options?.contains(where: { $0.id == trimmed }) != true { return }
@@ -276,7 +318,7 @@ final class AppModel: ObservableObject {
             session.memories.append(.init(title: trimmed, year: year, role: session.actor))
         }
         session.answers[session.actor] = trimmed
-        if session.game == .mind {
+        if session.roundGame == .mind {
             session.actor = session.otherRole
             session.phase = "guess"
             session.updatedAt = Date()
@@ -332,7 +374,7 @@ final class AppModel: ObservableObject {
     }
 
     func revealMindChoice() {
-        guard var session = archive.session, session.game == .mind, session.phase == "guess",
+        guard var session = archive.session, session.roundGame == .mind, session.phase == "guess",
               session.answers[session.otherRole] != nil else { return }
         session.phase = "mindReveal"
         archive.session = session
@@ -342,7 +384,7 @@ final class AppModel: ObservableObject {
 
     // Both players hear the spoken guess; self-report the outcome once, then advance.
     func judgeMind(correct matched: Bool) {
-        guard var session = archive.session, session.game == .mind, session.phase == "mindReveal",
+        guard var session = archive.session, session.roundGame == .mind, session.phase == "mindReveal",
               session.answers[session.otherRole] != nil else { return }
         var attempts = session.guessAttempts ?? [:]
         var correct = session.guessPoints ?? [:]
@@ -510,7 +552,7 @@ final class AppModel: ObservableObject {
     // Upgrade sessions saved by older handoff and timer-based versions.
     func resumeLegacyStoryPath() {
         guard var session = archive.session, !session.isFinished, NativeGame.activeGames.contains(session.game) else { return }
-        if session.game == .mind {
+        if session.roundGame == .mind {
             if ["hidden", "path"].contains(session.phase) {
                 openActiveRound(&session)
             } else { return }

@@ -39,7 +39,7 @@ jobs:
       - name: Require the tested production edition
         run: >
           node -e "const fs=require('fs');const b=JSON.parse(fs.readFileSync('dist/build-info.json'));
-          if(b.reviewBuild!==false||b.contentCount<1000||!fs.existsSync('dist/world.mjs'))process.exit(1)"
+          if(b.reviewBuild!==false||b.contentCount!==JSON.parse(fs.readFileSync('content/presentation-library.json')).length||!fs.existsSync('dist/world.mjs'))process.exit(1)"
       - name: Refuse publication of an obsolete commit
         env:
           GH_TOKEN: ${{ github.token }}

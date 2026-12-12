@@ -1,10 +1,10 @@
-# شروط استخدام بيننا | Between Us Terms
+# شروط استخدام وايفي | WIFEE Terms
 
 إصدار الوثيقة 8 ديسمبر 2026. تُراجع هوية الناشر، وتوفر خدمة الغرف، وعرض الشراء النهائي قبل اعتماد هذه الشروط للإصدار العام.
 
 ## العربية
 
-بيننا تجربة ترفيهية للزوجين البالغين. باستخدام اللعبة، يوافق كل لاعب على المشاركة باختياره واحترام حدود الطرف الآخر. يقدر أي لاعب يتخطى سؤالًا أو يوقف نشاطًا أو ينهي الجلسة بدون خصم نقاط بسبب التخطي.
+وايفي تجربة ترفيهية للزوجين البالغين. باستخدام اللعبة، يوافق كل لاعب على المشاركة باختياره واحترام حدود الطرف الآخر. يقدر أي لاعب يتخطى سؤالًا أو يوقف نشاطًا أو ينهي الجلسة بدون خصم نقاط بسبب التخطي.
 
 نتائج التطابق والنقاط والإنجازات تصف جولات اللعب. لا تُستخدم لتشخيص العلاقة أو لتحديد قيمتها أو للحكم على أحد الطرفين. اختاروا ما يريحكم من موضوعات وأنشطة، واطلبوا موافقة الطرف الآخر قبل أي تفاعل شخصي.
 
@@ -16,11 +16,11 @@
 
 اعتمدوا على وصف الميزات الذي يظهر في نسختكم وعرض الشراء. يمكن تحديث المحتوى وإصلاح الأخطاء، وتُعلن التغييرات التي تؤثر في العرض التجاري. طلبات استرداد شراء Apple تُقدّم إلى Apple وفق إجراءاتها.
 
-حقوق اسم بيننا ورسومه ونصوصه وشفرته تعود لأصحاب الحقوق المعنيين. ترخيص استخدام التطبيق شخصي وفق شروط Apple السارية وشروط المنتج، مع احترام حقوق المراجع والبرمجيات المعلنة. أرسلوا طلبات الدعم من [صفحة الدعم](https://github.com/fahad627/Ggg/issues)، مع تجنّب المعلومات الخاصة في البلاغات العامة.
+حقوق اسم وايفي ورسومه ونصوصه وشفرته تعود لأصحاب الحقوق المعنيين. ترخيص استخدام التطبيق شخصي وفق شروط Apple السارية وشروط المنتج، مع احترام حقوق المراجع والبرمجيات المعلنة. أرسلوا طلبات الدعم من [صفحة الدعم](https://github.com/fahad627/Ggg/issues)، مع تجنّب المعلومات الخاصة في البلاغات العامة.
 
 ## English
 
-Between Us is an entertainment experience for adult couples. Each person participates voluntarily and respects the other person’s boundaries. Either player may skip a prompt, stop an activity, or end a session. Skipping does not deduct points.
+WIFEE is an entertainment experience for adult couples. Each person participates voluntarily and respects the other person’s boundaries. Either player may skip a prompt, stop an activity, or end a session. Skipping does not deduct points.
 
 Matches, scores, and achievements describe the rounds played. They must not be used to diagnose a relationship, determine its value, or judge a partner. Choose topics and activities you both feel comfortable with, and ask before personal interactions.
 
