@@ -926,9 +926,9 @@ final class BetweenUsTests: XCTestCase {
             let english = try document.text(.en)
             XCTAssertFalse(arabic.isEmpty)
             XCTAssertFalse(english.isEmpty)
-            XCTAssertTrue(arabic.contains("بيننا"))
-            XCTAssertTrue(english.contains("Between Us"))
-            XCTAssertFalse(arabic.contains("Between Us is"))
+            XCTAssertTrue(arabic.contains("وايفي"))
+            XCTAssertTrue(english.contains("WIFEE"))
+            XCTAssertFalse(arabic.contains("WIFEE is"))
             XCTAssertFalse(english.contains("مراجعة اعتماد الناشر"))
             XCTAssertFalse(english.contains("مراجع إجراءات الشراء"))
         }
