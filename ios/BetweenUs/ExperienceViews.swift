@@ -6,7 +6,7 @@ struct NativeSessionView: View {
     let language: Language
     @State private var showPurchase = false
     @State private var replayUnavailable = false
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.scenePhase) private var scenePhase
     @State private var draft = ""
     @State private var twistVisible = false
@@ -17,7 +17,7 @@ struct NativeSessionView: View {
 
     var body: some View {
         ZStack {
-            (colorScheme == .dark ? Color.night : Color.cream).ignoresSafeArea()
+            Color.night.ignoresSafeArea()
             if let session = model.archive.session {
                 ScrollView {
                     VStack(alignment: .leading, spacing: 12) {
@@ -40,8 +40,10 @@ struct NativeSessionView: View {
                             if session.phase == "hidden" { hidden(session) }
                             else if session.phase == "doors" { doors(session) }
                             else { revealed(session) }
-                            ProgressView(value: session.progress).tint(Color.sunset)
-                                .accessibilityLabel(t("تقدم الجولة", "Round progress"))
+                            if session.game != .story {
+                                ProgressView(value: session.progress).tint(Color.sunset)
+                                    .accessibilityLabel(t("تقدم الجولة", "Round progress"))
+                            }
                             if session.game == .mind {
                                 HStack {
                                     Text("\(roleName("husband", session: session)): \(language.number(session.guessPoints?["husband"] ?? 0))")
@@ -71,8 +73,8 @@ struct NativeSessionView: View {
                 }.padding(28).foregroundStyle(Color.cream)
             }
         }
-        .foregroundStyle(colorScheme == .dark ? Color.cream : Color.night)
-        .tint(colorScheme == .dark ? .sky : .night)
+        .foregroundStyle(Color.cream)
+        .tint(Color.sky)
         .confirmationDialog(t("نحذف الجلسة وننهيها؟", "Delete and end this session?"), isPresented: $endConfirmation, titleVisibility: .visible) {
             Button(t("نُنهي ونحذف", "End and delete"), role: .destructive) { model.end() }
             Button(t("نكمّل", "Keep playing"), role: .cancel) {}
@@ -106,7 +108,8 @@ struct NativeSessionView: View {
             Text(session.game == .timed ? t("اختاروا هديتكم", "Pick your mystery gift") : t("أي باب نفتح؟", "Which door shall we open?")).font(.title2.bold())
             Text(session.game == .timed ? t("اختاروا الجو اللي يناسبكم، ومحتوى الهدية يظل مفاجأة.", "Choose the kind of fun you feel like. The challenge inside is still a surprise.") : t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
                 .foregroundStyle(.secondary)
-            HStack {
+            let choiceLayout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 10)) : AnyLayout(HStackLayout(spacing: 10))
+            choiceLayout {
                 ForEach(choices.indices, id: \.self) { choice in
                     Button { withAnimation(reduceMotion ? nil : .spring(response: 0.35, dampingFraction: 0.8)) { model.door(choice) } } label: {
                         VStack(spacing: 14) {
@@ -145,7 +148,7 @@ struct NativeSessionView: View {
                     if let bridge = session.roundBridge {
                         Text(bridge.text(language)).font(.subheadline).foregroundStyle(.secondary)
                     }
-                    Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(colorScheme == .dark ? Color.sky : Color.night)
+                    Text(card.title.text(language)).font(.title2.bold()).foregroundStyle(Color.sky)
                     if session.game != .mind && card.kind == "question" && card.role == "either" {
                         Text(t("السؤال بصوت \(roleName(session.otherRole, session: session))، والجواب أول من \(roleName(session.actor, session: session)).", "\(roleName(session.otherRole, session: session)) asks; \(roleName(session.actor, session: session)) answers first.")).font(.caption).foregroundStyle(.secondary)
                     }
@@ -182,7 +185,7 @@ struct NativeSessionView: View {
                     }
                 case "write":
                     TextEditor(text: $draft).frame(minHeight: 100).padding(10)
-                        .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14))
+                        .background(Color.night, in: RoundedRectangle(cornerRadius: 14))
                         .accessibilityLabel(t("إجابتك الخاصة", "Your private answer"))
                     Text(t("\(language.number(draft.count)) / ١٢٠٠", "\(draft.count) / 1200")).font(.caption).foregroundStyle(.secondary)
                     Button(t("نحفظها مخفية", "Seal my words")) { model.answer(draft) }
@@ -395,7 +398,7 @@ struct NativeSessionView: View {
         return VStack(alignment: .leading, spacing: 9) {
             HStack(spacing: 7) {
                 ForEach(1...5, id: \.self) { stage in
-                    Capsule().fill(stage <= session.stage ? Color.sunset : Color.sky.opacity(0.18)).frame(height: 7)
+                    Capsule().fill(stage <= session.stage ? Color.sunset : Color.sky.opacity(0.50)).frame(height: 7)
                 }
             }
             Text(names[max(0, min(4, session.stage - 1))]).font(.headline).foregroundStyle(Color.sunset)
