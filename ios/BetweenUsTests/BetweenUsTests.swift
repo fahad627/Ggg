@@ -105,6 +105,30 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertNil(challenge.duration)
     }
 
+    func testFourExperiencesHaveDistinctInteractionContracts() throws {
+        let library = try NativeRules.library()
+        let story = library.filter { $0.game == "story" }
+        let mind = library.filter { $0.game == "mind" }
+        let challenges = library.filter { $0.game == "timed" }
+        let evening = library.filter { $0.game == "afterhours" }
+        XCTAssertEqual(story.count, 504)
+        XCTAssertEqual(mind.count, 74)
+        XCTAssertEqual(challenges.count, 74)
+        XCTAssertEqual(evening.count, 74)
+        XCTAssertTrue(mind.allSatisfy { $0.kind == "choice" && $0.options?.count == 3 })
+        XCTAssertTrue(challenges.allSatisfy { $0.kind == "action" && $0.duration == nil })
+        XCTAssertTrue(evening.allSatisfy { $0.kind == "action" })
+        XCTAssertTrue(story.filter { $0.id.hasPrefix("story-r4-") }.allSatisfy {
+            !$0.text.ar.contains("خمّن") && !$0.text.ar.contains("تخمين")
+        })
+        XCTAssertTrue(NativeRules.requiresConsent(evening.first { $0.id == "afterhours-012" }))
+        for card in mind {
+            let options = try XCTUnwrap(card.options)
+            XCTAssertEqual(Set(options.map { $0.label.ar }).count, 3, card.id)
+            XCTAssertEqual(Set(options.map { $0.label.en }).count, 3, card.id)
+        }
+    }
+
     func testLightLevelSupportsAllFourGamesWithoutRaisingCeiling() throws {
         let library = try NativeRules.library()
         var settings = PlayerSettings()
@@ -363,7 +387,7 @@ final class BetweenUsTests: XCTestCase {
     func testNativeQualityReplacementsAndStoryLink() throws {
         let library = try NativeRules.library()
         let cards = Dictionary(uniqueKeysWithValues: library.map { ($0.id, $0) })
-        XCTAssertTrue(cards["story-r2-t3-v3"]?.text.ar.contains("رقم زوجي") == true)
+        XCTAssertTrue(cards["story-r2-t3-v3"]?.text.ar.contains("ثلاث تفاصيل") == true)
         XCTAssertEqual(cards["story-r11-t2-v1"]?.stage, 5)
         XCTAssertTrue(NativeRules.requiresConsent(cards["story-r10-t12-v1"]))
         XCTAssertTrue(NativeRules.requiresConsent(cards["afterhours-012"]))
