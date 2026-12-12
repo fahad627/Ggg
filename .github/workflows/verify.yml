@@ -26,6 +26,7 @@ jobs:
       - run: node content/build-library.mjs --check
       - run: node scripts/audit-content.mjs
       - run: node scripts/build-presentation-review.mjs --check
+      - run: node scripts/report-premium-content.mjs --check
       - run: npm test
       - name: Build production web edition
         run: npm run build

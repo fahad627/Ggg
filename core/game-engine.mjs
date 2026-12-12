@@ -561,3 +561,51 @@ export function restoreSession(serialized) {
   }
   return state;
 }
+
+// Reconcile saved shipped prompts with editorial changes. Completed rounds remain
+// private history; an edited/replaced current prompt cannot inherit old secrets.
+export function refreshSessionContent(serialized, catalog, retiredIDs = new Set()) {
+  const state = restoreSession(serialized);
+  if (state.status !== 'active' || !['story', 'afterhours'].includes(state.gameId)) return state;
+  const latest = new Map(catalog.map(card => [card.id, card]));
+  const retired = retiredIDs instanceof Set ? retiredIDs : new Set(retiredIDs);
+  const prefix = state.deck.slice(0, state.roundIndex);
+  const floor = Math.max(1, ...prefix.map(card => card.stage));
+  const refresh = original => {
+    if (retired.has(original.id)) return null;
+    const card = latest.get(original.id) ?? original; // Custom prompts stay local.
+    if (card.game !== state.gameId || card.stage < floor || card.stage > state.settings.maxStage ||
+        card.stage > state.settings.level || (card.age !== 0 && card.age !== state.settings.relationshipAge) ||
+        card.tags.some(tag => state.settings.excludedTags.includes(tag))) return null;
+    return structuredClone(card);
+  };
+  const seen = new Set(prefix.map(card => card.id));
+  const remaining = state.deck.slice(state.roundIndex).map(refresh).filter(card => {
+    if (!card || seen.has(card.id)) return false;
+    seen.add(card.id); return true;
+  }).sort((a, b) => a.stage - b.stage);
+  // Deletions can change turn parity. Reorder within a stage instead of assigning
+  // a wife-only prompt to the husband, or advancing to a more intimate stage.
+  for (let index = 0; index < remaining.length; index++) {
+    const role = (state.roundIndex + index) % 2 === 0 ? 'husband' : 'wife';
+    if (roleEligible(remaining[index], role)) continue;
+    const swap = remaining.findIndex((card, candidate) => candidate > index && card.stage === remaining[index].stage && roleEligible(card, role));
+    if (swap < 0) { remaining.splice(index, 1); index--; }
+    else [remaining[index], remaining[swap]] = [remaining[swap], remaining[index]];
+  }
+  const originalCurrent = state.current;
+  state.deck = [...prefix, ...remaining];
+  const pooled = new Set();
+  state.pool = state.pool.map(refresh).filter(card => {
+    if (!card || pooled.has(card.id)) return false;
+    pooled.add(card.id); return true;
+  });
+  state.rounds = Math.max(1, state.deck.length);
+  if (!remaining.length) {
+    state.status = 'complete'; state.phase = 'result'; state.current = null;
+    state.revealed = false; state.doors = []; clearPrivateRound(state);
+  } else if (JSON.stringify(originalCurrent) !== JSON.stringify(remaining[0])) {
+    loadRound(state);
+  }
+  return state;
+}

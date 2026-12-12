@@ -87,7 +87,7 @@ final class BetweenUsTests: XCTestCase {
         let library = try NativeRules.library()
         let curated = NativeRules.presentationLibrary(library)
         for age in 1...5 {
-            for level in [1, 3, 5] {
+            for level in 1...5 {
                 for unlocked in [false, true] {
                     var settings = PlayerSettings()
                     settings.relationshipAge = age
@@ -1015,6 +1015,96 @@ final class BetweenUsTests: XCTestCase {
         old.removeValue(forKey: "music")
         let restored = try JSONDecoder().decode(PlayerSettings.self, from: JSONSerialization.data(withJSONObject: old))
         XCTAssertNil(restored.music)
+    }
+
+    func testPremiumCatalogCoverageConsentAndEntitlements() throws {
+        let all = try NativeRules.library()
+        let cards = NativeRules.presentationLibrary(all)
+        XCTAssertEqual(cards.count, 198)
+        XCTAssertEqual(cards.filter(NativeRules.isPreviewCard).count, 70)
+        XCTAssertEqual(cards.filter { $0.game == "afterhours" }.count, 18)
+        XCTAssertEqual(cards.filter { $0.game == "mind" }.count, 44)
+        XCTAssertEqual(cards.filter { $0.game == "timed" }.count, 18)
+        for age in 1...5 {
+            for level in 1...5 {
+                var settings = PlayerSettings()
+                settings.relationshipAge = age
+                settings.level = level
+                settings.partnerLevel = level
+                for unlocked in [false, true] {
+                    let together = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: all, history: [], unlocked: unlocked))
+                    let evening = try XCTUnwrap(NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: [], unlocked: unlocked))
+                    for session in [together, evening] {
+                        XCTAssertTrue(NativeRules.valid(session))
+                        XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+                        XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
+                        if !unlocked { XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard)) }
+                    }
+                }
+            }
+            for game in ["story", "afterhours"] {
+                for stage in 1...5 {
+                    XCTAssertGreaterThanOrEqual(cards.filter { $0.game == game && $0.stage == stage && ($0.age == 0 || $0.age == age) }.count, 2)
+                }
+            }
+        }
+        for id in ["afterhours-035", "afterhours-048"] {
+            let card = try XCTUnwrap(cards.first { $0.id == id })
+            XCTAssertFalse(card.tags.contains("spoken"))
+        }
+        let choice = try XCTUnwrap(cards.first { $0.id == "mind-026" })
+        XCTAssertEqual(choice.options?.map(\.id), ["a", "b", "c"])
+        XCTAssertEqual(choice.options?.first?.label.ar, "أدور أغراضي الضايعة")
+    }
+
+    @MainActor
+    func testPremiumDecisionsAlsoMigrateLegacySavesAndExhaustedDecks() throws {
+        for curated in [false, true] {
+            let model = AppModel(persistLocally: false)
+            let retired = try XCTUnwrap(model.library.first { $0.id == "mind-013" })
+            let original = try XCTUnwrap(model.library.first { $0.id == "mind-026" })
+            var saved = NativeSession(game: .story, settings: PlayerSettings(), cards: [retired, original])
+            saved.curatedPresentation = curated
+            saved.reserve = [retired, original]
+            saved.phase = "guess"
+            saved.answers = ["husband": "a"]
+            model.archive.session = saved
+            model.refreshSavedContent()
+            let migrated = try XCTUnwrap(model.archive.session)
+            XCTAssertEqual(migrated.card?.id, original.id)
+            XCTAssertEqual(migrated.card?.options?.first?.label.ar, "أدور أغراضي الضايعة")
+            XCTAssertTrue(migrated.answers.isEmpty)
+            XCTAssertFalse(migrated.reserve?.contains { $0.id == retired.id } == true)
+            saved.cards = [retired]
+            saved.reserve = [retired]
+            model.archive.session = saved
+            model.refreshSavedContent()
+            XCTAssertTrue(model.archive.session?.isFinished == true)
+            XCTAssertNil(model.archive.session?.card)
+            XCTAssertTrue(model.archive.session?.answers.isEmpty == true)
+        }
+    }
+
+    @MainActor
+    func testPremiumMigrationsKeepCompletedHistoryAndRespectChangedStages() throws {
+        let model = AppModel(persistLocally: false)
+        var settings = PlayerSettings()
+        settings.level = 3
+        settings.partnerLevel = 3
+        let completed = try XCTUnwrap(model.library.first { $0.id == "mind-013" })
+        let moved = try XCTUnwrap(model.library.first { $0.id == "story-r7-t10-v2" })
+        let remaining = try XCTUnwrap(model.library.first { $0.id == "mind-003" })
+        var saved = NativeSession(game: .story, settings: settings, cards: [completed, moved, remaining, remaining])
+        saved.index = 1
+        saved.completed = 1
+        saved.reserve = [moved, remaining]
+        model.archive.session = saved
+        model.refreshSavedContent()
+        let migrated = try XCTUnwrap(model.archive.session)
+        XCTAssertEqual(migrated.cards.map(\.id), [completed.id, remaining.id])
+        XCTAssertEqual(migrated.index, 1)
+        XCTAssertEqual(migrated.completed, 1)
+        XCTAssertFalse(migrated.reserve?.contains { $0.id == moved.id } == true)
     }
 
 }

@@ -1,0 +1,38 @@
+{
+  "baseline": "f517e2612558072f8f7a3a99f7eb7d66fdc68b7e",
+  "before": 547,
+  "after": 198,
+  "decisions": {
+    "keep": 112,
+    "retire": 349,
+    "rewrite": 86
+  },
+  "proposals": {
+    "keep": 1,
+    "retire": 38,
+    "rewrite": 5
+  },
+  "free": 70,
+  "types": {
+    "تحديات": 18,
+    "تخمين": 44,
+    "رومانسية": 18,
+    "سوالف وحكايات": 118
+  },
+  "principles": {
+    "AFF": 29,
+    "CHAP": 13,
+    "DISC": 37,
+    "GRAT": 12,
+    "MAP": 42,
+    "NOV": 13,
+    "PLAY": 44,
+    "RESP": 8
+  },
+  "editorialScore": {
+    "beforeAll": 8.081352833638045,
+    "beforeRetained": 9.34911616161614,
+    "afterRetained": 9.631313131313092,
+    "validatedByPlayerTesting": false
+  }
+}

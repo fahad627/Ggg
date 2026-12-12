@@ -1,0 +1,5428 @@
+{
+  "baseline": "f517e2612558072f8f7a3a99f7eb7d66fdc68b7e",
+  "method": "Individual bilingual reading of every card, followed by library-wide expected-answer and interaction review. Scores are an editorial self-assessment using explicit calibration profiles, not measured player outcomes or independent validation.",
+  "decisions": [
+    {
+      "id": "afterhours-001",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "setup-instruction",
+      "principle": "NONE",
+      "reason": "تعليمات تهيئة وليست لحظة لعب؛ أدوات البدء تؤدي الغرض"
+    },
+    {
+      "id": "afterhours-002",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "enjoy-partner-presence",
+      "principle": "AFF",
+      "reason": "نفس جواب ما يحلو بوجود الشريك في afterhours-extra-003",
+      "comparisonChain": [
+        "afterhours-extra-003"
+      ],
+      "retainedID": "afterhours-extra-003"
+    },
+    {
+      "id": "afterhours-003",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "choose-rest-of-evening",
+      "principle": "NONE",
+      "reason": "طلب تحديد خطة السهرة لا يقدم تفاعلا رومانسيا مميزا"
+    },
+    {
+      "id": "afterhours-004",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "admire-partner-quality",
+      "principle": "AFF",
+      "reason": "تقدير الصفات والموقف موجود بوضوح أكبر في story-r5-t14-v1",
+      "comparisonChain": [
+        "story-r5-t14-v1"
+      ],
+      "retainedID": "story-r5-t14-v1"
+    },
+    {
+      "id": "afterhours-005",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "love-partner-laugh",
+      "principle": "AFF",
+      "reason": "تفصيل شخصي مسموع يجعل المدح محددا بدلا من مجاملة عامة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-006",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "compliment-when-absent",
+      "principle": "AFF",
+      "reason": "إنقاذ فكرة الترحيب بتحويلها لمدحة يقولها عن شريكه في غيابه؛ رد مباشر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-007",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "enjoy-partner-presence",
+      "principle": "AFF",
+      "reason": "وجود الشريك العام يكرر afterhours-extra-003",
+      "comparisonChain": [
+        "afterhours-extra-003"
+      ],
+      "retainedID": "afterhours-extra-003"
+    },
+    {
+      "id": "afterhours-008",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "proud-of-partner-action",
+      "principle": "GRAT",
+      "reason": "موقف تقدير ينتمي لسوا ويكرر قصة تقدير صفة بالفعل",
+      "comparisonChain": [
+        "story-r5-t14-v1"
+      ],
+      "retainedID": "story-r5-t14-v1"
+    },
+    {
+      "id": "afterhours-009",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "name-and-flirty-voice",
+      "principle": "AFF",
+      "reason": "الاسم المحبب بداية حسية حلوة؛ حذف السكون الإجرائي وربطه بغزل حاضر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-010",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "first-thing-missed",
+      "principle": "AFF",
+      "reason": "الشوق محدد بشيء شخصي؛ افتتاح العبارة واضح وغير ضاغط",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-012",
+      "action": "rewrite",
+      "beforeProfile": "V",
+      "concept": "preferred-affection",
+      "principle": "CHAP",
+      "reason": "تخصيص لفتة الحنان بدلا من عبارة تناسبنا العامة؛ تبقى موافقة النشاط",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-013",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "name-evening-mood",
+      "principle": "NONE",
+      "reason": "تسمية المزاج تصنيف عام لا تفاعل رومانسي"
+    },
+    {
+      "id": "afterhours-014",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "ordinary-happy-moment",
+      "principle": "DISC",
+      "reason": "تفصيل يومي وذكرى عادية يكرران سوا؛ لا نتيجة رومانسية مميزة",
+      "comparisonChain": [
+        "story-r4-t9-v3",
+        "story-r3-t2-v3"
+      ],
+      "retainedID": "story-r3-t2-v3"
+    },
+    {
+      "id": "afterhours-015",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "flirty-live-invitation",
+      "principle": "AFF",
+      "reason": "دعوة غزل مسموعة ورد شخصي؛ تبسيط لحظة رومانسية بطريقته",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-019",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "ease-current-moment",
+      "principle": "RESP",
+      "reason": "صيغة مساعدة عامة؛ خدمة احتياج وليست بطاقة سهرة مميزة"
+    },
+    {
+      "id": "afterhours-020",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "imaginary-cozy-setting",
+      "principle": "NOV",
+      "reason": "وصف المكان يكرر مشهدا حسيا أوضح في سوا",
+      "comparisonChain": [
+        "story-r8-t9-v1"
+      ],
+      "retainedID": "story-r8-t9-v1"
+    },
+    {
+      "id": "afterhours-021",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "sit-comfortably",
+      "principle": "NONE",
+      "reason": "تعليمات جلوس وراحة؛ لا فعل لعب خاص بالزوجين"
+    },
+    {
+      "id": "afterhours-023",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "reply-to-first-flirt",
+      "principle": "AFF",
+      "reason": "بدلا من رواية جملة قديمة فقط يعاد الرد على أول غزل في تفاعل حاضر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-025",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "love-our-bond",
+      "principle": "AFF",
+      "reason": "قول أحب اللي بيننا عام ويستدعي مدحة الوجود نفسها",
+      "comparisonChain": [
+        "afterhours-extra-003"
+      ],
+      "retainedID": "afterhours-extra-003"
+    },
+    {
+      "id": "afterhours-026",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "share-good-news",
+      "principle": "RESP",
+      "reason": "الخبر المفرح له بطاقة أبسط في سوا؛ لا يميز آخر السهرة",
+      "comparisonChain": [
+        "story-r2-t2-v2"
+      ],
+      "retainedID": "story-r2-t2-v2"
+    },
+    {
+      "id": "afterhours-028",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "wish-partner-well",
+      "principle": "NONE",
+      "reason": "دعاء حسن عام دون اكتشاف أو تفاعل خاص"
+    },
+    {
+      "id": "afterhours-029",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "imaginary-gifted-view",
+      "principle": "NONE",
+      "reason": "هدية منظر خيالية متكلفة؛ وصف مكان بلا أثر لعب واضح"
+    },
+    {
+      "id": "afterhours-030",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "ask-for-tonight-flirt",
+      "principle": "AFF",
+      "reason": "مثال العميل القوي؛ مدحة يريد سماعها الآن لا تقييم للعلاقة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-032",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "express-missing-partner",
+      "principle": "AFF",
+      "reason": "كلمة الشوق تعطي نفس جواب الاشتياق الأول بوضوح أقل",
+      "comparisonChain": [
+        "afterhours-010"
+      ],
+      "retainedID": "afterhours-010"
+    },
+    {
+      "id": "afterhours-035",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "trace-love-word",
+      "principle": "CHAP",
+      "reason": "استبدال صمت غير تفاعلي بكتابة كلمة محبة على الكف وتخمينها؛ موافقة قائمة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-039",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "pause-and-enjoy",
+      "principle": "NONE",
+      "reason": "وقف اللعب وخذوا راحتكم تعليمات مكررة وليست محتوى"
+    },
+    {
+      "id": "afterhours-041",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "romantic-moment-to-relive",
+      "principle": "AFF",
+      "reason": "تحديد ذكرى رومانسية بدل جملة الراحة الواسعة؛ يحكيها من عاشها",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-042",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "affectionate-nickname",
+      "principle": "PLAY",
+      "reason": "اسم الدلع الجديد موجود في افتتاح أخف وأوضح",
+      "comparisonChain": [
+        "afterhours-extra-001"
+      ],
+      "retainedID": "afterhours-extra-001"
+    },
+    {
+      "id": "afterhours-044",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "last-dessert-flirt",
+      "principle": "PLAY",
+      "reason": "السيناريو يعطي غزلا وضحكا لكن مكانه مرحلة خفيفة؛ نقل للمرحلة الثانية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-046",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "unspoken-loving-thought",
+      "principle": "DISC",
+      "reason": "حذف إعادة الصياغة العلاجية؛ كلام حب مؤجل يقال الآن بطبيعته",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-048",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "forehead-kiss-and-word",
+      "principle": "CHAP",
+      "reason": "إنقاذ التعبير العام بحركة حنان محددة وكلمة؛ تبقى موافقة الطرفين",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-050",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "closing-love-line",
+      "principle": "AFF",
+      "reason": "ختام بجملة شخصية موجهة لشريك حاضر بدلا من كلمة مبهمة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-054",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "end-or-continue-instruction",
+      "principle": "NONE",
+      "reason": "قرار إنهاء اللعب موجود في الواجهة ولا يصلح بطاقة رومانسية"
+    },
+    {
+      "id": "afterhours-055",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "object-reminds-of-beloved",
+      "principle": "AFF",
+      "reason": "ارتباط حسي شخصي؛ تبسيط يهديه جملة إلى كلام سعودي مباشر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-extra-001",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "affectionate-nickname",
+      "principle": "PLAY",
+      "reason": "افتتاح مرح؛ حذف موافقة مكررة من الصياغة مع بقاء حرية التخطي",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-extra-003",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "enjoy-partner-presence",
+      "principle": "AFF",
+      "reason": "تخصيص السؤال بما تحلو به السهرة بدل تميّز عام ومقارنة دفاعية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-extra-004",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "imaginary-song-title",
+      "principle": "NONE",
+      "reason": "تسمية أغنية خيالية آلية تسمية مكررة لا تخلق تفاعلا كافيا"
+    },
+    {
+      "id": "afterhours-extra-006",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "two-word-setting",
+      "principle": "NONE",
+      "reason": "تمرين جمع كلمات لا يخدم الزوجين بما يكفي"
+    },
+    {
+      "id": "afterhours-extra-007",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "hidden-love-note",
+      "principle": "AFF",
+      "reason": "الظرف المشروح طويل؛ ورقة محبة يلقاها غدا ثم يسمعها الآن أوضح",
+      "afterProfile": "H"
+    },
+    {
+      "id": "afterhours-extra-009",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "priceless-gift",
+      "principle": "NONE",
+      "reason": "هدية غير قابلة للشراء واسعة ومبهمة وتشبه تعليمات التنمية"
+    },
+    {
+      "id": "afterhours-extra-012",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "future-thank-you",
+      "principle": "NONE",
+      "reason": "رسالة من بكرة تشكر الليلة زمن متكلف دون نتيجة تستحق التعقيد"
+    },
+    {
+      "id": "afterhours-extra-017",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "tomorrow-encouragement",
+      "principle": "RESP",
+      "reason": "تشجيع عام أكثر من رومانسية؛ الدعم له مكانه في سوا"
+    },
+    {
+      "id": "mind-001",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "daily-conversation-opening",
+      "principle": "MAP",
+      "reason": "ثلاث بدايات مختلفة تسهل اكتشاف ما يبادر به الشريك",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-002",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "short-outing-place",
+      "principle": "MAP",
+      "reason": "تفضيل واقعي يصلح للمفاجأة ويعطي تخمينا له فائدة",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-003",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "free-morning-first-action",
+      "principle": "MAP",
+      "reason": "اختيارات متباينة عن بداية الإجازة؛ يحتفظ بأقوى نسخة",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-004",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "small-surprise-preference",
+      "principle": "CHAP",
+      "reason": "ثلاث مبادرات مختلفة لا صور متقاربة لنفس الهدية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-005",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "evening-setting-preference",
+      "principle": "MAP",
+      "reason": "مقهى وسينما ونجوم سياقات مميزة؛ اكتشاف ذوق لا تصنيف نفسي",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-006",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "funny-story-type",
+      "principle": "PLAY",
+      "reason": "أنواع مواقف محرجة بخفة عن النفس؛ دون لوم الشريك",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-008",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "sound-while-tidying",
+      "principle": "MAP",
+      "reason": "سوالف وموسيقى وبودكاست بدائل حقيقية مرتبطة بروتينهما",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-009",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "unwind-mode",
+      "principle": "MAP",
+      "reason": "تمييز الجلوس والمشي والاستماع في ظرف واحد واضح",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-010",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "gift-choice-autonomy",
+      "principle": "CHAP",
+      "reason": "طريقة اختيار الهدية مختلفة عن نوعها؛ لا تكرار مدحة أو مفاجأة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-011",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "playful-personal-label",
+      "principle": "PLAY",
+      "reason": "تشبيه ملصق الجبين طويل؛ صياغة ملصق تعليمات طريف أقصر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-012",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "first-place-noticing",
+      "principle": "MAP",
+      "reason": "التنظيم والناس والتفصيل بؤر انتباه مختلفة تستحق التخمين",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-013",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "trying-something-new",
+      "principle": "MAP",
+      "reason": "اختيارات التجربة الجديدة تنتهي لنفس تفضيل التعلم بالمشاهدة أو التجربة أو مساعدة الشريك؛ بطاقة التعليم أوضح",
+      "comparisonChain": [
+        "mind-018"
+      ],
+      "retainedID": "mind-018"
+    },
+    {
+      "id": "mind-014",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "date-invitation-format",
+      "principle": "MAP",
+      "reason": "رسالة أو وجه لوجه أو اتفاق مسبق؛ طريقة دعوة لا مكان موعد",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-016",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "our-funny-photo",
+      "principle": "PLAY",
+      "reason": "قيد الجوال لا يقبل صورة متكلف؛ اختيار صورة لنا مباشرة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-017",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "small-win-celebration",
+      "principle": "MAP",
+      "reason": "إنجازات عامة متفاوتة ولا تخص علاقة الزوجين بما يكفي"
+    },
+    {
+      "id": "mind-018",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "learning-together-style",
+      "principle": "MAP",
+      "reason": "مقدار المساندة عند التعلم مشترك وبدائله مفهومة وغير تشخيصية",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-019",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "response-after-finishing-task",
+      "principle": "RESP",
+      "reason": "يفرق بين مدح الجهد والاحتفال وإتاحة الراحة",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-020",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "midday-message-preference",
+      "principle": "CHAP",
+      "reason": "العنوان يخاطب الطرف الخطأ؛ صقل العنوان دون تغيير اختيار سري مفيد",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-021",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "game-competition-style",
+      "principle": "PLAY",
+      "reason": "الأداء الفعلي في اللعبة يعطي ضحكا واكتشافا فوريا",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-022",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "message-from-past-self",
+      "principle": "NONE",
+      "reason": "خيال زمني بعيد وخيارات لا تكشف الحياة المشتركة"
+    },
+    {
+      "id": "mind-023",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "extra-free-time-use",
+      "principle": "MAP",
+      "reason": "الوقت الإضافي يعيد الراحة والوقت لنا؛ النسخة القصيرة المحددة أقوى",
+      "comparisonChain": [
+        "mind-048"
+      ],
+      "retainedID": "mind-048"
+    },
+    {
+      "id": "mind-024",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "homecoming-welcome",
+      "principle": "CHAP",
+      "reason": "يفرق بين الكلمة والسؤال عن اليوم ومساحة الاستقرار",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-025",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "unexpected-free-time-plan",
+      "principle": "PLAY",
+      "reason": "اقتراح وقت فراغ يكرر مشهد الاستراحة المحدد",
+      "comparisonChain": [
+        "mind-048"
+      ],
+      "retainedID": "mind-048"
+    },
+    {
+      "id": "mind-026",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "home-annoyance-to-fix",
+      "principle": "PLAY",
+      "reason": "الجهاز الخارق ليس ضروريا؛ تخمين أي شغلة يتمنى تختفي واضح",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-027",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "morning-shared-ritual",
+      "principle": "CHAP",
+      "reason": "أول طقس صباحي متوقع ينقل التفضيل إلى شيء يعيشان أثره",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-028",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "wish-for-this-week",
+      "principle": "MAP",
+      "reason": "راحة أو طلعة أو إنجاز يعيد سيناريوهات التفضيل القريبة دون مفاجأة",
+      "comparisonChain": [
+        "mind-048"
+      ],
+      "retainedID": "mind-048"
+    },
+    {
+      "id": "mind-029",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "partner-alarm-voice",
+      "principle": "PLAY",
+      "reason": "الصوت العاطفي والمذيع والدلع بدائل مسموعة ومضحكة تخص الشريك",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-030",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "response-to-booking-mixup",
+      "principle": "PLAY",
+      "reason": "يحمل رد فعل واضحا وتفاصيل واقعية لخطة مشتركة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-031",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "car-companionship",
+      "principle": "MAP",
+      "reason": "تفضيل الصحبة أثناء مشوار يختلف عن وجهة المشوار",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-032",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "how-we-retell-stories",
+      "principle": "PLAY",
+      "reason": "الزبدة أو التمهيد أو إكمال الشريك تكشف شخصية في قصة مشتركة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-033",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "replacement-plan-after-delay",
+      "principle": "MAP",
+      "reason": "تأجيل الموعد يتقاطع مع لخبطة حجز الطلعة ومع وقت الفراغ",
+      "comparisonChain": [
+        "mind-030"
+      ],
+      "retainedID": "mind-030"
+    },
+    {
+      "id": "mind-035",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "personal-home-corner",
+      "principle": "MAP",
+      "reason": "أثاث وديكور منخفضا القيمة قياسا بخيارات الصحبة الأقوى"
+    },
+    {
+      "id": "mind-036",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "surprise-guest-first-action",
+      "principle": "MAP",
+      "reason": "ردود يومية يعرفها الزوجان وتتيح مفاجأة مضحكة بلا إحراج",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-037",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "preserve-outing-memory",
+      "principle": "DISC",
+      "reason": "الصورة والتذكار والسالفة أساليب مختلفة وليست نفس الإجابة",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-038",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "first-surprise-reaction",
+      "principle": "MAP",
+      "reason": "رد الفعل غير طريقة اختيار الهدية؛ يحتفظ بالفرق السلوكي",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-039",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "celebration-company",
+      "principle": "MAP",
+      "reason": "نطاق من يشارك الاحتفال يختلف عن سؤال رد الشريك على الإنجاز",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-040",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-code-word-style",
+      "principle": "NONE",
+      "reason": "تصنيف شكل كلمة سر خيالية بلا معنى متوقع يستحق تخمينه"
+    },
+    {
+      "id": "mind-041",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "instant-talent",
+      "principle": "NONE",
+      "reason": "سؤال خيالي عام عن مهارة يصلح لأي أصدقاء بلا قيمة زوجية مميزة"
+    },
+    {
+      "id": "mind-042",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "listening-to-day",
+      "principle": "RESP",
+      "reason": "يتداخل مع طريقة الدعم عند الضيق؛ الاحتفاظ بالظرف المحدد الأقوى",
+      "comparisonChain": [
+        "mind-043"
+      ],
+      "retainedID": "mind-043"
+    },
+    {
+      "id": "mind-043",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "support-when-upset",
+      "principle": "RESP",
+      "reason": "الاستماع والحل والمساحة ردود معقولة؛ اكتشاف احتياج دون تقييم علاجي",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-044",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "how-good-news-is-shared",
+      "principle": "MAP",
+      "reason": "الهاتف والانتظار والتلميح قنوات مشاركة مختلفة يمكن توقعها",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-045",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "trip-planning-pace",
+      "principle": "MAP",
+      "reason": "تصحيح ثلاث أيام؛ مدى الجدولة ثلاثة أنماط واضحة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-046",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "question-before-spontaneous-outing",
+      "principle": "PLAY",
+      "reason": "وين وكم بنطول وش ألبس ردود سريعة من واقع الزوجين",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-047",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "choose-a-challenge",
+      "principle": "PLAY",
+      "reason": "خيارات فوقية عن اختيار لعبة؛ التحديات نفسها تقدم قيمة أقوى"
+    },
+    {
+      "id": "mind-048",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "twenty-minute-break",
+      "principle": "MAP",
+      "reason": "مدة محددة وثلاث صور صحبة متميزة أفضل من أسئلة الفراغ المكررة",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-049",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "preferred-thanks",
+      "principle": "GRAT",
+      "reason": "يربط الشكر بالتحديد والفعل والوقت دون تصنيف لغة حب علمي",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-051",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "double-check-belonging",
+      "principle": "NONE",
+      "reason": "فحص مفاتيح وجوال ومحفظة تافه نسبيا ولا يفتح تفاعلا مميزا"
+    },
+    {
+      "id": "mind-052",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "generic-memory-sound",
+      "principle": "DISC",
+      "reason": "خيارات صوتية عامة؛ الصوت الحقيقي وقصته أقوى في بطاقة مفتوحة",
+      "comparisonChain": [
+        "story-r7-t8-v3"
+      ],
+      "retainedID": "story-r7-t8-v3"
+    },
+    {
+      "id": "mind-053",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "dinner-choice-habit",
+      "principle": "MAP",
+      "reason": "طلب الطعام قرار مشترك ملموس؛ المجرب والجديد وتفويض الاختيار مختلفة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-054",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "route-preference",
+      "principle": "MAP",
+      "reason": "أرفض الاستبعاد: السرعة والمنظر والهدوء أولويات مختلفة فعلا وتخص مشاويرهما",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-055",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "night-before-important-day",
+      "principle": "MAP",
+      "reason": "التحضير والنوم والخطة سلوكيات قابلة للتوقع وليست تعليمات",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-056",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "when-opinion-is-welcome",
+      "principle": "RESP",
+      "reason": "تحديد اختيار يخص الشخص في العنوان؛ التوقيت غير طريقة المساعدة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-extra-001",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "our-keepsake-selection",
+      "principle": "DISC",
+      "reason": "المتحف إطار زائد؛ تخمين التذكار الذي يمثلنا يفتح قصة مشتركة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-extra-002",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "cooking-show-role",
+      "principle": "PLAY",
+      "reason": "موقف تمثيلي بسيط يوضح دور الطبخ والتذوق والتقديم بشكل مضحك",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-extra-004",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-signature-dish",
+      "principle": "NONE",
+      "reason": "طبق خيالي وخيارات عامة؛ تفضيل العشاء الواقعي أقوى",
+      "comparisonChain": [
+        "mind-053"
+      ],
+      "retainedID": "mind-053"
+    },
+    {
+      "id": "mind-extra-005",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "leaving-a-long-gathering",
+      "principle": "MAP",
+      "reason": "الإشارة بين الزوجين معرفة خاصة حقيقية وليست خيال كلمة سر",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-extra-006",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "prepare-hour-at-home",
+      "principle": "MAP",
+      "reason": "السناك والإضاءة واللعبة تعيد أجواء السهرة والاستراحة",
+      "comparisonChain": [
+        "mind-005"
+      ],
+      "retainedID": "mind-005"
+    },
+    {
+      "id": "mind-extra-007",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "react-to-household-breakdown",
+      "principle": "MAP",
+      "reason": "التصرف عند عطل يعيد البديل والتهوين والإصلاح في حجز الطلعة",
+      "comparisonChain": [
+        "mind-030"
+      ],
+      "retainedID": "mind-030"
+    },
+    {
+      "id": "mind-extra-008",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "seating-area-aesthetics",
+      "principle": "MAP",
+      "reason": "ترتيب جلسة وأثاث مكرران ومنخفضا القيمة قياسا باختيار جو السهرة",
+      "comparisonChain": [
+        "mind-005"
+      ],
+      "retainedID": "mind-005"
+    },
+    {
+      "id": "mind-extra-009",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "fictional-dinner-guest",
+      "principle": "NONE",
+      "reason": "شخصية خيالية مصنفة كوميديا ومغامرة بلا كشف شخصي واضح"
+    },
+    {
+      "id": "mind-extra-010",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "rain-changes-our-outing",
+      "principle": "MAP",
+      "reason": "الإكمال والاحتماء والاستمتاع بالمطر مختلفة؛ شرط الجو الآمن منطقي",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "mind-extra-011",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "fictional-film-ending",
+      "principle": "NONE",
+      "reason": "أنواع نهايات عامة؛ توقع نوع سيناريو خيالي لا معرفة بالشريك"
+    },
+    {
+      "id": "mind-extra-012",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "no-spend-day-plan",
+      "principle": "MAP",
+      "reason": "المشي وتحديات البيت والسوالف تكرر خطط الوقت الفاضي",
+      "comparisonChain": [
+        "mind-048"
+      ],
+      "retainedID": "mind-048"
+    },
+    {
+      "id": "mind-extra-013",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "hidden-gift-clue",
+      "principle": "PLAY",
+      "reason": "اللغز والذكرى والمكان طرق مفاجأة مختلفة عن اختيار الهدية",
+      "afterProfile": "J"
+    },
+    {
+      "id": "mind-extra-014",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "future-us-message-topic",
+      "principle": "DISC",
+      "reason": "تفاصيل ما نرجوه وما نقدره وما نحفظه تخص الزوجين؛ ليست رسالة نفس عامة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "mind-extra-016",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "drink-named-after-mood",
+      "principle": "NONE",
+      "reason": "تسمية مشروب استعارة مصطنعة لتصنيف الراحة والمغامرة والسوالف"
+    },
+    {
+      "id": "mind-extra-018",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "spontaneous-celebration-first-action",
+      "principle": "PLAY",
+      "reason": "الطعام والأغنية والكلمة تكرر احتفال الإنجاز ومفاجآت السهرة",
+      "comparisonChain": [
+        "mind-039"
+      ],
+      "retainedID": "mind-039"
+    },
+    {
+      "id": "timed-001",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "ban-word-conversation",
+      "principle": "PLAY",
+      "reason": "المنع على موضوع الأكل عام؛ غزل مع قيد لفظي في timed-023 أقوى للزوجين",
+      "comparisonChain": [
+        "timed-023"
+      ],
+      "retainedID": "timed-023"
+    },
+    {
+      "id": "timed-002",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "opposite-hand-moves",
+      "principle": "NONE",
+      "reason": "تمرين استجابة حركية مدرسي؛ لا كشف للشريك ولا موقف يستحق"
+    },
+    {
+      "id": "timed-003",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "anything-for-dinner-improv",
+      "principle": "PLAY",
+      "reason": "موقف سعودي مألوف؛ ترك الرفض في التمثيل عن النفس دون محاكمة اختيار حقيقي",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-004",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "three-word-story",
+      "principle": "NONE",
+      "reason": "قواعد كلمات وجولات ومنع تكرار تثقل بناء قصة لا تخص الزوجين"
+    },
+    {
+      "id": "timed-005",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "reverse-made-up-sounds",
+      "principle": "NONE",
+      "reason": "تمرين ذاكرة أصوات يصلح للأطفال أكثر من السهرة"
+    },
+    {
+      "id": "timed-006",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "straight-face-partner-line",
+      "principle": "PLAY",
+      "reason": "تحدي الوجه الجاد صالح للضحك؛ كلمة أكلة عشوائية تستبدل بجملة يعرفها الشريك",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-007",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "outing-get-ready-poses",
+      "principle": "PLAY",
+      "reason": "التجهز والوقفة قبل مشوار له تمثيل أبسط من السيرة المشتركة",
+      "comparisonChain": [
+        "story-r2-t11-v1",
+        "timed-025"
+      ],
+      "retainedID": "timed-025"
+    },
+    {
+      "id": "timed-008",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "category-naming",
+      "principle": "NONE",
+      "reason": "تعداد فواكه بلا قيمة زوجية خاصة"
+    },
+    {
+      "id": "timed-009",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "day-questions-without-yes-no",
+      "principle": "PLAY",
+      "reason": "قاعدة واحدة سهلة وتكشف اليوم وتولّد ردودا مضحكة في حوار فعلي",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-010",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "clapping-memory-chain",
+      "principle": "NONE",
+      "reason": "تكرار إيقاع مجرد؛ تمرين ذاكرة لا قصة بين الزوجين"
+    },
+    {
+      "id": "timed-011",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "imaginary-mood-remote",
+      "principle": "NONE",
+      "reason": "ريموت المشاعر استعارة آلية وتعليمات اختراع متكلفة"
+    },
+    {
+      "id": "timed-012",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "absurd-object-use",
+      "principle": "NONE",
+      "reason": "تمرين إبداع عام لا يخدم اكتشاف الشريك أو مرحهما الخاص"
+    },
+    {
+      "id": "timed-013",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "forgotten-object-phone-call",
+      "principle": "PLAY",
+      "reason": "مكالمة واقعية بسيطة؛ صقل الفصحى وإبقاء وصف الغرض والتخمين الصوتي",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-014",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "partner-taste-recommendation-performance",
+      "principle": "MAP",
+      "reason": "يعتمد معرفة ذوق الشريك؛ تبسيط رشح وقدم إلى كلام طبيعي ونقد طريف",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-015",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "just-one-stop-expands",
+      "principle": "PLAY",
+      "reason": "موقف مشاوير معروف؛ تتابع المحطات هو المزحة لا اختبار ذاكرة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-016",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "food-last-letter-chain",
+      "principle": "NONE",
+      "reason": "لعبة حروف مدرسية؛ القيد الصوتي زائد على السهرة"
+    },
+    {
+      "id": "timed-017",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "formal-then-child-voice",
+      "principle": "NONE",
+      "reason": "تمثيل صوت طفل وجملة عادية لا يضيف معرفة أو قيمة زوجية مميزة"
+    },
+    {
+      "id": "timed-018",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "copy-hand-sequence",
+      "principle": "NONE",
+      "reason": "حفظ حركات مجرد؛ يكرر منطق تمارين الذاكرة المرفوضة"
+    },
+    {
+      "id": "timed-019",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "combine-object-names",
+      "principle": "NONE",
+      "reason": "اختراع غرض من اسمين نشاط عام بلا أثر عاطفي"
+    },
+    {
+      "id": "timed-020",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "words-start-with-letter",
+      "principle": "NONE",
+      "reason": "تعداد مفردات أقرب لتمرين مدرسي"
+    },
+    {
+      "id": "timed-021",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "partner-excitement-impression",
+      "principle": "PLAY",
+      "reason": "يعتمد معرفة حماس الشريك ويتيح التخمين؛ اللطف يحميه من الإحراج",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-022",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "robot-two-word-reply",
+      "principle": "NONE",
+      "reason": "قيد صوت روبوت وعدد كلمات؛ آلية مصطنعة غير شخصية"
+    },
+    {
+      "id": "timed-023",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "flirting-without-usual-words",
+      "principle": "PLAY",
+      "reason": "إنقاذ قاعدة المنع لتجعل الاثنين يخترعون غزلا مختلفا بدلا من تمرين حرف",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-024",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "odd-number-potato",
+      "principle": "NONE",
+      "reason": "عد الأرقام مع بطاطس طفولي ولا يخصهما"
+    },
+    {
+      "id": "timed-025",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "not-ready-but-says-ready",
+      "principle": "PLAY",
+      "reason": "إنقاذ اللعب بالتعبير من كلمة مفاجأة إلى موقف الاستعداد للطلعة المعروف",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-026",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "questions-only-shop",
+      "principle": "NONE",
+      "reason": "ستة ردود في محل خيالي بلا معنى زوجي؛ قواعد أكثر من قيمة"
+    },
+    {
+      "id": "timed-028",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "move-plus-sound-effect",
+      "principle": "NONE",
+      "reason": "حركة مجردة ومؤثر عام؛ يحتفظ بمشهد دخول شخصي بدلها",
+      "comparisonChain": [
+        "timed-extra-014"
+      ],
+      "retainedID": "timed-extra-014"
+    },
+    {
+      "id": "timed-029",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "rhyming-five-words",
+      "principle": "NONE",
+      "reason": "تمرين قافية ومفردات لا لحظة زوجية"
+    },
+    {
+      "id": "timed-030",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "draw-shape-in-air",
+      "principle": "NONE",
+      "reason": "تخمين شكل عام؛ لا فضول شخصي؛ لا يستبعد لكونه بسيطا وحده"
+    },
+    {
+      "id": "timed-031",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "copy-and-freeze-hand",
+      "principle": "NONE",
+      "reason": "لعبة وقف حركية تكرر تمارين المحاكاة"
+    },
+    {
+      "id": "timed-032",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "our-private-dance-move",
+      "principle": "NOV",
+      "reason": "إبقاء حركة مرحة تخص الاثنين؛ حذف تسمية الرقص وتبريرات زائدة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-033",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "three-hand-move-match",
+      "principle": "NONE",
+      "reason": "تطابق حركة عشوائية لا اختيار شخصي؛ لا يضيف لقيمة التخمين القائمة"
+    },
+    {
+      "id": "timed-034",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "deliberate-misunderstanding",
+      "principle": "NONE",
+      "reason": "فهم خاطئ متعمد يصعب الارتجال فيه وقد يبدو استهزاء بالكلام"
+    },
+    {
+      "id": "timed-035",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "three-random-word-sentence",
+      "principle": "NONE",
+      "reason": "تركيب كلمات لا تخصهما؛ تحدي مدرسي عام"
+    },
+    {
+      "id": "timed-037",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "slow-motion-conversation",
+      "principle": "NONE",
+      "reason": "نفس الجملة بسرعتين مجرد أداء بلا موقف شخصي"
+    },
+    {
+      "id": "timed-038",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "name-colored-objects",
+      "principle": "NONE",
+      "reason": "تصنيف أشياء حسب اللون؛ لا أثر زوجي خاص"
+    },
+    {
+      "id": "timed-039",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "impossible-cloud-soup",
+      "principle": "NONE",
+      "reason": "خيال طبخة مستحيلة متكلف من دون نتيجة ممتعة واضحة"
+    },
+    {
+      "id": "timed-040",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "backward-imaginary-trip",
+      "principle": "NONE",
+      "reason": "العودة بجمل معكوسة ثقيلة تعليميا وخيالها بعيد"
+    },
+    {
+      "id": "timed-042",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "guess-real-story-ending",
+      "principle": "PLAY",
+      "reason": "قصة حقيقية يملك صاحبها النهاية؛ التخمين يغيّر نتيجة التفاعل فعلا",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-043",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "unexpected-ending-to-partner-line",
+      "principle": "PLAY",
+      "reason": "جملة تخص الشريك؛ جعل النهاية مفاجئة ومضحكة لا أي جملة خروج عامة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-044",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "last-word-sentence-chain",
+      "principle": "NONE",
+      "reason": "سلسلة كلمات عامة؛ يغلب القيد اللفظي على المتعة الشخصية"
+    },
+    {
+      "id": "timed-045",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "silent-gift-reaction",
+      "principle": "PLAY",
+      "reason": "تمثيل مفاجأة موجهة للشريك ورد فعله؛ إبقاء الحركة الثنائية وبساطة الفكرة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-046",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "one-word-story",
+      "principle": "NONE",
+      "reason": "عدد الكلمات وحده لا يغير فكرة القصة المدرسية المستبعدة",
+      "comparisonChain": [
+        "timed-004"
+      ],
+      "counterpartOutcome": "whole-theme-retired"
+    },
+    {
+      "id": "timed-048",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "guess-partners-dish",
+      "principle": "PLAY",
+      "reason": "طبخة يعرفها الآخر فيها معرفة مشتركة؛ نقل إلى مرحلة خفيفة بدل ختام عاطفي",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-052",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-feeling-word",
+      "principle": "NONE",
+      "reason": "اختراع مصطلح لشعور يبدو اصطناعيا؛ التعبير المباشر أقوى"
+    },
+    {
+      "id": "timed-053",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "copy-seated-pose",
+      "principle": "NONE",
+      "reason": "تمرين تقليد وضعية دون كشف أو سياق زوجي"
+    },
+    {
+      "id": "timed-055",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "story-in-three-sounds",
+      "principle": "NONE",
+      "reason": "قيد عدد أصوات يجعل فهم المقصود يحتاج شرحا ويشبه نشاطا طفوليا"
+    },
+    {
+      "id": "timed-056",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "replay-tonights-funny-moment",
+      "principle": "PLAY",
+      "reason": "ختام ضحك مستمد من اللعب الفعلي؛ حذف بديل اللقطة المخترعة المبهم",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-extra-001",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "dessert-court-improv",
+      "principle": "PLAY",
+      "reason": "محكمة خيالية خفيفة عن آخر قطعة حلى؛ لا اتهام حقيقي ولا شريك موضوع للسخرية",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-extra-002",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "alien-language-translation",
+      "principle": "NONE",
+      "reason": "لغة فضائية لا تكشف الشريك؛ خيال أطفال عام"
+    },
+    {
+      "id": "timed-extra-007",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "grand-object-opening",
+      "principle": "NONE",
+      "reason": "قص شريط افتتاح لغرض عادي موقف بعيد لا يستحق بطاقة كاملة"
+    },
+    {
+      "id": "timed-extra-008",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "robot-compliment",
+      "principle": "PLAY",
+      "reason": "نبرة آلية تعيد قيد صوت الروبوت؛ غزل مفردات ممنوعة أوضح وأقرب",
+      "comparisonChain": [
+        "timed-023"
+      ],
+      "retainedID": "timed-023"
+    },
+    {
+      "id": "timed-extra-009",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "imaginary-job-mime",
+      "principle": "NONE",
+      "reason": "اختراع مهنة ثم تخمين اختراعها غامض؛ ليس معرفة بالشريك"
+    },
+    {
+      "id": "timed-extra-011",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "space-breakfast",
+      "principle": "NONE",
+      "reason": "فطور دون جاذبية خيال متكلف لا يخدم الجلسة"
+    },
+    {
+      "id": "timed-extra-013",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "misplaced-object-artifact",
+      "principle": "NONE",
+      "reason": "غرض قطعة أثرية وسرد اختفاء يطيل التعليمات دون قيمة شخصية"
+    },
+    {
+      "id": "timed-extra-014",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "arriving-home-soundtrack",
+      "principle": "PLAY",
+      "reason": "تحويل بطل فيلم عام إلى دخلة الشخص نفسه على وصول الطلب؛ المؤثر للشريك",
+      "afterProfile": "J"
+    },
+    {
+      "id": "timed-extra-015",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-folk-saying",
+      "principle": "NONE",
+      "reason": "إنتاج مثل شعبي وتفسيره الجاد مهمة كتابة أكثر من سهرة"
+    },
+    {
+      "id": "timed-extra-017",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-sport",
+      "principle": "NONE",
+      "reason": "تسمية رياضة خيالية ثم تمثيلها نشاط بعيد عن العلاقة"
+    },
+    {
+      "id": "timed-extra-018",
+      "action": "rewrite",
+      "beforeProfile": "W",
+      "concept": "finish-our-household-scene",
+      "principle": "PLAY",
+      "reason": "مشهد يتكرر في البيت يعرفانه؛ يكمل الشريك المشهد بدلا من تجميد حركة مجردة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "story-r1-t1-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "home-annoyance-to-fix",
+      "principle": "PLAY",
+      "reason": "روبوت البيت يطلب نفس الشغلة في جولة التخمين بصياغة أطول",
+      "comparisonChain": [
+        "mind-026"
+      ],
+      "retainedID": "mind-026"
+    },
+    {
+      "id": "story-r1-t2-v1",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "silent-lets-leave-look",
+      "principle": "PLAY",
+      "reason": "إشارة معروفة بين الاثنين ونتيجتها فعل مباشر قصير؛ البساطة قوتها",
+      "afterProfile": "J"
+    },
+    {
+      "id": "story-r1-t2-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "home-annoyance-to-fix",
+      "principle": "PLAY",
+      "reason": "إلغاء شغلة مزعجة هو جواب جهاز البيت نفسه",
+      "comparisonChain": [
+        "mind-026"
+      ],
+      "retainedID": "mind-026"
+    },
+    {
+      "id": "story-r1-t2-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "meet-future-selves",
+      "principle": "NONE",
+      "reason": "ضيف عشرين سنة خيال واسع وبعيد عن لحظة الزوجين الآن"
+    },
+    {
+      "id": "story-r1-t3-v2",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "nonsense-word-in-conversation",
+      "principle": "NONE",
+      "reason": "اختراع كلمة بلا معنى يكرر عبث الأصوات؛ يخسر أمام مزحة شخصية"
+    },
+    {
+      "id": "story-r1-t4-v1",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "happy-with-you-without-words",
+      "principle": "AFF",
+      "reason": "تعبير حنون فعلي بسيط؛ مختلف عن سؤال اختيار إشارة المغادرة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "story-r1-t4-v3",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "recent-funny-incident",
+      "principle": "PLAY",
+      "reason": "دعوة لسالفة حقيقية قريبة تفتح الضحك بدل تعليمات أداء",
+      "afterProfile": "J"
+    },
+    {
+      "id": "story-r1-t5-v2",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "understand-habit-reason",
+      "principle": "MAP",
+      "reason": "عادة من نفسه لا اتهام للشريك؛ سبب لم يكن معروفا",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "story-r1-t5-v3",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "conversation-we-have-not-had",
+      "principle": "DISC",
+      "reason": "يتيح اختيار سالفة تهمه فعلا ويخفف طابع الاستبيان",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "story-r1-t6-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "admire-partner-skill",
+      "principle": "AFF",
+      "reason": "الإعجاب بمهارة يكرر تعلم شيء من الشريك مع نتيجة أقل عمقا",
+      "comparisonChain": [
+        "story-r5-t14-v2"
+      ],
+      "retainedID": "story-r5-t14-v2"
+    },
+    {
+      "id": "story-r1-t6-v2",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "first-photo-new-place",
+      "principle": "NONE",
+      "reason": "أول صورة في مكان جديد قيد غير لازم على اقتراح مكان"
+    },
+    {
+      "id": "story-r1-t6-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "recent-excitement-to-share",
+      "principle": "RESP",
+      "reason": "الخبر الحلو الأخير يؤدي لنفس الإجابة بأبسط صياغة",
+      "comparisonChain": [
+        "story-r2-t2-v2"
+      ],
+      "retainedID": "story-r2-t2-v2"
+    },
+    {
+      "id": "story-r1-t7-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "food-taste-changed-by-partner",
+      "principle": "MAP",
+      "reason": "أثر شخصي ملموس للشريك؛ ليس تفضيلا غذائيا عابرا",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t7-v2",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "our-default-place",
+      "principle": "MAP",
+      "reason": "مكان يرجعان له بلا تفكير يثير ملاحظة عادات مشتركة",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "story-r1-t7-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "shared-choice-that-surprised-us",
+      "principle": "MAP",
+      "reason": "إزالة صيغة اختلفنا عليه كي تبقى مفاجأة ذوق لا استدعاء خلاف",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t8-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "detail-that-makes-home-ours",
+      "principle": "DISC",
+      "reason": "معنى البيت مرتبط بتفصيل حقيقي؛ صورة حميمة خفيفة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t9-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "new-outing-place",
+      "principle": "NOV",
+      "reason": "اقتراح الويكند يعيد المكان القريب المراد اكتشافه",
+      "comparisonChain": [
+        "story-r1-t13-v1"
+      ],
+      "retainedID": "story-r1-t13-v1"
+    },
+    {
+      "id": "story-r1-t9-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "share-a-new-interest",
+      "principle": "MAP",
+      "reason": "تجربة اهتمام أحدهما يتقاطع مع اهتمام يريد مشاركته؛ حذف صيغة ولو مو اهتمامك",
+      "comparisonChain": [
+        "story-r1-t14-v2",
+        "story-r5-t4-v1"
+      ],
+      "retainedID": "story-r5-t4-v1"
+    },
+    {
+      "id": "story-r1-t10-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "recent-preference-change",
+      "principle": "MAP",
+      "reason": "تحديث الذوق موجود في صيغة معلومة قديمة لم يعرفها الشريك",
+      "comparisonChain": [
+        "story-r1-t14-v3"
+      ],
+      "retainedID": "story-r1-t14-v3"
+    },
+    {
+      "id": "story-r1-t10-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "learned-partner-preference",
+      "principle": "MAP",
+      "reason": "التفاجؤ بذوق الشريك يكرر ذكر ما تعلمه أنه يحبه",
+      "comparisonChain": [
+        "story-r2-t2-v1"
+      ],
+      "retainedID": "story-r2-t2-v1"
+    },
+    {
+      "id": "story-r1-t11-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "short-outing-feels-like-holiday",
+      "principle": "NOV",
+      "reason": "صورة الإجازة الصغيرة عملية وقريبة وليست خيالا متكلفا",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t11-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "favorite-shared-time-of-day",
+      "principle": "CHAP",
+      "reason": "وقت معلوم وسبب شخصي؛ يميز الصحبة اليومية عن مجرد خطة طلعة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t11-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "escape-busy-week",
+      "principle": "NOV",
+      "reason": "إجازة صغيرة ومشوار يروّق يطلبان نفس الخطة",
+      "comparisonChain": [
+        "story-r1-t11-v1"
+      ],
+      "retainedID": "story-r1-t11-v1"
+    },
+    {
+      "id": "story-r1-t12-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "unhurried-time-together",
+      "principle": "CHAP",
+      "reason": "وقت بلا استعجال يعود لجلسة الوقت المفضل نفسها",
+      "comparisonChain": [
+        "story-r1-t11-v2"
+      ],
+      "retainedID": "story-r1-t11-v2"
+    },
+    {
+      "id": "story-r1-t12-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "planned-future-date",
+      "principle": "NOV",
+      "reason": "خطة تحتاج ترتيب مسبق تعيد فكرة موعد لم يقله من قبل",
+      "comparisonChain": [
+        "story-r11-t14-v2"
+      ],
+      "retainedID": "story-r11-t14-v2"
+    },
+    {
+      "id": "story-r1-t12-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "detail-of-our-gatherings",
+      "principle": "DISC",
+      "reason": "تفصيل يحافظ على بصمة جلساتهما؛ محدد أكثر من عادة عامة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t13-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "nearby-place-to-discover",
+      "principle": "NOV",
+      "reason": "الفكرة بسيطة مفيدة؛ إتاحة لكل مدد الزواج مع إبقاء السؤال مفتوحا",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t13-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "actual-food-order-wish",
+      "principle": "MAP",
+      "reason": "تحديد الطلب بالأكل يزيل غموض شي على ذوقك؛ جواب شخصي قابل للفعل",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t13-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "our-spontaneous-funny-gesture",
+      "principle": "PLAY",
+      "reason": "قيمة نكتة داخلية؛ إتاحتها لكل مدة زواج بدل تقييدها بعد سنين",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r1-t14-v1",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "premarriage-activity-story",
+      "principle": "MAP",
+      "reason": "معرفة حياة الشريك قبل التعارف دون تدخل أو لوم",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "story-r1-t14-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "current-interest-to-share",
+      "principle": "MAP",
+      "reason": "نفس اهتمام هالفترة سيقال في الجولة التفاعلية الأقوى التي يسأل فيها الشريك",
+      "comparisonChain": [
+        "story-r5-t4-v1"
+      ],
+      "retainedID": "story-r5-t4-v1"
+    },
+    {
+      "id": "story-r1-t14-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "outdated-preference-partner-does-not-know",
+      "principle": "MAP",
+      "reason": "تفكيك ضمائر تتوقع إني أحسبه ما تغير؛ ملاحظة تغير الذوق أوضح",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t1-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "first-attention-detail",
+      "principle": "DISC",
+      "reason": "تصحيح من خلى الثاني يلفت نظره إلى من لفت نظره في الآخر؛ قصتان شخصيتان",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t1-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "ordinary-day-detail",
+      "principle": "DISC",
+      "reason": "صورة من اليوم تؤول للتفصيل اليومي الذي لم يقله للشريك",
+      "comparisonChain": [
+        "story-r2-t2-v3",
+        "story-r2-t2-v2"
+      ],
+      "retainedID": "story-r2-t2-v2"
+    },
+    {
+      "id": "story-r2-t2-v1",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "learned-partner-preference",
+      "principle": "MAP",
+      "reason": "الشريك يكمل القصة، فيمنع تحول السؤال لاختبار حفظ معلومات",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "story-r2-t2-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "recent-good-news",
+      "principle": "RESP",
+      "reason": "خبر صغير حقيقي وقابل للمشاركة؛ ليس جلسة نصائح",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t2-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "missed-daily-detail",
+      "principle": "DISC",
+      "reason": "تفصيل اليوم قد يكون الخبر الحلو نفسه؛ الإبقاء على السؤال الأوضح ذو النتيجة الإيجابية",
+      "comparisonChain": [
+        "story-r2-t2-v2"
+      ],
+      "retainedID": "story-r2-t2-v2"
+    },
+    {
+      "id": "story-r2-t3-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "taste-changed-over-time",
+      "principle": "MAP",
+      "reason": "طلب المشروب القديم يكرر ذوقا تغير ولم ينتبه له الشريك",
+      "comparisonChain": [
+        "story-r1-t14-v3"
+      ],
+      "retainedID": "story-r1-t14-v3"
+    },
+    {
+      "id": "story-r2-t3-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "childhood-day-off-joy",
+      "principle": "MAP",
+      "reason": "حكاية طفولة مرحة وليست نشاط أطفال؛ فرق مهم عن عد الكلمات",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t3-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "three-daily-details",
+      "principle": "DISC",
+      "reason": "تعداد ثلاث تفاصيل يطيل الفكرة اليومية الأبسط",
+      "comparisonChain": [
+        "story-r2-t2-v3",
+        "story-r2-t2-v2"
+      ],
+      "retainedID": "story-r2-t2-v2"
+    },
+    {
+      "id": "story-r2-t4-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "unplanned-time-turned-lovely",
+      "principle": "NOV",
+      "reason": "قصة وليست تخطيطا، ويقبل البيت كي يناسب حياة الزوجين",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t4-v2",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "funny-cooking-experience",
+      "principle": "PLAY",
+      "reason": "موقف حقيقي يصنع ضحكا ويكشف جانبا من الماضي",
+      "afterProfile": "J"
+    },
+    {
+      "id": "story-r2-t5-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "first-phone-call-detail",
+      "principle": "DISC",
+      "reason": "تقليص بديل السوالف العام؛ مكالمة البداية هدف واضح وذكرى محددة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t5-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "funny-early-days-incident",
+      "principle": "PLAY",
+      "reason": "حفظ النكتة المبكرة وحذف مقدمات إجرائية؛ يختلف زمنها عن موقف الأسبوع",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t6-v1",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-secret-handshake",
+      "principle": "NONE",
+      "reason": "تحية من حركتين أقرب لنشاط أصدقاء؛ الإشارات الواقعية أقوى"
+    },
+    {
+      "id": "story-r2-t6-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "childhood-food-memory",
+      "principle": "MAP",
+      "reason": "مذاق الطفولة يفتح سيرة قبل العلاقة لا تكرار تغير الطلب الحالي",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t6-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "team-nickname",
+      "principle": "PLAY",
+      "reason": "لقب فريق مصطنع؛ لقب الشريك اللطيف في آخر السهرة أقوى",
+      "comparisonChain": [
+        "afterhours-extra-001"
+      ],
+      "retainedID": "afterhours-extra-001"
+    },
+    {
+      "id": "story-r2-t7-v1",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "imitate-household-appliance",
+      "principle": "NONE",
+      "reason": "صوت جهاز عام لا يختبر معرفة الشريك أو يخلق موقفا خاصا"
+    },
+    {
+      "id": "story-r2-t7-v2",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "personal-place-of-ease",
+      "principle": "MAP",
+      "reason": "اكتشاف تفصيل حقيقي في مكان يحبه، بدون استشارة أو خطة",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "story-r2-t7-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "cherished-ordinary-object",
+      "principle": "DISC",
+      "reason": "غرض له معنى وسيرة؛ أقوى من سؤال ماذا تحمل في جيبك",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t8-v1",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "mime-partners-order",
+      "principle": "PLAY",
+      "reason": "معرفة طلب الآخر تؤدي لتمثيل وتخمين خاصين بالزوجين",
+      "afterProfile": "J"
+    },
+    {
+      "id": "story-r2-t8-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "coffee-memory",
+      "principle": "DISC",
+      "reason": "جلسة قهوة حلوة عامة؛ وجبة مبكرة محددة تمنع تكرار الطلعات",
+      "comparisonChain": [
+        "story-r4-t7-v2"
+      ],
+      "retainedID": "story-r4-t7-v2"
+    },
+    {
+      "id": "story-r2-t8-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-restaurant-name",
+      "principle": "NONE",
+      "reason": "اسم مطعم من الخيال بلا نتيجة شعورية أو مضحكة مضمونة"
+    },
+    {
+      "id": "story-r2-t9-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "first-time-interest-excitement",
+      "principle": "MAP",
+      "reason": "نشاط تحمس له أول مرة يقع في سيرة الهواية القديمة ذاتها",
+      "comparisonChain": [
+        "story-r1-t14-v1"
+      ],
+      "retainedID": "story-r1-t14-v1"
+    },
+    {
+      "id": "story-r2-t9-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "enjoyable-outing-description",
+      "principle": "NOV",
+      "reason": "وصف مشوار يستانس فيه يعيد مشوار الإجازة الصغيرة",
+      "comparisonChain": [
+        "story-r1-t11-v1"
+      ],
+      "retainedID": "story-r1-t11-v1"
+    },
+    {
+      "id": "story-r2-t10-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "unexpected-outing-story",
+      "principle": "NOV",
+      "reason": "المشوار غير المتوقع يكرر قصة الطلعة العفوية",
+      "comparisonChain": [
+        "story-r2-t4-v1"
+      ],
+      "retainedID": "story-r2-t4-v1"
+    },
+    {
+      "id": "story-r2-t10-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "childhood-place-and-activity",
+      "principle": "MAP",
+      "reason": "مكان طفولة وما كان يفعله فيه يخلق مشهدا وقصة شخصية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t10-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "object-always-carried",
+      "principle": "DISC",
+      "reason": "قد ينتهي بالجوال؛ الغرض الذي اكتسب قيمة أوضح في طلب قصة",
+      "comparisonChain": [
+        "story-r2-t7-v3"
+      ],
+      "retainedID": "story-r2-t7-v3"
+    },
+    {
+      "id": "story-r2-t11-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "own-get-ready-impression",
+      "principle": "PLAY",
+      "reason": "تمثيل الاستعداد للطلعة يتكرر في موقف جاهز ذي الرد بالنظرة؛ نحتفظ بالتفاعل الأوضح",
+      "comparisonChain": [
+        "timed-025"
+      ],
+      "retainedID": "timed-025"
+    },
+    {
+      "id": "story-r2-t11-v2",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "everyday-superhero-name",
+      "principle": "NONE",
+      "reason": "لقب بطل خارق عن شغل البيت يبدو نشاط تنمية مصطنعا"
+    },
+    {
+      "id": "story-r2-t11-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "color-of-my-day",
+      "principle": "NONE",
+      "reason": "استعارة لون المزاج تشبه تمرينا نفسيا، واليوم يمكن حكايته مباشرة"
+    },
+    {
+      "id": "story-r2-t12-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "childhood-sound-memory",
+      "principle": "MAP",
+      "reason": "جرس أو صوت شارع يستدعي سيرة حسية من قبل التعارف",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t12-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "good-news-memory",
+      "principle": "RESP",
+      "reason": "خبر حلو زمان يكرر مشاركة الخبر الأخير بسقف زمني فضفاض",
+      "comparisonChain": [
+        "story-r2-t2-v2"
+      ],
+      "retainedID": "story-r2-t2-v2"
+    },
+    {
+      "id": "story-r2-t13-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "early-outing-preparation",
+      "principle": "DISC",
+      "reason": "تفصيل تجهيز طلعة بداية يكرر الصورة القديمة وتفاصيلها غير المصورة",
+      "comparisonChain": [
+        "story-r2-t14-v2"
+      ],
+      "retainedID": "story-r2-t14-v2"
+    },
+    {
+      "id": "story-r2-t13-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "private-phrase-origin",
+      "principle": "DISC",
+      "reason": "قصة كلمة لا يعرفها غيرهما قوية؛ تصلح لكل مدد الزواج لا للخامسة فقط",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t13-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "early-curiosity-resolved",
+      "principle": "MAP",
+      "reason": "يقارن ما كان مجهولا بما اكتشفه فعلا؛ فضول شخصي لا استبيان صفات",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t14-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "photo-detail-outside-frame",
+      "principle": "DISC",
+      "reason": "الصورة مدخل لجزء لا يعرفه الآخر؛ حذف بديل ذكرى عادية الذي يميّع الهدف",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r2-t14-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "sitcom-title-for-daily-life",
+      "principle": "NONE",
+      "reason": "تسمية مسلسل مهمة كتابة عامة؛ اليوم نفسه يروى أفضل في بطاقة قائمة"
+    },
+    {
+      "id": "story-r3-t2-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "most-meaningful-care-action",
+      "principle": "CHAP",
+      "reason": "يسأل عما يصل فعلا للشريك من اهتمام؛ واضح دون تشخيص أو لوم",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t2-v2",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "feeling-to-experience-more",
+      "principle": "NONE",
+      "reason": "كلمة إحساس واسعة؛ يرجح جواب راحة وسعادة عاما دون سالفة"
+    },
+    {
+      "id": "story-r3-t2-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "detail-of-short-outing",
+      "principle": "DISC",
+      "reason": "ذكرى قصيرة محددة وتفصيل بعينه؛ أقل حشوا من أي لحظة حلوة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t3-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "new-shared-experience-wish",
+      "principle": "NOV",
+      "reason": "فكرة تجربة جديدة مشتركة تستحق؛ حذف أمر عدم التخطيط الزائد",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t3-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "small-achievement-we-celebrated",
+      "principle": "GRAT",
+      "reason": "ذكرى فرح مشتركة محددة غير تفضيل طريقة احتفال مستقبلية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t4-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "surprise-that-knew-my-taste",
+      "principle": "CHAP",
+      "reason": "السؤال عن أحد أعم؛ اختيار الشريك الذي عرف الذوق أقرب لهوية اللعبة",
+      "comparisonChain": [
+        "story-r3-t8-v3"
+      ],
+      "retainedID": "story-r3-t8-v3"
+    },
+    {
+      "id": "story-r3-t4-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "small-gesture-worth-more-than-gift",
+      "principle": "CHAP",
+      "reason": "مقارنة معنى لا خيارات جاهزة؛ يكشف لفتة شخصية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t5-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "early-conversation-time-flies",
+      "principle": "DISC",
+      "reason": "السالفة الأولى تستحضر غالبا المكالمة الأولى نفسها",
+      "comparisonChain": [
+        "story-r2-t5-v2"
+      ],
+      "retainedID": "story-r2-t5-v2"
+    },
+    {
+      "id": "story-r3-t5-v2",
+      "action": "rewrite",
+      "beforeProfile": "A",
+      "concept": "early-detail-you-remembered",
+      "principle": "DISC",
+      "reason": "خلل ضمائر: قاله لك ثم أتذكره؛ توضيح أن الشريك أفصح والتالي تذكر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t5-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "early-question-eased-nerves",
+      "principle": "RESP",
+      "reason": "بداية الارتياح موجودة بأقوى وأوسع ذكرى للطبيعة مع الشريك",
+      "comparisonChain": [
+        "story-r3-t6-v1"
+      ],
+      "retainedID": "story-r3-t6-v1"
+    },
+    {
+      "id": "story-r3-t6-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "first-time-being-myself-with-you",
+      "principle": "DISC",
+      "reason": "ذكرى بداية ألفة لا سؤال علاجي عن درجة الأمان",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t6-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "gesture-eased-early-nerves",
+      "principle": "RESP",
+      "reason": "حركة خففت الرهبة ستعيد لحظة الارتياح في البطاقة الأقوى",
+      "comparisonChain": [
+        "story-r3-t6-v1"
+      ],
+      "retainedID": "story-r3-t6-v1"
+    },
+    {
+      "id": "story-r3-t6-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "early-memory-to-preserve",
+      "principle": "DISC",
+      "reason": "ذاكرة أول الشهور عامة؛ اللحظة التي لم تصور أدق وأقوى",
+      "comparisonChain": [
+        "story-r3-t13-v3"
+      ],
+      "retainedID": "story-r3-t13-v3"
+    },
+    {
+      "id": "story-r3-t7-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "place-special-because-of-us",
+      "principle": "DISC",
+      "reason": "يربط المكان بتاريخ مشترك لا بخطة سفر خيالية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t7-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "discover-partner-on-outing",
+      "principle": "MAP",
+      "reason": "معرفة ظهرت في مشوار تعيد اكتشافا عند تجربة شيء جديد",
+      "comparisonChain": [
+        "story-r3-t9-v3"
+      ],
+      "retainedID": "story-r3-t9-v3"
+    },
+    {
+      "id": "story-r3-t7-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "revisit-beginning-place",
+      "principle": "DISC",
+      "reason": "عودة المكان توجّه لنفس المكان وتفصيله في بطاقة المعنى الخاص",
+      "comparisonChain": [
+        "story-r3-t7-v1"
+      ],
+      "retainedID": "story-r3-t7-v1"
+    },
+    {
+      "id": "story-r3-t8-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "small-shared-joy",
+      "principle": "DISC",
+      "reason": "لحظة فرح عامة تعيد تفصيل مشوار قصير دون تحديد جديد",
+      "comparisonChain": [
+        "story-r3-t2-v3"
+      ],
+      "retainedID": "story-r3-t2-v3"
+    },
+    {
+      "id": "story-r3-t8-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "surprise-right-for-your-taste",
+      "principle": "CHAP",
+      "reason": "تفصيل يجعل المفاجأة على ذوقه يعيد قصة عرف فيها ذوقه بالفعل",
+      "comparisonChain": [
+        "story-r3-t8-v3"
+      ],
+      "retainedID": "story-r3-t8-v3"
+    },
+    {
+      "id": "story-r3-t8-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "choice-showed-you-know-me",
+      "principle": "MAP",
+      "reason": "القصة الشخصية هي القيمة؛ حذف البديل الافتراضي الأطول",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t9-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "outing-we-want-to-relive",
+      "principle": "NOV",
+      "reason": "ذكرى قابلة للاستعادة؛ تقصير بديل الطلعة المتخيلة وعدم الإلزام",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t9-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "taste-linked-to-us",
+      "principle": "DISC",
+      "reason": "نكهة مرتبطة بذكرى زوجية؛ مختلفة عن أكل الطفولة قبل التعارف",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t9-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "partner-discovery-in-new-experience",
+      "principle": "NOV",
+      "reason": "تركيز الاكتشاف على تجربة حقيقية وحذف توقع افتراضي آخر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t10-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "we-handled-it-as-team",
+      "principle": "GRAT",
+      "reason": "يحكي نجاحا مشتركا إيجابيا بدلا من محاكمة من يتحمل المسؤولية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t10-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "shared-decision-we-love",
+      "principle": "DISC",
+      "reason": "قرار إيجابي باختيارهما؛ لا يسأل عن خطأ أو ندم",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t11-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "evening-during-busy-time",
+      "principle": "CHAP",
+      "reason": "وقت وجداه وسط الشغل يكرر تغيير الجدول الذي استحق",
+      "comparisonChain": [
+        "story-r3-t11-v2"
+      ],
+      "retainedID": "story-r3-t11-v2"
+    },
+    {
+      "id": "story-r3-t11-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "changed-plans-for-each-other",
+      "principle": "GRAT",
+      "reason": "تضحية وقت فعلية محمودة، لا طلب إلغاء موعد الآن",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t11-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "short-memory-like-holiday",
+      "principle": "NOV",
+      "reason": "استعارة إجازة كاملة تعيد مشوار الإجازة الصغيرة",
+      "comparisonChain": [
+        "story-r1-t11-v1"
+      ],
+      "retainedID": "story-r1-t11-v1"
+    },
+    {
+      "id": "story-r3-t12-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "check-in-that-helped-me-talk",
+      "principle": "RESP",
+      "reason": "ذكرى سؤال مناسب وقتها؛ حذف شرح البديل الذي يحولها لاستشارة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t12-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "unforgettable-spontaneous-gesture",
+      "principle": "AFF",
+      "reason": "حذف الطرف الثالث الافتراضي؛ حكاية حركة عفوية مباشرة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t12-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "celebration-from-your-side",
+      "principle": "DISC",
+      "reason": "سرد نفس المناسبة من جهتين له تفاعل متبادل أوضح",
+      "comparisonChain": [
+        "story-r5-t8-v2"
+      ],
+      "retainedID": "story-r5-t8-v2"
+    },
+    {
+      "id": "story-r3-t13-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "old-relationship-story",
+      "principle": "DISC",
+      "reason": "موقف قديم بلا بؤرة إضافية يكرر الذاكرة ذات الروايتين",
+      "comparisonChain": [
+        "story-r5-t8-v2"
+      ],
+      "retainedID": "story-r5-t8-v2"
+    },
+    {
+      "id": "story-r3-t13-v2",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "sudden-forgotten-memory",
+      "principle": "NONE",
+      "reason": "استدعاء شيء منسي بمجرد النظر قد يوقف اللعب بسبب غموض المطلوب"
+    },
+    {
+      "id": "story-r3-t13-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "unphotographed-early-moment",
+      "principle": "DISC",
+      "reason": "لحظة لم تلتقط غير تفصيل خارج صورة قائمة؛ إتاحة لكل المدد بصياغة بداياتنا",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t14-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "ritual-survived-life-changes",
+      "principle": "DISC",
+      "reason": "استمرار شيء حلو عبر تغير الظروف قيمة خاصة للأزواج الأقدم",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r3-t14-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "unchanged-from-early-days",
+      "principle": "DISC",
+      "reason": "ما يشبه البدايات يعيد العادة المستمرة بصياغة أوسع",
+      "comparisonChain": [
+        "story-r3-t14-v1"
+      ],
+      "retainedID": "story-r3-t14-v1"
+    },
+    {
+      "id": "story-r3-t14-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "old-memory-grew-in-meaning",
+      "principle": "DISC",
+      "reason": "تغير معنى الذكرى يعطي زاوية غير مجرد إعادة سردها",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r4-t1-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "funny-shared-cooking-learning",
+      "principle": "PLAY",
+      "reason": "تجربة الطبخ وتفصيلها الطريف تنتهي لقصة الطبخ القائمة",
+      "comparisonChain": [
+        "story-r2-t4-v2"
+      ],
+      "retainedID": "story-r2-t4-v2"
+    },
+    {
+      "id": "story-r4-t1-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "dessert-from-life-memory",
+      "principle": "MAP",
+      "reason": "الحلا طعام طفولة أو وقت حلو؛ لا فرق مفيد عن بطاقة مذاق الطفولة",
+      "comparisonChain": [
+        "story-r2-t6-v2"
+      ],
+      "retainedID": "story-r2-t6-v2"
+    },
+    {
+      "id": "story-r4-t2-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "sound-linked-to-life-chapter",
+      "principle": "DISC",
+      "reason": "المعنى الصوتي أوسع من اللازم؛ يحتفظ بالصوت من مرحلة مشتركة",
+      "comparisonChain": [
+        "story-r7-t8-v3"
+      ],
+      "retainedID": "story-r7-t8-v3"
+    },
+    {
+      "id": "story-r4-t2-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "sound-that-makes-home-ours",
+      "principle": "DISC",
+      "reason": "تفصيل حسي يعيد معنى البيت الخاص بهما؛ السؤال الأبسط أوسع للإجابة الصادقة",
+      "comparisonChain": [
+        "story-r1-t8-v3"
+      ],
+      "retainedID": "story-r1-t8-v3"
+    },
+    {
+      "id": "story-r4-t3-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "favorite-home-corner",
+      "principle": "MAP",
+      "reason": "زاوية ومكان راحة يطلبان المكان نفسه مع تفصيله",
+      "comparisonChain": [
+        "story-r2-t7-v2"
+      ],
+      "retainedID": "story-r2-t7-v2"
+    },
+    {
+      "id": "story-r4-t4-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "kind-of-stories-that-make-me-laugh",
+      "principle": "PLAY",
+      "reason": "الحديث عن نوع السوالف أقل متعة من رواية موقف حقيقي",
+      "comparisonChain": [
+        "story-r1-t4-v3"
+      ],
+      "retainedID": "story-r1-t4-v3"
+    },
+    {
+      "id": "story-r4-t4-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "shared-funny-memory",
+      "principle": "PLAY",
+      "reason": "موقف ضحك مشترك يعيد مزحة البدايات؛ لا يحتاج نسخة عامة أخرى",
+      "comparisonChain": [
+        "story-r2-t5-v3"
+      ],
+      "retainedID": "story-r2-t5-v3"
+    },
+    {
+      "id": "story-r4-t4-v3",
+      "action": "keep",
+      "beforeProfile": "Q",
+      "concept": "childhood-humor-changed",
+      "principle": "MAP",
+      "reason": "يكتشف ذوق الضحك في الطفولة وتغيره؛ موضوع شخصي مختلف عن هواية",
+      "afterProfile": "Q"
+    },
+    {
+      "id": "story-r4-t5-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "when-conversation-became-easier",
+      "principle": "RESP",
+      "reason": "نقطة الارتياح المبكر هي نفس لحظة أن يكون على طبيعته",
+      "comparisonChain": [
+        "story-r3-t6-v1"
+      ],
+      "retainedID": "story-r3-t6-v1"
+    },
+    {
+      "id": "story-r4-t6-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "premarriage-interest-change",
+      "principle": "MAP",
+      "reason": "الهواية القديمة وتطورها ستروى ضمن نشاط قبل التعارف",
+      "comparisonChain": [
+        "story-r1-t14-v1"
+      ],
+      "retainedID": "story-r1-t14-v1"
+    },
+    {
+      "id": "story-r4-t6-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "funny-side-shown-after-marriage",
+      "principle": "DISC",
+      "reason": "جانب خفيف من الشخصية مبهم؛ تحديد شيء طريف لم يبان في البداية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r4-t7-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "early-meal-together",
+      "principle": "DISC",
+      "reason": "وجبة مبكرة تثير تفاصيل فعلية؛ حذف البديل العام الطويل",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r4-t9-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "pleasant-detail-during-time-together",
+      "principle": "DISC",
+      "reason": "وقت حلو عام يعيد تفصيل المشوار المحدد",
+      "comparisonChain": [
+        "story-r3-t2-v3"
+      ],
+      "retainedID": "story-r3-t2-v3"
+    },
+    {
+      "id": "story-r4-t11-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "daily-habit-we-value",
+      "principle": "DISC",
+      "reason": "العادة المشتركة موجودة في الاستمرار رغم تغير الحياة",
+      "comparisonChain": [
+        "story-r3-t14-v1"
+      ],
+      "retainedID": "story-r3-t14-v1"
+    },
+    {
+      "id": "story-r4-t12-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "unwinding-after-long-day",
+      "principle": "MAP",
+      "reason": "الراحة بعد التعب هي نفس تفضيلات الترويق في التخمين",
+      "comparisonChain": [
+        "mind-009"
+      ],
+      "retainedID": "mind-009"
+    },
+    {
+      "id": "story-r4-t12-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "when-quiet-vs-conversation",
+      "principle": "NONE",
+      "reason": "مناقشة تفضيلات على مستوى مجرد تشبه الاستشارة؛ سياقات التخمين اليومية أوضح"
+    },
+    {
+      "id": "story-r4-t13-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "special-nickname-or-phrase",
+      "principle": "DISC",
+      "reason": "الكلمة الخاصة لها سؤال أصل وسالفة أوضح",
+      "comparisonChain": [
+        "story-r2-t13-v2"
+      ],
+      "retainedID": "story-r2-t13-v2"
+    },
+    {
+      "id": "story-r4-t14-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "funny-marriage-expectation-corrected",
+      "principle": "PLAY",
+      "reason": "تحويل التوقع الخفيف المبهم إلى شيء يضحك الشخص على فهمه هو دون لوم",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r4-t14-v2",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "dream-changed-through-life",
+      "principle": "NONE",
+      "reason": "حلم واهتمام ومراحل حياة واسعة؛ لا بؤرة تفاعلية تكفي للبطاقة"
+    },
+    {
+      "id": "story-r4-t14-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "newly-liked-interest",
+      "principle": "MAP",
+      "reason": "الاهتمام الجديد يكرر ما يريد مشاركته الآن",
+      "comparisonChain": [
+        "story-r1-t14-v2",
+        "story-r5-t4-v1"
+      ],
+      "retainedID": "story-r5-t4-v1"
+    },
+    {
+      "id": "story-r5-t1-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "partner-humor-lifts-mood",
+      "principle": "PLAY",
+      "reason": "الموقف الذي غيّر المزاج يعيد الحركة العفوية التي تضحكه",
+      "comparisonChain": [
+        "story-r1-t13-v3"
+      ],
+      "retainedID": "story-r1-t13-v3"
+    },
+    {
+      "id": "story-r5-t1-v2",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "present-partner-as-comedy-star",
+      "principle": "NONE",
+      "reason": "مطالبة بإثبات نجم كوميدي قد تضغط على الطرف وتبدو تمثيلا مصطنعا"
+    },
+    {
+      "id": "story-r5-t2-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "support-i-remember",
+      "principle": "GRAT",
+      "reason": "موقف دعم محدد وأثره؛ تقدير أصيل لا نصائح للتصرف",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t2-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "small-care-action",
+      "principle": "CHAP",
+      "reason": "حركة الاهتمام هي نفس جواب ما يجعل الاهتمام يصل",
+      "comparisonChain": [
+        "story-r3-t2-v1"
+      ],
+      "retainedID": "story-r3-t2-v1"
+    },
+    {
+      "id": "story-r5-t2-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "thank-an-unnoticed-daily-thing",
+      "principle": "GRAT",
+      "reason": "الشكر على فعل محدد لا عبارة شكر عامة؛ مبدأ ممتن مرتبط بسلوك",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t3-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "partner-smile-admiration",
+      "principle": "AFF",
+      "reason": "مدح الابتسامة قريب جدا من مدح الضحكة في التجربة الرومانسية",
+      "comparisonChain": [
+        "afterhours-005"
+      ],
+      "retainedID": "afterhours-005"
+    },
+    {
+      "id": "story-r5-t3-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "kind-intention-understood-later",
+      "principle": "GRAT",
+      "reason": "فكرة تقدير متأخر جيدة؛ تنعيم تصرّفا وتغير فهمه إلى كلام سعودي",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t3-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "ordinary-reminder-of-partner",
+      "principle": "AFF",
+      "reason": "الشيء الذي يذكّر بالشريك موجود مع جملة حب حاضرة أوضح",
+      "comparisonChain": [
+        "afterhours-055"
+      ],
+      "retainedID": "afterhours-055"
+    },
+    {
+      "id": "story-r5-t4-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "curious-followup-to-partners-interest",
+      "principle": "DISC",
+      "reason": "التفاعل بسؤال من الشريك جيد؛ حذف من فضوله الحقيقي وبدون مقاطعة الوعظية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t4-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "partner-enthusiasm-inspired-action",
+      "principle": "NOV",
+      "reason": "ألهمكم رسمية؛ بيان أنه حمسك تجرب شيئا يجعل الأثر ملموسا",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t5-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "thank-question-that-showed-care",
+      "principle": "RESP",
+      "reason": "السؤال الذي شعر معه بالاهتمام يعيد سؤال الاطمئنان الذي فتح الحديث",
+      "comparisonChain": [
+        "story-r3-t12-v1"
+      ],
+      "retainedID": "story-r3-t12-v1"
+    },
+    {
+      "id": "story-r5-t5-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "early-detail-partner-noticed",
+      "principle": "MAP",
+      "reason": "تفصيل البدايات الذي تذكره وفرحه هو نفس نتيجة التذكر المفاجئ",
+      "comparisonChain": [
+        "story-r3-t5-v2"
+      ],
+      "retainedID": "story-r3-t5-v2"
+    },
+    {
+      "id": "story-r5-t5-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "love-partners-listening",
+      "principle": "RESP",
+      "reason": "طريقة الإنصات تعاد في موقف الحضور الفعلي الأوضح",
+      "comparisonChain": [
+        "story-r7-t2-v3"
+      ],
+      "retainedID": "story-r7-t2-v3"
+    },
+    {
+      "id": "story-r5-t6-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "quality-others-overlook",
+      "principle": "AFF",
+      "reason": "ما لا يلاحظه الآخرون له بطاقة أقوى ضمن أمثلة العميل",
+      "comparisonChain": [
+        "story-r9-t9-v1"
+      ],
+      "retainedID": "story-r9-t9-v1"
+    },
+    {
+      "id": "story-r5-t6-v2",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "recreate-an-unscripted-old-moment",
+      "principle": "NONE",
+      "reason": "اختيار لقطة قديمة ثم تمثيلها ثم تفسيرها يثقل لعبة يفترض أن تدير نفسها"
+    },
+    {
+      "id": "story-r5-t6-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "stay-natural-habit",
+      "principle": "NONE",
+      "reason": "طلب أن يبقى على طبيعته أقرب لتوجيه عام من اكتشاف شخصي واضح"
+    },
+    {
+      "id": "story-r5-t7-v3",
+      "action": "rewrite",
+      "beforeProfile": "A",
+      "concept": "clues-about-partners-favorite-thing",
+      "principle": "PLAY",
+      "reason": "من يعطي الدليل ومن يخمن غير واضح؛ تحديد تلميحات لشيء يحبه الآخر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t8-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "thank-a-remembered-surprise",
+      "principle": "GRAT",
+      "reason": "مفاجأة حقيقية وذكرى امتنان؛ تختلف عن تخمين نوع الهدية المفضل",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t8-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "same-memory-two-perspectives",
+      "principle": "DISC",
+      "reason": "روايتان فعليتان لنفس الحدث تعطيان اختلاف تفاصيل دون تصحيح أو نتيجة تشخيصية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t8-v3",
+      "action": "rewrite",
+      "beforeProfile": "A",
+      "concept": "partner-idea-that-excited-me",
+      "principle": "GRAT",
+      "reason": "حتى لو ما ضبطت قد تبدو مدحة جارحة؛ التركيز على الفكرة التي حمسته",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t9-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "noticed-my-mood-and-cared",
+      "principle": "RESP",
+      "reason": "موقف ملاحظة المزاج يدخل في قصة الوقوف معه والدعم الواضحة",
+      "comparisonChain": [
+        "story-r5-t2-v1"
+      ],
+      "retainedID": "story-r5-t2-v1"
+    },
+    {
+      "id": "story-r5-t9-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "remembered-important-date",
+      "principle": "GRAT",
+      "reason": "التذكر العفوي لموعد مهم ملموس؛ صياغته قصة لا أمر شكر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t9-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "care-as-an-invention",
+      "principle": "NONE",
+      "reason": "تحويل حركة اهتمام لاختراع واسم ووظيفة استعارة تبدو مولدة"
+    },
+    {
+      "id": "story-r5-t10-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "thank-for-trying-an-experience",
+      "principle": "NOV",
+      "reason": "التجربة المشتركة في البطاقة التي تكشف ما تعلمه منها أغنى",
+      "comparisonChain": [
+        "story-r5-t10-v2"
+      ],
+      "retainedID": "story-r5-t10-v2"
+    },
+    {
+      "id": "story-r5-t10-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "self-discovery-in-shared-novelty",
+      "principle": "NOV",
+      "reason": "اكتشاف من تجربة حقيقية؛ ليس مجرد اقتراح موعد أو امتنان عام",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t10-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "admire-learning-courage",
+      "principle": "NOV",
+      "reason": "مدح شجاعة التعلم يعيد التجربة الجديدة نفسها بلا قصة إضافية",
+      "comparisonChain": [
+        "story-r5-t10-v2"
+      ],
+      "retainedID": "story-r5-t10-v2"
+    },
+    {
+      "id": "story-r5-t11-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "thank-for-protected-time",
+      "principle": "CHAP",
+      "reason": "تخصيص الوقت يعيد تغيير الجدول الذي استحق",
+      "comparisonChain": [
+        "story-r3-t11-v2"
+      ],
+      "retainedID": "story-r3-t11-v2"
+    },
+    {
+      "id": "story-r5-t11-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "name-our-session-like-an-episode",
+      "principle": "NONE",
+      "reason": "تسمية حلقة لمسلسل تضيف مهمة تأليف على ذكرى يستطيع حكايتها مباشرة"
+    },
+    {
+      "id": "story-r5-t12-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "calming-words-in-hard-time",
+      "principle": "RESP",
+      "reason": "جملة حقيقية لها أثر تستحق؛ حذف بديل ما يتمنى سماعه وتخفيف الشرح",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t14-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "action-made-quality-more-valued",
+      "principle": "AFF",
+      "reason": "موقف أعطى صفة قيمة؛ إتاحته لكل المدد لأنه لا يتطلب خمس عشرة سنة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t14-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "something-learned-from-partner",
+      "principle": "MAP",
+      "reason": "تأثير حقيقي للشريك في مهارة أو عادة لا مجرد مدح صفة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r5-t14-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "recent-grateful-you-are-here-moment",
+      "principle": "GRAT",
+      "reason": "صيغة قيمة وجود الثاني رسمية؛ تحويلها للحظة يا زين إنك معي",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r6-t1-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "husband-self-discovery",
+      "principle": "DISC",
+      "reason": "دور الزوج واضح ومفيد؛ حذف تعليمات كيف تستمع الزوجة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r6-t1-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "wife-proud-decision",
+      "principle": "DISC",
+      "reason": "يحافظ على وكالة الزوجة وسيرتها؛ حذف مطالبة الزوج بتقييم القرار",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r6-t1-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "end-of-day-help",
+      "principle": "NONE",
+      "reason": "سؤال توزيع مساعدة يومية يتجه لإدارة مهام أكثر من لعبة"
+    },
+    {
+      "id": "story-r6-t2-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "husband-comfort-being-himself",
+      "principle": "DISC",
+      "reason": "تغيير المخاطب لا يميز عن ذكرى الطبيعة مع الشريك فعليا",
+      "comparisonChain": [
+        "story-r3-t6-v1"
+      ],
+      "retainedID": "story-r3-t6-v1"
+    },
+    {
+      "id": "story-r6-t2-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "tomorrow-preparation-plan",
+      "principle": "NONE",
+      "reason": "تجهيز من الليل قائمة مهام منزلية لا بطاقة سهرة"
+    },
+    {
+      "id": "story-r6-t3-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "husband-learned-wifes-interest",
+      "principle": "MAP",
+      "reason": "اختصاصه بالزوج لا يغير معلومة ذوق الشريك التي اكتشفها",
+      "comparisonChain": [
+        "story-r2-t2-v1"
+      ],
+      "retainedID": "story-r2-t2-v1"
+    },
+    {
+      "id": "story-r6-t3-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "celebrate-good-news-preference",
+      "principle": "MAP",
+      "reason": "طريقة احتفال مستقبلية تعيد تفضيل الاحتفال في التخمين",
+      "comparisonChain": [
+        "mind-039"
+      ],
+      "retainedID": "mind-039"
+    },
+    {
+      "id": "story-r6-t4-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "listen-without-rushing-solution",
+      "principle": "RESP",
+      "reason": "الدعم بدون حلول متاح في سياق الضيق بجولة تخمين أنسب للإيقاع",
+      "comparisonChain": [
+        "mind-043"
+      ],
+      "retainedID": "mind-043"
+    },
+    {
+      "id": "story-r6-t5-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "encourage-new-interest-method",
+      "principle": "NONE",
+      "reason": "أسلوب التشجيع يميل للاستشارة؛ الهدف الذي يحمسه أسهل للاكتشاف"
+    },
+    {
+      "id": "story-r6-t5-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "coping-with-new-experience-mistake",
+      "principle": "NONE",
+      "reason": "سؤال كيف يتعامل مع الغلط تحليل لرد الفعل لا موقف يضحك فعليا"
+    },
+    {
+      "id": "story-r6-t5-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "respond-to-nervousness",
+      "principle": "RESP",
+      "reason": "الارتباك العام أوسع من اللازم؛ ارتباك التعبير عن الغزل أوضح",
+      "comparisonChain": [
+        "story-r11-t5-v2"
+      ],
+      "retainedID": "story-r11-t5-v2"
+    },
+    {
+      "id": "story-r6-t6-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "goal-i-would-love-support-for",
+      "principle": "MAP",
+      "reason": "إبقاء اكتشاف هدفه؛ حذف كيف تسمع بدون ضغط الاستشارية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r6-t6-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "space-to-try-my-way",
+      "principle": "MAP",
+      "reason": "ما يريد تجربته يكرر الهدف الذي يطلب فيه تشجيعا",
+      "comparisonChain": [
+        "story-r6-t6-v1"
+      ],
+      "retainedID": "story-r6-t6-v1"
+    },
+    {
+      "id": "story-r6-t7-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "signal-for-learning-help",
+      "principle": "MAP",
+      "reason": "متى وكيف تساعدني في التعلم يكرر أسلوب التعلم بجولة التخمين",
+      "comparisonChain": [
+        "mind-018"
+      ],
+      "retainedID": "mind-018"
+    },
+    {
+      "id": "story-r6-t7-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "recent-achievement-to-notice",
+      "principle": "RESP",
+      "reason": "صيغة لم تنتبه لي قد توحي بلوم؛ الخبر الحلو الأخير أقوى وأقل ضغطا",
+      "comparisonChain": [
+        "story-r2-t2-v2"
+      ],
+      "retainedID": "story-r2-t2-v2"
+    },
+    {
+      "id": "story-r6-t7-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "how-to-praise-achievement",
+      "principle": "GRAT",
+      "reason": "المدح بعد الإنجاز تفضيل قائم في التخمين، لا يحتاج مقابلة أخرى",
+      "comparisonChain": [
+        "mind-019"
+      ],
+      "retainedID": "mind-019"
+    },
+    {
+      "id": "story-r6-t8-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "holiday-agreement-checklist",
+      "principle": "NONE",
+      "reason": "طلب اتفاق إجازة يدخل إدارة الجدول أكثر من متعة اللعب"
+    },
+    {
+      "id": "story-r6-t8-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "divide-outing-planning",
+      "principle": "NONE",
+      "reason": "توزيع تخطيط الطلعة مسألة تنظيم لا لحظة اكتشاف"
+    },
+    {
+      "id": "story-r6-t8-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "accommodate-different-schedules",
+      "principle": "NONE",
+      "reason": "مراعاة جدول يومي سؤال استشاري واسع"
+    },
+    {
+      "id": "story-r6-t9-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "support-from-afar-on-important-day",
+      "principle": "RESP",
+      "reason": "ظرف محدد ولفتة من بعيد؛ يحفظ حضورا عاطفيا دون ادعاء علاجي",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r6-t9-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "understand-a-topic-about-me",
+      "principle": "DISC",
+      "reason": "فرصة فهم موضوع يعيد سالفة يريد فتحها مع الشريك",
+      "comparisonChain": [
+        "story-r1-t5-v3"
+      ],
+      "retainedID": "story-r1-t5-v3"
+    },
+    {
+      "id": "story-r6-t10-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "optimize-our-day",
+      "principle": "NONE",
+      "reason": "تحسين الروتين سؤال تطوير ذاتي لا ترفيه"
+    },
+    {
+      "id": "story-r6-t10-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "activity-that-gives-energy",
+      "principle": "NOV",
+      "reason": "نشاط يروّق يعيد الإجازة الصغيرة والمشوار المحبب",
+      "comparisonChain": [
+        "story-r1-t11-v1"
+      ],
+      "retainedID": "story-r1-t11-v1"
+    },
+    {
+      "id": "story-r6-t10-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "one-week-habit-experiment",
+      "principle": "NONE",
+      "reason": "واجب تجريب عادة أسبوعا يخرج السهرة لإدارة الحياة"
+    },
+    {
+      "id": "story-r6-t11-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "chores-to-free-our-time",
+      "principle": "NONE",
+      "reason": "توزيع شغلة يومية لا يخلق فضولا أو ضحكا كافيين"
+    },
+    {
+      "id": "story-r6-t11-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "how-to-request-alone-time",
+      "principle": "NONE",
+      "reason": "صياغة طلب مساحة أقرب لتدريب تواصل منها للعبة"
+    },
+    {
+      "id": "story-r6-t11-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "protect-realistic-weekly-time",
+      "principle": "NONE",
+      "reason": "تخطيط وقت أسبوعي عملي لكنه ليس بطاقة ترفيه مميزة"
+    },
+    {
+      "id": "story-r6-t12-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "rest-on-a-free-evening",
+      "principle": "MAP",
+      "reason": "الراحة في مساء فاضي نفس تفضيل الترويق بجولة التخمين",
+      "comparisonChain": [
+        "mind-009"
+      ],
+      "retainedID": "mind-009"
+    },
+    {
+      "id": "story-r6-t12-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "need-help-making-time-for-interest",
+      "principle": "MAP",
+      "reason": "الهواية التي تحتاج وقتا تعود للاهتمام الجديد الذي يريد مشاركته",
+      "comparisonChain": [
+        "story-r1-t14-v2",
+        "story-r5-t4-v1"
+      ],
+      "retainedID": "story-r5-t4-v1"
+    },
+    {
+      "id": "story-r6-t12-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "ask-for-emotional-need-without-hesitation",
+      "principle": "NONE",
+      "reason": "سؤال موانع طلب الاحتياج لغة استشارة لا وناسة"
+    },
+    {
+      "id": "story-r6-t13-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "change-an-old-helping-method",
+      "principle": "NONE",
+      "reason": "مقارنة مساعدة قديمة وحالية قد تصير نقدا لأداء الطرف"
+    },
+    {
+      "id": "story-r6-t13-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "change-my-day-for-your-schedule",
+      "principle": "NONE",
+      "reason": "طلب تعديل جدول يعيد إدارة المهام وقد يحمل التزاما"
+    },
+    {
+      "id": "story-r6-t14-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "best-check-in-when-off-mood",
+      "principle": "RESP",
+      "reason": "طريقة السؤال عند الضيق موجودة في ذكرى سؤال فتح الحديث",
+      "comparisonChain": [
+        "story-r3-t12-v1"
+      ],
+      "retainedID": "story-r3-t12-v1"
+    },
+    {
+      "id": "story-r6-t14-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "comforting-method-that-still-works",
+      "principle": "RESP",
+      "reason": "المواساة المطلوبة تعيد أسلوب الدعم عند الضيق",
+      "comparisonChain": [
+        "mind-043"
+      ],
+      "retainedID": "mind-043"
+    },
+    {
+      "id": "story-r6-t14-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "still-unknown-after-years",
+      "principle": "MAP",
+      "reason": "تحدي المعرفة بعد سنين له جمهور محدد؛ دعوة لتفصيل جديد لا اختبار نفسي",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t1-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "comfort-of-partners-presence",
+      "principle": "AFF",
+      "reason": "معنى اجتماع البيت يعيد ما يحلو بوجود الشريك في آخر السهرة",
+      "comparisonChain": [
+        "afterhours-extra-003"
+      ],
+      "retainedID": "afterhours-extra-003"
+    },
+    {
+      "id": "story-r7-t1-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "nonverbal-happy-to-see-you",
+      "principle": "AFF",
+      "reason": "علامة الفرح من غير كلام تصبح فعلا مباشرا في الافتتاح الأقوى",
+      "comparisonChain": [
+        "story-r1-t4-v1"
+      ],
+      "retainedID": "story-r1-t4-v1"
+    },
+    {
+      "id": "story-r7-t1-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "ritual-makes-time-ours",
+      "principle": "DISC",
+      "reason": "عادة الجلسة الخاصة تعيد التفصيل الذي يحافظان عليه في جلساتهما",
+      "comparisonChain": [
+        "story-r1-t12-v3"
+      ],
+      "retainedID": "story-r1-t12-v3"
+    },
+    {
+      "id": "story-r7-t2-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "self-care-admiration",
+      "principle": "AFF",
+      "reason": "مدح الاهتمام بالنفس يتجه لتفصيل الستايل ذاته",
+      "comparisonChain": [
+        "story-r7-t2-v2"
+      ],
+      "retainedID": "story-r7-t2-v2"
+    },
+    {
+      "id": "story-r7-t2-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "style-detail-i-admire",
+      "principle": "AFF",
+      "reason": "تفصيل ملبس أو ستايل شخصي؛ ليس حكما على الشكل ولا مقارنة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t2-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "moment-of-full-attention",
+      "principle": "RESP",
+      "reason": "موقف حضور فعلي وأثره؛ يختلف عن سؤال كيف يستمع مستقبلا",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t3-v1",
+      "action": "keep",
+      "beforeProfile": "E",
+      "concept": "first-date-today-opening-line",
+      "principle": "AFF",
+      "reason": "مثال العميل القوي؛ خيال قريب يعاش مع الشخص الحاضر لا سيناريو مصطنع",
+      "afterProfile": "E"
+    },
+    {
+      "id": "story-r7-t3-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "funny-flirt-i-want-to-hear",
+      "principle": "AFF",
+      "reason": "تقييد الغزل بأنه يضحك لا يغير الجملة المرغوب سماعها",
+      "comparisonChain": [
+        "afterhours-030"
+      ],
+      "retainedID": "afterhours-030"
+    },
+    {
+      "id": "story-r7-t4-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "detail-missed-when-apart",
+      "principle": "AFF",
+      "reason": "التفصيل الباقي بالبال غالبا أول ما يشتاق له؛ لا حاجة لنسخة ثانية",
+      "comparisonChain": [
+        "afterhours-010"
+      ],
+      "retainedID": "afterhours-010"
+    },
+    {
+      "id": "story-r7-t4-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "moment-i-wished-lasted",
+      "principle": "AFF",
+      "reason": "اللحظة المراد إطالتها محفوظة بذكرى رومانسية وتفاعل حاضر",
+      "comparisonChain": [
+        "afterhours-041"
+      ],
+      "retainedID": "afterhours-041"
+    },
+    {
+      "id": "story-r7-t5-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "feeling-when-eyes-meet",
+      "principle": "NONE",
+      "reason": "إحساس عام مثل فرح أو حب؛ غياب ذكرى أو فعل يميّز البطاقة"
+    },
+    {
+      "id": "story-r7-t5-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "shy-unspoken-compliment",
+      "principle": "AFF",
+      "reason": "الكلام المستحي من قوله موجود كفرصة مباشرة في آخر السهرة",
+      "comparisonChain": [
+        "afterhours-046"
+      ],
+      "retainedID": "afterhours-046"
+    },
+    {
+      "id": "story-r7-t6-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "date-invitation-format",
+      "principle": "MAP",
+      "reason": "طريقة الدعوة هي سؤال التخمين نفسه برسالة أو كلام مباشر",
+      "comparisonChain": [
+        "mind-014"
+      ],
+      "retainedID": "mind-014"
+    },
+    {
+      "id": "story-r7-t6-v3",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "three-clue-surprise-destination",
+      "principle": "PLAY",
+      "reason": "معلومة مخفية وتلميحات لفظية ثم تخمين مكان؛ تفاعل واضح من غير خيارات جاهزة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "story-r7-t7-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "bring-back-early-flirting",
+      "principle": "AFF",
+      "reason": "غزل البدايات سيعيد جملة الغزل الأولى في تجربة أقوى",
+      "comparisonChain": [
+        "afterhours-023"
+      ],
+      "retainedID": "afterhours-023"
+    },
+    {
+      "id": "story-r7-t7-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "place-recalls-early-excitement",
+      "principle": "DISC",
+      "reason": "مكان البدايات يعيد المكان الذي صار مميزا بسبب ذهابهما معا",
+      "comparisonChain": [
+        "story-r3-t7-v1"
+      ],
+      "retainedID": "story-r3-t7-v1"
+    },
+    {
+      "id": "story-r7-t7-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "early-phrase-still-smiling",
+      "principle": "DISC",
+      "reason": "العبارة القديمة لها بطاقة قصة الكلمة الخاصة أوضح",
+      "comparisonChain": [
+        "story-r2-t13-v2"
+      ],
+      "retainedID": "story-r2-t13-v2"
+    },
+    {
+      "id": "story-r7-t8-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "real-song-that-represents-us",
+      "principle": "DISC",
+      "reason": "أغنية حقيقية ومعناها بينهما تختلف عن اختراع عنوان أغنية؛ لا اقتباس كلمات",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t8-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "sound-of-our-shared-chapter",
+      "principle": "DISC",
+      "reason": "إشارة حسية لفترة عاشاها معا؛ مختلفة عن صوت الطفولة قبل التعارف",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t9-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "admire-spontaneous-gesture",
+      "principle": "AFF",
+      "reason": "اللفتة الصغيرة المحببة مشمولة بتفصيل لا يلاحظه غير الشريك",
+      "comparisonChain": [
+        "story-r9-t9-v1"
+      ],
+      "retainedID": "story-r9-t9-v1"
+    },
+    {
+      "id": "story-r7-t9-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "gesture-revives-first-attraction",
+      "principle": "AFF",
+      "reason": "سلوك يعيد الإعجاب غالبا نفس التفصيل الصغير المميز",
+      "comparisonChain": [
+        "story-r9-t9-v1"
+      ],
+      "retainedID": "story-r9-t9-v1"
+    },
+    {
+      "id": "story-r7-t9-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "ordinary-day-expression-of-attraction",
+      "principle": "CHAP",
+      "reason": "طريقة التعبير تعيد لفتة الحنان المفضلة؛ التنفيذ المباشر أقوى",
+      "comparisonChain": [
+        "afterhours-012"
+      ],
+      "retainedID": "afterhours-012"
+    },
+    {
+      "id": "story-r7-t10-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "walking-conversation-topic",
+      "principle": "DISC",
+      "reason": "إضافة التمشية لا تغير السالفة التي يريد فتحها",
+      "comparisonChain": [
+        "story-r1-t5-v3"
+      ],
+      "retainedID": "story-r1-t5-v3"
+    },
+    {
+      "id": "story-r7-t10-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "walk-that-feels-romantic",
+      "principle": "AFF",
+      "reason": "طقس تمشية شخصي لا كلمة حب مكررة؛ وضعه في المرحلة الرابعة أنسب",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t10-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "loving-words-while-walking",
+      "principle": "AFF",
+      "reason": "إضافة المشي لا تمنع نفس جملة الغزل المرغوبة",
+      "comparisonChain": [
+        "afterhours-030"
+      ],
+      "retainedID": "afterhours-030"
+    },
+    {
+      "id": "story-r7-t11-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "first-five-minutes-homecoming",
+      "principle": "CHAP",
+      "reason": "الترحيب والاهتمام والراحة هي اختيارات الاستقبال المفضلة نفسها",
+      "comparisonChain": [
+        "mind-024"
+      ],
+      "retainedID": "mind-024"
+    },
+    {
+      "id": "story-r7-t11-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "compliment-beyond-responsibilities",
+      "principle": "AFF",
+      "reason": "طلب المدحة سيعيد الجملة التي يريد سماعها الليلة",
+      "comparisonChain": [
+        "afterhours-030"
+      ],
+      "retainedID": "afterhours-030"
+    },
+    {
+      "id": "story-r7-t12-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "old-compliment-still-remembered",
+      "principle": "AFF",
+      "reason": "ذكرى الكلمات نفسها تختلف عن إحساس أول مدحة؛ حذف الطلب الافتراضي البديل",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t12-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "passing-vs-heartfelt-compliment",
+      "principle": "NONE",
+      "reason": "مناقشة الفرق بين مفاهيم المجاملة والحب أقرب لمحاضرة"
+    },
+    {
+      "id": "story-r7-t12-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "recent-detail-unspoken-admiration",
+      "principle": "AFF",
+      "reason": "مدحة تفصيل حاضر تملك تفاعلا صوتيا أوضح بآخر السهرة",
+      "comparisonChain": [
+        "afterhours-009"
+      ],
+      "retainedID": "afterhours-009"
+    },
+    {
+      "id": "story-r7-t13-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "compliment-more-freely-over-time",
+      "principle": "AFF",
+      "reason": "مدح عادة مع السنين سيعيد ما صار يحبه أكثر من حركة الشريك",
+      "comparisonChain": [
+        "story-r9-t3-v2"
+      ],
+      "retainedID": "story-r9-t3-v2"
+    },
+    {
+      "id": "story-r7-t13-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "flirting-preference-changed-with-years",
+      "principle": "AFF",
+      "reason": "التغير مع العمر معنى شخصي للأزواج الأقدم؛ تنعيم اللهجة ونقله للرابعة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t13-v3",
+      "action": "rewrite",
+      "beforeProfile": "A",
+      "concept": "favorite-moment-to-hear-i-love-you",
+      "principle": "AFF",
+      "reason": "تركيب تفصيل في الموقف يخلي الكلمة توصل يحتاج قراءة ثانية؛ توقيت الكلمة أبسط",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r7-t14-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "quality-lovelier-with-knowing",
+      "principle": "AFF",
+      "reason": "صفة زادت قيمتها مع المعرفة موجودة مع موقف محدد يشرحها",
+      "comparisonChain": [
+        "story-r5-t14-v1"
+      ],
+      "retainedID": "story-r5-t14-v1"
+    },
+    {
+      "id": "story-r7-t14-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "recent-spark-of-attraction",
+      "principle": "AFF",
+      "reason": "ذكرى انجذاب محددة جيدة؛ الرابعة أنسب من الثالثة للحميمية المقصودة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r8-t1-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "pick-a-story-and-listen-for-minute",
+      "principle": "DISC",
+      "reason": "أمر الإنصات مع مؤقت لفظي يعيد الحديث عن اهتمام وسؤال الشريك",
+      "comparisonChain": [
+        "story-r5-t4-v1"
+      ],
+      "retainedID": "story-r5-t4-v1"
+    },
+    {
+      "id": "story-r8-t1-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "suggest-another-no-phone-game",
+      "principle": "NONE",
+      "reason": "يطالب المستخدم باختراع لعبة بدلا من تقديم بطاقة فعلية"
+    },
+    {
+      "id": "story-r8-t1-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "imagine-a-cozy-corner",
+      "principle": "NOV",
+      "reason": "التخيل دون نتيجة أضعف من صنع جلسة فعلية بأشياء موجودة",
+      "comparisonChain": [
+        "story-r8-t8-v1"
+      ],
+      "retainedID": "story-r8-t8-v1"
+    },
+    {
+      "id": "story-r8-t2-v1",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "imaginary-route-best-stop",
+      "principle": "NONE",
+      "reason": "رحلة متخيلة بلا رغبة أو ذكرى واضحة؛ تكرار سيناريو خيالي خفيف القيمة"
+    },
+    {
+      "id": "story-r8-t2-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-weird-neighborhood-stops",
+      "principle": "NONE",
+      "reason": "مسار كامل ومحطات غريبة من الخيال تعليمات طويلة ومتكلفة"
+    },
+    {
+      "id": "story-r8-t3-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "name-morning-drink-plan-breakfast",
+      "principle": "PLAY",
+      "reason": "التسمية مهمة زائدة؛ معرفة فطور الشريك بجولة شفوية أقوى",
+      "comparisonChain": [
+        "story-r8-t3-v3"
+      ],
+      "retainedID": "story-r8-t3-v3"
+    },
+    {
+      "id": "story-r8-t3-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "guess-partners-breakfast",
+      "principle": "PLAY",
+      "reason": "تخمين شفهي لا أزرار؛ فطور خفيف أنسب للثانية من الرابعة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r8-t4-v1",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "imaginary-outdoor-setting-senses",
+      "principle": "NONE",
+      "reason": "وصف جو برا بلا رغبة شخصية؛ يحتفظ بمكان فعلي يتمنيان زيارته",
+      "comparisonChain": [
+        "story-r8-t9-v1"
+      ],
+      "retainedID": "story-r8-t9-v1"
+    },
+    {
+      "id": "story-r8-t4-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "choose-place-and-topic-outside",
+      "principle": "NONE",
+      "reason": "مكان وسالفة عامان لا يفتحان تفاعلا مميزا وحدهما"
+    },
+    {
+      "id": "story-r8-t4-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "imaginary-walk-topic",
+      "principle": "DISC",
+      "reason": "السالفة نفسها في تمشية متخيلة لا تبرر بطاقة مستقلة",
+      "comparisonChain": [
+        "story-r1-t5-v3"
+      ],
+      "retainedID": "story-r1-t5-v3"
+    },
+    {
+      "id": "story-r8-t5-v1",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "invent-dish-name-and-ingredients",
+      "principle": "NONE",
+      "reason": "اسم أكلة خيالي ومكونات وتصويت يثقل السهرة؛ معرفة ذوق الشريك أنفع"
+    },
+    {
+      "id": "story-r8-t5-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "flavor-became-meaningful",
+      "principle": "DISC",
+      "reason": "الطعم ومعناه يعيدان نكهة مرتبطة بلحظة مشتركة",
+      "comparisonChain": [
+        "story-r3-t9-v2"
+      ],
+      "retainedID": "story-r3-t9-v2"
+    },
+    {
+      "id": "story-r8-t6-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "pitch-a-real-nearby-date-place",
+      "principle": "PLAY",
+      "reason": "تفاعل إعلان قصير حقيقي على ذوق الآخر؛ حذف عد الثواني ونقله للثانية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r8-t6-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "add-details-to-new-outing",
+      "principle": "NOV",
+      "reason": "كل واحد يضيف تفصيلا لا يغير جواب التجربة الجديدة التي يريدانها",
+      "comparisonChain": [
+        "story-r3-t3-v1"
+      ],
+      "retainedID": "story-r3-t3-v1"
+    },
+    {
+      "id": "story-r8-t6-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "combine-surprise-outing-elements",
+      "principle": "NONE",
+      "reason": "عنصران لطلعة خيالية وخطة إضافية سيناريو متكلف"
+    },
+    {
+      "id": "story-r8-t7-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "recreate-first-date-details",
+      "principle": "NOV",
+      "reason": "ذكرى حقيقية وتفصيلان قابلان للاستعادة؛ التخطيط هنا له معنى عاطفي محدد",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r8-t7-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "taste-of-home-and-comfort",
+      "principle": "MAP",
+      "reason": "نكهة البيت تعيد أكلة الطفولة وقصتها",
+      "comparisonChain": [
+        "story-r2-t6-v2"
+      ],
+      "retainedID": "story-r2-t6-v2"
+    },
+    {
+      "id": "story-r8-t7-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "first-date-on-tiny-budget",
+      "principle": "NOV",
+      "reason": "خفض الميزانية لا يغير تذكّر أول موعد وتفاصيل إعادته",
+      "comparisonChain": [
+        "story-r8-t7-v1"
+      ],
+      "retainedID": "story-r8-t7-v1"
+    },
+    {
+      "id": "story-r8-t8-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "make-home-picnic-corner",
+      "principle": "NOV",
+      "reason": "فعل مشترك بأشياء موجودة يغير جو الليلة؛ لا ميزة أو شاشة جديدة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r8-t8-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "pretend-coffee-remember-anything",
+      "principle": "NONE",
+      "reason": "مقدمة تخيل قهوة قبل سالفة غير محددة لا تخلق محتوى"
+    },
+    {
+      "id": "story-r8-t8-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "design-home-coffee-break",
+      "principle": "MAP",
+      "reason": "جلسة قهوة بالبيت تكرر اختيار أجواء السهرة المفضل",
+      "comparisonChain": [
+        "mind-005"
+      ],
+      "retainedID": "mind-005"
+    },
+    {
+      "id": "story-r8-t9-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "sensory-place-we-want-to-visit",
+      "principle": "NOV",
+      "reason": "رغبة مكان حقيقي بتفاصيل حسية؛ ليست محطات غريبة مفروضة أو رحلة مستحيلة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r8-t9-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "trip-story-that-never-made-photo",
+      "principle": "DISC",
+      "reason": "تفصيل رحلة غير مصور يعيد ما لا يظهر في الصورة القديمة",
+      "comparisonChain": [
+        "story-r2-t14-v2"
+      ],
+      "retainedID": "story-r2-t14-v2"
+    },
+    {
+      "id": "story-r8-t9-v3",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "country-themed-home-date",
+      "principle": "NONE",
+      "reason": "اختراع موعد مستوحى من بلد يحتاج تجهيز وتفسير؛ الجلسة الفعلية أبسط"
+    },
+    {
+      "id": "story-r8-t10-v2",
+      "action": "keep",
+      "beforeProfile": "J",
+      "concept": "unexpected-restaurant-order-story",
+      "principle": "PLAY",
+      "reason": "توقع ونتيجة حقيقية في طلب مطعم؛ قصة مضحكة محددة",
+      "afterProfile": "J"
+    },
+    {
+      "id": "story-r8-t10-v3",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "ideal-dinner-in-five-words",
+      "principle": "NONE",
+      "reason": "عدد كلمات مفروض على وصف عشاء؛ قيد مدرسي بلا نتيجة كافية"
+    },
+    {
+      "id": "story-r8-t11-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "recent-story-in-thirty-seconds",
+      "principle": "PLAY",
+      "reason": "نصف دقيقة لا يغير موقفا خفيفا حدث مؤخرا",
+      "comparisonChain": [
+        "story-r1-t4-v3"
+      ],
+      "retainedID": "story-r1-t4-v3"
+    },
+    {
+      "id": "story-r8-t11-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "half-hour-date-detail",
+      "principle": "NOV",
+      "reason": "الوقت القصير يعيد مشوار الإجازة الصغيرة؛ لا تمييز كاف في الإجابة",
+      "comparisonChain": [
+        "story-r1-t11-v1"
+      ],
+      "retainedID": "story-r1-t11-v1"
+    },
+    {
+      "id": "story-r8-t12-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "early-habit-faded",
+      "principle": "AFF",
+      "reason": "العادة التي قلت مع الوقت موجودة بلفتة الحب المراد استعادتها",
+      "comparisonChain": [
+        "story-r11-t9-v1"
+      ],
+      "retainedID": "story-r11-t9-v1"
+    },
+    {
+      "id": "story-r8-t12-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "partner-finishes-memory",
+      "principle": "DISC",
+      "reason": "الرواية من جهتين تقدم الفرق في تفاصيل نفس الذكرى بوضوح",
+      "comparisonChain": [
+        "story-r5-t8-v2"
+      ],
+      "retainedID": "story-r5-t8-v2"
+    },
+    {
+      "id": "story-r8-t13-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "new-place-and-untried-activity",
+      "principle": "NOV",
+      "reason": "مكان ونشاط جديدان يعيدان تجربة مشتركة جديدة بلا تضييق مفيد",
+      "comparisonChain": [
+        "story-r3-t3-v1"
+      ],
+      "retainedID": "story-r3-t3-v1"
+    },
+    {
+      "id": "story-r8-t14-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "imaginary-cozy-spot-name",
+      "principle": "NOV",
+      "reason": "التسمية والتخيل أضعف من ركن جلسة فعلية",
+      "comparisonChain": [
+        "story-r8-t8-v1"
+      ],
+      "retainedID": "story-r8-t8-v1"
+    },
+    {
+      "id": "story-r8-t14-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "object-reminds-of-our-moment",
+      "principle": "AFF",
+      "reason": "الغرض الذي يذكر بالشريك له إهداء عاطفي مباشر في آخر السهرة",
+      "comparisonChain": [
+        "afterhours-055"
+      ],
+      "retainedID": "afterhours-055"
+    },
+    {
+      "id": "story-r8-t14-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "moment-worth-celebrating",
+      "principle": "GRAT",
+      "reason": "لحظة فرح للاحتفال تعيد إنجازا احتفلا فيه فعلا",
+      "comparisonChain": [
+        "story-r3-t3-v3"
+      ],
+      "retainedID": "story-r3-t3-v3"
+    },
+    {
+      "id": "story-r9-t1-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "husband-special-time-two-views",
+      "principle": "DISC",
+      "reason": "تخصيص دور الزوج لا يميز رواية نفس الذكرى من جهتين",
+      "comparisonChain": [
+        "story-r5-t8-v2"
+      ],
+      "retainedID": "story-r5-t8-v2"
+    },
+    {
+      "id": "story-r9-t1-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "wife-live-midday-voice-note",
+      "principle": "AFF",
+      "reason": "إنشاء كلام محبة لزوج حاضر بصوتها؛ لا يرسل أو يخزن رسالة جديدة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r9-t2-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "husband-admires-small-detail-in-wife",
+      "principle": "AFF",
+      "reason": "تغيير المخاطب لا يميز التفصيل الصغير الذي لا ينتبه له الآخرون",
+      "comparisonChain": [
+        "story-r9-t9-v1"
+      ],
+      "retainedID": "story-r9-t9-v1"
+    },
+    {
+      "id": "story-r9-t2-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "wife-creates-private-time-signal",
+      "principle": "PLAY",
+      "reason": "إشارة خاصة ذات غرض زوجي فعلي؛ صقل اقترحي واسمعي إلى كلام مباشر أقصر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r9-t2-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "eye-contact-that-shows-listening",
+      "principle": "RESP",
+      "reason": "قراءة نظرة الإنصات تعيد موقف الحضور الفعلي",
+      "comparisonChain": [
+        "story-r7-t2-v3"
+      ],
+      "retainedID": "story-r7-t2-v3"
+    },
+    {
+      "id": "story-r9-t3-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "husband-return-to-meaningful-place",
+      "principle": "DISC",
+      "reason": "تبديل المتحدث لا يمنع تكرار مكان صار له معنى بعد زيارتهما",
+      "comparisonChain": [
+        "story-r3-t7-v1"
+      ],
+      "retainedID": "story-r3-t7-v1"
+    },
+    {
+      "id": "story-r9-t3-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "familiar-partner-phrase-grew-lovely",
+      "principle": "AFF",
+      "reason": "تخصيص الحركة بكلمة معتادة يحب سماعها يميزها عن صفات عامة أو مدح شكل",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r9-t4-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "first-detail-at-homecoming",
+      "principle": "AFF",
+      "reason": "التفصيل الذي يلاحظه في اللقاء يكرر التفصيل الصغير المميز",
+      "comparisonChain": [
+        "story-r9-t9-v1"
+      ],
+      "retainedID": "story-r9-t9-v1"
+    },
+    {
+      "id": "story-r9-t5-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "shy-loving-thought-from-early-days",
+      "principle": "AFF",
+      "reason": "الكلام الذي استحى يقوله له دعوة مباشرة أوضح في آخر السهرة",
+      "comparisonChain": [
+        "afterhours-046"
+      ],
+      "retainedID": "afterhours-046"
+    },
+    {
+      "id": "story-r9-t5-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "first-comfortable-silence",
+      "principle": "DISC",
+      "reason": "سيرة السكوت المريح تختلف عن بدء الكلام بعفوية؛ نتيجة وذكرى محددتان",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r9-t5-v3",
+      "action": "keep",
+      "beforeProfile": "E",
+      "concept": "reaction-to-first-compliment",
+      "principle": "AFF",
+      "reason": "مثال العميل القوي؛ يكشف الحديث الداخلي وقت أول مدحة",
+      "afterProfile": "E"
+    },
+    {
+      "id": "story-r9-t6-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "anticipation-before-seeing-partner",
+      "principle": "AFF",
+      "reason": "ما ينتظره قبل اللقاء يعيد أول ما يشتاق له في الغياب",
+      "comparisonChain": [
+        "afterhours-010"
+      ],
+      "retainedID": "afterhours-010"
+    },
+    {
+      "id": "story-r9-t6-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "outsider-notices-our-greeting",
+      "principle": "AFF",
+      "reason": "طرف ثالث افتراضي لا يغير علامة الفرح الصامتة؛ الأداء المباشر أقوى",
+      "comparisonChain": [
+        "story-r1-t4-v1"
+      ],
+      "retainedID": "story-r1-t4-v1"
+    },
+    {
+      "id": "story-r9-t6-v3",
+      "action": "keep",
+      "beforeProfile": "E",
+      "concept": "realizing-i-await-your-message",
+      "principle": "AFF",
+      "reason": "مثال العميل القوي؛ لحظة تحول محددة في بداية المشاعر",
+      "afterProfile": "E"
+    },
+    {
+      "id": "story-r9-t7-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "behind-scenes-of-a-surprise",
+      "principle": "GRAT",
+      "reason": "حفظ قيمة كواليس المفاجأة وحذف إيحاء لوم عدم الانتباه",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r9-t7-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "words-made-me-feel-understood",
+      "principle": "RESP",
+      "reason": "حكاية فهمه تعيد موقف حضور الشريك معه في الكلام",
+      "comparisonChain": [
+        "story-r7-t2-v3"
+      ],
+      "retainedID": "story-r7-t2-v3"
+    },
+    {
+      "id": "story-r9-t8-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "invite-partner-into-good-interest",
+      "principle": "MAP",
+      "reason": "شيء يحب مشاركته يعيد الاهتمام الجديد الذي يريد أن يعرفه الآخر",
+      "comparisonChain": [
+        "story-r1-t14-v2",
+        "story-r5-t4-v1"
+      ],
+      "retainedID": "story-r5-t4-v1"
+    },
+    {
+      "id": "story-r9-t9-v1",
+      "action": "keep",
+      "beforeProfile": "E",
+      "concept": "small-detail-only-you-notice",
+      "principle": "AFF",
+      "reason": "مثال العميل القوي؛ ملاحظة خاصة تمنح المدحة معنى شخصيا",
+      "afterProfile": "E"
+    },
+    {
+      "id": "story-r9-t9-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "spontaneous-gesture-makes-me-laugh",
+      "principle": "PLAY",
+      "reason": "محاولة كتم الضحكة لا تغير الحركة العفوية التي تضحكه",
+      "comparisonChain": [
+        "story-r1-t13-v3"
+      ],
+      "retainedID": "story-r1-t13-v3"
+    },
+    {
+      "id": "story-r9-t10-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "daily-detail-missed-when-apart",
+      "principle": "AFF",
+      "reason": "التفصيل الغائب هو غالبا أول ما يشتاق له في الغياب",
+      "comparisonChain": [
+        "afterhours-010"
+      ],
+      "retainedID": "afterhours-010"
+    },
+    {
+      "id": "story-r9-t10-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "reconnected-after-a-busy-stretch",
+      "principle": "DISC",
+      "reason": "ذكرى رجوع للتقارب بعد انشغال، لا سؤال عمن أهمل الآخر",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r9-t10-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "unspoken-warm-feeling",
+      "principle": "AFF",
+      "reason": "وصف شعور لم يجد كلماته يعيد كلام الحب الذي لم يقله بعد",
+      "comparisonChain": [
+        "afterhours-046"
+      ],
+      "retainedID": "afterhours-046"
+    },
+    {
+      "id": "story-r9-t11-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "special-vs-ordinary-time",
+      "principle": "DISC",
+      "reason": "التمييز يكون بتفصيل الجلسة ذاته في البطاقة الأقوى",
+      "comparisonChain": [
+        "story-r1-t12-v3"
+      ],
+      "retainedID": "story-r1-t12-v3"
+    },
+    {
+      "id": "story-r9-t11-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "sign-of-being-chosen-during-busy-day",
+      "principle": "RESP",
+      "reason": "علامة الاختيار والحضور تعيد موقف الانتباه الفعلي",
+      "comparisonChain": [
+        "story-r7-t2-v3"
+      ],
+      "retainedID": "story-r7-t2-v3"
+    },
+    {
+      "id": "story-r9-t11-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "put-distraction-aside",
+      "principle": "NONE",
+      "reason": "قد يصير طلب ترك الجوال عتابا؛ أدوات الانتباه ليست محتوى"
+    },
+    {
+      "id": "story-r9-t12-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "when-to-flirt-without-occasion",
+      "principle": "AFF",
+      "reason": "توقيت الغزل يكرر توقيت كلمة أحبك بصياغة أوضح",
+      "comparisonChain": [
+        "story-r7-t13-v3"
+      ],
+      "retainedID": "story-r7-t13-v3"
+    },
+    {
+      "id": "story-r9-t12-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "feedback-that-flirting-worked",
+      "principle": "NONE",
+      "reason": "تفسير هل غزلي وصلك أقرب لتحليل رد الفعل من لحظة عفوية"
+    },
+    {
+      "id": "story-r9-t13-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "closeness-more-comfortable-over-time",
+      "principle": "DISC",
+      "reason": "راحة القرب فكرة ألفة مكررة؛ ذكرى الطبيعة مع الآخر أوضح",
+      "comparisonChain": [
+        "story-r3-t6-v1"
+      ],
+      "retainedID": "story-r3-t6-v1"
+    },
+    {
+      "id": "story-r9-t14-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "relationship-improvement-and-impact",
+      "principle": "NONE",
+      "reason": "تقييم ما تحسن وأثره تركيب استبياني واسع بدل سالفة محددة"
+    },
+    {
+      "id": "story-r10-t1-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "close-moment-from-tonight",
+      "principle": "DISC",
+      "reason": "لحظة اللعب الحلوة في الختام تسأل عن نفس التجربة الآنية",
+      "comparisonChain": [
+        "story-r12-t1-v3"
+      ],
+      "retainedID": "story-r12-t1-v3"
+    },
+    {
+      "id": "story-r10-t1-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "comfortable-seat-and-greeting",
+      "principle": "NONE",
+      "reason": "تعليمات جلوس وتحية مخترعة بدل قيمة لعب فعلية"
+    },
+    {
+      "id": "story-r10-t2-v1",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "gift-an-imaginary-moment",
+      "principle": "NONE",
+      "reason": "إهداء لحظة يعيشها بالوصف عام ومصطنع دون ذكرى أو فعل محدد"
+    },
+    {
+      "id": "story-r10-t2-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "thank-detail-of-today-together",
+      "principle": "GRAT",
+      "reason": "تفصيل يستحق الشكر موجود في الفعل اليومي المحدد الأقوى",
+      "comparisonChain": [
+        "story-r5-t2-v3"
+      ],
+      "retainedID": "story-r5-t2-v3"
+    },
+    {
+      "id": "story-r10-t2-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "close-date-with-a-greeting",
+      "principle": "NONE",
+      "reason": "تعليمات نهاية موعد عامة؛ الختام العاطفي الموجه أقوى"
+    },
+    {
+      "id": "story-r10-t3-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "greeting-after-time-apart",
+      "principle": "CHAP",
+      "reason": "الاستقبال المحبب نفسه في التخمين؛ إضافة جربوه لا تعطي فكرة جديدة كافية",
+      "comparisonChain": [
+        "mind-024"
+      ],
+      "retainedID": "mind-024"
+    },
+    {
+      "id": "story-r10-t3-v2",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "same-sentence-theatrical-voice",
+      "principle": "NONE",
+      "reason": "تغيير نبرة جملة عادية بلا سياق يكرر تمارين الأداء العامة"
+    },
+    {
+      "id": "story-r10-t4-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "title-a-happy-life-chapter",
+      "principle": "NONE",
+      "reason": "تسمية فصل مهمة تعبيرية بلا نتيجة تكفي لبطاقة"
+    },
+    {
+      "id": "story-r10-t5-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "shy-but-i-love",
+      "principle": "AFF",
+      "reason": "بادئة يمكن أستحي لا تغير فكرة كلام الحب المؤجل",
+      "comparisonChain": [
+        "afterhours-046"
+      ],
+      "retainedID": "afterhours-046"
+    },
+    {
+      "id": "story-r10-t5-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "say-love-without-perfection",
+      "principle": "AFF",
+      "reason": "قل كلمة حب بطريقتك يكرر ختام جملة الحب الموجهة",
+      "comparisonChain": [
+        "afterhours-050"
+      ],
+      "retainedID": "afterhours-050"
+    },
+    {
+      "id": "story-r10-t5-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "preferred-flirting-style-then-try",
+      "principle": "AFF",
+      "reason": "سيعيد الغزل الذي يريد سماعه الليلة؛ لا يحتاج مقدمة تفضيل أخرى",
+      "comparisonChain": [
+        "afterhours-030"
+      ],
+      "retainedID": "afterhours-030"
+    },
+    {
+      "id": "story-r10-t6-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "day-i-want-to-relive",
+      "principle": "AFF",
+      "reason": "اليوم المراد استعادته يعيد اللحظة الرومانسية المراد إطالتها",
+      "comparisonChain": [
+        "afterhours-041"
+      ],
+      "retainedID": "afterhours-041"
+    },
+    {
+      "id": "story-r10-t6-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "unexpected-lovely-moment",
+      "principle": "AFF",
+      "reason": "مفاجأة عفوية عامة تعيد حركة لا ينساها وقصتها",
+      "comparisonChain": [
+        "story-r3-t12-v2"
+      ],
+      "retainedID": "story-r3-t12-v2"
+    },
+    {
+      "id": "story-r10-t7-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "leave-a-worry-until-tomorrow",
+      "principle": "NONE",
+      "reason": "تفريغ هموم ووقف حل المشكلات تمرين إرشادي لا لعبة"
+    },
+    {
+      "id": "story-r10-t7-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "preferred-affection-gesture",
+      "principle": "CHAP",
+      "reason": "حركة الحنان المفضلة موجودة مع موافقة وتنفيذ اختياري في آخر السهرة",
+      "comparisonChain": [
+        "afterhours-012"
+      ],
+      "retainedID": "afterhours-012"
+    },
+    {
+      "id": "story-r10-t8-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "words-that-stayed-and-their-impact",
+      "principle": "AFF",
+      "reason": "عبارة عالقة واسعة قد تكون جارحة؛ المدحة القديمة أكثر تحديدا وإيجابية",
+      "comparisonChain": [
+        "story-r7-t12-v1"
+      ],
+      "retainedID": "story-r7-t12-v1"
+    },
+    {
+      "id": "story-r10-t8-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "communication-style-over-time",
+      "principle": "NONE",
+      "reason": "مراجعة طريقة الكلام تشبه تقييم علاقة ولا تفتح لحظة مميزة بذاتها"
+    },
+    {
+      "id": "story-r10-t8-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "better-understanding-over-years",
+      "principle": "AFF",
+      "reason": "فهم الشريك أحسن يعيد الصفة التي كبرت قيمتها بعد موقف",
+      "comparisonChain": [
+        "story-r5-t14-v1"
+      ],
+      "retainedID": "story-r5-t14-v1"
+    },
+    {
+      "id": "story-r10-t9-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "comfortable-in-partners-closeness",
+      "principle": "CHAP",
+      "reason": "الراحة في القرب تعيد لفتة الحنان المفضلة مع تعليمات جوال زائدة",
+      "comparisonChain": [
+        "afterhours-012"
+      ],
+      "retainedID": "afterhours-012"
+    },
+    {
+      "id": "story-r10-t9-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "little-gesture-to-make-tonight-happy",
+      "principle": "CHAP",
+      "reason": "الرغبة في لفتة حنان الآن موجودة صراحة في آخر السهرة",
+      "comparisonChain": [
+        "afterhours-012"
+      ],
+      "retainedID": "afterhours-012"
+    },
+    {
+      "id": "story-r10-t9-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "best-moment-of-today",
+      "principle": "RESP",
+      "reason": "أحلى ما حصل اليوم يفتح الخبر الحلو نفسه مع تعليمات جلوس زائدة",
+      "comparisonChain": [
+        "story-r2-t2-v2"
+      ],
+      "retainedID": "story-r2-t2-v2"
+    },
+    {
+      "id": "story-r10-t10-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "bring-back-a-missed-ritual",
+      "principle": "AFF",
+      "reason": "ما اشتاق له في جلساتهما يعود للفتة الحب التي قلت",
+      "comparisonChain": [
+        "story-r11-t9-v1"
+      ],
+      "retainedID": "story-r11-t9-v1"
+    },
+    {
+      "id": "story-r10-t10-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "glad-we-found-time",
+      "principle": "AFF",
+      "reason": "سبب الاستمتاع بالوقت يعود لقيمة حضور الشريك في البطاقة الأقوى",
+      "comparisonChain": [
+        "afterhours-extra-003"
+      ],
+      "retainedID": "afterhours-extra-003"
+    },
+    {
+      "id": "story-r10-t11-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "tasks-can-wait-reassurance",
+      "principle": "NONE",
+      "reason": "تطمين بإمكان تأجيل الأشغال تعليمات للسهرة لا بطاقة خاصة"
+    },
+    {
+      "id": "story-r10-t11-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "comfortable-quiet-memory",
+      "principle": "DISC",
+      "reason": "صمت مريح عام يعيد أول مرة صار السكوت غير محرج",
+      "comparisonChain": [
+        "story-r9-t5-v2"
+      ],
+      "retainedID": "story-r9-t5-v2"
+    },
+    {
+      "id": "story-r10-t11-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "love-line-without-responsibilities",
+      "principle": "AFF",
+      "reason": "منع ذكر الأشغال لا يغير جملة الغزل المرغوب سماعها",
+      "comparisonChain": [
+        "afterhours-030"
+      ],
+      "retainedID": "afterhours-030"
+    },
+    {
+      "id": "story-r10-t12-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "private-romantic-memory",
+      "principle": "AFF",
+      "reason": "الخصوصية لا تجعل الذكرى مختلفة؛ يحتفظ بذكرى رومانسية تعاد بالحكي",
+      "comparisonChain": [
+        "afterhours-041"
+      ],
+      "retainedID": "afterhours-041"
+    },
+    {
+      "id": "story-r10-t12-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "your-presence-mattered-today",
+      "principle": "GRAT",
+      "reason": "موقف فرّق وجوده فيه هو لحظة يا زين إنك معي",
+      "comparisonChain": [
+        "story-r5-t14-v3"
+      ],
+      "retainedID": "story-r5-t14-v3"
+    },
+    {
+      "id": "story-r10-t12-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "moment-changed-understanding-of-partner",
+      "principle": "AFF",
+      "reason": "تغير النظرة للأحسن يعيد الموقف الذي زاد تقدير صفة الشريك",
+      "comparisonChain": [
+        "story-r5-t14-v1"
+      ],
+      "retainedID": "story-r5-t14-v1"
+    },
+    {
+      "id": "story-r10-t13-v3",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "life-chapter-in-two-words",
+      "principle": "NONE",
+      "reason": "تلخيص مرحلة بكلمتين ثم مثال يشبه واجب تعبير"
+    },
+    {
+      "id": "story-r10-t14-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "appreciation-of-closeness-after-years",
+      "principle": "AFF",
+      "reason": "تقدير الوجود بعد السنين يعيد ما يحلو بوجوده دون كشف جديد",
+      "comparisonChain": [
+        "afterhours-extra-003"
+      ],
+      "retainedID": "afterhours-extra-003"
+    },
+    {
+      "id": "story-r10-t14-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "new-affectionate-greeting",
+      "principle": "NONE",
+      "reason": "تحية حب عامة كلفظة موجهة؛ لا فعل مميز يكفي"
+    },
+    {
+      "id": "story-r10-t14-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "partner-discovery-from-tonight",
+      "principle": "MAP",
+      "reason": "ختام مرتبط بما لعباه فعلا؛ إتاحة لكل مدد الزواج بدل الخامسة فقط",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r11-t1-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "love-meaning-after-being-with-you",
+      "principle": "DISC",
+      "reason": "تخصيص معنى الحب بتجربتهما بدل سؤال فلسفي مزدوج عن البداية واليوم",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r11-t1-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "what-brought-us-closer-over-time",
+      "principle": "DISC",
+      "reason": "سبب ملموس يختارهما من تاريخ العلاقة لا درجة قرب تشخيصية",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r11-t1-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "private-phrase-captures-our-story",
+      "principle": "DISC",
+      "reason": "العبارة الخاصة لها قصة نشأة في بطاقة أقوى وأوضح",
+      "comparisonChain": [
+        "story-r2-t13-v2"
+      ],
+      "retainedID": "story-r2-t13-v2"
+    },
+    {
+      "id": "story-r11-t2-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "gesture-shows-i-missed-you",
+      "principle": "AFF",
+      "reason": "حركة شوق ستعيد أول ما يشتاق له ويقوله مباشرة",
+      "comparisonChain": [
+        "afterhours-010"
+      ],
+      "retainedID": "afterhours-010"
+    },
+    {
+      "id": "story-r11-t2-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "surprise-date-or-plan-together",
+      "principle": "MAP",
+      "reason": "خياران جاهزان خارج التخمين ويعيدان طريقة دعوة الموعد",
+      "comparisonChain": [
+        "mind-014"
+      ],
+      "retainedID": "mind-014"
+    },
+    {
+      "id": "story-r11-t3-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "presence-without-doing-anything",
+      "principle": "RESP",
+      "reason": "القرب وقت احتياج يكرر قصة الوقوف مع الشريك؛ النسخة الأوضح أقوى",
+      "comparisonChain": [
+        "story-r5-t2-v1"
+      ],
+      "retainedID": "story-r5-t2-v1"
+    },
+    {
+      "id": "story-r11-t3-v2",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "what-we-learned-about-comfort",
+      "principle": "NONE",
+      "reason": "راحة بعض مع الوقت بلا بؤرة فعلية سؤال مراجعة استشاري"
+    },
+    {
+      "id": "story-r11-t3-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "comfort-without-words-gesture",
+      "principle": "CHAP",
+      "reason": "لفتة الحنان المناسبة موجودة في نشاط آخر السهرة مع موافقتهما",
+      "comparisonChain": [
+        "afterhours-012"
+      ],
+      "retainedID": "afterhours-012"
+    },
+    {
+      "id": "story-r11-t4-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "choice-i-want-praised",
+      "principle": "NONE",
+      "reason": "مطالبة بمدح اختيار اليوم أقرب لطلب مصادقة وإحساس بالتقصير"
+    },
+    {
+      "id": "story-r11-t4-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "quality-you-have-not-praised-enough",
+      "principle": "NONE",
+      "reason": "ما عبّرت كفاية يفتح اللوم والعتب؛ يفشل بوابة الملاءمة ولو كان لغويا واضحا"
+    },
+    {
+      "id": "story-r11-t5-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "relationship-quality-to-keep-as-years-pass",
+      "principle": "DISC",
+      "reason": "أمنية صفة في العلاقة غير روتين يومي؛ مناسبة لأزواج البدايات",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r11-t5-v2",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "kind-response-to-stumbled-flirting",
+      "principle": "PLAY",
+      "reason": "تمثيل رد لطيف الآن أنسب من سؤال تدريب كيف تبي أرد",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r11-t6-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "space-without-losing-closeness",
+      "principle": "NONE",
+      "reason": "تقييم توازن المساحة والقرب لغة جلسة إرشادية"
+    },
+    {
+      "id": "story-r11-t6-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "comfortable-way-to-say-what-suits",
+      "principle": "NONE",
+      "reason": "تعليمات التواصل والموافقة لا تقدم موضوع لعب؛ الآليات تبقى في المنتج"
+    },
+    {
+      "id": "story-r11-t6-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "adapted-an-idea-and-lesson",
+      "principle": "NONE",
+      "reason": "وش تعلمت من التعديل مراجعة سلوك وحل مشكلات أكثر من متعة"
+    },
+    {
+      "id": "story-r11-t7-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "hope-for-next-chapter",
+      "principle": "DISC",
+      "reason": "الأمنية المقبلة لها صياغة مشتركة أبسط في الختام",
+      "comparisonChain": [
+        "story-r12-t10-v1"
+      ],
+      "retainedID": "story-r12-t10-v1"
+    },
+    {
+      "id": "story-r11-t7-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "future-memory-type",
+      "principle": "NOV",
+      "reason": "الذكريات التي يريد صنعها تنتهي للتجربة المشتركة الجديدة نفسها",
+      "comparisonChain": [
+        "story-r3-t3-v1"
+      ],
+      "retainedID": "story-r3-t3-v1"
+    },
+    {
+      "id": "story-r11-t8-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "what-i-value-when-we-are-apart",
+      "principle": "AFF",
+      "reason": "ما يحس بقيمته في الغياب يعود لأول ما يشتاق له",
+      "comparisonChain": [
+        "afterhours-010"
+      ],
+      "retainedID": "afterhours-010"
+    },
+    {
+      "id": "story-r11-t8-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "place-to-rest-together",
+      "principle": "DISC",
+      "reason": "معنى مكاننا موجود في تفصيل البيت الذي يشعرهما أنه لهما",
+      "comparisonChain": [
+        "story-r1-t8-v3"
+      ],
+      "retainedID": "story-r1-t8-v3"
+    },
+    {
+      "id": "story-r11-t8-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "lesson-time-taught-our-relationship",
+      "principle": "NONE",
+      "reason": "سؤال حكمة عامة عما تعلمته العلاقة أقرب لخاتمة كتاب تنمية"
+    },
+    {
+      "id": "story-r11-t9-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "affectionate-ritual-i-would-love-back",
+      "principle": "AFF",
+      "reason": "لفتة محددة افتقدها دون اتهام من قصر؛ رغبة إيجابية قابلة للقول",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r11-t9-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "revive-an-early-habit-with-twist",
+      "principle": "AFF",
+      "reason": "إضافة طريقة مضحكة لا تمنع نفس جواب لفتة الحب التي قلت",
+      "comparisonChain": [
+        "story-r11-t9-v1"
+      ],
+      "retainedID": "story-r11-t9-v1"
+    },
+    {
+      "id": "story-r11-t10-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "evening-without-task-list",
+      "principle": "NONE",
+      "reason": "ترتيب ليلة بلا قائمة مهام توجيه عام لا اكتشاف"
+    },
+    {
+      "id": "story-r11-t10-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "initiation-to-make-tonight-special",
+      "principle": "AFF",
+      "reason": "المبادرة لليلة مميزة تنتهي للدعوة الرومانسية في آخر السهرة",
+      "comparisonChain": [
+        "afterhours-015"
+      ],
+      "retainedID": "afterhours-015"
+    },
+    {
+      "id": "story-r11-t11-v1",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "detail-for-our-next-date",
+      "principle": "CHAP",
+      "reason": "تفصيل واحد مع سبب يوضح ما يجعل الموعد شخصيا، لا خطة ميزانية أو مهمة",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r11-t11-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "help-during-busy-time-that-stayed",
+      "principle": "GRAT",
+      "reason": "الفعل الذي خفف وقته يدخل في الشغل اليومي الذي يقدره",
+      "comparisonChain": [
+        "story-r5-t2-v3"
+      ],
+      "retainedID": "story-r5-t2-v3"
+    },
+    {
+      "id": "story-r11-t11-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "exciting-pressure-free-date-invitation",
+      "principle": "NONE",
+      "reason": "تعليمات كيف ندعو بلا ضغط؛ أداة الموافقة تحمي دون تحويلها لبطاقة"
+    },
+    {
+      "id": "story-r11-t13-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "sweet-line-i-want-tonight",
+      "principle": "AFF",
+      "reason": "نفس جملة الغزل المرغوبة في المثال الذي اختاره العميل",
+      "comparisonChain": [
+        "afterhours-030"
+      ],
+      "retainedID": "afterhours-030"
+    },
+    {
+      "id": "story-r11-t13-v2",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "romance-to-keep-as-we-age",
+      "principle": "AFF",
+      "reason": "الحفاظ على صفة مع السنين موجود في صفة العلاقة المراد بقاؤها",
+      "comparisonChain": [
+        "story-r11-t5-v1"
+      ],
+      "retainedID": "story-r11-t5-v1"
+    },
+    {
+      "id": "story-r11-t13-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "compliment-that-suits-me-today",
+      "principle": "AFF",
+      "reason": "المدحة المناسبة الآن تعيد جملة الغزل المرغوب سماعها",
+      "comparisonChain": [
+        "afterhours-030"
+      ],
+      "retainedID": "afterhours-030"
+    },
+    {
+      "id": "story-r11-t14-v2",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "unshared-date-idea",
+      "principle": "NOV",
+      "reason": "فكرة لم يقلها بعد، مختلفة عن تفاصيل موعد متفق عليه أو تخمين مكانه",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r11-t14-v3",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "what-to-learn-at-this-stage",
+      "principle": "NONE",
+      "reason": "سؤال عن ماذا نسأل بدلا من معلومة؛ غياب موضوع واضح قد يوقف السهرة"
+    },
+    {
+      "id": "story-r12-t1-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "favorite-game-moment-tonight",
+      "principle": "PLAY",
+      "reason": "ختام يستند إلى اللعب الفعلي ويفتح ضحكة مشتركة بلا تقييم للشريك",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r12-t2-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "proud-of-something-we-lived-through",
+      "principle": "GRAT",
+      "reason": "الاعتزاز بموقف عاشاه يكرر إنجازا تعاونا على ضبطه",
+      "comparisonChain": [
+        "story-r3-t10-v1"
+      ],
+      "retainedID": "story-r3-t10-v1"
+    },
+    {
+      "id": "story-r12-t2-v2",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "one-word-current-mood",
+      "principle": "NONE",
+      "reason": "تسمية المزاج بكلمة تمرين عام؛ لا قيمة لعب واضحة"
+    },
+    {
+      "id": "story-r12-t2-v3",
+      "action": "retire",
+      "beforeProfile": "V",
+      "concept": "preserve-a-life-chapter",
+      "principle": "NONE",
+      "reason": "مرحلة وأحلى تفاصيلها واسعة؛ تكرار طلب ذكرى دون بؤرة جديدة"
+    },
+    {
+      "id": "story-r12-t3-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "closing-love-line",
+      "principle": "AFF",
+      "reason": "نفس رسالة الحب التي يريدها بعد السهرة؛ يترك الختام الغزلي للتجربة الرومانسية",
+      "comparisonChain": [
+        "afterhours-050"
+      ],
+      "retainedID": "afterhours-050"
+    },
+    {
+      "id": "story-r12-t4-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "habit-makes-our-story-unique",
+      "principle": "DISC",
+      "reason": "العادة الخاصة تعيد تفصيل الجلسات الذي يحب الحفاظ عليه",
+      "comparisonChain": [
+        "story-r1-t12-v3"
+      ],
+      "retainedID": "story-r1-t12-v3"
+    },
+    {
+      "id": "story-r12-t5-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "keepsake-of-tonight",
+      "principle": "DISC",
+      "reason": "إعطاء التذكار شكلا ملموسا مما حولهما بدل شيء بسيط غير محدد",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r12-t5-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "hold-on-to-topic-without-commitment",
+      "principle": "NONE",
+      "reason": "إدارة موضوع وموعد لاحق تعليمات ختام لا بطاقة ذات قيمة مستقلة"
+    },
+    {
+      "id": "story-r12-t6-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "romantic-wish-for-rest-of-night",
+      "principle": "AFF",
+      "reason": "رغبة بقية الليلة موجودة كتبادل دعوة رومانسية في آخر السهرة",
+      "comparisonChain": [
+        "afterhours-015"
+      ],
+      "retainedID": "afterhours-015"
+    },
+    {
+      "id": "story-r12-t6-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "offer-an-adaptable-sweet-invitation",
+      "principle": "NONE",
+      "reason": "عرض يستطيع رفضه بلا فكرة فعلية؛ تكرار تعليمات الراحة"
+    },
+    {
+      "id": "story-r12-t8-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "save-a-question-for-next-time",
+      "principle": "NONE",
+      "reason": "يطالب المستخدم بصناعة محتوى وتأجيل الجواب، فيقطع العفوية"
+    },
+    {
+      "id": "story-r12-t9-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "make-room-for-both-after-game-plans",
+      "principle": "NONE",
+      "reason": "تفاوض خطط ما بعد اللعب لا محتوى سهرة مميز"
+    },
+    {
+      "id": "story-r12-t9-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "relive-the-feeling-of-early-moment",
+      "principle": "AFF",
+      "reason": "العودة لإحساس البدايات تعيد اللحظة الرومانسية التي يريد إطالتها",
+      "comparisonChain": [
+        "afterhours-041"
+      ],
+      "retainedID": "afterhours-041"
+    },
+    {
+      "id": "story-r12-t10-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "shared-hope-for-coming-years",
+      "principle": "DISC",
+      "reason": "ختام أمنية مشتركة؛ استبدال الفصل الكتابي والوعود بكلام سعودي بسيط",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r12-t10-v2",
+      "action": "retire",
+      "beforeProfile": "G",
+      "concept": "movie-title-for-tonight",
+      "principle": "NONE",
+      "reason": "اسم فيلم مهمة تأليف لا تثير فضولا كافيا مقارنة بذكرى اللعب الفعلية"
+    },
+    {
+      "id": "story-r12-t10-v3",
+      "action": "retire",
+      "beforeProfile": "S",
+      "concept": "three-words-for-our-story",
+      "principle": "NONE",
+      "reason": "ثلاث كلمات وأقربها للقلب واجب تلخيص أكثر من تفاعل"
+    },
+    {
+      "id": "story-r12-t11-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "self-learning-from-tonights-questions",
+      "principle": "NONE",
+      "reason": "اللعبة تعرفهما بالشريك؛ طلب درس عن النفس قد لا يكون له جواب صادق واضح"
+    },
+    {
+      "id": "story-r12-t11-v2",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "promise-tomorrow-help-to-relax-tonight",
+      "principle": "NONE",
+      "reason": "وعد بمهمة مؤجلة بدل محتوى؛ قد يحمل التزاما غير مرغوب"
+    },
+    {
+      "id": "story-r12-t11-v3",
+      "action": "keep",
+      "beforeProfile": "H",
+      "concept": "partners-line-from-tonight-that-stayed",
+      "principle": "DISC",
+      "reason": "اقتباس شخصي من حديث حقيقي الليلة؛ هدفه غير معلومة جديدة أو لقطة ضحك",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r12-t12-v1",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "look-and-name-what-stays",
+      "principle": "NONE",
+      "reason": "تعليمات راحة وكلمة عن اللحظة دون موضوع مميز"
+    },
+    {
+      "id": "story-r12-t12-v3",
+      "action": "retire",
+      "beforeProfile": "L",
+      "concept": "combine-comfort-choices",
+      "principle": "NONE",
+      "reason": "تمرين تفاوض احتياجات لا لعبة زوجية مميزة"
+    },
+    {
+      "id": "story-r12-t13-v1",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "choose-you-again-today",
+      "principle": "AFF",
+      "reason": "سبب اختيار الشريك اليوم ختام له قيمة؛ إتاحته لكل المدد وتنعيم كلمة سببًا",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r12-t13-v3",
+      "action": "rewrite",
+      "beforeProfile": "P",
+      "concept": "first-hand-holding-memory",
+      "principle": "CHAP",
+      "reason": "الحفاظ على مسك اليدين وربطه بذكرى أول مرة بدلا من تكرار أمنية السنين",
+      "afterProfile": "H"
+    },
+    {
+      "id": "story-r12-t14-v1",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "date-celebrates-current-love",
+      "principle": "NOV",
+      "reason": "اختيار موعد جديد يعيد فكرة الموعد الذي لم يقله من قبل",
+      "comparisonChain": [
+        "story-r11-t14-v2"
+      ],
+      "retainedID": "story-r11-t14-v2"
+    },
+    {
+      "id": "story-r12-t14-v3",
+      "action": "retire",
+      "beforeProfile": "D",
+      "concept": "after-years-final-love-line",
+      "principle": "AFF",
+      "reason": "جملة حب في الختام موجودة في آخر السهرة ولا تحتاج قالب بعد السنين آخر",
+      "comparisonChain": [
+        "afterhours-050"
+      ],
+      "retainedID": "afterhours-050"
+    }
+  ]
+}
