@@ -6,39 +6,39 @@
 
 | الاستخدام | العربية | English |
 |---|---|---|
-| الاسم | بيننا | Between Us |
-| الشعار | بيننا… كل ليلة لها حكاية. | Between Us — Every Night, a New Story. |
+| الاسم | وايفي | WIFEE |
+| الشعار | وايفي… كل ليلة لها حكاية. | WIFEE — Every Night, a New Story. |
 | العنوان الفرعي | ألعاب ولحظات للزوجين | Games and moments for two |
 | دعوة التجربة | خلّوا لكم وقت الليلة | Make a little time for us |
-| فتح المحتوى | افتحوا عالم بيننا | Unlock your world together |
+| فتح المحتوى | افتحوا عالم وايفي | Unlock your world together |
 
 ## وصف عربي
 
 خلّوا لكم وقت، وابدأوا حكاية جديدة.
 
-بيننا يجمع تجارب للزوجين البالغين، من التخمين والتمثيل إلى الذكريات والرسائل والغزل. اختاروا اللعبة والمدة، وخلّوا السؤال مخفيًا لين يضغط صاحب الدور.
+وايفي لعبة للزوجين تجمع السوالف والضحك والتخمين والتحديات والرومانسية. اختاروا تجربتكم وخلّوا الجوال يعطيكم بداية السالفة.
 
-في حكايتنا، تعبرون خمس جزر تبدأ بالمرح وتوصل إلى مشاعر وأمنيات رومانسية. وفي على بالك، جاوبوا بالسر وشوفوا إذا شريككم يعرف اختياركم. جربوا التمثيل بدون كلام، رتّبوا ذكرياتكم، أو اتركوا رسالة تنفتح بوقت تختارونه سوا.
+في سوا، تتنقلون بين سوالف وذكريات وتخمين وتحديات خفيفة في جلسة واحدة. وفي آخر السهرة، تعيشون لحظات غزل واهتمام ورومانسية على راحتكم.
 
-العبوا محليًا من جهاز واحد دون حساب. استخدموا الغرف الخاصة من جهازين عند اتصال خدمة الغرف. كل سؤال وتحدٍ اختياري، والتخطي متاح دون خصم.
+العبوا من جهاز واحد دون حساب. كل سؤال وتحدٍ اختياري، والتخطي متاح دون خصم.
 
-ابدأوا بالألعاب المجانية، ثم افتحوا التجارب المشمولة في العرض بشراء مرة واحدة عبر Apple. تُعرض محتويات الفتح والسعر قبل الشراء. الباقات المستقبلية الاختيارية، إن توفرت، تعرض منفصلة.
+جرّبوا المحتوى المجاني، وافتحوا المحتوى الكامل بشراء مرة واحدة عبر Apple. تُعرض محتويات الفتح والسعر قبل الشراء.
 
-العربية باللهجة السعودية والإنجليزية، مع إعدادات للصوت والحركة والخصوصية. بيننا تجربة ترفيهية للزوجين، ونقاط اللعب تعبّر عن الجولة التي لعبتموها.
+العربية باللهجة السعودية والإنجليزية، مع إعدادات للصوت والحركة والخصوصية. وايفي تجربة ترفيهية للزوجين، ونقاط اللعب تعبّر عن الجولة التي لعبتموها.
 
 ## English description
 
 Make a little time for each other.
 
-Between Us brings together playful experiences for adult couples, from guessing and acting to memories, messages, and romance. Choose your game and session length. Each prompt stays hidden until the player taps to reveal it.
+WIFEE is a game for couples, with conversation, laughter, guessing, playful challenges and romance.
 
-Travel through five islands in Our Story, moving from lighthearted play to feelings and romantic wishes. Make a private choice in On Your Mind and see whether your partner can guess it. Act without words, explore your shared memories, or leave a message to open at a time you choose together.
+Together blends memories, conversation, guessing and playful challenges into one session. After Hours is a separate romantic experience to enjoy at your own pace.
 
-Play locally on one device with no account. Private two-device rooms work when connected to the room service. Every prompt and activity is optional, and skipping never deducts points.
+Play on one device with no account. Every prompt and activity is optional, and skipping never deducts points.
 
-Start with the free games. Unlock the experiences listed in the purchase screen through a one-time Apple In-App Purchase. The screen shows the exact content and storefront price before you buy. Any future optional packs will be offered separately.
+Try the free content, then unlock the full content through a one-time Apple In-App Purchase. The purchase screen shows the included content and storefront price.
 
-Enjoy natural Saudi Arabic and English, with controls for sound, motion, and privacy. Between Us is entertainment for couples. Game scores describe the rounds you played.
+Enjoy natural Saudi Arabic and English, with controls for sound, motion, and privacy. WIFEE is entertainment for couples. Game scores describe the rounds you played.
 
 ## ASO
 
@@ -55,10 +55,10 @@ English, under 100 characters.
 | الصورة | العربية | English | الشاشة الفعلية المقترحة |
 |---|---|---|---|
 | الرئيسية | عالم خاص لشخصين | A world for two | اكتشف |
-| الرحلة | كل جزيرة تقرّب الحكاية | A story across five islands | خريطة حكايتنا |
-| التخمين | تتوقع وش اختار؟ | Can you guess their choice? | على بالك |
-| المفاجأة | افتحوا لحظة جديدة | Reveal a new moment | خلف الستار |
+| سوا | سوالف وضحك وتحديات | Talk, laugh and play | سوا |
+| التخمين | تتوقع وش اختار؟ | Can you guess their choice? | جولة تخمين في سوا |
+| المفاجأة | افتحوا لحظة جديدة | Reveal a new moment | بطاقة في سوا |
 | الخصوصية | وقتكم، وعلى راحتكم | Your time, your pace | الكشف والتخطي |
-| الرسائل | كلام ينفتح بوقته | Words worth waiting for | لك وحدك |
+| الرومانسية | خلّوا لكم لحظة | Make time for each other | آخر السهرة |
 
 تلتقط الصور من البناء الذي اختُبر فعليًا. استخدم أسماء مستعارة ورسائل مؤلفة للتصوير بموافقة أصحابها. صدّر الأحجام المطلوبة في App Store Connect من المحاكي المناسب، مع فحص القص وRTL واللغة لكل صورة.
