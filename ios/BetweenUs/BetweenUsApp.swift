@@ -124,7 +124,7 @@ struct BetweenUsRoot: View {
                 Image(systemName: "circle.grid.cross")
                     .font(.title2.weight(.ultraLight))
                     .foregroundStyle(tint)
-                Text(t("بيننا", "Between Us")).font(.title3.weight(.semibold))
+                Text(t("وايفي", "WIFEE")).font(.title3.weight(.semibold))
             }
             .accessibilityElement(children: .combine)
             Spacer()
@@ -271,14 +271,14 @@ struct BetweenUsRoot: View {
                 Button(t("حذف جميع بيانات اللعب", "Delete all play data"), role: .destructive) { eraseConfirmation = true }
                 Text(t("البيانات محفوظة على جهازكم. لا ترسلون تفاصيل خاصة في بلاغات الدعم العامة.", "Play data stays on your device. Do not include private details in public support reports.")).font(.footnote).foregroundStyle(.secondary)
             }
-            Section(t("عن بيننا", "About Between Us")) {
+            Section(t("عن وايفي", "About WIFEE")) {
                 Button(t("فكرة اللعبة ومصادرها", "Our approach and references")) { about = true }
             }
             Section(t("نساعدكم", "Here to help")) {
                 Button(t("سياسة الخصوصية", "Privacy policy")) { legalDocument = .privacy }
                 Button(t("الشروط", "Terms")) { legalDocument = .terms }
                 Link(t("الدعم", "Support"), destination: URL(string: "https://github.com/fahad627/Ggg/issues")!)
-                Text("Between Us 3.0 · " + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "3")).font(.footnote).foregroundStyle(.secondary)
+                Text("WIFEE 3.0 · " + (Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "3")).font(.footnote).foregroundStyle(.secondary)
             }
             if let issue = model.issue {
                 Section {
@@ -399,26 +399,26 @@ struct AboutBetweenUs: View {
                 VStack(alignment: .leading, spacing: 20) {
                     Image(systemName: "circle.grid.cross").font(.system(size: 42, weight: .ultraLight)).foregroundStyle(Color.sunset)
                     Text(t("تضحكون أكثر، وتعرفون بعض أكثر", "Laugh more. Discover more about each other.")).font(.largeTitle.bold())
-                    Text(t("بيننا لعبة للزوجين تجمع الضحك والتخمين والمفاجآت والرومانسية. فكرتها إنكم تستمتعون بوقتكم سوا، وتكتشفون تفاصيل جديدة عن بعض من خلال اللعب، مو المحاضرات.", "Between Us is a game for couples built around laughter, guessing, surprises and romance. Enjoy time together and discover something new about each other through play, not lectures."))
+                    Text(t("وايفي لعبة للزوجين تجمع الضحك والتخمين والمفاجآت والرومانسية. فكرتها إنكم تستمتعون بوقتكم سوا، وتكتشفون تفاصيل جديدة عن بعض من خلال اللعب، مو المحاضرات.", "WIFEE is a game for couples built around laughter, guessing, surprises and romance. Enjoy time together and discover something new about each other through play, not lectures."))
                     VStack(alignment: .leading, spacing: 14) {
                         idea("water.waves", "سوا", "Together", "سوالف وتخمين وتحديات تضحكون وتكتشفون فيها بعض.", "Talk, guess and laugh together through a shared journey.")
                         idea("moon.stars", "آخر السهرة", "After Hours", "غزل وكلام من القلب، بالأسلوب والحدود اللي تناسبكم.", "Affection and heartfelt conversation, on your own terms.")
                     }.worldPanel()
                     Text(t("وش وراء الفكرة؟", "The ideas behind the game")).font(.title2.bold())
-                    Text(t("الأسئلة والتحديات من صياغة بيننا. استلهمنا من كتب ومصادر عن العلاقات أفكار معرفة الشريك والتقدير والاستماع والمرح المشترك، وحوّلناها إلى لعب بطابع سعودي.", "Our prompts and challenges are written for Between Us. Ideas from relationship books and resources—knowing your partner, appreciation, listening and shared fun—inspire an original game with a Saudi touch."))
+                    Text(t("الأسئلة والتحديات من صياغة وايفي. استلهمنا من كتب ومصادر عن العلاقات أفكار معرفة الشريك والتقدير والاستماع والمرح المشترك، وحوّلناها إلى لعب بطابع سعودي.", "Our prompts and challenges are written for WIFEE. Ideas from relationship books and resources—knowing your partner, appreciation, listening and shared fun—inspire an original game with a Saudi touch."))
                     reference("John Gottman — The Seven Principles for Making Marriage Work", "معرفة عالم الشريك والتقدير.", "Knowing your partner and expressing appreciation.", "https://www.gottman.com/blog/the-sound-relationship-house-build-love-maps/")
                     reference("Eight Dates", "تنويع الحوار والمرح والوقت المشترك.", "Varied conversation, fun and shared time.", "https://www.gottman.com/blog/the-eight-conversations-that-matter-most-in-relationships/")
                     reference("Sue Johnson — Hold Me Tight", "الاستماع وفهم الاحتياجات العاطفية.", "Listening and understanding emotional needs.", "https://drsuejohnson.com/books/")
                     reference("Gary Chapman — The Five Love Languages", "أفكار متنوعة للتعبير عن المودة، وليست تصنيفًا علميًا للشخصيات.", "Ideas for expressing affection, not a scientific personality classification.", "https://5lovelanguages.com/learn")
                     reference("Greater Good in Action — UC Berkeley", "الحوار المتدرج والمتبادل براحة الطرفين.", "Gradual, reciprocal conversation at a comfortable pace.", "https://ggia.berkeley.edu/practice/36_questions_for_increasing_closeness/")
                     Text(t("أنتم أدرى بعلاقتكم", "You know your relationship best")).font(.title2.bold())
-                    Text(t("اللعبة للترفيه وليست علاجًا أو اختبارًا للتوافق. النقاط تعني نتيجة التخمين داخل اللعبة فقط. تقدرون تتجاوزون أي بطاقة، وتوقفون متى ما ودكم. بيننا تطبيق مستقل، ولا يدّعي اعتماد المؤلفين أو المعاهد المذكورة.", "This is entertainment, not therapy or a compatibility test. Scores reflect in-game guesses only. Skip any card or stop whenever you wish. Between Us is independent and does not claim endorsement by the authors or organizations mentioned."))
+                    Text(t("اللعبة للترفيه وليست علاجًا أو اختبارًا للتوافق. النقاط تعني نتيجة التخمين داخل اللعبة فقط. تقدرون تتجاوزون أي بطاقة، وتوقفون متى ما ودكم. وايفي تطبيق مستقل، ولا يدّعي اعتماد المؤلفين أو المعاهد المذكورة.", "This is entertainment, not therapy or a compatibility test. Scores reflect in-game guesses only. Skip any card or stop whenever you wish. WIFEE is independent and does not claim endorsement by the authors or organizations mentioned."))
                     Text(t("جربوا قبل ما تشترون", "Try before you buy")).font(.title2.bold())
                     Text(t("التجربتين فيها محتوى مجاني. الشراء مرة واحدة يفتح محتوى سوا وآخر السهرة كامل، بدون اشتراك.", "Both experiences include free content. One purchase unlocks Together and After Hours, with no subscription."))
                     Button(t("يلا نلعب", "Let’s play")) { dismiss() }.buttonStyle(WorldButton())
                 }.padding(24)
             }
-            .navigationTitle(t("عن بيننا", "About Between Us"))
+            .navigationTitle(t("عن وايفي", "About WIFEE"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(t("إغلاق", "Close")) { dismiss() } } }
         }.environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
