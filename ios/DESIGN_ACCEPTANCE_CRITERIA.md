@@ -14,7 +14,7 @@ Baseline: main, 7297842d8b07f4a2939e698a8f8d7f9238625fa5. Scope: four active nat
 | Motion, rendering and performance | 10% | 7.5 | Reduce Motion disables nonessential movement; no visual hitch when advancing; profile actual device memory/frame pacing, test background/resume. Target responsive 30 fps for 3D scenes on supported devices, not yet measured. |
 | Purchase and trust design | 5% | 8.5 | Actual StoreKit price, one-time payment, clear free/full value, restore, easy dismissal; public message short: ألعاب زوجية مستوحاة من كتب وأبحاث العلاقات. |
 
-Provisional weighted score: 7.85/10 (round to 7.9); visual polish and actual usability are unverified. Score is an editorial assessment, not a user-testing measurement. No claim of 9.5 until screenshot review and device testing pass.
+Provisional weighted score: 7.825/10 (round to 7.8); visual polish and actual usability are unverified. Score is an editorial assessment, not a user-testing measurement. No claim of 9.5 until screenshot review and device testing pass.
 
 ## Confirmed contrast findings (solid sRGB, not sampled rendered pixels)
 | Foreground / background | Ratio | Assessment |
