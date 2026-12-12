@@ -1,0 +1,158 @@
+{
+  "scale": "0–10; anchored editorial calibration, not survey statistics. A shared profile makes similarly judged cards comparable without claiming nine independent measurements per card. Individual rationale and gate decisions take precedence.",
+  "weights": {
+    "value": 20,
+    "originality": 15,
+    "funEmotion": 15,
+    "saudiArabic": 15,
+    "clarity": 10,
+    "progression": 10,
+    "english": 5,
+    "roles": 5,
+    "culture": 5
+  },
+  "profiles": {
+    "E": {
+      "value": 10,
+      "originality": 10,
+      "funEmotion": 10,
+      "saudiArabic": 10,
+      "clarity": 10,
+      "progression": 10,
+      "english": 9.5,
+      "roles": 10,
+      "culture": 10
+    },
+    "H": {
+      "value": 9.5,
+      "originality": 9.5,
+      "funEmotion": 9.5,
+      "saudiArabic": 9.5,
+      "clarity": 10,
+      "progression": 9.5,
+      "english": 9.5,
+      "roles": 10,
+      "culture": 10
+    },
+    "Q": {
+      "value": 10,
+      "originality": 9.5,
+      "funEmotion": 9.5,
+      "saudiArabic": 9.5,
+      "clarity": 10,
+      "progression": 9.5,
+      "english": 9.5,
+      "roles": 10,
+      "culture": 10
+    },
+    "J": {
+      "value": 9.5,
+      "originality": 10,
+      "funEmotion": 10,
+      "saudiArabic": 9.5,
+      "clarity": 9.5,
+      "progression": 9.5,
+      "english": 9,
+      "roles": 9.5,
+      "culture": 10
+    },
+    "P": {
+      "value": 9,
+      "originality": 9,
+      "funEmotion": 9,
+      "saudiArabic": 9,
+      "clarity": 9.5,
+      "progression": 9,
+      "english": 9,
+      "roles": 9.5,
+      "culture": 10
+    },
+    "W": {
+      "value": 8.5,
+      "originality": 8.5,
+      "funEmotion": 8.5,
+      "saudiArabic": 8.5,
+      "clarity": 8,
+      "progression": 8.5,
+      "english": 8.5,
+      "roles": 9,
+      "culture": 10
+    },
+    "A": {
+      "value": 8,
+      "originality": 9,
+      "funEmotion": 8,
+      "saudiArabic": 8,
+      "clarity": 4,
+      "progression": 8,
+      "english": 8.5,
+      "roles": 5,
+      "culture": 10
+    },
+    "D": {
+      "value": 8,
+      "originality": 3,
+      "funEmotion": 7,
+      "saudiArabic": 9,
+      "clarity": 9,
+      "progression": 9,
+      "english": 9,
+      "roles": 9,
+      "culture": 10
+    },
+    "L": {
+      "value": 5,
+      "originality": 7,
+      "funEmotion": 4,
+      "saudiArabic": 8.5,
+      "clarity": 8.5,
+      "progression": 7,
+      "english": 8.5,
+      "roles": 9,
+      "culture": 10
+    },
+    "G": {
+      "value": 6,
+      "originality": 7,
+      "funEmotion": 5,
+      "saudiArabic": 8.5,
+      "clarity": 8,
+      "progression": 7,
+      "english": 8.5,
+      "roles": 9,
+      "culture": 10
+    },
+    "S": {
+      "value": 5,
+      "originality": 6,
+      "funEmotion": 5,
+      "saudiArabic": 8.5,
+      "clarity": 9,
+      "progression": 7,
+      "english": 8.5,
+      "roles": 9,
+      "culture": 10
+    },
+    "V": {
+      "value": 6,
+      "originality": 7,
+      "funEmotion": 6,
+      "saudiArabic": 7.5,
+      "clarity": 5,
+      "progression": 7,
+      "english": 8,
+      "roles": 7,
+      "culture": 10
+    }
+  },
+  "criticalGates": {
+    "D": "Fails originality even if total score were higher.",
+    "A": "Fails clarity/role comprehension.",
+    "V": "Fails immediate comprehension."
+  },
+  "thresholds": {
+    "approve": 9.5,
+    "polish": 9,
+    "substantialRewrite": 8
+  }
+}

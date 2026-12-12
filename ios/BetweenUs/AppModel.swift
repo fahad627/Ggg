@@ -139,27 +139,32 @@ final class AppModel: ObservableObject {
         guard var session = archive.session, !session.isFinished,
               NativeGame.activeGames.contains(session.game), !library.isEmpty else { return }
         let current = session.card
-        let curated = session.curatedPresentation == true || session.combinedJourney == true
-        let refreshedLibrary = curated ? NativeRules.presentationLibrary(library) : library
+        // Apply current editorial decisions to legacy saves as well as presented sessions.
+        let refreshedLibrary = NativeRules.presentationLibrary(library)
         let latest = Dictionary(uniqueKeysWithValues: refreshedLibrary.map { ($0.id, $0) })
-        var changed = false
-        if curated {
-            // Keep completed rounds and custom cards; retired shipped prompts stay retired on resume.
-            let bundledIDs = Set(library.map(\.id))
-            let prefix = Array(session.cards.prefix(session.index))
-            let remaining = session.cards.dropFirst(session.index).filter { !bundledIDs.contains($0.id) || latest[$0.id] != nil }
-            let cards = prefix + remaining
-            if cards != session.cards { session.cards = cards; changed = true }
+        let bundledIDs = Set(library.map(\.id))
+        let prefix = Array(session.cards.prefix(session.index))
+        let floor = prefix.map(\.stage).max() ?? 1
+        func refresh(_ original: LibraryCard) -> LibraryCard? {
+            let card: LibraryCard
+            if bundledIDs.contains(original.id) {
+                guard let replacement = latest[original.id] else { return nil }
+                card = replacement
+            } else { card = original }
+            guard card.stage >= floor, card.stage <= session.settings.effectiveLevel,
+                  card.age == 0 || card.age == session.settings.relationshipAge,
+                  !card.tags.contains(where: session.settings.excludedTags.contains) else { return nil }
+            return card
         }
-        for index in session.cards.indices where index >= session.index {
-            if let replacement = latest[session.cards[index].id], replacement != session.cards[index] {
-                session.cards[index] = replacement
-                changed = true
-            }
-        }
+        var seen = Set(prefix.map(\.id))
+        let remaining = session.cards.dropFirst(session.index).compactMap(refresh).filter { seen.insert($0.id).inserted }
+            .enumerated().sorted { $0.element.stage == $1.element.stage ? $0.offset < $1.offset : $0.element.stage < $1.element.stage }.map(\.element)
+        let cards = prefix + remaining
+        var changed = cards != session.cards
+        session.cards = cards
         if let reserve = session.reserve {
-            let bundledIDs = Set(library.map(\.id))
-            let refreshed = reserve.filter { !curated || !bundledIDs.contains($0.id) || latest[$0.id] != nil }.map { latest[$0.id] ?? $0 }
+            var reserved = Set<String>()
+            let refreshed = reserve.compactMap(refresh).filter { reserved.insert($0.id).inserted }
             if refreshed != reserve {
                 session.reserve = refreshed
                 changed = true

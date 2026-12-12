@@ -1,0 +1,404 @@
+{
+  "baseline": "46a10a842a237986874d30d4ef957d339e6888c1",
+  "scope": "targeted editorial proposal; not an exhaustive certification",
+  "decisions": [
+    {
+      "id": "afterhours-001",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "اختاروا شي واحد تخلونه على جنب الليلة عشان تروقون مع بعض. وابدؤوا بكلمة حلوة.",
+        "en": "Choose one thing to put aside tonight so you can enjoy your time together. Start with a sweet word."
+      }
+    },
+    {
+      "id": "afterhours-003",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "خلّوا الجوال على جنب لحظة. بعدها كل واحد يقول للثاني وش ودّه في باقي الليلة.",
+        "en": "Set the phone aside for a moment. Then tell each other what you would enjoy for the rest of tonight."
+      }
+    },
+    {
+      "id": "afterhours-006",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "استقبلوا بعض بكلمة حلوة كأنكم توكم تقابلتوا. اختاروا الكلام اللي يشبهكم.",
+        "en": "Welcome each other with a sweet line as though you'd just met again. Use your own words."
+      }
+    },
+    {
+      "id": "afterhours-013",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "اختاروا سوا كلمة توصف الجو اللي تبونه الحين. كل واحد يقول وش خلاه يختارها.",
+        "en": "Choose a word together for the mood you would enjoy now. Each share why you chose it."
+      }
+    },
+    {
+      "id": "afterhours-019",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "كل واحد يسأل الثاني: وش شي بسيط يخفف عليك هاللحظة؟ إذا ناسبكم، سوّوه الحين، ولو بكلمة حلوة.",
+        "en": "Ask each other what would make this moment a little easier. If you both like the idea, do it now, even if it's just a kind word."
+      }
+    },
+    {
+      "id": "afterhours-021",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "إذا ودكم، اختاروا طريقة جلوس مريحة لكم، وخذوا لحظة بدون جوال. عادي تكتفون بالكلام.",
+        "en": "If you both want, sit comfortably and enjoy a moment away from the phone. Talking is fine too."
+      }
+    },
+    {
+      "id": "afterhours-026",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "كل واحد يشارك شي فرحه مؤخرًا، والثاني يحتفل معه بكلمة يحب يسمعها، بدون نصائح.",
+        "en": "Share something that made you happy recently. Your partner celebrates with a kind word, without advice."
+      }
+    },
+    {
+      "id": "afterhours-028",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "كل واحد يتمنى للثاني شي حلو من قلبه، ويقوله بصوت مسموع. مو لازم تكون خطة.",
+        "en": "Each express a heartfelt wish for your partner. It doesn't need to be a plan."
+      }
+    },
+    {
+      "id": "afterhours-035",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "إذا ودكم، خذوا لحظة هادية بدون كلام. ما يلزم تفسرون شعوركم بعدها.",
+        "en": "If you both like, share a quiet moment without talking. No need to explain how you felt afterward."
+      }
+    },
+    {
+      "id": "afterhours-039",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "إذا ودكم، وقفوا اللعب لحظة وخذوا راحتكم. كل واحد يقول للثاني شي يحب يستمتع فيه معه بدون استعجال.",
+        "en": "If you both want, pause for a moment. Each share something you enjoy doing together without rushing."
+      }
+    },
+    {
+      "id": "afterhours-048",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "كل واحد يعبّر للثاني عن حبه بطريقته، إذا ودكم الاثنين. خذوا راحتكم في اللي يناسبكم.",
+        "en": "If you both want, express your love in your own way. Choose whatever feels comfortable together."
+      }
+    },
+    {
+      "id": "afterhours-054",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "قولوا لبعض شي حلو عن هاللحظة. بعدها اختاروا إذا ودكم تكملون أو تكتفون بالليلة.",
+        "en": "Share something sweet about this moment. Then choose whether to continue or call it a night."
+      }
+    },
+    {
+      "id": "afterhours-extra-006",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "صفوا جلسة أحلامكم بكلمتين من كل واحد، واجمعوا الكلمات في وصف واحد يخصكم.",
+        "en": "Describe your ideal evening in two words each, then combine them into one description of your own."
+      }
+    },
+    {
+      "id": "afterhours-extra-017",
+      "reason": "تعليمات أو كلام عام أو تكرار، لا يصنع لحظة رومانسية مميزة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "كل واحد يقول للثاني كلمة تشجعه لبكرة، شي يخصه ويعرف إنه يحتاج يسمعه.",
+        "en": "Give your partner a personal word of encouragement for tomorrow, something you know they'd appreciate hearing."
+      }
+    },
+    {
+      "id": "mind-025",
+      "reason": "تداخل في سيناريو وقت الفراغ أو تفضيلات عامة منخفضة القيمة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "لو فضينا شوي فجأة، وش غالبًا بقترح نسوي؟",
+        "en": "If we suddenly had a little free time, what would I probably suggest?"
+      }
+    },
+    {
+      "id": "mind-033",
+      "reason": "تداخل في سيناريو وقت الفراغ أو تفضيلات عامة منخفضة القيمة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "إذا فضينا فجأة بعد موعد تأجل، وش غالبًا بسوي؟",
+        "en": "If we suddenly have free time because an appointment was postponed, what would I do?"
+      }
+    },
+    {
+      "id": "mind-054",
+      "reason": "تداخل في سيناريو وقت الفراغ أو تفضيلات عامة منخفضة القيمة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "إذا قدامنا ثلاث طرق لنفس المكان، وش غالبًا بختار؟",
+        "en": "If we had three routes to the same place, which would I choose?"
+      }
+    },
+    {
+      "id": "mind-extra-006",
+      "reason": "تداخل في سيناريو وقت الفراغ أو تفضيلات عامة منخفضة القيمة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "لو بنقضي ساعة بالبيت سوا، وش غالبًا بجهز قبلها؟",
+        "en": "If we're spending an hour together at home, what am I most likely to get ready first?"
+      }
+    },
+    {
+      "id": "mind-extra-008",
+      "reason": "تداخل في سيناريو وقت الفراغ أو تفضيلات عامة منخفضة القيمة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "لو بنغير شكل جلستنا، وش أول شي يلفت انتباهي؟",
+        "en": "If we change our seating area, what catches my attention first?"
+      }
+    },
+    {
+      "id": "timed-002",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "واحد يحرك يده فوق أو تحت أو يمين أو يسار، والثاني يسوي العكس. بعد أربع حركات بدّلوا.",
+        "en": "One moves a hand up, down, left or right while the other moves in the opposite direction. Swap after four moves."
+      }
+    },
+    {
+      "id": "timed-005",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "واحد يسوي صوتين من اختراعه، والثاني يرد بنفس الصوتين بترتيب معكوس. زيدوا صوت كل مرة.",
+        "en": "One makes two invented sounds; the other repeats them in reverse order. Add a sound each turn."
+      }
+    },
+    {
+      "id": "timed-008",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "اختاروا فئة مثل فواكه. كل واحد يقول اسم بسرعة بالتناوب. بعد ست كلمات غيّروا الفئة بدون إعادة كلمة.",
+        "en": "Choose a category such as fruit. Alternate naming items. After six words, change categories without repeats."
+      }
+    },
+    {
+      "id": "timed-018",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "اختاروا ثلاث حركات يد بسيطة بدون لمس. واحد يسويها بترتيب والثاني يعيدها. بدّلوا إذا ودكم.",
+        "en": "Choose three simple no-contact hand moves. One performs them in sequence, the other repeats. Swap if you like."
+      }
+    },
+    {
+      "id": "timed-020",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "اختاروا حرف. كل واحد يقول ثلاث كلمات تبدأ فيه، بدون تكرار كلمات الثاني. جربوا حرف ثاني.",
+        "en": "Pick a letter. Each say three words beginning with it, without repeating the other's words. Try another letter."
+      }
+    },
+    {
+      "id": "timed-023",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "سولفوا عن الفطور بجملتين لكل واحد بدون حرف الميم. إذا انلخبطتوا اختاروا حرف أسهل.",
+        "en": "Talk about breakfast for two lines each without using the letter M. If it is too tricky, pick an easier letter."
+      }
+    },
+    {
+      "id": "timed-024",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "عدوا من واحد لعشرة بالتناوب، وبدل كل رقم زوجي قولوا «بطاطس». عيدوا بسرعة شوي.",
+        "en": "Count from one to ten together, alternating turns and saying 'potato' instead of every even number. Repeat a little faster."
+      }
+    },
+    {
+      "id": "timed-025",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "واحد يقول كلمة «مفاجأة» وهو مبتسم والثاني يقولها بوجه جاد. بدّلوا وجربوا ثلاث تعابير.",
+        "en": "One says 'surprise' with a smile, the other with a straight face. Swap and try three expressions."
+      }
+    },
+    {
+      "id": "timed-029",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "اختاروا كلمة، وكل واحد يقول كلمة على نفس قافيتها. حاولوا توصلون خمس كلمات مختلفة.",
+        "en": "Choose a word and take turns finding rhyming words. Try to reach five different words."
+      }
+    },
+    {
+      "id": "timed-030",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "واحد يرسم شكل بإصبعه بالهواء، والثاني يخمّن وش هو. بعدين بدّلوا.",
+        "en": "One draws a shape in the air with a finger while the other guesses. Then swap."
+      }
+    },
+    {
+      "id": "timed-031",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "واحد يسوي حركة يد بسيطة ويقول «وقف» فجأة. الثاني يقلده ويتوقف بنفس اللحظة. بدّلوا ثلاث مرات.",
+        "en": "One makes a simple hand movement and suddenly says 'stop'. The other copies it and freezes at the same time. Swap three times."
+      }
+    },
+    {
+      "id": "timed-038",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "اختاروا لون. قولوا بالتناوب شي من هاللون ما قاله الثاني. سووا ست جولات بدون تكرار.",
+        "en": "Pick a color. Alternate naming something of that color that hasn't been said. Play six turns without repeats."
+      }
+    },
+    {
+      "id": "timed-044",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "واحد يقول جملة قصيرة. الثاني يبدأ جملته بآخر كلمة منها. كملوا ست جمل بدون توقف طويل.",
+        "en": "One says a short sentence. The other begins their sentence with its last word. Continue for six lines without long pauses."
+      }
+    },
+    {
+      "id": "timed-046",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "واحد يوصف مشهد خيالي بكلمة والثاني يضيف كلمة، لين تكونون جملة كاملة وغريبة.",
+        "en": "One describes an imaginary scene with one word, then the other adds one. Build a complete, unusual sentence together."
+      }
+    },
+    {
+      "id": "timed-053",
+      "reason": "تمارين حركة أو كلمات عامة، أو تكرار آلية تحدٍ أقوى",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "إذا ودكم، واحد يسوي وضعية بسيطة وهو جالس والثاني يقلدها ويغيّر تفصيل. بدّلوا ثلاث مرات.",
+        "en": "If you both want, one strikes a simple seated pose; the other copies it and changes a detail. Swap three times."
+      }
+    },
+    {
+      "id": "story-r10-t1-v3",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "كل واحد يختار مكان جلوس يريحه ويخترع تحية استقبال لطيفة للثاني.",
+        "en": "Each choose a comfortable place to sit and invent a sweet greeting for your partner."
+      }
+    },
+    {
+      "id": "story-r10-t2-v3",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "إذا ودكم، اختموا موعدكم بتحية خاصة تختارونها سوا.",
+        "en": "If you like, end your date with a special goodbye you choose together."
+      }
+    },
+    {
+      "id": "story-r10-t10-v3",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "قولوا لبعض «حلو إننا لقينا وقت لأن…» واذكروا سببًا صادقًا.",
+        "en": "Tell each other why you are glad you found time for this."
+      }
+    },
+    {
+      "id": "story-r10-t11-v1",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "كل واحد يطمن الثاني إن الأشغال تقدر تنتظر دقائق، ويقول وش ودّه يسولف عنه.",
+        "en": "Reassure each other that tasks can wait a few minutes and share what you want to talk about."
+      }
+    },
+    {
+      "id": "story-r10-t14-v2",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "قولوا لبعض تحية حب جديدة تناسب علاقتكم اليوم.",
+        "en": "Invent a new affectionate greeting that fits your relationship today."
+      }
+    },
+    {
+      "id": "story-r8-t6-v2",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "تخيلوا طلعة جديدة، وكل واحد يضيف تفصيل مختلف يخليها أحلى للثاني. ما يحتاج تحجزون أو تحددون وقت.",
+        "en": "Imagine a new outing. Each add a different detail that would make it nicer for your partner. No bookings or scheduling needed."
+      }
+    },
+    {
+      "id": "story-r8-t6-v3",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "كل واحد يختار عنصر مفاجأة لطلعة خيالية، واجمعوا العنصرين في خطة واحدة.",
+        "en": "Each pick a surprise ingredient for an imaginary outing, then combine both into one plan."
+      }
+    },
+    {
+      "id": "story-r8-t8-v3",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "لو عندكم وقت فاضي بالبيت، وش أحلى طريقة تسوون فيها جلسة قهوة لكم الاثنين؟ اختاروا سوا.",
+        "en": "If you had some free time at home, what would make a lovely coffee break for the two of you? Decide together."
+      }
+    },
+    {
+      "id": "story-r8-t4-v1",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "واحد يوصف جو جلسة حلوة برا، والثاني يضيف صوت أو ريحة تكملها. تخيلوها سوا.",
+        "en": "One describes a lovely outdoor setting; the other adds a sound or scent to complete it. Imagine it together."
+      }
+    },
+    {
+      "id": "story-r8-t4-v3",
+      "reason": "تكرار التحية أو تخيل الطلعة أو تعليمات عامة",
+      "action": "proposed_retire",
+      "text": {
+        "ar": "تخيلوا إنكم تتمشون الحين. كل واحد يفتح سالفة خفيفة يحب يكملها مع الثاني، واختاروا وحدة تسولفون فيها.",
+        "en": "Imagine you're out walking right now. Each suggest a light topic, then pick one to talk about together."
+      }
+    }
+  ],
+  "remaining_if_approved": 503,
+  "notes": "Preserve consent and skip controls, validate stage and free coverage, synchronize native generated decisions and web catalog, run all CI before applying."
+}

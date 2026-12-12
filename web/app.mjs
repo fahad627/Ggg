@@ -1,10 +1,11 @@
-import {createSession,transition,publicView,serializeSession,restoreSession} from '../core/game-engine.mjs';
+import {createSession,transition,publicView,serializeSession,restoreSession,refreshSessionContent} from '../core/game-engine.mjs';
 import {RoomClient} from '../core/room-client.mjs';
 import {weeklyExperience,unlockedRewards,recommendGame} from '../core/retention.mjs';
 import {track,exportAnalytics} from '../core/analytics.mjs';
 import {paths,followups,endings} from './journey-copy.mjs';
 import {games,stageNames,achievementNames} from './catalog.mjs';
 import {localLibrary} from './local-library.mjs';
+import {retiredPresentationIDs} from './presentation-retired.mjs';
 import {translator,localized} from './i18n.mjs';
 import {element as h,button,field} from './dom.mjs';
 import {savePrivate,loadPrivate,erasePrivate} from './secure-store.mjs';
@@ -361,7 +362,7 @@ function resumeGame(id) {
   if (!game) return navigate('discover');
   if (!canPlay(game)) return purchaseModal();
   try {
-    session = restoreSession(data.sessions[id]);
+    session = refreshSessionContent(data.sessions[id],library,retiredPresentationIDs);
     if (!fullAccess() && session.deck.some(card => card.premium === true)) return purchaseModal();
     if (session.status !== 'active') throw new Error('Finished session');
     selectedIndex = games.indexOf(game);
@@ -885,7 +886,16 @@ async function boot() {
     // Retain old sessions privately until users clear their data; only the two presented games can resume.
     for (const [id,saved] of Object.entries(data.sessions)) {
       let supported=false;
-      try { supported=!!gameById(id) && restoreSession(saved).settings.untimed===true; } catch {}
+      try { supported=!!gameById(id) && restoreSession(saved).settings.untimed===true;
+        if (supported) {
+          const refreshed = refreshSessionContent(saved,library,retiredPresentationIDs);
+          if (refreshed.status === 'active') data.sessions[id] = serializeSession(refreshed);
+          else {
+            data.legacySessions ??= {};
+            data.legacySessions[id] = saved;
+            delete data.sessions[id];
+          }
+        } } catch {}
       if (!supported) {
         data.legacySessions ??= {};
         data.legacySessions[id] = saved;

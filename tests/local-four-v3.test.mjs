@@ -7,6 +7,9 @@ import {createSession,transition,publicView,serializeSession,restoreSession} fro
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const rendered=read('../content/presentation-library.json');
 const review=read('../content/presentation-review.json');
+const baseline=read('../content/archive/wifee-547-before-premium.json');
+const premium=read('../content/premium-refinement.json');
+const edits=read('../content/premium-edits.json');
 const deck=localLibrary(rendered);
 const settings={untimed:true,durationMinutes:0,rounds:60,level:5,maxStage:5,journeyEnabled:true};
 const event=(state,type,extras={})=>transition(state,{type,role:state.activeRole,...extras});
@@ -25,11 +28,16 @@ test('editorial decisions remove their targets and keep the stronger counterpart
   const ids=new Set(rendered.map(c=>c.id));
   for(const [id,decision] of Object.entries(review.retired)) {
     assert.ok(!ids.has(id),id);
-    if(decision.retainedID)assert.ok(ids.has(decision.retainedID),decision.retainedID);
+    if(decision.retainedID)assert.ok(baseline.some(c=>c.id===decision.retainedID),decision.retainedID);
+    // The historical counterpart must have an explicit new decision, even if its entire theme is now retired.
+    if(decision.retainedID)assert.ok(premium.decisions.some(d=>d.id===decision.retainedID));
   }
   for(const [id,edit] of Object.entries(review.rewrites)) {
-    const card=rendered.find(c=>c.id===id);assert.ok(card,id);
+    const card=baseline.find(c=>c.id===id);assert.ok(card,id);
     assert.deepEqual(card.text,edit.text,id);
+    const live=rendered.find(c=>c.id===id);
+    if(live)assert.deepEqual(live.text,edits[id]?.text??edit.text,id);
+    else assert.equal(premium.decisions.find(d=>d.id===id)?.action,'retire',id);
   }
   assert.ok(rendered.some(c=>c.text.ar.includes('بيننا')),'Natural uses of بيننا remain');
 });
@@ -59,7 +67,7 @@ test('a guessing answer remains private across restore and cannot be replaced by
   assert.equal(s.result.match,true);
   s=transition(s,{type:'next',role:s.role});assert.equal(s.score.completed,1);
 });
-for(const age of [1,2,3,4,5])for(const level of [1,3,5])for(const paid of [false,true]) {
+for(const age of [1,2,3,4,5])for(const level of [1,2,3,4,5])for(const paid of [false,true]) {
   test(`both experiences finish with age ${age}, ceiling ${level}, paid ${paid}`,()=>{
     for(const game of games) {
       let s=createSession(game.id,{...settings,relationshipAge:age,level,maxStage:level},deck.filter(c=>paid||!c.premium),[],()=>0.4);
