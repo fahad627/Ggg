@@ -104,7 +104,7 @@ struct NativeSessionView: View {
         let choices = NativeRules.doorCards(session, history: model.archive.history)
         return VStack(alignment: .leading, spacing: 14) {
             Text(session.game == .timed ? t("اختاروا هديتكم", "Pick your mystery gift") : t("أي باب نفتح؟", "Which door shall we open?")).font(.title2.bold())
-            Text(session.game == .timed ? t("اختاروا الجو اللي يناسبكم، ومحتوى الهدية يظل مفاجأة.", "Choose the kind of fun you feel like. The challenge inside is still a surprise.") : t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
+            Text(session.game == .timed ? t("اختاروا نوع التحدي، وافتحوا هديتكم. كل تحدي تلعبونه سوا.", "Pick a type of challenge and open your gift. Play each challenge together.") : t("كل اختيار يكشف طريقًا مختلفًا. السؤال ما يظهر إلا بعد الاختيار.", "Each choice opens a different route. The prompt appears after you choose."))
                 .foregroundStyle(.secondary)
             HStack {
                 ForEach(choices.indices, id: \.self) { choice in
@@ -124,8 +124,8 @@ struct NativeSessionView: View {
     private func giftLabel(_ card: LibraryCard) -> String {
         switch NativeRules.giftStyle(card) {
         case "acting": return t("تمثيل", "Act it out")
-        case "invention": return t("خيال", "Invent")
-        default: return t("سوالف", "Share")
+        case "invention": return t("ألعاب كلام", "Word games")
+        default: return t("لعب وتفاعل", "Interactive play")
         }
     }
 
@@ -238,7 +238,7 @@ struct NativeSessionView: View {
                         }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
                             .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                     }
-                    Button(card.kind == "action" ? t("خلصنا التحدي", "Challenge done") : t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
+                    Button(session.game == .timed ? t("خلصنا التحدي", "Challenge done") : session.game == .afterhours ? t("نكمل لحظتنا", "Continue our moment") : session.game == .story ? t("نكمل حكايتنا", "Continue our story") : card.kind == "action" ? t("خلصنا التحدي", "Challenge done") : t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
                         .accessibilityIdentifier("native-next-round")
                 }
             }.worldPanel()
@@ -412,7 +412,7 @@ struct NativeSessionView: View {
     private func ending(_ session: NativeSession) -> some View {
         VStack(spacing: 20) {
             WorldScene(game: session.game, stage: 5).frame(height: 220).clipShape(RoundedRectangle(cornerRadius: 28))
-            Text(session.completed == 0 ? t("نجربها بوقت ثاني؟", "Try again another time?") : t("حلو وقتكم سوا", "Good times together")).font(.largeTitle.bold())
+            Text(session.completed == 0 ? t("نجربها بوقت ثاني؟", "Try again another time?") : experienceEndingTitle(session.game)).font(.largeTitle.bold())
             Text(t("عشتوا \(language.number(session.completed)) لحظة سوا", "You shared \(session.completed) moments"))
             if session.completed > 0 {
                 Text(closingLine(session))
@@ -478,6 +478,16 @@ struct NativeSessionView: View {
             Button(t("نرجع لعالمنا", "Back to our world")) { model.pause() }.buttonStyle(WorldButton(filled: false))
             Button(t("نحذف تفاصيل الجلسة", "Delete session details")) { model.end() }.buttonStyle(WorldButton(filled: false))
         }.multilineTextAlignment(.center)
+    }
+
+    private func experienceEndingTitle(_ game: NativeGame) -> String {
+        switch game {
+        case .story: return t("حكايتكم تكمل", "Your story continues")
+        case .mind: return t("حصيلة التخمين", "Your guessing results")
+        case .timed: return t("يا زين الوناسة!", "What a fun time!")
+        case .afterhours: return t("اللحظة لكم", "This moment is yours")
+        default: return t("حلو وقتكم سوا", "Good times together")
+        }
     }
 
     private func closingLine(_ session: NativeSession) -> String {
