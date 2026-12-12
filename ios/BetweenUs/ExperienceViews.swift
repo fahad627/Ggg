@@ -241,7 +241,7 @@ struct NativeSessionView: View {
                         }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
                             .background(Color.sky.opacity(0.12), in: RoundedRectangle(cornerRadius: 14))
                     }
-                    Button(session.game == .timed ? t("خلصنا التحدي", "Challenge done") : session.game == .afterhours ? t("نكمل لحظتنا", "Continue our moment") : session.game == .story ? t("نكمل حكايتنا", "Continue our story") : card.kind == "action" ? t("خلصنا التحدي", "Challenge done") : t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
+                    Button(session.game == .timed ? t("خلصنا التحدي", "Challenge done") : session.game == .afterhours ? t("نكمل لحظتنا", "Continue our moment") : session.game == .story ? t("نكمل", "Continue") : card.kind == "action" ? t("خلصنا التحدي", "Challenge done") : t("نكمل", "Continue")) { model.next(done: true) }.buttonStyle(WorldButton())
                         .accessibilityIdentifier("native-next-round")
                 }
             }.worldPanel()

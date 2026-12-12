@@ -333,10 +333,10 @@ struct BetweenUsRoot: View {
         pendingWeekly = false
         pendingGame = nil
         if weekly {
-            model.startWeekly()
+            model.startWeekly(presented: true)
             if !model.showSession { resumeMessage = true }
         } else if daily {
-            model.startDaily()
+            model.startDaily(presented: true)
             if !model.showSession { resumeMessage = true }
         } else if let game {
             starting = true

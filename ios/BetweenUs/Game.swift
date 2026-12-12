@@ -162,6 +162,7 @@ struct NativeSession: Codable, Identifiable {
     var weeklyKey: String? = nil
     var funFeedback: String? = nil
     var firstRevealRecorded: Bool? = nil
+    var curatedPresentation: Bool? = nil
     var combinedJourney: Bool? = nil
     var roundGame: NativeGame { combinedJourney == true && card?.game == "mind" ? .mind : game }
     var isFinished: Bool { index >= cards.count }
@@ -1794,6 +1795,7 @@ enum NativeRules {
         }
         session.reserve = (session.reserve ?? []) + extras
         session.combinedJourney = true
+        session.curatedPresentation = true
         return session
     }
 

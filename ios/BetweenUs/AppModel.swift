@@ -90,14 +90,28 @@ final class AppModel: ObservableObject {
         let candidate = presented && game == .story
             ? NativeRules.makeCombinedSession(settings: archive.settings, library: all, history: archive.history, unlocked: unlocked)
             : NativeRules.makeSession(game: game, settings: archive.settings, library: pool, history: archive.history, unlocked: unlocked)
-        guard let session = candidate else {
+        guard var session = candidate else {
             issue = "filtered"
             return
         }
+        if presented { session.curatedPresentation = true }
         prepare(session)
     }
 
-    func startWeekly(date: Date = Date()) {
+    func startWeekly(date: Date = Date(), presented: Bool = false) {
+        if presented {
+            var settings = archive.settings
+            settings.rounds = 3
+            let pool = NativeRules.presentationLibrary(library)
+            let journey = NativeRules.makeCombinedSession(settings: settings, library: library, history: archive.history, unlocked: false)
+            let evening = NativeRules.makeSession(game: .afterhours, settings: settings, library: pool, history: archive.history, unlocked: false)
+            let candidate = WeeklyInvitation.game == .afterhours ? (evening ?? journey) : (journey ?? evening)
+            guard var session = candidate else { issue = "filtered"; return }
+            session.weeklyKey = WeeklyInvitation.key(at: date)
+            session.curatedPresentation = true
+            prepare(session)
+            return
+        }
         guard let session = NativeRules.weeklySession(settings: archive.settings, library: library, history: archive.history, date: date) else {
             issue = "filtered"
             return
@@ -105,10 +119,18 @@ final class AppModel: ObservableObject {
         prepare(session)
     }
 
-    func startDaily(date: Date = Date()) {
-        guard let session = NativeRules.dailySession(settings: archive.settings, library: library, date: date) else {
+    func startDaily(date: Date = Date(), presented: Bool = false) {
+        let pool = presented ? NativeRules.presentationLibrary(library) : library
+        guard var session = NativeRules.dailySession(settings: archive.settings, library: pool, date: date) else {
             issue = "filtered"
             return
+        }
+        if presented {
+            if session.game == .mind || session.game == .timed {
+                session.game = .story
+                session.combinedJourney = true
+            }
+            session.curatedPresentation = true
         }
         prepare(session)
     }
@@ -117,7 +139,7 @@ final class AppModel: ObservableObject {
         guard var session = archive.session, !session.isFinished,
               NativeGame.activeGames.contains(session.game), !library.isEmpty else { return }
         let current = session.card
-        let refreshedLibrary = session.combinedJourney == true ? NativeRules.presentationLibrary(library) : library
+        let refreshedLibrary = session.curatedPresentation == true || session.combinedJourney == true ? NativeRules.presentationLibrary(library) : library
         let latest = Dictionary(uniqueKeysWithValues: refreshedLibrary.map { ($0.id, $0) })
         var changed = false
         for index in session.cards.indices where index >= session.index {
@@ -195,6 +217,12 @@ final class AppModel: ObservableObject {
         }
         switch session.roundGame {
         case .mind:
+            if session.combinedJourney == true && session.answers.isEmpty {
+                let attempts = session.guessAttempts ?? [:]
+                let husband = attempts["husband", default: 0]
+                let wife = attempts["wife", default: 0]
+                session.actor = husband == wife ? session.firstRole : (husband < wife ? "wife" : "husband")
+            }
             session.phase = session.answers.isEmpty ? "answer" : "guess"
         case .timed:
             if session.dailyKey != nil || NativeRules.doorCards(session, history: archive.history).isEmpty {

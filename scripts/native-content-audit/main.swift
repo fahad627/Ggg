@@ -121,7 +121,10 @@ func run() throws {
         rows.append(fields.map(csv).joined(separator: ","))
     }
     try ("\u{FEFF}" + rows.joined(separator: "\n") + "\n").write(to: output.appendingPathComponent("native-inventory.csv"), atomically: true, encoding: .utf8)
-    print("Native cards: \(active.count)/\(all.count); exact candidates: \(exact.count); lexical candidates: \(lexical.count); structural errors: \(errors.count)")
+    let curated = NativeRules.presentationLibrary(all)
+    try encoder.encode(curated).write(to: output.appendingPathComponent("native-presentation-library.json"))
+    for card in curated where card.game != "mind" && (card.options != nil || card.kind == "choice") { errors.append("\(card.id): closed prompt in new presentation") }
+    print("Native cards: \(active.count)/\(all.count); curated presentation: \(curated.count); exact candidates: \(exact.count); lexical candidates: \(lexical.count); structural errors: \(errors.count)")
     if !errors.isEmpty { throw NSError(domain: "NativeAudit", code: 2, userInfo: [NSLocalizedDescriptionKey: errors.joined(separator: "\n")]) }
 }
 try run()

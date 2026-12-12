@@ -56,6 +56,22 @@ final class BetweenUsTests: XCTestCase {
         let model = AppModel(persistLocally: false)
         model.start(.story, unlocked: true, presented: true)
         XCTAssertEqual(model.archive.session?.combinedJourney, true)
+        for _ in 0..<session.cards.count {
+            guard let round = model.archive.session, !round.isFinished else { break }
+            if round.roundGame == .mind {
+                XCTAssertEqual(round.phase, "answer")
+                let choice = try XCTUnwrap(round.card?.options?.first?.id)
+                model.answer(choice)
+                XCTAssertEqual(model.archive.session?.phase, "guess")
+                model.revealMindChoice()
+                XCTAssertEqual(model.archive.session?.phase, "mindReveal")
+                model.judgeMind(correct: true)
+                XCTAssertEqual(model.archive.session?.index, round.index + 1)
+                return
+            }
+            model.next(done: false)
+        }
+        XCTFail("Combined journey did not exercise a guessing round")
     }
 
     func testActiveCatalogMatchesFourExperiences() {
