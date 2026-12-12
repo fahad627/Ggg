@@ -164,6 +164,37 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(model.archive.session?.guessAttempts?["wife"], 3)
     }
 
+    func testReplayRotatesOldestEligibleMindCardAfterExhaustion() throws {
+        let library = try NativeRules.library()
+        let source = try XCTUnwrap(library.first { $0.game == "mind" && $0.age == 0 })
+        var oldest = source
+        oldest.id = "rotation-oldest"
+        var middle = source
+        middle.id = "rotation-middle"
+        var newest = source
+        newest.id = "rotation-newest"
+        var settings = PlayerSettings()
+        settings.rounds = 1
+        let pool = [oldest, middle, newest]
+        let history = [oldest.id, middle.id, newest.id]
+        for _ in 0..<10 {
+            let session = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: settings, library: pool, history: history, unlocked: true))
+            XCTAssertEqual(session.cards.first?.id, oldest.id)
+        }
+        let fresh = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: settings, library: pool, history: [oldest.id, middle.id], unlocked: true))
+        XCTAssertEqual(fresh.cards.first?.id, newest.id)
+    }
+
+    func testStoryStageBridgesOnlyMoveForward() {
+        for stage in 2...5 {
+            let bridge = NativeRules.stageBridge(from: stage - 1, to: stage)
+            XCTAssertFalse(bridge?.ar.isEmpty ?? true)
+            XCTAssertFalse(bridge?.en.isEmpty ?? true)
+        }
+        XCTAssertNil(NativeRules.stageBridge(from: 3, to: 3))
+        XCTAssertNil(NativeRules.stageBridge(from: 4, to: 2))
+    }
+
     func testStoryRhythmMixesInteractionsWithoutBreakingProgression() throws {
         let library = try NativeRules.library()
         var settings = PlayerSettings()

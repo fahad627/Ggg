@@ -464,6 +464,9 @@ final class AppModel: ObservableObject {
                 NativeRules.linkNextRound(&session, previous: previousCard, history: archive.history)
             }
         }
+        if session.game == .story, !session.isFinished, session.dailyKey == nil, session.weeklyKey == nil, session.roundBridge == nil {
+            session.roundBridge = NativeRules.stageBridge(from: previousStage, to: session.stage)
+        }
         session.firstRole = session.firstRole == "husband" ? "wife" : "husband"
         session.actor = session.firstRole
         if let role = session.card?.role, ["husband", "wife"].contains(role) { session.actor = role }
