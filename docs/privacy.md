@@ -1,10 +1,10 @@
-# خصوصية بيننا | Between Us Privacy
+# خصوصية وايفي | WIFEE Privacy
 
 إصدار الوثيقة 8 ديسمبر 2026. توضح هذه الوثيقة تعامل تطبيق iOS ونسخة الويب وخدمة الغرف الاختيارية مع البيانات. يراجع الناشر إعدادات الاستضافة وقناة التواصل ونتائج الاختبار قبل اعتماد الوثيقة للإصدار العام.
 
 ## العربية
 
-بيننا لعبة للزوجين البالغين. تقدرون تلعبون على جهاز واحد بدون إنشاء حساب. الأسماء المستخدمة داخل الجلسة تقدر تكون أسماء مستعارة.
+وايفي لعبة للزوجين البالغين. تقدرون تلعبون على جهاز واحد بدون إنشاء حساب. الأسماء المستخدمة داخل الجلسة تقدر تكون أسماء مستعارة.
 
 ### بيانات جهازكم
 
@@ -38,7 +38,7 @@
 
 ## English
 
-Between Us is a game for adult couples. Local play on one device does not require an account. You may use nicknames.
+WIFEE is a game for adult couples. Local play on one device does not require an account. You may use nicknames.
 
 ### Data on your device
 
