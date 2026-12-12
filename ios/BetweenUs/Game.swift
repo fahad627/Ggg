@@ -36,16 +36,16 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
     }
     var summary: Localized {
         switch self {
-        case .story: return .init(ar: "أسئلة وتحديات ومواقف تضحككم، وذكريات ترجعكم للبدايات. رحلة من خمس جزر.", en: "Playful questions, challenges and shared memories across five islands.")
+        case .story: return .init(ar: "خمس جزر، من سوالف البدايات إلى ذكرياتكم ومشاعركم وأحلامكم سوا.", en: "Five islands of conversation, shared memories, feelings and dreams together.")
         case .mind: return .init(ar: "كل واحد يختار بالسر، والثاني يخمّن. شوفوا وش تعرفون عن بعض ووش يفاجئكم!", en: "Take turns choosing in secret and guessing each other’s answers. See what surprises you!")
         case .lines: return .init(ar: "نص جملة منك، وحكاية كاملة بينكم.", en: "Finish a thought. Discover the story between your words.")
         case .moments: return .init(ar: "نفس الذكرى، وتفاصيل يشوفها كل واحد بطريقته.", en: "One shared past, remembered in two different ways.")
         case .unspoken: return .init(ar: "مثّلها بدون كلام، وشوف مين يفهم الإشارة.", en: "Act it out. Let a look or a gesture do the talking.")
         case .sync: return .init(ar: "اختيارات سرية تلتقي على موجة وحدة.", en: "Choose in private and see where your answers meet.")
-        case .timed: return .init(ar: "اختاروا صندوق مفاجأة واكشفوا تحديكم: تقليد، تمثيل وضحك من قلب.", en: "Pick a mystery gift and reveal a playful challenge: impressions, acting and shared laughs.")
+        case .timed: return .init(ar: "افتحوا هدية واكشفوا تحديكم: حركات، ألعاب كلام وارتجال وضحك.", en: "Open a mystery gift for a challenge: movement, word games, improvisation and laughter.")
         case .curtain: return .init(ar: "باب تختاره، وطريق جديد كل مرة.", en: "Choose a door. Discover a different path each time.")
         case .messages: return .init(ar: "كلام لك وحدك، ينفتح بالوقت اللي تتفقون عليه.", en: "Words just for you, opened at a time you both choose.")
-        case .afterhours: return .init(ar: "غزل وسوالف حلوة ولحظات رومانسية، على راحتكم وبطريقتكم.", en: "Flirt, share sweet conversations and enjoy romantic moments at your own pace.")
+        case .afterhours: return .init(ar: "لحظات غزل وحنان تعيشونها الحين، على راحتكم وبدون نقاط أو منافسة.", en: "Share affectionate, romantic moments right now, at your pace, without scores or competition.")
         }
     }
     var symbol: String {
@@ -1135,6 +1135,95 @@ enum NativeRules {
         return card
     }
 
+    // Distinct interaction contracts. Keep age, stage, access, IDs and existing consent requirements.
+    private static let challengeIdentityEdits: [String: (Localized, Localized, String)] = [
+        "timed-001": (.init(ar: "الكلمة الممنوعة", en: "Forbidden word"), .init(ar: "اختاروا كلمة مثل «طيب». سولفوا عن الأكل أربع جمل لكل واحد بدون ما يقولها. اللي يقولها يعيد جملته بطريقة مضحكة.", en: "Pick a word like 'okay'. Talk about food for four lines each without saying it. If you slip, repeat your line in a funny voice."), "invention"),
+        "timed-002": (.init(ar: "حركة معكوسة", en: "Mirror moves"), .init(ar: "واحد يسوي ثلاث حركات بسيطة بيده والثاني يقلدها بالعكس. بدّلوا وشوفوا مين يلخبط أول.", en: "One makes three simple hand moves; the other mirrors them in reverse order. Swap and see who slips first."), "acting"),
+        "timed-004": (.init(ar: "قصة بثلاث كلمات", en: "Three-word story"), .init(ar: "واحد يبدأ بثلاث كلمات والثاني يكمل بثلاث. كملوا ست جولات بدون ما تعيدون كلمة من الجملة اللي قبل.", en: "Start with three words, then take turns adding three more. Play six turns without repeating a word from the previous line."), "invention"),
+        "timed-005": (.init(ar: "صوت بلا معنى", en: "Nonsense sounds"), .init(ar: "واحد يسوي صوتين من اختراعه، والثاني يرد بنفس الصوتين بترتيب معكوس. زيدوا صوت كل مرة.", en: "One makes two invented sounds; the other repeats them in reverse order. Add a sound each turn."), "acting"),
+        "timed-006": (.init(ar: "تحدي الوجه الجاد", en: "Straight face"), .init(ar: "واجهوا بعض. كل واحد يقول اسم أكلة بطريقة جادة جدًا ثلاث مرات؛ حاولوا ما تضحكون.", en: "Face each other. Each say a food name in a very serious voice three times; try not to laugh."), "acting"),
+        "timed-008": (.init(ar: "ثلاثة بدون تكرار", en: "Three without repeats"), .init(ar: "اختاروا فئة مثل فواكه. كل واحد يقول اسم بسرعة بالتناوب. بعد ست كلمات غيّروا الفئة بدون إعادة كلمة.", en: "Choose a category such as fruit. Alternate naming items. After six words, change categories without repeats."), "invention"),
+        "timed-010": (.init(ar: "إيقاعنا", en: "Our rhythm"), .init(ar: "واحد يصفق إيقاع قصير والثاني يكرره ويضيف تصفيقة. كملوا لين تلخبطون، أو أربع جولات.", en: "One claps a short rhythm; the other copies it and adds a clap. Continue until a slip or four turns."), "acting"),
+        "timed-012": (.init(ar: "الشي العجيب", en: "Odd object"), .init(ar: "واحد يسمي غرض عادي والثاني يعطيه استخدام غريب يصلح بالخيال. بدّلوا ثلاث مرات بدون تكرار الغرض.", en: "One names an everyday object; the other invents an absurd use for it. Swap three times without repeating objects."), "invention"),
+        "timed-016": (.init(ar: "سلسلة الحروف", en: "Letter chain"), .init(ar: "قولوا أسماء أكلات بالتناوب، كل اسم يبدأ بآخر حرف من اللي قبله. جربوا خمس كلمات.", en: "Alternate food names, each starting with the last letter of the previous one. Try five words."), "invention"),
+        "timed-018": (.init(ar: "حركة السر", en: "Secret move"), .init(ar: "اختاروا ثلاث حركات يد بسيطة بدون لمس. واحد يسويها بترتيب والثاني يعيدها. بدّلوا إذا ودكم.", en: "Choose three simple no-contact hand moves. One performs them in sequence, the other repeats. Swap if you like."), "acting"),
+        "timed-019": (.init(ar: "كلمة من كلمتين", en: "Word mashup"), .init(ar: "كل واحد يقول اسم غرض. ادمجوا الاسمين واخترعوا له وظيفة مضحكة، ثم بدّلوا.", en: "Each name an object. Combine the names and invent a funny function for it, then swap."), "invention"),
+        "timed-023": (.init(ar: "بدون حرف الميم", en: "Without M"), .init(ar: "سولفوا عن الفطور بجملتين لكل واحد بدون حرف الميم. إذا انلخبطتوا اختاروا حرف أسهل.", en: "Talk about breakfast for two lines each without using the letter M. If it is too tricky, pick an easier letter."), "invention"),
+        "timed-024": (.init(ar: "العد الغريب", en: "Odd counting"), .init(ar: "عدوا من واحد لعشرة بالتناوب، وبدل كل رقم زوجي قولوا «بطاطس». عيدوا بسرعة شوي.", en: "Count from one to ten together, alternating turns and saying 'potato' instead of every even number. Repeat a little faster."), "invention"),
+        "timed-025": (.init(ar: "تعابير متعاكسة", en: "Opposite expressions"), .init(ar: "واحد يقول كلمة «مفاجأة» وهو مبتسم والثاني يقولها بوجه جاد. بدّلوا وجربوا ثلاث تعابير.", en: "One says 'surprise' with a smile, the other with a straight face. Swap and try three expressions."), "acting"),
+        "timed-026": (.init(ar: "جمل بسؤال", en: "Questions only"), .init(ar: "ابدؤوا حوار خيالي في محل، وكل رد لازم يكون سؤال. سووا ست ردود بدون إجابة عادية.", en: "Start an imaginary conversation in a shop. Every reply must be a question. Try six replies without a statement."), "invention"),
+        "timed-028": (.init(ar: "صوت وحركة", en: "Sound and motion"), .init(ar: "واحد يسوي حركة بسيطة والثاني يخترع لها مؤثر صوتي. كرروها ثلاث مرات بحركات مختلفة.", en: "One makes a simple movement; the other adds a sound effect. Repeat three times with different moves."), "acting"),
+        "timed-029": (.init(ar: "قافية سريعة", en: "Quick rhyme"), .init(ar: "اختاروا كلمة سهلة مثل «باب». قولوا كلمات على نفس القافية بالتناوب لين توصلون خمس كلمات.", en: "Pick a simple word such as 'cat'. Take turns saying rhyming words until you reach five."), "invention"),
+        "timed-033": (.init(ar: "تزامن", en: "In sync"), .init(ar: "إذا ودكم، اختاروا من ثلاث حركات يد بسيطة وسوّوها بنفس الوقت بدون اتفاق على الترتيب. جربوا ثلاث مرات.", en: "If you both want, pick from three simple hand moves and perform one simultaneously without agreeing which. Try three times."), "acting"),
+        "timed-036": (.init(ar: "سلسلة الأصوات", en: "Sound chain"), .init(ar: "واحد يقلد صوت غرض في البيت والثاني يضيف صوت غرض ثاني. أعيدوا السلسلة لين تصير أربعة أصوات.", en: "One imitates a household sound, the other adds another. Repeat the sequence until it has four sounds."), "acting"),
+        "timed-037": (.init(ar: "الكلام البطيء", en: "Slow motion words"), .init(ar: "كل واحد يقول جملة عادية وكأنها بالحركة البطيئة. الثاني يرد بنفس السرعة، ثم بدّلوا فجأة للكلام العادي.", en: "Each says an ordinary sentence in slow motion. Your partner replies at the same speed, then switch suddenly to normal speech."), "acting"),
+        "timed-039": (.init(ar: "منيو مستحيل", en: "Impossible menu"), .init(ar: "واحد يطلب أكلة مستحيلة مثل شوربة من غيوم، والثاني يخترع طريقة تحضيرها بجملة. بدّلوا ثلاث مرات.", en: "One orders an impossible dish such as cloud soup; the other invents how to cook it in one line. Swap three times."), "invention"),
+        "timed-044": (.init(ar: "آخر كلمة", en: "Last word"), .init(ar: "واحد يقول جملة قصيرة. الثاني يبدأ جملته بآخر كلمة منها. كملوا ست جمل بدون توقف طويل.", en: "One says a short sentence. The other begins their sentence with its last word. Continue for six lines without long pauses."), "invention"),
+        "timed-045": (.init(ar: "لقطة بدون صوت", en: "Silent clip"), .init(ar: "واحد يمثل مشهد فتح علبة فيها مفاجأة، والثاني يمثل ردة الفعل بدون صوت. بدّلوا الأدوار.", en: "One acts out opening a surprise box, the other silently acts out a reaction. Swap roles."), "acting"),
+        "timed-047": (.init(ar: "الأشياء الثلاثة", en: "Three objects"), .init(ar: "واحد يسمي ثلاث أغراض والثاني يعيدها بالعكس ويضيف غرض. بدّلوا لين تصير ستة أغراض.", en: "One names three objects; the other repeats them backward and adds one. Swap until there are six."), "invention"),
+        "timed-050": (.init(ar: "تحدي الوصف", en: "Description challenge"), .init(ar: "كل واحد يوصف غرض عادي بدون ذكر لونه أو اسمه أو استخدامه. الثاني يحاول يعرفه. بدّلوا.", en: "Describe an everyday object without its name, color or use. Your partner tries to identify it. Swap."), "invention"),
+        "timed-051": (.init(ar: "يمين يسار", en: "Left and right"), .init(ar: "قولوا يمين ويسار بالتناوب وأشروا بالاتجاه المعاكس. جربوا ثمان مرات وأعيدوها إذا تلخبطتوا.", en: "Alternate saying left and right while pointing the opposite way. Try eight times and repeat if you slip."), "acting"),
+        "timed-053": (.init(ar: "تمثال متحرك", en: "Moving statue"), .init(ar: "إذا ودكم، واحد يسوي وضعية بسيطة وهو جالس والثاني يقلدها ويغيّر تفصيل. بدّلوا ثلاث مرات.", en: "If you both want, one strikes a simple seated pose; the other copies it and changes a detail. Swap three times."), "acting"),
+        "timed-054": (.init(ar: "جملة بلا حركة", en: "Still face"), .init(ar: "واحد يقول جملة مضحكة بدون ما يحرك حواجبه، والثاني يحاول يقلده. بدّلوا.", en: "One says a funny line without moving their eyebrows; the other tries to copy it. Swap."), "acting"),
+        "timed-extra-010": (.init(ar: "مزاد كلمات", en: "Word auction"), .init(ar: "اختاروا لون. كل واحد يزيد كلمة تصف شي من هاللون، لين توصلون ست كلمات مختلفة.", en: "Pick a color. Take turns adding a word for something that color until you have six different words."), "invention"),
+        "timed-extra-016": (.init(ar: "تحدي التصفيق", en: "Clap challenge"), .init(ar: "صفقوا بالتناوب: واحد، اثنين، ثلاثة، وبعدها ارجعوا بالعكس. جربوا من غير كلام.", en: "Take turns clapping once, twice, three times, then go backward. Try without speaking."), "acting")
+    ]
+    private static let eveningIdentityEdits: [String: (Localized, Localized)] = [
+        "afterhours-007": (.init(ar: "فرحتي فيك", en: "Happy with you"), .init(ar: "قولوا لبعض جملة تبدأ بـ«أستانس بوجودك لأن…». خلوها عن شي تحبونه في الثاني.", en: "Tell each other something that makes you happy to have your partner around.")),
+        "afterhours-013": (.init(ar: "جو يروق لنا", en: "Our kind of evening"), .init(ar: "اختاروا سوا كلمة توصف الجو اللي تبونه الحين: هدوء أو دفء أو سوالف. خذوا لحظة على هالجو.", en: "Choose a word for the mood you want now: quiet, warmth or conversation. Enjoy a moment in that mood.")),
+        "afterhours-016": (.init(ar: "على راحتك", en: "At your pace"), .init(ar: "كل واحد يكمل للثاني: «أحب قربنا لما أكون مرتاح وأحس إن لي خيار». اسمعوا بعض بدون طلب أي شي.", en: "Each finish in your own words: 'I love our closeness when I feel comfortable and free to choose.' Listen without asking for anything.")),
+        "afterhours-017": (.init(ar: "كلمة لنا", en: "Our little phrase"), .init(ar: "اتفقوا على عبارة حلوة تعني «ودي بوقت معك». قولوا العبارة لبعض الحين.", en: "Agree on a sweet phrase meaning 'I'd like time with you.' Say it to each other now.")),
+        "afterhours-021": (.init(ar: "جلسة حلوة", en: "A lovely moment"), .init(ar: "إذا ودكم، اختاروا طريقة جلوس مريحة لكم، وخذوا لحظة بدون جوال. عادي تكتفون بالكلام.", en: "If you both want, sit comfortably and enjoy a moment away from the phone. Talking is fine too.")),
+        "afterhours-022": (.init(ar: "من يومي لك", en: "From my day to you"), .init(ar: "كل واحد يقول للثاني تفصيل صغير من يومه كان وده يشاركه معه، وبعدها كلمة حلوة له.", en: "Share a small detail from your day you wanted your partner to hear, then offer a kind word.")),
+        "afterhours-024": (.init(ar: "أبي أريحك", en: "Let me comfort you"), .init(ar: "كل واحد يقول للثاني: «الليلة أبيك تكون على راحتك». إذا ودكم، أضيفوا كلمة شخصية.", en: "Tell each other: 'I want you to feel at ease tonight.' Add something personal if you like.")),
+        "afterhours-028": (.init(ar: "أمنية حلوة", en: "A sweet wish"), .init(ar: "كل واحد يتمنى للثاني شي حلو من قلبه، ويقوله بصوت مسموع. مو لازم تكون خطة.", en: "Each express a heartfelt wish for your partner. It doesn't need to be a plan.")),
+        "afterhours-029": (.init(ar: "صورة بالكلام", en: "A picture in words"), .init(ar: "كل واحد يوصف للثاني منظر حلو يذكّره فيه، كأنه يرسل له صورة بالكلام.", en: "Describe a lovely sight that reminds you of your partner, like sending a picture in words.")),
+        "afterhours-030": (.init(ar: "غزل الحين", en: "Flirt right now"), .init(ar: "اختاروا وقت الغزل المناسب لكم الحين، وإذا ودكم كل واحد يقول جملة غزل عفوية للثاني.", en: "Choose whether now feels right for flirting. If you both want, say a spontaneous flirty line.")),
+        "afterhours-032": (.init(ar: "شوق بكلمة", en: "Missing you in a word"), .init(ar: "كل واحد يختار كلمة قصيرة يوصل فيها الشوق للثاني، ويقولها له بطريقته.", en: "Each choose a short word that conveys how much you miss your partner and say it your way.")),
+        "afterhours-033": (.init(ar: "نبرة حلوة", en: "A tender voice"), .init(ar: "إذا ودكم، كل واحد ينادي الثاني باسمه بنبرة حلوة، ويقول له كلمة من قلبه.", en: "If you both want, say your partner's name tenderly and offer a heartfelt word.")),
+        "afterhours-034": (.init(ar: "أمانك يهمني", en: "Your comfort matters"), .init(ar: "قولوا لبعض: «إذا ما ناسبك شي، قول لي براحتك». خلوها كلمة تطمين مو اختبار.", en: "Tell each other: 'If something doesn't suit you, you can tell me.' Make it reassurance, not a test.")),
+        "afterhours-036": (.init(ar: "مكاننا الهادي", en: "Our quiet place"), .init(ar: "تخيلوا مكان هادي لكم. كل واحد يضيف تفصيل واحد يخليه دافي، واختموا بكلمة لبعض.", en: "Imagine a peaceful place for two. Each add a cozy detail, then end with a kind word.")),
+        "afterhours-039": (.init(ar: "لحظة بدون استعجال", en: "An unhurried moment"), .init(ar: "إذا ودكم، وقفوا اللعب لحظة وخذوا راحتكم. كل واحد يقول للثاني شي يحب يستمتع فيه معه بدون استعجال.", en: "If you both want, pause for a moment. Each share something you enjoy doing together without rushing.")),
+        "afterhours-040": (.init(ar: "عادي نغيّر رأينا", en: "Changing our minds is okay"), .init(ar: "قولوا لبعض بطريقتكم: «عادي تغيّر رأيك بأي وقت». ما يحتاج تتفقون على أي نشاط.", en: "Tell each other in your own words: 'It's okay to change your mind anytime.' No need to agree to any activity.")),
+        "afterhours-041": (.init(ar: "قرب من القلب", en: "Close at heart"), .init(ar: "كل واحد يقول للثاني: «أحس إني قريب منك لما…». خلوها جملة عن شي يريحكم.", en: "Each finish: 'I feel close to you when…' Choose something comforting.")),
+        "afterhours-043": (.init(ar: "دلع بسيط", en: "A little affection"), .init(ar: "إذا ودكم، كل واحد يختار كلمة دلع أو مدحة يعرف إنها تعجب الثاني ويقولها له الحين.", en: "If you both want, offer a nickname or compliment you know your partner likes.")),
+        "afterhours-045": (.init(ar: "كلام بأمان", en: "Safe to speak"), .init(ar: "كل واحد يقول للثاني جملة تطمنه إنه يقدر يقول وش يبي أو يرفض بدون زعل. اسمعوا بعض.", en: "Each reassure your partner that they can express what they want or decline without pressure. Listen.")),
+        "afterhours-047": (.init(ar: "على كيفنا الليلة", en: "Tonight our way"), .init(ar: "قولوا لبعض إذا ودكم بكلمة غزل أو بصحبة هادية. خذوا الخيار اللي يريحكم الاثنين.", en: "Share whether you'd enjoy a flirty word or quiet company. Pick what suits both of you.")),
+        "afterhours-048": (.init(ar: "حب بطريقتنا", en: "Love our way"), .init(ar: "إذا ودكم الاثنين، اختاروا ابتسامة أو كلمة أو إشارة بسيطة توصل الحب. عادي تكتفون بالكلام.", en: "If you both want, choose a smile, a word or a simple gesture to express love. Talking is fine too.")),
+        "afterhours-049": (.init(ar: "هدية من الكلام", en: "A gift of words"), .init(ar: "كل واحد يهدي الثاني جملة رومانسية تخصه هو، من غير وعد أو طلب.", en: "Each offer a personal romantic line, without a promise or request.")),
+        "afterhours-051": (.init(ar: "دقيقة لنا", en: "A minute for us"), .init(ar: "إذا ودكم، خذوا لحظة قصيرة بدون جوال. كل واحد يقول للثاني وش يقدّر في وجوده.", en: "If you both want, spend a brief moment away from the phone. Share something you appreciate about being together.")),
+        "afterhours-053": (.init(ar: "ودي بقربك", en: "I love your company"), .init(ar: "كل واحد يقول للثاني بطريقته: «ودي أقضي وقت معك». خلو الرد على راحتكم.", en: "Tell your partner in your own way: 'I'd love to spend time with you.' Let them respond freely.")),
+        "afterhours-054": (.init(ar: "نكمل براحتنا", en: "Stay at our pace"), .init(ar: "قولوا لبعض شي حلو عن هاللحظة. بعدها اختاروا إذا ودكم تكملون أو تكتفون بالليلة.", en: "Share something sweet about this moment. Then choose whether to continue or call it a night.")),
+        "afterhours-055": (.init(ar: "شي يذكّرني فيك", en: "A reminder of you"), .init(ar: "كل واحد يسمي شي عادي يذكّره بالثاني ويهديه جملة حب مرتبطة فيه.", en: "Each name an ordinary thing that reminds you of your partner and dedicate a loving line to them.")),
+        "afterhours-002": (.init(ar: "عنوان من القلب", en: "A line from the heart"), .init(ar: "كل واحد يكمل: «اللي يعجبني في وقتي معك…». قولوا الجملة للثاني بدون ما تختارون فائز.", en: "Each finish: 'What I love about our time together is…' Say it to your partner without picking a winner.")),
+        "afterhours-006": (.init(ar: "أهلاً بك", en: "Welcome, love"), .init(ar: "استقبلوا بعض بكلمة حلوة كأنكم توكم تقابلتوا. اختاروا الكلام اللي يشبهكم.", en: "Welcome each other with a sweet line as though you'd just met again. Use your own words.")),
+        "afterhours-011": (.init(ar: "صوت أحبه", en: "A sound I love"), .init(ar: "كل واحد يوصف صوت أو ضحكة يحبها من الثاني، ويقول له ليه تفرحه.", en: "Describe a sound or laugh you love about your partner and tell them why it makes you happy.")),
+        "afterhours-015": (.init(ar: "دعوة للحين", en: "An invitation for now"), .init(ar: "إذا ودكم، كل واحد يعزم الثاني على لحظة حلوة الحين: سوالف أو هدوء أو كلمة غزل. اختاروا اللي يناسبكم.", en: "If you both want, invite each other to a lovely moment now: conversation, quiet or flirting. Choose what suits you.")),
+        "afterhours-extra-003": (.init(ar: "مكانك عندي", en: "Your place in my life"), .init(ar: "كل واحد يقول للثاني وش يميزه في حياته، بدون مقارنات مع أحد.", en: "Tell your partner what makes them special in your life, without comparing them to anyone.")),
+        "afterhours-extra-008": (.init(ar: "أول كلمة", en: "First words"), .init(ar: "قولوا لبعض جملة حلوة كان ودكم تقولونها يوم تعرفتوا. وإذا ما تذكرون، قولوا شي يناسبكم الحين.", en: "Say something sweet you wish you'd said when you first met. If nothing comes to mind, say what feels right now.")),
+        "afterhours-extra-011": (.init(ar: "إهداء لك", en: "Dedicated to you"), .init(ar: "كل واحد يهدي الثاني جملة غزل من كلامه الطبيعي، بدون تمثيل أو أداء.", en: "Each dedicate a flirty line in your natural voice, without acting or performing.")),
+        "afterhours-extra-013": (.init(ar: "لحظة لنا", en: "A moment for us"), .init(ar: "إذا ودكم، كل واحد يقول للثاني جملة يعزمه فيها على وقت هادي الحين. اختاروا سوا.", en: "If you both want, invite each other to a quiet moment now. Choose together."))
+    ]
+    private static func applyExperienceIdentity(_ original: LibraryCard) -> LibraryCard {
+        var card = original
+        if let edit = challengeIdentityEdits[card.id] {
+            card.title = edit.0
+            card.text = edit.1
+            card.tags.removeAll { ["acting", "invention", "conversation"].contains($0) }
+            card.tags.append(edit.2)
+        }
+        if let edit = eveningIdentityEdits[card.id] {
+            card.title = edit.0
+            card.text = edit.1
+            // Spoken activities do not add a physical-consent gate. Preserve any existing gate.
+            let alreadyRequiresConsent = requiresConsent(card)
+            card.kind = "action"
+            card.role = "together"
+            if !alreadyRequiresConsent && !card.tags.contains("spoken") { card.tags.append("spoken") }
+        }
+        return card
+    }
+
     static func library(bundle: Bundle = .main) throws -> [LibraryCard] {
         guard let url = bundle.url(forResource: "library", withExtension: "json") else {
             throw CocoaError(.fileNoSuchFile)
@@ -1148,7 +1237,7 @@ enum NativeRules {
         guard cards.count >= 1_000, Set(cards.map(\.id)).count == cards.count else {
             throw CocoaError(.fileReadCorruptFile)
         }
-        let expanded = (cards.map(editedCard) + additionalCards.map(polishArabic)).map(applyCardReview)
+        let expanded = (cards.map(editedCard) + additionalCards.map(polishArabic)).map(applyCardReview).map(applyExperienceIdentity)
         guard Set(expanded.map(\.id)).count == expanded.count else { throw CocoaError(.fileReadCorruptFile) }
         return expanded
     }
