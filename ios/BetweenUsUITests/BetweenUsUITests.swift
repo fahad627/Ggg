@@ -1,6 +1,28 @@
 import XCTest
 
 final class BetweenUsUITests: XCTestCase {
+    func testLegacyLightPreferenceDoesNotExposeAppearancePicker() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ar)", "-baynana-language", "ar", "-baynana-appearance", "2"]
+        app.launch()
+        XCTAssertTrue(app.buttons["start-native-session"].firstMatch.waitForExistence(timeout: 15))
+        let discover = XCTAttachment(screenshot: app.screenshot())
+        discover.name = "night-only-legacy-light-discover-ar"
+        discover.lifetime = .keepAlways
+        add(discover)
+        let settings = app.buttons["الإعدادات"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        XCTAssertTrue(app.switches["المؤثرات الصوتية"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["المظهر"].exists)
+        XCTAssertFalse(app.staticTexts["نهاري"].exists)
+        XCTAssertFalse(app.staticTexts["حسب الجهاز"].exists)
+        let settingsShot = XCTAttachment(screenshot: app.screenshot())
+        settingsShot.name = "night-only-legacy-light-settings-ar"
+        settingsShot.lifetime = .keepAlways
+        add(settingsShot)
+    }
+
     func testArabicSharedStoryAppearsDirectlyAndAdvances() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ar)", "-baynana-language", "ar"]
