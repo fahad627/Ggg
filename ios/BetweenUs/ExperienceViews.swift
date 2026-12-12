@@ -419,7 +419,7 @@ struct NativeSessionView: View {
             Text(t("عشتوا \(language.number(session.completed)) لحظة سوا", "You shared \(session.completed) moments"))
             if session.completed > 0 {
                 Text(closingLine(session))
-                ShareLink(item: "Between Us · A World for Two · \(session.completed) shared moments") { Label(t("تذكار بدون تفاصيل خاصة", "A keepsake without private details"), systemImage: "square.and.arrow.up") }
+                ShareLink(item: "WIFEE · A World for Two · \(session.completed) shared moments") { Label(t("تذكار بدون تفاصيل خاصة", "A keepsake without private details"), systemImage: "square.and.arrow.up") }
             }
             if !session.savedLetters.isEmpty {
                 ForEach(session.savedLetters) { pair in
