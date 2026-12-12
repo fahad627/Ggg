@@ -109,7 +109,16 @@ func run() throws {
     try encoder.encode(active).write(to: output.appendingPathComponent("native-library.json"))
     var rows = ["id,game,stage,age,kind,role,preview,title_ar,text_ar,title_en,text_en,options_ar,options_en,reference_themes_suggested,reference_status,review_status"]
     for card in active {
-        rows.append([card.id, card.game, String(card.stage), String(card.age), card.kind, card.role, String(NativeRules.isPreviewCard(card)), card.title.ar, card.text.ar, card.title.en, card.text.en, card.options?.map { $0.label.ar }.joined(separator: " | ") ?? "", card.options?.map { $0.label.en }.joined(separator: " | ") ?? "", referenceThemes(card).joined(separator: " | "), "suggested_not_verified", "needs_human_review"].map(csv).joined(separator: ","))
+        let optionsAR = card.options?.map { $0.label.ar }.joined(separator: " | ") ?? ""
+        let optionsEN = card.options?.map { $0.label.en }.joined(separator: " | ") ?? ""
+        let themes = referenceThemes(card).joined(separator: " | ")
+        let fields: [String] = [
+            card.id, card.game, String(card.stage), String(card.age),
+            card.kind, card.role, String(NativeRules.isPreviewCard(card)),
+            card.title.ar, card.text.ar, card.title.en, card.text.en,
+            optionsAR, optionsEN, themes, "suggested_not_verified", "needs_human_review"
+        ]
+        rows.append(fields.map(csv).joined(separator: ","))
     }
     try ("\u{FEFF}" + rows.joined(separator: "\n") + "\n").write(to: output.appendingPathComponent("native-inventory.csv"), atomically: true, encoding: .utf8)
     print("Native cards: \(active.count)/\(all.count); exact candidates: \(exact.count); lexical candidates: \(lexical.count); structural errors: \(errors.count)")
