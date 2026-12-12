@@ -3,7 +3,7 @@ import SwiftUI
 @main
 struct BetweenUsApp: App {
     var body: some Scene {
-        WindowGroup { BetweenUsRoot() }
+        WindowGroup { BetweenUsRoot().preferredColorScheme(.dark) }
     }
 }
 
@@ -15,8 +15,8 @@ struct WorldButton: ButtonStyle {
             .frame(maxWidth: .infinity, minHeight: 50)
             .padding(.horizontal, 14)
             .foregroundStyle(filled ? Color.night : Color.primary)
-            .background(filled ? AnyShapeStyle(Color.sunset) : AnyShapeStyle(.thinMaterial), in: RoundedRectangle(cornerRadius: 18))
-            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.sky.opacity(filled ? 0 : 0.35)))
+            .background(filled ? AnyShapeStyle(Color.sunset) : AnyShapeStyle(Color.nightPanel), in: RoundedRectangle(cornerRadius: 18))
+            .overlay(RoundedRectangle(cornerRadius: 18).strokeBorder(Color.sky.opacity(filled ? 0 : 0.65)))
             .opacity(configuration.isPressed ? 0.78 : 1)
     }
 }
@@ -25,9 +25,7 @@ struct BetweenUsRoot: View {
     @StateObject private var model = AppModel()
     @StateObject private var storefront = Storefront()
     @AppStorage("baynana-language") private var languageCode = Language.initial.rawValue
-    @AppStorage("baynana-appearance") private var appearance = 0
     @Environment(\.scenePhase) private var scenePhase
-    @Environment(\.colorScheme) private var colorScheme
     @State private var tab = 0
     @State private var selected: NativeGame = .story
     @State private var pendingGame: NativeGame?
@@ -43,11 +41,11 @@ struct BetweenUsRoot: View {
     @State private var about = false
     @State private var legalDocument: NativeLegalDocument?
     private var language: Language { Language(rawValue: languageCode) ?? .ar }
-    private var tint: Color { colorScheme == .dark ? .sky : .night }
+    private var tint: Color { .sky }
 
     var body: some View {
         ZStack {
-            (colorScheme == .dark ? Color.night : Color.cream).ignoresSafeArea()
+            Color.night.ignoresSafeArea()
             VStack(spacing: 0) {
                 if model.archive.settings.starlight == true && model.archive.achievements.contains(where: { $0.id == "different-night" }) {
                     HStack { Image(systemName: "sparkle"); Spacer(); Image(systemName: "sparkles"); Spacer(); Image(systemName: "sparkle") }.foregroundStyle(Color.sky).padding(.horizontal, 30).accessibilityHidden(true)
@@ -67,9 +65,8 @@ struct BetweenUsRoot: View {
                 Image(systemName: "circle.grid.cross").font(.system(size: 50)).foregroundStyle(Color.sky)
             }
         }
-        .foregroundStyle(colorScheme == .dark ? Color.cream : Color.night)
+        .foregroundStyle(Color.cream)
         .tint(tint)
-        .preferredColorScheme(appearance == 1 ? .dark : appearance == 2 ? .light : nil)
         .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
         .confirmationDialog(t("نبدأ جلسة جديدة؟", "Start a new session?"), isPresented: $replaceSession, titleVisibility: .visible) {
             Button(t("نبدأ ونستبدل الجلسة السابقة", "Start and replace the previous session"), role: .destructive) { startPending() }
@@ -158,7 +155,10 @@ struct BetweenUsRoot: View {
                                 Text(storefront.unlocked ? t("مفتوحة بالكامل", "Full access") : t("تجربة مجانية", "Free to try"))
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(Color.cream)
-                                    .padding(14)
+                                    .padding(.horizontal, 12)
+                                    .padding(.vertical, 8)
+                                    .background(Color.night, in: Capsule())
+                                    .padding(12)
                             }
                         Text(game.title.text(language)).font(.system(.largeTitle, design: .rounded, weight: .semibold))
                         Text(game.summary.text(language)).font(.body).fixedSize(horizontal: false, vertical: true).foregroundStyle(.secondary)
@@ -250,11 +250,6 @@ struct BetweenUsRoot: View {
                 Toggle(t("المؤثرات الصوتية", "Sound effects"), isOn: setting(\.sound))
                 Toggle(t("موسيقى هادية", "Ambient music"), isOn: Binding(get: { model.archive.settings.music == true }, set: { value in model.updateSettings { $0.music = value } }))
                 Toggle(t("المؤثرات اللمسية", "Haptics"), isOn: setting(\.haptics))
-                Picker(t("المظهر", "Appearance"), selection: $appearance) {
-                    Text(t("حسب الجهاز", "System")).tag(0)
-                    Text(t("ليلي", "Dark")).tag(1)
-                    Text(t("نهاري", "Light")).tag(2)
-                }
             }
             Section(t("المحتوى", "Content")) {
                 NavigationLink(t("تفضيلات المحتوى", "Content preferences")) {
@@ -381,10 +376,14 @@ struct BetweenUsRoot: View {
     }
 }
 
+extension Color {
+    static let nightPanel = Color(red: 27.0 / 255, green: 43.0 / 255, blue: 71.0 / 255)
+}
+
 extension View {
     func worldPanel() -> some View {
         padding(18).frame(maxWidth: .infinity, alignment: .leading)
-            .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 22))
+            .background(Color.nightPanel, in: RoundedRectangle(cornerRadius: 22))
             .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Color.sky.opacity(0.2)))
     }
 }
