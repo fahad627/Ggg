@@ -83,6 +83,28 @@ final class BetweenUsTests: XCTestCase {
         }
     }
 
+    func testReviewedCardsReachFinalNativeCatalogIncludingExtras() throws {
+        let library = try NativeRules.library()
+        let cards = Dictionary(uniqueKeysWithValues: library.map { ($0.id, $0) })
+        let shared = try XCTUnwrap(cards["afterhours-010"])
+        XCTAssertEqual(shared.role, "together")
+        XCTAssertTrue(shared.text.ar.contains("كل واحد يكمل للثاني"))
+        let husband = try XCTUnwrap(cards["story-r6-t3-v1"])
+        XCTAssertEqual(husband.role, "husband")
+        XCTAssertEqual(husband.stage, 3)
+        XCTAssertTrue(husband.text.ar.contains("إنها تحبه"))
+        let bonus = try XCTUnwrap(cards["mind-extra-012"])
+        XCTAssertEqual(bonus.options?.map(\.id), ["a", "b", "c"])
+        XCTAssertTrue(bonus.text.ar.contains("ولا ريال"))
+        XCTAssertTrue(bonus.text.en.contains("without spending"))
+        let schedule = try XCTUnwrap(cards["mind-045"])
+        XCTAssertEqual(schedule.options?.last?.label.ar, "بدون مواعيد")
+        let challenge = try XCTUnwrap(cards["timed-extra-017"])
+        XCTAssertEqual(challenge.role, "together")
+        XCTAssertTrue(challenge.text.ar.contains("حركة واحدة"))
+        XCTAssertNil(challenge.duration)
+    }
+
     func testLightLevelSupportsAllFourGamesWithoutRaisingCeiling() throws {
         let library = try NativeRules.library()
         var settings = PlayerSettings()
