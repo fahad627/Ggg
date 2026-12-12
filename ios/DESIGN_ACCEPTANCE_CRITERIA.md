@@ -39,8 +39,17 @@ P2: profile SceneKit rebuilds, transitions, static fallback/Reduce Motion; verif
 P2: verify purchase counts and one-time price on StoreKit sandbox; shorten public About copy, retain details in internal documentation.
 
 ## Verification matrix
-For each of four games: Discover, start, first visible interaction, key unique mechanic, skip, consent where applicable, pause/resume, completion and replay. Also settings and purchase. Capture light/dark × AR/EN on small and standard/large iPhone simulator, test largest accessibility text and VoiceOver on representative device. Inspect layout and contrast visually, not just source. Test first-session navigation with consenting couples; proposed internal target: first card reached within 30 seconds without coaching. No private answers collected. Record screenshot, device, build SHA, result and defect severity for every failed criterion. No commercial release with open P0 defects.
+For each of four games: Discover, start, first visible interaction, key unique mechanic, skip, consent where applicable, pause/resume, completion and replay. Also settings and purchase. Capture dark-only × AR/EN on small and standard/large iPhone simulator, test largest accessibility text and VoiceOver on representative device. Inspect layout and contrast visually, not just source. Test first-session navigation with consenting couples; proposed internal target: first card reached within 30 seconds without coaching. No private answers collected. Record screenshot, device, build SHA, result and defect severity for every failed criterion. No commercial release with open P0 defects.
 
 References: [Apple HIG Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Apple HIG Typography](https://developer.apple.com/design/human-interface-guidelines/typography), [WCAG 2.2 contrast minimum](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). WCAG contrast is used as a measurable internal benchmark, not a claim of native app conformance.
 
-No runtime design changes in this criteria-only review. No merge without separate owner approval.
+The owner subsequently selected a permanent night appearance. The following implementation supersedes the light-mode backlog; the original score and contrast findings remain the historical baseline. No merge without separate owner approval.
+
+
+## Dark-only implementation (owner direction)
+- Force dark appearance at the application window and generated Info.plist. Remove appearance picker and ignore legacy system/light preferences without touching saved games or other settings.
+- Preserve original night scene art and palette. Use opaque #1B2B47 panels and secondary buttons, a navy badge behind scene labels, and stronger secondary-button outlines.
+- Keep the story island indicator and round count; omit the duplicate linear progress bar only in Story. Stack gift/door choices at accessibility Dynamic Type sizes.
+- Solid sRGB contrast on #1B2B47: cream #F8F4EA 12.89:1, coral #FF9270 6.47:1, sky #91C9E8 7.90:1, mint #A8D5BA 8.69:1. On #101C35, ratios are 15.42, 7.74, 9.46 and 10.40 respectively. These are computed token ratios, not rendered-screen measurements.
+- Regression UI test launches with legacy light preference, checks that the appearance picker is absent, and attaches Discover and Settings screenshots for visual inspection. This test alone does not prove the rendered color scheme.
+- Remaining: inspect simulator/device screenshots (including system light setting), validate compact Discover layout, VoiceOver, Dynamic Type, actual scene contrast and rendering performance. Build/test and commercial design score are unverified until evidence is available.
