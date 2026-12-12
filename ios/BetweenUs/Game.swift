@@ -1438,8 +1438,33 @@ enum NativeRules {
         "story-r12-t8-v2": (.init(ar: "شي نبي يبقى", en: "Something we'd love to keep"), .init(ar: "كل واحد يذكر شي موجود في علاقتكم الحين ويتمنى يظل معكم، بدون تحويله لوعد.", en: "Each name something in your relationship now that you'd love to keep, without turning it into a promise."))
     ]
 
+    private static let storyIdentityPolish: [String: (Localized, Localized)] = [
+        "story-r2-t1-v1": (.init(ar: "وجهة نظر", en: "Two perspectives"), .init(ar: "كل واحد يحكي تفصيل من بداية تعارفكم خلى الثاني يلفت نظره. استانسوا باختلاف التفاصيل.", en: "Each share a detail that drew your attention to your partner when you first met. Enjoy the different perspectives.")),
+        "story-r2-t3-v1": (.init(ar: "طلب من زمان", en: "An order from long ago"), .init(ar: "كل واحد يتذكر طلب قهوة أو مشروب كان يحبه زمان، ويقول وش تغيّر بذوقه من وقتها.", en: "Recall a coffee or drink order you used to love and tell your partner how your taste has changed.")),
+        "story-r2-t3-v2": (.init(ar: "أيام الإجازة", en: "Days off"), .init(ar: "كل واحد يحكي عن أجمل شي كان يسويه في الإجازة وهو صغير.", en: "Tell your partner what you loved doing on days off as a child.")),
+        "story-r2-t3-v3": (.init(ar: "ثلاث تفاصيل", en: "Three details"), .init(ar: "كل واحد يذكر ثلاث تفاصيل يحبها من يومكم العادي مع بعض، ويختار وحدة يحكي سالفتها.", en: "Each name three details you enjoy in your everyday life together and tell the story of one.")),
+        "story-r2-t4-v1": (.init(ar: "طلعة عفوية", en: "A spontaneous outing"), .init(ar: "كل واحد يحكي عن مشوار ما كان مخطط له وطلع حلو، أو وقت عفوي بالبيت.", en: "Each share an unplanned outing that turned out lovely, or a spontaneous moment at home.")),
+        "story-r2-t4-v2": (.init(ar: "طبخة لها سالفة", en: "A dish with a story"), .init(ar: "كل واحد يحكي عن تجربة طبخ طريفة صارت له، حتى لو قبل الزواج.", en: "Share a funny cooking experience, even one from before you married.")),
+        "story-r2-t4-v3": (.init(ar: "يوم تغيّرت خطته", en: "When plans changed"), .init(ar: "كل واحد يتذكر يوم تغيّرت خطته فجأة، ويحكي عن الشي الحلو اللي صار بسببه.", en: "Recall a day when plans changed unexpectedly and share something good that came of it.")),
+        "story-r2-t5-v1": (.init(ar: "أول سلام", en: "Our first hello"), .init(ar: "كل واحد يحكي عن أول انطباع يتذكره من لقائكم الأول، على كيفه وبدون تصحيح من الثاني.", en: "Each share a first impression you remember from when you met, without correcting each other's memory.")),
+        "story-r2-t5-v2": (.init(ar: "أول اتصال", en: "Our first call"), .init(ar: "إذا تذكرون أول مكالمة بينكم، احكوا عن تفصيل منها. وإذا لا، قولوا وش تحبون في سوالفكم اليوم.", en: "If you recall your first phone call, share a detail. Otherwise, talk about what you enjoy about your conversations now.")),
+        "story-r2-t5-v3": (.init(ar: "ضحكة من البدايات", en: "A laugh from our early days"), .init(ar: "إذا ودكم، سولفوا عن موقف خفيف من البدايات كنتوا تضحكون عليه، بدون إحراج أحد.", en: "If you like, share a lighthearted moment from your early days without embarrassing either person.")),
+        "story-r2-t9-v1": (.init(ar: "شي حمسني", en: "Something that excited me"), .init(ar: "كل واحد يحكي عن مكان أو نشاط تحمس له أول مرة، ويقول ليه كان مميز.", en: "Share a place or activity you were excited about the first time and why it felt special.")),
+        "story-r2-t9-v2": (.init(ar: "طلعة على ذوقنا", en: "An outing our way"), .init(ar: "كل واحد يوصف نوع المشوار اللي يستانس فيه ويذكر شي يخليه أحلى مع الثاني.", en: "Describe the kind of outing you enjoy and one detail that makes it better with your partner.")),
+        "story-r2-t9-v3": (.init(ar: "عبارة تذكّرنا", en: "A phrase that reminds us"), .init(ar: "كل واحد يذكر عبارة عادية يسمعها من الثاني ويحبها، ويحكي وش معناها له.", en: "Recall an ordinary phrase you love hearing from your partner and what it means to you.")),
+        "story-r2-t12-v1": (.init(ar: "صوت من الطفولة", en: "A childhood sound"), .init(ar: "كل واحد يذكر صوت كان يسمعه كثير وهو صغير، ويحكي للثاني وش يذكّره فيه.", en: "Each recall a sound you often heard as a child and tell your partner what it reminds you of.")),
+        "story-r2-t12-v2": (.init(ar: "أول فرحة", en: "An early joy"), .init(ar: "كل واحد يحكي عن خبر حلو وصله زمان وكيف كانت ردة فعله وقتها.", en: "Each share a piece of happy news from the past and how you reacted to it.")),
+        "story-r2-t12-v3": (.init(ar: "إنجاز صغير", en: "A small achievement"), .init(ar: "كل واحد يذكر شي بسيط أنجزه هالأسبوع ويحب الثاني يعرف عنه.", en: "Each share a small thing you accomplished this week that you'd like your partner to know about.")),
+        "story-r2-t13-v1": (.init(ar: "من أول طلعاتنا", en: "Our early outings"), .init(ar: "كل واحد يذكر تفصيل من تجهيزكم لطلعة بالبدايات، أو من مشوار عادي تحبونه الحين.", en: "Share a detail from getting ready for an early outing, or from an ordinary trip you enjoy now.")),
+        "story-r2-t13-v3": (.init(ar: "وش كنت أتمنى أعرف", en: "What I wondered about"), .init(ar: "كل واحد يحكي عن شي كان عنده فضول يعرفه عن الثاني بالبداية، ويقول وش اكتشف مع الوقت.", en: "Share something you were curious about when you first met and what you learned over time.")),
+        "story-r8-t3-v1": (.init(ar: "فطور يجمعنا", en: "Breakfast together"), .init(ar: "كل واحد يحكي عن فطور يذكره بوقت حلو من حياته، ويختار تفصيل يحب يشاركه مع الثاني.", en: "Each describe a breakfast that reminds you of a happy time and one detail you'd love to share.")),
+        "story-r8-t5-v3": (.init(ar: "طعم يحبه القلب", en: "A taste I love"), .init(ar: "كل واحد يوصف طعم يحبه ويقول متى صار له هالطعم معنى خاص.", en: "Describe a flavor you love and when it became especially meaningful to you.")),
+        "story-r8-t13-v2": (.init(ar: "شي تعلمناه", en: "Something we learned"), .init(ar: "كل واحد يحكي عن شي تعلمه من تجربة جديدة سوا، وإذا ما فيه موقف، قولوا شي ودكم تعرفون عنه أكثر.", en: "Share something you learned from trying something together; if nothing comes to mind, share something you're curious to learn.")),
+        "story-r8-t11-v3": (.init(ar: "موعد له ذكرى", en: "A date to remember"), .init(ar: "كل واحد يوصف وقت حلو قضيتموه سوا حتى لو بالبيت، ويقول وش خلاه مميز عنده.", en: "Describe a lovely time you shared, even at home, and what made it special."))
+    ]
+
     private static func applyFinalEditorial(_ original: LibraryCard) -> LibraryCard {
-        guard let edit = storyFinalEditorial[original.id] ?? finalEditorialPrompts[original.id] else { return original }
+        guard let edit = storyIdentityPolish[original.id] ?? storyFinalEditorial[original.id] ?? finalEditorialPrompts[original.id] else { return original }
         var card = original
         card.title = edit.0
         card.text = edit.1
@@ -1559,18 +1584,18 @@ enum NativeRules {
     // Story variants belong to the same editorial idea, even when their words differ.
     // These pairs are editorially authored, not generated from the couple's answers.
     private static let storyLinks: [String: (String, Localized)] = [
-        "story-r1-t1-v1": ("story-r2-t2-v3", .init(ar: "بعد ما طلعتوا من جو الاجتماع، سوّوا إعلان للسهرة.", en: "Now that you’ve escaped the meeting, make an advert for tonight.")),
-        "story-r1-t2-v1": ("story-r2-t1-v1", .init(ar: "خلّوا لغة العيون تصير لقطة مضحكة.", en: "Turn that look into a funny snapshot.")),
-        "story-r1-t3-v1": ("story-r2-t2-v1", .init(ar: "بعد الجائزة، حان وقت تقديم صاحبها!", en: "After the award, introduce its winner!")),
-        "story-r1-t1-v3": ("story-r2-t2-v1", .init(ar: "قدّموا فريقكم بعد ما اخترتوا اسمه.", en: "Introduce your team after choosing its name.")),
-        "story-r1-t4-v1": ("story-r2-t3-v1", .init(ar: "الحين جرّبوا توصلون طلبكم بالإشارة.", en: "Now try communicating a request without words.")),
-        "story-r1-t4-v2": ("story-r2-t2-v2", .init(ar: "من فكرة البرنامج إلى أول فقرة فيه.", en: "From your show idea to its first segment.")),
+        "story-r1-t1-v1": ("story-r2-t2-v3", .init(ar: "من المزح إلى سوالف يومكم، خلّوا كل واحد يحكي شي من عنده.", en: "From a playful start to your day: share something of your own.")),
+        "story-r1-t2-v1": ("story-r2-t1-v1", .init(ar: "من النظرة إلى أول انطباع، تذكروا البدايات.", en: "From a look to a first impression: remember the beginning.")),
+        "story-r1-t3-v1": ("story-r2-t2-v1", .init(ar: "من الجائزة إلى التفاصيل اللي تعرفونها عن بعض.", en: "From the award to things you have learned about each other.")),
+        "story-r1-t1-v3": ("story-r2-t2-v1", .init(ar: "بعد اسم فريقكم، سولفوا عن شي يجمعكم أو تعرفونه عن بعض.", en: "After naming your team, share something you know about each other.")),
+        "story-r1-t4-v1": ("story-r2-t3-v1", .init(ar: "من الإشارات إلى تفاصيل ذوقكم اللي تغيّرت مع الوقت.", en: "From gestures to the little tastes that have changed over time.")),
+        "story-r1-t4-v2": ("story-r2-t2-v2", .init(ar: "ومن فكرة البرنامج، خلوا كل واحد يحكي خبر حلو من يومه.", en: "From a show idea to a little piece of good news.")),
         "story-r3-t2-v1": ("story-r4-t11-v1", .init(ar: "عرفتوا وش يخلي الوقت لكم؛ الحين سولفوا عن الوقت اللي تحبونه سوا.", en: "You explored what makes time feel shared; now talk about the time you enjoy together.")),
         "story-r3-t1-v1": ("story-r4-t3-v1", .init(ar: "من المشاوير إلى الأماكن اللي تروقون فيها.", en: "From outings to the places where you unwind.")),
         "story-r6-t2-v1": ("story-r5-t2-v1", .init(ar: "الحين خلوا التقدير يصير موقفًا حقيقيًا تتذكرونه.", en: "Now bring that appreciation to life with a real memory.")),
         "story-r9-t4-v1": ("story-r10-t3-v1", .init(ar: "حوّلوا الكلام إلى طريقة استقبال تعجبكم الاثنين.", en: "Turn those words into a welcome you both enjoy.")),
-        "story-r11-t1-v1": ("story-r12-t3-v1", .init(ar: "من الكلام عن الحب إلى كلمة تقولونها لبعض.", en: "From talking about love to saying it to each other.")),
-        "story-r6-t5-v1": ("story-r5-t10-v1", .init(ar: "بعد سوالف التشجيع، تذكروا مرة جربتوا شي سوا.", en: "After talking about encouragement, recall a time you tried something together.")),
+        "story-r11-t1-v1": ("story-r12-t3-v1", .init(ar: "من معنى الحب عندكم إلى الكلام اللي تحبونه من بعض.", en: "From what love means to the words you like to hear from each other.")),
+        "story-r6-t5-v1": ("story-r5-t10-v1", .init(ar: "من التشجيع إلى ذكرى تجربة جديدة عشتوها.", en: "From encouragement to a memory of trying something new.")),
         "story-r6-t2-v2": ("story-r5-t5-v3", .init(ar: "من موقف حسّيتوا فيه إنكم مسموعين، خلّونا ننتبه لطريقة سماع بعض.", en: "From a moment of feeling heard, notice how you each listen.")),
         "story-r9-t2-v2": ("story-r10-t7-v3", .init(ar: "بعد فكرة الإشارة، قولوا لبعض وش لفتة حنان تحبونها.", en: "After talking about a signal for time together, share a caring gesture you each enjoy.")),
         "story-r11-t6-v3": ("story-r12-t9-v2", .init(ar: "خلّوا راحتكم واختياركم يمتد حتى بعد اللعبة.", en: "Keep that same freedom of choice after the game ends.")),
@@ -1650,16 +1675,16 @@ enum NativeRules {
         switch card.id {
         case "timed-003": return .init(ar: "لفة مفاجئة: آخر اقتراح يكون أكلة من اختراعكم.", en: "Plot twist: make the last suggestion a dish you invent.")
         case "timed-015": return .init(ar: "لفة مفاجئة: آخر محطة لازم تكون بالبيت.", en: "Plot twist: the final stop has to be at home.")
-        case "timed-022": return .init(ar: "لفة مفاجئة: العميل يشكر الموظف بتقييم مضحك.", en: "Plot twist: give the customer-service agent a funny review.")
-        case "timed-031": return .init(ar: "لفة مفاجئة: مثّلوا ردة الفعل بعد ما تلقون الغرض.", en: "Plot twist: act out finding the missing item.")
+        case "timed-022": return .init(ar: "لفة مفاجئة: آخر رد يكون بصوت روبوت نعسان.", en: "Plot twist: make the last reply sound like a sleepy robot.")
+        case "timed-031": return .init(ar: "لفة مفاجئة: بدّلوا سرعة الحركة في الجولة الأخيرة.", en: "Plot twist: change the speed in the final round.")
         case "timed-039": return .init(ar: "لفة مفاجئة: اخترعوا حلى من كوكب ثاني.", en: "Plot twist: invent a dessert from another planet.")
         case "timed-042": return .init(ar: "لفة مفاجئة: قولوا وش كان أغرب توقع قبل النهاية.", en: "Plot twist: share the strangest ending you imagined.")
         case "timed-extra-002": return .init(ar: "لفة مفاجئة: الترجمة تكون عن طلب قهوة.", en: "Plot twist: the translation is about ordering coffee.")
-        case "timed-extra-004": return .init(ar: "لفة مفاجئة: أعلنوا عن الفائز بالجولة.", en: "Plot twist: announce the winner of the round.")
-        case "timed-005": return .init(ar: "قولوا العبارة في موقف جديد تمامًا.", en: "Use the phrase in a completely new situation.")
+        case "timed-extra-004": return .init(ar: "لفة مفاجئة: استخدموا إشارة بدون كلام بدل آخر أمر.", en: "Plot twist: use a silent gesture instead of the final command.")
+        case "timed-005": return .init(ar: "لفة مفاجئة: سووا الصوت الأخير كأنه من كوكب ثاني.", en: "Plot twist: make the final sound as if it came from another planet.")
         case "timed-012": return .init(ar: "الجولة الأخيرة: اخترعوا استخدام لغرضين مع بعض.", en: "Final turn: invent a use for two objects together.")
         case "timed-013": return .init(ar: "آخر تلميح يكون كلمة وحدة.", en: "Make the final clue just one word.")
-        case "timed-038": return .init(ar: "خلّوا آخر تلميح صوت الغرض إذا تقدرون.", en: "Make the final clue the sound of the object if you can.")
+        case "timed-038": return .init(ar: "لفة مفاجئة: غيّروا اللون بعد ثلاث كلمات.", en: "Plot twist: change the color after three words.")
         case "timed-043": return .init(ar: "جرّبوا النهاية وكأنكم بالمطار.", en: "Try the ending as if you were at an airport.")
         default: return nil
         }
