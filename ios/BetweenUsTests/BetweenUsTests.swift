@@ -276,15 +276,27 @@ final class BetweenUsTests: XCTestCase {
     @MainActor
     func testRefreshSavedCardUsesLatestTextWithoutReusingChoice() throws {
         let model = AppModel(persistLocally: false)
-        model.start(.mind, unlocked: false)
-        let expected = try XCTUnwrap(model.archive.session?.card)
-        let index = try XCTUnwrap(model.archive.session?.index)
-        model.archive.session?.cards[index].text.ar = "صياغة قديمة"
-        model.answer(try XCTUnwrap(expected.options?.first?.id))
+        // Use a deterministic active fixture; legacy random pools also include retired cards.
+        let expected = try XCTUnwrap(NativeRules.presentationLibrary(model.library).first { $0.id == "mind-026" })
+        var saved = NativeSession(game: .mind, settings: PlayerSettings(), cards: [expected])
+        saved.reserve = [expected]
+        saved.phase = "answer"
+        saved.cards[0].text = .init(ar: "صياغة قديمة", en: "Old wording")
+        saved.cards[0].options?[0].label = .init(ar: "خيار قديم", en: "Old choice")
+        model.archive.session = saved
+        let answer = try XCTUnwrap(expected.options?.first?.id)
+        model.answer(answer)
+        XCTAssertEqual(model.archive.session?.answers, ["husband": answer])
         model.refreshSavedContent()
         XCTAssertEqual(model.archive.session?.card, expected)
         XCTAssertEqual(model.archive.session?.phase, "answer")
         XCTAssertTrue(model.archive.session?.answers.isEmpty == true)
+        // An unchanged prompt must preserve its secret choice on the next refresh.
+        model.answer(answer)
+        let privateAnswers = model.archive.session?.answers
+        model.refreshSavedContent()
+        XCTAssertEqual(model.archive.session?.phase, "guess")
+        XCTAssertEqual(model.archive.session?.answers, privateAnswers)
     }
 
     @MainActor
