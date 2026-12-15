@@ -35,8 +35,8 @@
       "spoken"
     ],
     "text": {
-      "ar": "وش مدحة تقولها عني وأنا مو موجود؟ قلها لي الحين.",
-      "en": "What do you tell other people you love about me? Let me hear it now."
+      "ar": "وش مدحة ممكن تقولها عني بغيابي؟ قولوا لبعض الحين.",
+      "en": "What compliment might you give me when I’m not around? Tell each other now."
     },
     "title": {
       "ar": "مدحة بغيابي",
@@ -56,8 +56,8 @@
       "closeness"
     ],
     "text": {
-      "ar": "نادوا بعض باسم الدلع اللي يحبّه الثاني، وبنبرة الغزل اللي تعجبه.",
-      "en": "Use your partner’s favorite pet name in the flirty voice they love hearing from you."
+      "ar": "كل واحد ينادي الثاني باسم الدلع اللي يحب يسمعه منه عادة، وبطريقته المفضلة.",
+      "en": "Each use the familiar pet name your partner loves hearing from you, in the tone they like best."
     },
     "title": {
       "ar": "اسمي بصوتك",
@@ -121,12 +121,12 @@
       "spoken"
     ],
     "text": {
-      "ar": "اعزم شريكك على موعد معك بجملة غزل، وخله يرد عليك. بعدها بدّلوا.",
-      "en": "Invite your partner on a date with a flirty line and let them answer. Then switch."
+      "ar": "واحد يعزم الثاني على موعد بجملة غزل، والثاني يرد. بعدها بدّلوا.",
+      "en": "One of you invites the other on a date with a flirty line, and the other replies. Then switch."
     },
     "title": {
-      "ar": "دعوة للحين",
-      "en": "An invitation for now"
+      "ar": "دعوة بغزل",
+      "en": "A flirty invitation"
     }
   },
   {
@@ -143,8 +143,8 @@
       "spoken"
     ],
     "text": {
-      "ar": "تذكروا أول جملة غزل قالها واحد فيكم للثاني. اللي قالها يعيدها، والثاني يرد كأنه يسمعها لأول مرة.",
-      "en": "Remember an early flirty line one of you said to the other. The person who said it repeats it, and their partner answers as though hearing it for the first time."
+      "ar": "تذكروا جملة غزل من أول أيام تعارفكم. اللي قالها يعيدها، والثاني يرد كأنه يسمعها لأول مرة.",
+      "en": "Remember a flirty line from your early days together. The person who said it repeats it, and their partner answers as if hearing it for the first time."
     },
     "title": {
       "ar": "جملة من البدايات",
@@ -339,8 +339,8 @@
       "spoken"
     ],
     "text": {
-      "ar": "عطوا بعض لقب دلع جديد يناسب جوّكم الليلة.",
-      "en": "Give each other a new pet name that fits tonight’s mood."
+      "ar": "إذا ودكم، اخترعوا لبعض اسم دلع جديد يناسب جوّكم الليلة، وكل واحد يقول إذا عجبه اسمه.",
+      "en": "If you feel like it, make up a new pet name for each other to suit tonight’s mood, and say whether you like yours."
     },
     "title": {
       "ar": "لقب اليوم",
@@ -471,8 +471,8 @@
       "leisure"
     ],
     "text": {
-      "ar": "لو عندنا ساعة برا البيت، وين ودي نروح؟",
-      "en": "If we had an hour to go out, where would I want to go?"
+      "ar": "لو عندنا ساعة برا البيت، وش أكثر شي ودي نسويه؟",
+      "en": "If we had an hour out of the house, what would I most like us to do?"
     },
     "title": {
       "ar": "طلعة سريعة",
@@ -1026,7 +1026,7 @@
       {
         "id": "b",
         "label": {
-          "ar": "نحتفل بسناك",
+          "ar": "نحتفل بشي خفيف ناكله",
           "en": "Celebrate with a snack"
         }
       },
@@ -1046,8 +1046,8 @@
       "adventure"
     ],
     "text": {
-      "ar": "إذا خلصت شي كان شاغل بالي، وش ودي تسوي؟",
-      "en": "When I finish something that's been on my mind, what would I love you to do?"
+      "ar": "إذا خلصت شي كان شاغل بالي، وش أكثر شي ودي تسويه؟",
+      "en": "When I finish something that’s been on my mind, what would I most love you to do?"
     },
     "title": {
       "ar": "فرحة إنجاز",
@@ -1223,8 +1223,8 @@
       "play"
     ],
     "text": {
-      "ar": "وش شغلة بالبيت أتمنى تختفي من نفسها؟",
-      "en": "Which household chore would I most like to disappear?"
+      "ar": "وش شغلة أسويها بالبيت ودّي تصير من نفسها؟",
+      "en": "Which everyday task at home do I wish would take care of itself?"
     },
     "title": {
       "ar": "يا ليتها تختفي",
@@ -1665,8 +1665,8 @@
       "conversation"
     ],
     "text": {
-      "ar": "إذا قلت لك إني متضايق، وش الطريقة اللي غالبًا تريحني؟",
-      "en": "If I tell you I'm upset, what kind of support usually helps me?"
+      "ar": "إذا قلت لك إن فيه شي مضايقني، وش الطريقة اللي غالبًا تريحني؟",
+      "en": "If I tell you something is bothering me, what kind of support usually helps me?"
     },
     "title": {
       "ar": "إذا احتجت دعم",
@@ -1947,22 +1947,22 @@
       {
         "id": "a",
         "label": {
-          "ar": "أسرع طريق حتى لو زحمة",
-          "en": "The fastest route even in traffic"
+          "ar": "أوصل أسرع حتى لو فيه زحمة",
+          "en": "Get there fastest, even with traffic"
         }
       },
       {
         "id": "b",
         "label": {
-          "ar": "طريق منظره حلو ولو أطول",
-          "en": "A scenic route even if longer"
+          "ar": "أستمتع بالمنظر حتى لو الطريق أطول",
+          "en": "Enjoy the scenery, even on a longer route"
         }
       },
       {
         "id": "c",
         "label": {
-          "ar": "طريق هادي ولو يتأخر شوي",
-          "en": "A quiet route even if slower"
+          "ar": "أرتاح من الزحمة حتى لو أتأخر شوي",
+          "en": "Avoid traffic, even if I arrive a little later"
         }
       }
     ],
@@ -1974,8 +1974,8 @@
       "travel"
     ],
     "text": {
-      "ar": "إذا قدامنا ثلاث طرق لنفس المكان، وش غالبًا بختار؟",
-      "en": "If we had three routes to the same place, which would I choose?"
+      "ar": "إذا قدامنا ثلاث طرق لنفس المكان، وش أهم شي عندي وأنا أختار الطريق؟",
+      "en": "If we had three routes to the same place, what would matter most when I chose the route?"
     },
     "title": {
       "ar": "الطريق على ذوقي",
@@ -2020,12 +2020,12 @@
       "play"
     ],
     "text": {
-      "ar": "إذا عندي يوم مهم بكرة، وش غالبًا أسوي الليلة؟",
-      "en": "If I have an important day tomorrow, what am I likely to do tonight?"
+      "ar": "إذا عندي يوم مهم بكرة، وش أول شي غالبًا أسويه الليلة؟",
+      "en": "If I have an important day tomorrow, what would I usually do first tonight?"
     },
     "title": {
-      "ar": "بداية يومي",
-      "en": "Starting my day"
+      "ar": "قبل اليوم المهم",
+      "en": "The night before"
     }
   },
   {
@@ -2081,8 +2081,8 @@
       {
         "id": "a",
         "label": {
-          "ar": "شي من أول هدية",
-          "en": "Something from our first gift"
+          "ar": "أول هدية بيننا أو شي منها",
+          "en": "Our first gift or something from it"
         }
       },
       {
@@ -2388,8 +2388,8 @@
       "preferences"
     ],
     "text": {
-      "ar": "وش تفصيل في جلساتنا تحب نحافظ عليه؟",
-      "en": "What do you want us to keep doing whenever we spend time together?"
+      "ar": "وش تفصيل ودك نحافظ عليه في جلساتنا سوا؟",
+      "en": "What little detail would you like us to keep whenever we spend time together?"
     },
     "title": {
       "ar": "فسحة لنا",
@@ -2468,8 +2468,8 @@
       "preferences"
     ],
     "text": {
-      "ar": "وش نشاط كنت تحبه قبل ما نتعرف وودك تسولف لي عنه؟",
-      "en": "What activity did you enjoy before we met that you'd like to tell me about?"
+      "ar": "وش نشاط كان على ذوقك قبل ما نتعرف، وودك أسمع سالفتك معه؟",
+      "en": "What activity did you enjoy before we met that you’d like to tell me about?"
     },
     "title": {
       "ar": "شي من أيامك",
@@ -2488,8 +2488,8 @@
       "preferences"
     ],
     "text": {
-      "ar": "وش شي كنت تحبه زمان وتغيّر ذوقك فيه، وأنا يمكن ما دريت؟",
-      "en": "What did you used to like that you have gone off without me realizing?"
+      "ar": "وش شي كان يعجبك زمان وتغيّر ذوقك فيه، وأنا يمكن ما دريت؟",
+      "en": "What did you use to like but no longer enjoy, that I might not know about?"
     },
     "title": {
       "ar": "لسه نكتشف",
@@ -2530,8 +2530,8 @@
       "play"
     ],
     "text": {
-      "ar": "قولوا لبعض «أنا مستانس معك» بدون ولا كلمة.",
-      "en": "Tell each other 'I'm happy to be with you' without saying a word."
+      "ar": "عبّروا لبعض عن فرحتكم بالجلسة بحركة أو نظرة، بدون ولا كلمة.",
+      "en": "Show each other you’re happy to be together with a gesture or a look, without saying a word."
     },
     "title": {
       "ar": "بدون كلام",
@@ -2635,8 +2635,8 @@
       "en": "Where do we always end up when we cannot decide where to go?"
     },
     "title": {
-      "ar": "صار لنا ذوق",
-      "en": "Our shared favorites"
+      "ar": "مكاننا المعتاد",
+      "en": "Our usual spot"
     }
   },
   {
@@ -2655,8 +2655,8 @@
       "en": "What did we try together that we enjoyed much more than we expected?"
     },
     "title": {
-      "ar": "صار لنا ذوق",
-      "en": "Our shared favorites"
+      "ar": "أعجبنا أكثر مما توقعنا",
+      "en": "An unexpected favorite"
     }
   },
   {
@@ -2733,8 +2733,8 @@
       "romance"
     ],
     "text": {
-      "ar": "وش شي بيننا تحس إنه قرّبنا لبعض مع الوقت أكثر من غيره؟",
-      "en": "What's something that you feel has brought us closer over time more than anything else?"
+      "ar": "وش أكثر شي بيننا تحس إنه قرّبنا لبعض مع الوقت؟",
+      "en": "What has brought us closer over time more than anything else?"
     },
     "title": {
       "ar": "اللي يقرّبنا",
@@ -2754,8 +2754,8 @@
       "romance"
     ],
     "text": {
-      "ar": "وش تفصيل ودك يكون موجود في موعدنا الجاي؟ وليه يهمك؟",
-      "en": "What detail would you love to include on our next date, and why does it matter to you?"
+      "ar": "مهما كانت خطة موعدنا الجاي، وش تفصيل ودك ما يفوتنا؟ وليه يهمك؟",
+      "en": "Whatever we plan for our next date, what’s one little detail you wouldn’t want us to miss, and why?"
     },
     "title": {
       "ar": "موعدنا بعدين",
@@ -2779,8 +2779,8 @@
       "en": "What date idea have you never shared with me?"
     },
     "title": {
-      "ar": "أمنية أشاركها",
-      "en": "A wish to share"
+      "ar": "موعد ما خطر ببالنا",
+      "en": "A new date idea"
     }
   },
   {
@@ -2796,8 +2796,8 @@
       "romance"
     ],
     "text": {
-      "ar": "وش صفة في علاقتنا تتمنى تظل واضحة حتى مع زحمة السنين؟",
-      "en": "What quality in our relationship do you hope remains clear even as the years get busy?"
+      "ar": "وش صفة حلوة في علاقتنا ودك تظل بيننا مهما انشغلنا مع السنين؟",
+      "en": "What quality in our relationship would you love us to keep, no matter how busy life gets over the years?"
     },
     "title": {
       "ar": "بيننا مع السنين",
@@ -2817,8 +2817,8 @@
       "romance"
     ],
     "text": {
-      "ar": "تخيل إني توّي قلت لك جملة غزل وارتبكت. وش بترد عليّ؟ خلني أسمع ردك الحين.",
-      "en": "Imagine I have just tried to flirt with you and got a little shy. What would you say back? Let me hear it now."
+      "ar": "لو قلت لك جملة غزل وارتبكت، وش بيكون ردك؟ خلني أسمع ردك الحين.",
+      "en": "If I tried to flirt with you and got a little shy, what would you say back? Let me hear it now."
     },
     "title": {
       "ar": "نبدأ بالكلام",
@@ -2838,8 +2838,8 @@
       "romance"
     ],
     "text": {
-      "ar": "وش حركة حب قلّت مع الانشغال وودك ترجع؟",
-      "en": "What affectionate gesture has become less frequent that you would like back?"
+      "ar": "وش حركة حب ودك ترجع لنا إذا خفّت مع الانشغال؟",
+      "en": "If a little gesture of affection has faded as life got busy, which one would you like to bring back?"
     },
     "title": {
       "ar": "نرجع لفتة حب",
@@ -2858,8 +2858,8 @@
       "closeness"
     ],
     "text": {
-      "ar": "كل واحد يذكر لحظة مختلفة من اللعب الليلة ويقول وش اللي حلاها عنده.",
-      "en": "Each recall a different moment from tonight's game and what made it special."
+      "ar": "كل واحد يذكر لحظة حلوة عاشها في لعبنا الليلة ويقول وش خلاها مميزة له. حاولوا تختارون لحظتين مختلفتين.",
+      "en": "Each recall a lovely moment you experienced while playing tonight and explain what made it special. Try to choose two different moments."
     },
     "title": {
       "ar": "أحلى لحظة",
@@ -2878,7 +2878,7 @@
       "closeness"
     ],
     "text": {
-      "ar": "كمّلوا لبعض: «أكثر شي أتمناه حنا الاثنين في السنين الجاية هو…».",
+      "ar": "كمّلوا لبعض: «أكثر شي أتمناه لنا في السنين الجاية هو…».",
       "en": "Take turns finishing: “One thing I really hope for us in the years ahead is…”"
     },
     "title": {
@@ -2918,8 +2918,8 @@
       "closeness"
     ],
     "text": {
-      "ar": "وش اللي يخليك تختار شريكك من جديد اليوم؟ قولوا لبعض.",
-      "en": "What makes you choose your partner all over again today? Tell each other."
+      "ar": "كل واحد يقول للثاني وش يخليه يختاره من جديد اليوم.",
+      "en": "Tell each other what makes you choose your partner all over again today."
     },
     "title": {
       "ar": "أختارك من جديد",
@@ -2999,8 +2999,8 @@
       "travel"
     ],
     "text": {
-      "ar": "كل واحد يوصف مكان كان يروح له وهو صغير، ويقول للثاني وش كان يحب يسوي هناك.",
-      "en": "Each describe a place you visited as a child and tell your partner what you loved doing there."
+      "ar": "كل واحد يوصف للثاني مكان من طفولته: كيف كان شكله ووش كان يحب يسوي هناك؟",
+      "en": "Each describe a place from your childhood: what was it like, and what did you love doing there?"
     },
     "title": {
       "ar": "مكان من طفولتنا",
@@ -3041,8 +3041,8 @@
       "travel"
     ],
     "text": {
-      "ar": "قولوا كلمة ما يفهم سالفتها إلا أنتم، والثاني يكمل كيف بدأت.",
-      "en": "Say a phrase only the two of you understand and let your partner finish the story of how it started."
+      "ar": "واحد يقول كلمة ما يفهم سالفتها إلا أنتم، والثاني يكمل كيف بدأت السالفة. بعدها بدّلوا.",
+      "en": "One of you says a word only the two of you understand; your partner tells how the story started. Then switch."
     },
     "title": {
       "ar": "كلمة لها سالفة",
@@ -3147,8 +3147,8 @@
       "en": "Tell your partner what you loved doing on days off as a child."
     },
     "title": {
-      "ar": "أيام الإجازة",
-      "en": "Days off"
+      "ar": "إجازات الطفولة",
+      "en": "Childhood holidays"
     }
   },
   {
@@ -3303,8 +3303,8 @@
       "play"
     ],
     "text": {
-      "ar": "كل واحد يمثّل طلب الثاني من المطعم بدون ما يقول اسم الأكلة.",
-      "en": "Act out each other’s restaurant order without naming the dish."
+      "ar": "واحد يمثّل طلب الثاني المعتاد من المطعم بدون ما يقول اسم الأكلة، والثاني يخمّنها. بعدها بدّلوا.",
+      "en": "Act out your partner’s usual restaurant order without naming the dish and let them guess it. Then switch."
     },
     "title": {
       "ar": "طلبنا المعتاد",
@@ -3324,8 +3324,8 @@
       "travel"
     ],
     "text": {
-      "ar": "وش موقف تعاونّا فيه وفخور إننا ضبطناه؟",
-      "en": "What did we handle together that makes you proud of us?"
+      "ar": "وش موقف تعاونّا فيه وكان إنجاز نفتخر فيه؟",
+      "en": "What did we handle together that made you proud of us?"
     },
     "title": {
       "ar": "حنا فريق",
@@ -3349,8 +3349,8 @@
       "en": "Which shared decision are you especially happy we made?"
     },
     "title": {
-      "ar": "حنا فريق",
-      "en": "A team of two"
+      "ar": "قرار جمعنا",
+      "en": "A choice we made together"
     }
   },
   {
@@ -3454,8 +3454,8 @@
       "en": "Which lovely habit has stayed with us as life changed?"
     },
     "title": {
-      "ar": "أشياء استمرت",
-      "en": "Things that lasted"
+      "ar": "عادة ما تغيّرت",
+      "en": "A habit that stayed"
     }
   },
   {
@@ -3475,8 +3475,8 @@
       "en": "Which old memory has become more meaningful with time?"
     },
     "title": {
-      "ar": "أشياء استمرت",
-      "en": "Things that lasted"
+      "ar": "ذكرى كبر معناها",
+      "en": "A memory that means more now"
     }
   },
   {
@@ -3492,8 +3492,8 @@
       "appreciation"
     ],
     "text": {
-      "ar": "وش أكثر شي أسويه يخليك تحس إني مهتم فيك؟ قولوا لبعض.",
-      "en": "What do I do that makes you feel cared for? Tell each other."
+      "ar": "كل واحد يقول للثاني وش أكثر شي يسويه ويخلّيه يحس باهتمامه.",
+      "en": "Tell each other what your partner does that makes you feel most cared for."
     },
     "title": {
       "ar": "اهتمام يوصلك",
@@ -3516,8 +3516,8 @@
       "en": "What little detail do you remember fondly from a short outing together?"
     },
     "title": {
-      "ar": "طلعة غير متوقعة",
-      "en": "A lovely surprise outing"
+      "ar": "تفصيل من مشوارنا",
+      "en": "A little detail from our outing"
     }
   },
   {
@@ -3593,8 +3593,8 @@
       "memories"
     ],
     "text": {
-      "ar": "وش شي قلتَه لي أول تعارفنا وفرحت يوم دريت إني للحين أتذكره؟",
-      "en": "What did you tell me when we first met that you were happy to find I still remembered?"
+      "ar": "وش شي عنك فرّحك يوم دريت إني للحين أذكره من أول تعارفنا؟",
+      "en": "What did you share with me when we first met that made you happy when you realized I still remembered it?"
     },
     "title": {
       "ar": "أول سوالف",
@@ -3737,8 +3737,8 @@
       "travel"
     ],
     "text": {
-      "ar": "وش شي عن الزواج كنت فاهمه غلط، وصرت تضحك على نفسك بسببه؟ قولوا لبعض.",
-      "en": "What did you get wrong about married life that you can laugh at yourself about now? Tell each other."
+      "ar": "كل واحد يقول وش كان عنده من فكرة غلط عن الزواج وصار يضحك عليها الحين.",
+      "en": "Each share something you got wrong about married life that you can laugh about now."
     },
     "title": {
       "ar": "توقع تغيّر",
@@ -3757,8 +3757,8 @@
       "preferences"
     ],
     "text": {
-      "ar": "كل واحد يحكي عن شي كان يضحكه وهو صغير، وش تغيّر في ذوقه مع الوقت؟",
-      "en": "Tell each other what made you laugh as a child and how your sense of humor has changed."
+      "ar": "سولفوا عن شي كان يضحككم بطفولتكم. وش تغيّر في الأشياء اللي تضحككم الحين؟",
+      "en": "Tell each other what made you laugh as a child. What's changed about the things that make you laugh now?"
     },
     "title": {
       "ar": "شي كنت أضحك عليه",
@@ -3981,8 +3981,8 @@
       "en": "Take turns talking about something you are into lately. The listener asks something they are curious to know."
     },
     "title": {
-      "ar": "سالفتي المفضلة",
-      "en": "A story I enjoy"
+      "ar": "وش شاغل بالنا",
+      "en": "What we're into lately"
     }
   },
   {
@@ -4077,8 +4077,8 @@
       "appreciation"
     ],
     "text": {
-      "ar": "وش فكرة مني حمّستك أول ما سمعتها؟ قل لي وش اللي عجبك فيها.",
-      "en": "Which idea of mine excited you as soon as you heard it? Tell me what you liked about it."
+      "ar": "وش فكرة مني عجبتك من أول ما سمعتها، حتى لو ما جربناها؟ وش اللي شدّك فيها؟",
+      "en": "Which idea of mine did you like as soon as you heard it, even if we never tried it? What appealed to you about it?"
     },
     "title": {
       "ar": "فكرتك عجبتني",
@@ -4097,8 +4097,8 @@
       "appreciation"
     ],
     "text": {
-      "ar": "متى تذكرت لك موعد مهم وفرحت إني ما نسيته؟ سولف لي عن يومها.",
-      "en": "When were you happy that I remembered an important date for you? Tell me about it."
+      "ar": "وش موعد مهم لك فرحت يوم دريت إني ما نسيته؟ سولف لي عن يومها.",
+      "en": "Which important date of yours were you happy I remembered? Tell me about that day."
     },
     "title": {
       "ar": "منتبه لي",
@@ -4182,8 +4182,8 @@
       "dreams"
     ],
     "text": {
-      "ar": "وش هدف صغير متحمس له هالفترة وودك أسمع عنه؟",
-      "en": "What small goal are you excited about lately that you would like to tell me about?"
+      "ar": "وش هدف صغير هالفترة يحمّسك، وودك تسولف لي عنه؟",
+      "en": "What small goal are you excited about lately that you’d like to tell me about?"
     },
     "title": {
       "ar": "خطوة تهمك",
@@ -4223,8 +4223,8 @@
       "romance"
     ],
     "text": {
-      "ar": "وش تفصيل يخلي تمشيتنا تحسها موعد رومانسي؟",
-      "en": "What would make our walk feel like a romantic date?"
+      "ar": "وش تفصيل يحوّل تمشيتنا العادية لموعد رومانسي؟",
+      "en": "What little detail would turn our usual walk into a romantic date?"
     },
     "title": {
       "ar": "نتمشى سوا",
@@ -4343,8 +4343,8 @@
       "romance"
     ],
     "text": {
-      "ar": "وش موقف بيننا حسّيت فيه إني حاضر معك فعلًا، ووش اللي خلاه مختلف؟",
-      "en": "When have you felt I was really present with you, and what made that moment different?"
+      "ar": "وش موقف حسّيت فيه إن كل انتباهي كان لك؟ ووش اللي خلاه مختلف؟",
+      "en": "When did you feel you had my full attention, and what made that moment different?"
     },
     "title": {
       "ar": "اهتمام واضح",
@@ -4529,8 +4529,8 @@
       "romance"
     ],
     "text": {
-      "ar": "اختاروا ركن بالبيت وحوّلوه لمكان جلسة بأشياء موجودة عندكم.",
-      "en": "Choose a corner at home and turn it into a picnic spot using what you have."
+      "ar": "إذا ودكم، سوّوا كشتة صغيرة في ركن بالبيت باستخدام الأشياء اللي عندكم.",
+      "en": "If you both feel like it, turn a corner at home into a little picnic spot using what you already have."
     },
     "title": {
       "ar": "كشتة بالبيت",
@@ -4654,8 +4654,8 @@
       "romance"
     ],
     "text": {
-      "ar": "متى أول مرة حسّيت إنك تقدر تسكت معي بدون ما يكون السكوت محرج؟",
-      "en": "When did you first feel you could sit quietly with me without the silence being awkward?"
+      "ar": "متى كانت أول مرة صار فيها السكوت بيننا مريح وما فيه إحراج؟",
+      "en": "When was the first time silence between us felt comfortable instead of awkward?"
     },
     "title": {
       "ar": "أول لحظة طمأنينة",
@@ -4714,8 +4714,8 @@
       "romance"
     ],
     "text": {
-      "ar": "وش مفاجأة رتبتها لي وفيها تفصيل حلو للحين ما أدري عنه؟ سولف لي وش صار من وراي.",
-      "en": "What surprise did you plan for me with a lovely detail I still do not know about? Tell me what went on behind the scenes."
+      "ar": "وش مفاجأة سويتها لي وفيها تفصيل حلو للحين ما أدري عنه؟ وش كواليسها؟",
+      "en": "Which surprise did you plan for me that has a lovely detail I still don't know? Tell me what went on behind the scenes."
     },
     "title": {
       "ar": "تفصيل ما انتبهت له",
@@ -4776,8 +4776,8 @@
       "acting"
     ],
     "text": {
-      "ar": "واجهوا بعض بوجه جاد. كل واحد يقول للثاني جملة معتاد يسمعها منه، بنفس طريقته. مين يضحك أول؟",
-      "en": "Face each other with a straight face. Take turns repeating a familiar line in your partner’s usual delivery. Who laughs first?"
+      "ar": "طالعوا بعض بجدية. كل واحد يقلّد بلطف طريقة الثاني وهو يقول جملة دايم يسمعها منه. مين يضحك أول؟",
+      "en": "Look at each other with a straight face. Take turns gently mimicking how your partner says a familiar line. Who laughs first?"
     },
     "title": {
       "ar": "تحدي الوجه الجاد",
@@ -4839,8 +4839,8 @@
       "acting"
     ],
     "text": {
-      "ar": "اختر لشريكك أكلة أو كتاب أو أغنية على ذوقه، وامدح اختيارك كأنك ناقد مشهور.",
-      "en": "Pick a dish, book or song your partner would enjoy and give it the grand review of a famous critic."
+      "ar": "اللي عليه الدور يختار أكلة أو كتاب أو أغنية على ذوق الطرف الثاني، ويمدح اختياره كأنه ناقد مشهور.",
+      "en": "Whoever has the turn picks a dish, book or song their partner would enjoy and praises the choice like a famous critic."
     },
     "title": {
       "ar": "ناقد الذوق",
@@ -4860,8 +4860,8 @@
       "invention"
     ],
     "text": {
-      "ar": "واحد يقول «بنمر مكان واحد بس»، والثاني يضيف محطة جديدة في كل جملة. كملوا ثلاث محطات وبعدين بدّلوا.",
-      "en": "One says 'Just one quick stop.' The other adds a stop in each line. Build three stops, then switch."
+      "ar": "واحد يقول «بنمر مكان واحد بس»، والثاني يخترع ثلاث محطات زيادة، وحدة بعد وحدة. بعدها بدّلوا.",
+      "en": "One says, “Just one quick stop.” Their partner invents three more stops, one at a time. Then switch."
     },
     "title": {
       "ar": "المشوار البسيط",
@@ -4882,8 +4882,8 @@
       "conversation"
     ],
     "text": {
-      "ar": "قلّدوا حماس بعض لشي تحبونه، بلطف ومن غير تجريح. خمنوا وش الشي.",
-      "en": "Kindly imitate each other's excitement about something you love. Guess what it is."
+      "ar": "واحد يقلّد بلطف طريقة حماس الثاني لشي يحبه، والثاني يخمّن وش الشي. بعدها بدّلوا.",
+      "en": "Take turns gently mimicking your partner’s excitement about something they love. Your partner guesses what it is."
     },
     "title": {
       "ar": "تقليد الحماس",
@@ -4904,8 +4904,8 @@
       "invention"
     ],
     "text": {
-      "ar": "تغزّلوا في بعض بدون كلمات «أحبك» و«حلو» و«جميل». كل واحد يطلع بجملة من عنده.",
-      "en": "Flirt with each other without saying “love,” “beautiful” or “gorgeous.” Each come up with your own line."
+      "ar": "تغزّلوا ببعض بدون كلمات «أحبك» و«حلو» و«جميل» أو صيغة منها. كل واحد يطلع بجملة من عنده.",
+      "en": "Flirt with each other without saying “I love you,” “cute” or “beautiful,” or a variation of those. Each come up with your own line."
     },
     "title": {
       "ar": "غزل بكلام جديد",
@@ -4926,12 +4926,12 @@
       "acting"
     ],
     "text": {
-      "ar": "واحد يمثل إنه توّه يبدأ يتجهز للطلعة ويقول «والله إني جاهز»، والثاني يرد عليه بنظرة بس. بعدها بدّلوا.",
-      "en": "One of you acts as though you have only just started getting ready and announces, “I’m ready, honestly!” Your partner answers with just a look. Then switch."
+      "ar": "واحد يمثل إنه توّه يبدأ يتجهز للطلعة ويقول «والله إني خلصت!»، والثاني يرد عليه بنظرة بس. بعدها بدّلوا.",
+      "en": "One of you acts as though you have only just started getting ready and says, “I’m done, honestly!” Your partner answers with just a look. Then switch."
     },
     "title": {
-      "ar": "والله إني جاهز",
-      "en": "Ready, honestly"
+      "ar": "والله إني خلصت",
+      "en": "Done, honestly"
     }
   },
   {
@@ -4948,8 +4948,8 @@
       "acting"
     ],
     "text": {
-      "ar": "اخترعوا حركة خفيفة تسوونها سوا إذا اشتغلت أغنية تحبونها. جربوها الحين.",
-      "en": "Make up a little move you could do together when a song you love comes on. Try it now."
+      "ar": "اخترعوا حركة خفيفة تسوونها سوا إذا اشتغلت أغنية تحبونها. جربوها الحين إذا ودكم الاثنين.",
+      "en": "Make up a little move you could do together when a song you love comes on. Try it now if you both want to."
     },
     "title": {
       "ar": "حركتنا",
@@ -4969,8 +4969,8 @@
       "conversation"
     ],
     "text": {
-      "ar": "كل واحد يحكي بداية موقف طريف صار معه فعلًا، ويوقف قبل النهاية. الثاني يتوقع وش صار، وبعدها اسمعوا النهاية الحقيقية.",
-      "en": "Each tell the start of a real funny incident and stop before the ending. Your partner predicts what happened, then hear the real ending."
+      "ar": "واحد يحكي بداية موقف طريف صار له فعلًا ويوقف قبل النهاية. الثاني يتوقع وش صار، وبعدها صاحب السالفة يقول النهاية الحقيقية. بدّلوا.",
+      "en": "One of you tells the start of a funny thing that really happened to them and stops before the ending. Their partner predicts what happened, then the storyteller reveals the real ending. Switch."
     },
     "title": {
       "ar": "سالفة انقلبت",
@@ -4990,8 +4990,8 @@
       "invention"
     ],
     "text": {
-      "ar": "واحد يبدأ جملة معتاد يسمعها من الثاني، والثاني يكملها بنهاية تضحك وما كانت على البال. بعدها بدّلوا.",
-      "en": "Start a line you often hear from your partner. They finish it with a funny twist you would never expect. Then switch."
+      "ar": "واحد يبدأ جملة دايم يسمعها من الثاني ويوقف قبل يكملها. الثاني يخترع لها نهاية جديدة تضحك. بعدها بدّلوا.",
+      "en": "One of you starts a line they often hear from their partner and stops before finishing. Their partner invents a funny new ending. Then switch."
     },
     "title": {
       "ar": "بدّلوا الجملة",
@@ -5011,8 +5011,8 @@
       "acting"
     ],
     "text": {
-      "ar": "واحد يمثل إنه يفتح هدية اختارها لشريكه ويوريه إياها، والثاني يمثل ردة فعله. كل هذا بدون كلام، وبعدها بدّلوا.",
-      "en": "Mime opening a gift you have chosen for your partner and showing it to them. They act out their reaction without speaking. Then switch."
+      "ar": "واحد يمثل إنه يورّي الثاني هدية اختارها له، كأنه يفك تغليفها قدامه. والثاني يمثل ردة فعله. كل هذا بدون كلام، وبعدها بدّلوا.",
+      "en": "One of you mimes showing your partner a gift you picked for them, as if unwrapping it in front of them. Their partner acts out their reaction. No talking, then switch."
     },
     "title": {
       "ar": "لقطة بدون صوت",
@@ -5097,8 +5097,8 @@
       "acting"
     ],
     "text": {
-      "ar": "واحد يمثل دخلته للبيت يوم يوصل طلب الأكل، والثاني يسوي له المؤثرات الصوتية. بعدها بدّلوا.",
-      "en": "Act out your own entrance when the food delivery arrives. Your partner supplies the sound effects. Then switch."
+      "ar": "واحد يمثل كيف يدخل البيت وقت وصول طلب الأكل، والثاني يسوي المؤثرات الصوتية للمشهد. بعدها بدّلوا.",
+      "en": "One of you acts out walking into the house as the food delivery arrives, while the other creates the sound effects for the scene. Then switch."
     },
     "title": {
       "ar": "وصل الطلب",

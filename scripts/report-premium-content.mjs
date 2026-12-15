@@ -2,7 +2,8 @@ import {readFile,writeFile} from 'node:fs/promises';
 const root=new URL('../',import.meta.url);
 const read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
 const before=await read('content/archive/wifee-547-before-premium.json');
-const after=await read('content/presentation-library.json');
+// Historical report must always regenerate from the immutable end of that review.
+const after=await read('docs/final-excellence/baseline-catalog.json');
 const {decisions,baseline,method}=await read('content/premium-refinement.json');
 const rubric=await read('content/premium-rubric.json');
 const proposals=(await read('content/archive/quality-pass-proposals.json')).decisions;

@@ -1119,4 +1119,67 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertFalse(migrated.reserve?.contains { $0.id == moved.id } == true)
     }
 
+    func testFinalExcellenceSeededPresentedMatrix() throws {
+        struct RNG: RandomNumberGenerator {
+            var state: UInt64
+            mutating func next() -> UInt64 {
+                state = state &* 6364136223846793005 &+ 1442695040888963407
+                return state
+            }
+        }
+        let all = try NativeRules.library()
+        let cards = NativeRules.presentationLibrary(all)
+        for age in 1...5 { for level in 1...5 { for unlocked in [false, true] { for seed in [UInt64(11), UInt64(29), UInt64(73)] {
+            var settings = PlayerSettings()
+            settings.relationshipAge = age
+            settings.level = level
+            settings.partnerLevel = level
+            let shuffle: ([LibraryCard]) -> [LibraryCard] = { items in
+                var rng = RNG(state: seed)
+                return items.shuffled(using: &rng)
+            }
+            let together = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: all, history: [], unlocked: unlocked, shuffle: shuffle))
+            let evening = try XCTUnwrap(NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: [], unlocked: unlocked, shuffle: shuffle))
+            for session in [together, evening] {
+                XCTAssertTrue(NativeRules.valid(session))
+                XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+                XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+                XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
+                if !unlocked { XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard)) }
+                let decoded = try JSONDecoder().decode(NativeSession.self, from: JSONEncoder().encode(session))
+                XCTAssertEqual(decoded.cards, session.cards)
+                let repeatSession = session.game == .story
+                    ? NativeRules.makeCombinedSession(settings: settings, library: all, history: session.cards.map(\.id), unlocked: unlocked, shuffle: shuffle)
+                    : NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: session.cards.map(\.id), unlocked: unlocked, shuffle: shuffle)
+                let repeated = try XCTUnwrap(repeatSession)
+                XCTAssertTrue(NativeRules.valid(repeated))
+                XCTAssertEqual(Set(repeated.cards.map(\.id)).count, repeated.cards.count)
+                XCTAssertTrue(repeated.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
+                if !unlocked { XCTAssertTrue(repeated.cards.allSatisfy(NativeRules.isPreviewCard)) }
+            }
+        } } } }
+    }
+
+    @MainActor
+    func testFinalExcellenceRefreshesCurrentGuessAndKeepsCompletedHistory() throws {
+        let model = AppModel(persistLocally: false)
+        let live = NativeRules.presentationLibrary(model.library)
+        let final = try XCTUnwrap(live.first { $0.id == "mind-055" })
+        var old = final
+        old.text = Localized(ar: "إذا عندي يوم مهم بكرة، وش غالبًا أسوي الليلة؟", en: "If I have an important day tomorrow, what am I likely to do tonight?")
+        let completed = try XCTUnwrap(live.first { $0.id == "mind-003" })
+        var saved = NativeSession(game: .story, settings: PlayerSettings(), cards: [completed, old])
+        saved.index = 1; saved.completed = 1
+        saved.curatedPresentation = true; saved.combinedJourney = true
+        saved.reserve = [old]; saved.phase = "guess"; saved.answers = ["wife": "a"]
+        model.archive.session = saved
+        model.refreshSavedContent()
+        let migrated = try XCTUnwrap(model.archive.session)
+        XCTAssertEqual(migrated.cards.first, completed)
+        XCTAssertEqual(migrated.card, final)
+        XCTAssertEqual(migrated.completed, 1)
+        XCTAssertTrue(migrated.answers.isEmpty)
+        XCTAssertEqual(migrated.reserve, [final])
+    }
+
 }

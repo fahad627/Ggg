@@ -1,0 +1,5983 @@
+[
+  {
+    "id": "afterhours-005",
+    "decision": "KEEP",
+    "reason": "A specific sensory compliment gives each partner an affectionate detail and a moment to share; distinct from the generic compliment cards.",
+    "group": "appreciation/attraction-laugh",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      7,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      7,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-006",
+    "decision": "REFINE",
+    "reason": "The hypothetical public compliment is meaningful but the wording presupposes an actual compliment, genders the absent partner and leaves turn-taking implicit. | Critical review: shortened/clarified the proposed wording while preserving the interaction.",
+    "group": "appreciation/compliments-in-absence",
+    "scores": [
+      8,
+      8,
+      7,
+      7,
+      8,
+      7,
+      9,
+      8,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش مدحة ممكن تقولها عني بغيابي؟ قولوا لبعض الحين.",
+        "en": "What compliment might you give me when I’m not around? Tell each other now."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-009",
+    "decision": "REFINE",
+    "reason": "Partly overlaps extra-001, but delivering a familiar nickname in a favorite tone differs from inventing a new nickname. Clarify the familiar-name criterion and reciprocity.",
+    "group": "affection/pet-names",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      9,
+      8,
+      9,
+      8,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "كل واحد ينادي الثاني باسم الدلع اللي يحب يسمعه منه عادة، وبطريقته المفضلة.",
+        "en": "Each use the familiar pet name your partner loves hearing from you, in the tone they like best."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-010",
+    "decision": "KEEP",
+    "reason": "A sentence starter about absence elicits an individual concrete attachment rather than a generic declaration; partners exchange answers.",
+    "group": "affection/missing-partner",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      8,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      8,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-012",
+    "decision": "KEEP",
+    "reason": "Asking which gesture would feel welcome now creates genuine agency and variable play; explicit two-way consent protects both.",
+    "group": "affection/consensual-gesture",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-015",
+    "decision": "REFINE",
+    "reason": "A flirty date invitation and response is a live exchange; the awkward title and masculine singular imperative are avoidable.",
+    "group": "romance/date-invitation",
+    "scores": [
+      9,
+      8,
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9
+    ],
+    "edit": {
+      "title": {
+        "ar": "دعوة بغزل",
+        "en": "A flirty invitation"
+      },
+      "text": {
+        "ar": "واحد يعزم الثاني على موعد بجملة غزل، والثاني يرد. بعدها بدّلوا.",
+        "en": "One of you invites the other on a date with a flirty line, and the other replies. Then switch."
+      }
+    },
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-023",
+    "decision": "REFINE",
+    "reason": "Re-enacting a remembered line is distinct from creating one, but Arabic requests the very first line and English only an early one; absolute recall is unnecessarily brittle.",
+    "group": "romance/first-flirting",
+    "scores": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "تذكروا جملة غزل من أول أيام تعارفكم. اللي قالها يعيدها، والثاني يرد كأنه يسمعها لأول مرة.",
+        "en": "Remember a flirty line from your early days together. The person who said it repeats it, and their partner answers as if hearing it for the first time."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-030",
+    "decision": "KEEP",
+    "reason": "One partner voicing the line they wish to hear is distinct from the date proposal and response. The flirty-line family is crowded; retained as a protected flagship and monitor perceived overlap in field testing rather than rewrite without clear gain.",
+    "group": "romance/flirty-line",
+    "scores": [
+      7,
+      6,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      7,
+      6,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-035",
+    "decision": "KEEP",
+    "reason": "Tactile word guessing yields a specific, nonrepetitive game rather than a spoken confession; both may decline and switch.",
+    "group": "romance/tactile-guessing",
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-041",
+    "decision": "KEEP",
+    "reason": "The wish to extend a specific romantic moment invites emotion and narration, unlike recreating a first flirtation.",
+    "group": "romance/lingering-memory",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-044",
+    "decision": "KEEP",
+    "reason": "The last dessert is an affectionate giving dilemma, not the absurd accusation in timed-extra-001; playful persuasive lines change between sessions.",
+    "group": "romance/playful-gift",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-046",
+    "decision": "KEEP",
+    "reason": "An optional disclosure at the closing point has high emotional payoff; no claim that the answer must be profound.",
+    "group": "romance/unspoken-affection",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-048",
+    "decision": "KEEP",
+    "reason": "An explicitly conditional mutual gesture combined with a loving thought creates a distinct closing interaction.",
+    "group": "affection/consensual-forehead-kiss",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-050",
+    "decision": "KEEP",
+    "reason": "Anchoring the farewell in today's actual detail differentiates it from generic love declarations; repeatable as days change.",
+    "group": "romance/goodnight-specific",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-055",
+    "decision": "KEEP",
+    "reason": "The ordinary object supplies a creative constraint for a love line; same speech mode as other cards but different answer trigger.",
+    "group": "romance/ordinary-reminder",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-extra-001",
+    "decision": "REFINE",
+    "reason": "The playful new nickname is a lightweight opener, unlike using an existing favorite name; make acceptance explicit without making the exchange compulsory. | Critical review: shortened/clarified the proposed wording while preserving the interaction.",
+    "group": "affection/pet-names",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      9,
+      8,
+      9,
+      9,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "إذا ودكم، اخترعوا لبعض اسم دلع جديد يناسب جوّكم الليلة، وكل واحد يقول إذا عجبه اسمه.",
+        "en": "If you feel like it, make up a new pet name for each other to suit tonight’s mood, and say whether you like yours."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-extra-003",
+    "decision": "KEEP",
+    "reason": "An easy present-oriented opener requires no intimate memory or performance and can lead into more personal cards.",
+    "group": "romance/evening-together",
+    "scores": [
+      8,
+      7,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      7,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "afterhours-extra-007",
+    "decision": "KEEP",
+    "reason": "A note to be discovered tomorrow gives the love-line format an imagined delayed audience and fresh daily content.",
+    "group": "romance/future-note",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-001",
+    "decision": "KEEP",
+    "reason": "Which topic they start with distinguishes conversational priority; plausible options offer a fair hidden-answer guess.",
+    "group": "communication/end-of-day",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-002",
+    "decision": "REFINE",
+    "reason": "The hour-long trip creates a bounded preference, but saying 'where' makes a drive less parallel to two destinations. Frame it as how to spend the hour.",
+    "group": "leisure/short-outing",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      9,
+      9,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "لو عندنا ساعة برا البيت، وش أكثر شي ودي نسويه؟",
+        "en": "If we had an hour out of the house, what would I most like us to do?"
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-003",
+    "decision": "KEEP",
+    "reason": "The first-action constraint separates breakfast, extra sleep and an early outing; easily replayed after routine changes.",
+    "group": "routine/day-off",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-004",
+    "decision": "KEEP",
+    "reason": "Choosing the most welcome surprise today distinguishes gift, food and time, unlike guessing how one chooses a gift.",
+    "group": "care/surprise-preference",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-005",
+    "decision": "KEEP",
+    "reason": "Three recognizable atmospheres create a low-pressure imaginary date with variable choices.",
+    "group": "leisure/evening-atmosphere",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-006",
+    "decision": "KEEP",
+    "reason": "Funny mishap categories probe the storyteller's preferred anecdote, not how they tell it in mind-032.",
+    "group": "humor/funny-memory-type",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-008",
+    "decision": "KEEP",
+    "reason": "A mundane shared activity makes the sound preference practical and distinct from general car conversation.",
+    "group": "routine/tidying-audio",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-009",
+    "decision": "KEEP",
+    "reason": "Individual self-soothing choices are clear and not equivalent to the shared twenty-minute activity.",
+    "group": "care/unwinding-alone",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-010",
+    "decision": "KEEP",
+    "reason": "Choice origin rather than gift category distinguishes surprise, hinted preferences and joint selection.",
+    "group": "care/gift-method",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-011",
+    "decision": "KEEP",
+    "reason": "Imagined product label is unusual and reveals a personal quirk through humorous, similarly phrased options.",
+    "group": "humor/instruction-label",
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-012",
+    "decision": "KEEP",
+    "reason": "First observation of a place is a specific habit, with environment, people and odd details distinct.",
+    "group": "perception/new-place",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-014",
+    "decision": "KEEP",
+    "reason": "Preferred invitation mode is different from preferred outing destination; the most pleasing method is an explicit criterion.",
+    "group": "leisure/invitation-method",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-016",
+    "decision": "KEEP",
+    "reason": "A visual memory preference can elicit a funny anecdote, with expressive, posed and candid photos as concrete choices.",
+    "group": "humor/funny-photo",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-018",
+    "decision": "KEEP",
+    "reason": "Teaching methods provide useful personal discovery; solo, demonstration-first and step-by-step routes are reasonably distinct.",
+    "group": "communication/learning-style",
+    "scores": [
+      8,
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-019",
+    "decision": "REFINE",
+    "reason": "The immediate supportive response is distinct from celebration style in mind-039; naturally state what the partner would want first and avoid the unnecessary anglicism.",
+    "group": "care/immediate-win-response",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      9,
+      9,
+      8,
+      9,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "إذا خلصت شي كان شاغل بالي، وش أكثر شي ودي تسويه؟",
+        "en": "When I finish something that’s been on my mind, what would I most love you to do?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "تمدح جهدي",
+            "en": "Praise my effort"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "نحتفل بشي خفيف ناكله",
+            "en": "Celebrate with a snack"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "ar": "تعطيني وقت أروق",
+            "en": "Give me time to unwind"
+          }
+        }
+      ]
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-020",
+    "decision": "KEEP",
+    "reason": "Different kinds of midday messages reveal the desired emotional function, planning versus connection versus help.",
+    "group": "care/midday-message",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-021",
+    "decision": "KEEP",
+    "reason": "Winning, enjoying and cooperating distinguish play priorities; 'usually' prevents treating all as mutually exclusive in life.",
+    "group": "play/competition-style",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-024",
+    "decision": "KEEP",
+    "reason": "A specific homecoming context distinguishes greeting, conversation and space from a more general need for support.",
+    "group": "care/welcome-home",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-026",
+    "decision": "REFINE",
+    "reason": "Confirmed category mismatch: searching lost belongings and preparing a favorite drink are not straightforward chores. Broaden the category to everyday things done at home; preserve options and hypothetical outcome.",
+    "group": "routine/household-task",
+    "scores": [
+      8,
+      7,
+      7,
+      7,
+      7,
+      7,
+      9,
+      8,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش شغلة أسويها بالبيت ودّي تصير من نفسها؟",
+        "en": "Which everyday task at home do I wish would take care of itself?"
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-027",
+    "decision": "KEEP",
+    "reason": "Suggested shared morning habit is specific, feasible and different from guessing one's first solo action on a day off. | Pacing trial: A shared daily habit belongs in getting to know daily life rather than the quick opener. | Critical correction: rejected pacing shift after actual engine trials reduced paid session length; stage retained.",
+    "group": "routine/morning-together",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-029",
+    "decision": "KEEP",
+    "reason": "Voice alarm fantasy has humorous contrasts and can produce a real playful interaction without requiring a recording.",
+    "group": "humor/alarm-voice",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-030",
+    "decision": "KEEP",
+    "reason": "The booking mishap tests instinctive problem response, and the first-action constraint gives a fair guess.",
+    "group": "humor/plans-go-wrong",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-031",
+    "decision": "KEEP",
+    "reason": "Conversation, audio and quiet distinguish how they enjoy time in the car.",
+    "group": "communication/car-atmosphere",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-032",
+    "decision": "KEEP",
+    "reason": "Measures the way a person retells a story—setup, punchline, shared telling—rather than which humorous memory topic they choose.",
+    "group": "humor/storytelling-style",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-036",
+    "decision": "KEEP",
+    "reason": "Unexpected guest response is culturally recognizable, humorous and first-action constrained.",
+    "group": "routine/guest-reaction",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-037",
+    "decision": "KEEP",
+    "reason": "Photo, keepsake and retelling are alternative modes of preserving memory, distinct from the symbolic keepsake choice. | Pacing trial: Memory preservation preference adds a choice during shared-story discovery. | Critical correction: rejected pacing shift after actual engine trials reduced paid session length; stage retained.",
+    "group": "memories/preservation-method",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-038",
+    "decision": "KEEP",
+    "reason": "Guess the first outward reaction to a surprise rather than the desirable surprise itself.",
+    "group": "care/surprise-reaction",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-039",
+    "decision": "KEEP",
+    "reason": "Celebration setting and novelty differ from the immediate thank-you or recovery option after achieving something.",
+    "group": "care/celebration-setting",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-043",
+    "decision": "REFINE",
+    "reason": "Useful and distinct emotional-support preference; avoid the masculine-only 'متضايق' in a dynamically either-role prompt without changing the meaning. | Pacing trial: Emotional support preference belongs at the caring/deeper stage. | Critical correction: rejected pacing shift after actual engine trials reduced paid session length; stage retained.",
+    "group": "care/upset-support",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      8,
+      9,
+      9,
+      8,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "إذا قلت لك إن فيه شي مضايقني، وش الطريقة اللي غالبًا تريحني؟",
+        "en": "If I tell you something is bothering me, what kind of support usually helps me?"
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      8,
+      9,
+      9,
+      8,
+      9
+    ]
+  },
+  {
+    "id": "mind-044",
+    "decision": "KEEP",
+    "reason": "Direct call, delayed conversation or clue creates a clear communication habit; the third choice adds playful dynamics.",
+    "group": "communication/sharing-good-news",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-045",
+    "decision": "KEEP",
+    "reason": "Three levels of itinerary structure describe coherent trip preferences, distinct from route choice.",
+    "group": "leisure/travel-pace",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-046",
+    "decision": "KEEP",
+    "reason": "The first question on a spontaneous trip reveals practical priorities—destination, duration or clothing—rather than planning preference.",
+    "group": "leisure/spontaneous-outing-question",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-048",
+    "decision": "KEEP",
+    "reason": "A bounded twenty-minute shared break favors three different modes of spending time, not solitary decompression.",
+    "group": "leisure/shared-break",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-049",
+    "decision": "KEEP",
+    "reason": "Heartfelt appreciation is distinguished by specific words, reciprocal action or shared time; explicit maximum criterion. | Pacing trial: Authentic gratitude preference belongs at the caring/deeper stage. | Critical correction: rejected pacing shift after actual engine trials reduced paid session length; stage retained.",
+    "group": "care/gratitude-style",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-053",
+    "decision": "KEEP",
+    "reason": "Recognizable dinner choice behavior presents familiar, novel or delegated choice; unlike timed-003's acted disagreement.",
+    "group": "leisure/dinner indecision",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-054",
+    "decision": "REFINE",
+    "reason": "Partially confirmed: traffic phrasing and two longer routes may blur priority. State why each route is chosen (arrival speed, scenery, quieter route), preserving three option meanings.",
+    "group": "leisure/route-preference",
+    "scores": [
+      8,
+      8,
+      7,
+      7,
+      8,
+      8,
+      9,
+      8,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "إذا قدامنا ثلاث طرق لنفس المكان، وش أهم شي عندي وأنا أختار الطريق؟",
+        "en": "If we had three routes to the same place, what would matter most when I chose the route?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "أوصل أسرع حتى لو فيه زحمة",
+            "en": "Get there fastest, even with traffic"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "أستمتع بالمنظر حتى لو الطريق أطول",
+            "en": "Enjoy the scenery, even on a longer route"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "ar": "أرتاح من الزحمة حتى لو أتأخر شوي",
+            "en": "Avoid traffic, even if I arrive a little later"
+          }
+        }
+      ]
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-055",
+    "decision": "REFINE",
+    "reason": "Confirmed overlap: all three evening preparation actions can occur. Ask which one they do first; preserve option IDs and reset stale saved answers if wording changes.",
+    "group": "routine/preparation-for-important-day",
+    "scores": [
+      8,
+      8,
+      7,
+      7,
+      8,
+      8,
+      9,
+      8,
+      9
+    ],
+    "edit": {
+      "title": {
+        "ar": "قبل اليوم المهم",
+        "en": "The night before"
+      },
+      "text": {
+        "ar": "إذا عندي يوم مهم بكرة، وش أول شي غالبًا أسويه الليلة؟",
+        "en": "If I have an important day tomorrow, what would I usually do first tonight?"
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-056",
+    "decision": "KEEP",
+    "reason": "An opinion timing preference can differ significantly between partners, with early, shortlist and post-decision times distinct. | Pacing trial: How to involve a partner in decisions fits the discovery stage. | Critical correction: rejected pacing shift after actual engine trials reduced paid session length; stage retained.",
+    "group": "communication/opinion-timing",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-extra-001",
+    "decision": "REFINE",
+    "reason": "The first-gift option sounds like a fragment of a gift in both languages. Clarify it is the first gift or something from it, without changing the underlying category.",
+    "group": "memories/symbolic-keepsake",
+    "scores": [
+      8,
+      8,
+      7,
+      8,
+      8,
+      8,
+      8,
+      9,
+      9
+    ],
+    "edit": {
+      "options": [
+        {
+          "id": "a",
+          "label": {
+            "ar": "أول هدية بيننا أو شي منها",
+            "en": "Our first gift or something from it"
+          }
+        },
+        {
+          "id": "b",
+          "label": {
+            "ar": "غرض له سالفة تضحك",
+            "en": "An object with a funny story"
+          }
+        },
+        {
+          "id": "c",
+          "label": {
+            "ar": "تذكار من طلعة",
+            "en": "A keepsake from an outing"
+          }
+        }
+      ]
+    },
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-extra-002",
+    "decision": "KEEP",
+    "reason": "An imagined cooking show encourages humorous self-knowledge; contrasting roles are concrete and intuitive.",
+    "group": "play/cooking-show-role",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-extra-005",
+    "decision": "KEEP",
+    "reason": "A real-life private signal at a long gathering is culturally natural, humorous and useful, distinct from broad communication styles.",
+    "group": "communication/exit-signal",
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-extra-010",
+    "decision": "KEEP",
+    "reason": "An unexpected rain response has practical and playful options, explicit safety, and clear situational difference from other travel cards.",
+    "group": "leisure/rain-reaction",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-extra-013",
+    "decision": "KEEP",
+    "reason": "The clue type in a hidden-gift game tests creative style and can inspire an actual playful gift hunt afterward.",
+    "group": "play/treasure-clue",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "mind-extra-014",
+    "decision": "KEEP",
+    "reason": "The future-message subject choice is a distinctive time capsule preference, not a spoken romantic note delivered now. | Pacing trial: A time-capsule letter is more reflective than an opening preference. | Critical correction: rejected pacing shift after actual engine trials reduced paid session length; stage retained.",
+    "group": "romance/future-letter",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ]
+  },
+  {
+    "id": "story-r1-t11-v1",
+    "decision": "KEEP",
+    "reason": "A short escape metaphor prompts practical shared leisure; distinguish relaxation from discovering somewhere new.",
+    "group": "outings",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      8,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t11-v2",
+    "decision": "KEEP",
+    "reason": "Favorite shared part of the day reveals existing preference rather than prescribing a ritual. | Critical review: Additional why question makes a quick opener more laborious; original is sufficient.",
+    "group": "daily rituals",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      9,
+      9,
+      9,
+      8,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      8,
+      9,
+      9,
+      9,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t12-v3",
+    "decision": "REFINE",
+    "reason": "Retaining a detail differs from choosing a time, but English changes a detail into repeated activity. Correct that nuance and gendered تحب.",
+    "group": "daily rituals",
+    "scores": [
+      7,
+      7,
+      7,
+      8,
+      8,
+      9,
+      7,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش تفصيل ودك نحافظ عليه في جلساتنا سوا؟",
+        "en": "What little detail would you like us to keep whenever we spend time together?"
+      }
+    },
+    "afterScores": [
+      7,
+      7,
+      7,
+      9,
+      9,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t13-v1",
+    "decision": "KEEP",
+    "reason": "Concrete future discovery is easy to answer; unlike favorite outing, location must be new.",
+    "group": "outings",
+    "scores": [
+      8,
+      7,
+      7,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      7,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t13-v2",
+    "decision": "KEEP",
+    "reason": "Immediate dinner choice is low-pressure but everyday, so moderate novelty; hypothetical is clearly addressed to partner.",
+    "group": "food preference",
+    "scores": [
+      7,
+      6,
+      7,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      7,
+      6,
+      7,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t13-v3",
+    "decision": "KEEP",
+    "reason": "Partner-specific spontaneous movement produces recognizable laughs rather than a canned joke.",
+    "group": "shared humor",
+    "scores": [
+      8,
+      8,
+      9,
+      10,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      9,
+      10,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t14-v1",
+    "decision": "REFINE",
+    "reason": "Past activity offers discovery but overlaps changed tastes, gendered كنت تحبه; neutralize by making the activity subject of preference.",
+    "group": "personal past",
+    "scores": [
+      7,
+      7,
+      7,
+      8,
+      9,
+      9,
+      9,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش نشاط كان على ذوقك قبل ما نتعرف، وودك أسمع سالفتك معه؟",
+        "en": "What activity did you enjoy before we met that you’d like to tell me about?"
+      }
+    },
+    "afterScores": [
+      7,
+      7,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t14-v3",
+    "decision": "REFINE",
+    "reason": "Unlike 69 this asks for a change unknown to partner. English idiom gone off is awkward locally; use simple phrasing.",
+    "group": "changed tastes",
+    "scores": [
+      8,
+      8,
+      7,
+      9,
+      9,
+      9,
+      6,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش شي كان يعجبك زمان وتغيّر ذوقك فيه، وأنا يمكن ما دريت؟",
+        "en": "What did you use to like but no longer enjoy, that I might not know about?"
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      7,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t2-v1",
+    "decision": "KEEP",
+    "reason": "Easy visual opener and distinctive shared look; distinct from explicitly conveying happiness.",
+    "group": "silent expression",
+    "scores": [
+      9,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t4-v1",
+    "decision": "REFINE",
+    "reason": "Confirmed wording issue: saying without words sounds contradictory and masculine مستانس is not role-neutral. Clarify nonverbal joy; keep separate from the departure signal.",
+    "group": "silent expression",
+    "scores": [
+      8,
+      8,
+      8,
+      7,
+      6,
+      10,
+      7,
+      6,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "عبّروا لبعض عن فرحتكم بالجلسة بحركة أو نظرة، بدون ولا كلمة.",
+        "en": "Show each other you’re happy to be together with a gesture or a look, without saying a word."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t4-v3",
+    "decision": "KEEP",
+    "reason": "A recent light event refreshes between sessions; low-demand opener.",
+    "group": "recent funny stories",
+    "scores": [
+      8,
+      7,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t5-v2",
+    "decision": "KEEP",
+    "reason": "Asks for the reason behind a habit rather than challenging the habit itself; practical discovery but slightly sensitive.",
+    "group": "personal habits",
+    "scores": [
+      8,
+      7,
+      7,
+      10,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      7,
+      10,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t5-v3",
+    "decision": "KEEP",
+    "reason": "Invites a topic previously not discussed, strong replay potential without forcing disclosure.",
+    "group": "current conversations",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t7-v1",
+    "decision": "KEEP",
+    "reason": "Specific acquired taste gives a small shared story; English asks yes/no instead of which dish and masculine phrasing unnecessary. | Critical review: Proposed wording could imply dislike rather than not liking originally; original meaning is clearer.",
+    "group": "food preference",
+    "scores": [
+      7,
+      7,
+      8,
+      8,
+      8,
+      10,
+      6,
+      8,
+      10
+    ],
+    "afterScores": [
+      7,
+      7,
+      8,
+      8,
+      8,
+      10,
+      6,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t7-v2",
+    "decision": "REFINE",
+    "reason": "Shared fallback destination is concrete; identical title to two other cards hides the distinct topic.",
+    "group": "outings",
+    "scores": [
+      7,
+      7,
+      7,
+      9,
+      8,
+      10,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "مكاننا المعتاد",
+        "en": "Our usual spot"
+      }
+    },
+    "afterScores": [
+      7,
+      7,
+      7,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t7-v3",
+    "decision": "REFINE",
+    "reason": "Open-ended surprised liking can cover food, hobby or place; broader discovery than acquired dining taste. Give distinct heading.",
+    "group": "shared discoveries",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      8,
+      9,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "أعجبنا أكثر مما توقعنا",
+        "en": "An unexpected favorite"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r1-t8-v3",
+    "decision": "KEEP",
+    "reason": "A detail that makes the house feel shared yields more intimate insight than generic favorite household items.",
+    "group": "home rituals",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r10-t14-v3",
+    "decision": "KEEP",
+    "reason": "Fresh insight from the current game is a strong late-stage reflection; requires session to have progressed and overlap with 88/90 merits distinct answers.",
+    "group": "session reflection",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r11-t1-v1",
+    "decision": "KEEP",
+    "reason": "Abstract but appropriate close; may yield meaningful shared definition. More philosophical than a concrete closeness memory.",
+    "group": "relationship meaning",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r11-t1-v2",
+    "decision": "REFINE",
+    "reason": "Identifies the most important closeness factor, not definition of love; English grammar cumbersome.",
+    "group": "relationship closeness",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      10,
+      6,
+      10,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش أكثر شي بيننا تحس إنه قرّبنا لبعض مع الوقت؟",
+        "en": "What has brought us closer over time more than anything else?"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r11-t11-v1",
+    "decision": "REFINE",
+    "reason": "Partially confirmed near 84: next date detail and new date idea can yield same plan. Detail-level focus is worthwhile rather than replacement; sharpen scope without changing intent.",
+    "group": "date planning",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      8,
+      9,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "مهما كانت خطة موعدنا الجاي، وش تفصيل ودك ما يفوتنا؟ وليه يهمك؟",
+        "en": "Whatever we plan for our next date, what’s one little detail you wouldn’t want us to miss, and why?"
+      }
+    },
+    "afterScores": [
+      7,
+      7,
+      8,
+      10,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r11-t14-v2",
+    "decision": "REFINE",
+    "reason": "Partially confirmed overlap with 83, but asks specifically for an undisclosed complete idea rather than a detail. Preserve both; title should surface novelty.",
+    "group": "date planning",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "موعد ما خطر ببالنا",
+        "en": "A new date idea"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r11-t5-v1",
+    "decision": "REFINE",
+    "reason": "Useful lasting relationship quality, not generic future wish; awkward واضح with quality and literal English. Direct formulation improves.",
+    "group": "relationship values",
+    "scores": [
+      8,
+      7,
+      8,
+      7,
+      8,
+      10,
+      7,
+      10,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش صفة حلوة في علاقتنا ودك تظل بيننا مهما انشغلنا مع السنين؟",
+        "en": "What quality in our relationship would you love us to keep, no matter how busy life gets over the years?"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r11-t5-v2",
+    "decision": "REFINE",
+    "reason": "Invites actual spontaneous reply, differentiated from general praise. Gendered تخيل unnecessary; conditional makes both eligible.",
+    "group": "flirt response",
+    "scores": [
+      9,
+      8,
+      9,
+      8,
+      9,
+      10,
+      9,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "لو قلت لك جملة غزل وارتبكت، وش بيكون ردك؟ خلني أسمع ردك الحين.",
+        "en": "If I tried to flirt with you and got a little shy, what would you say back? Let me hear it now."
+      }
+    },
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r11-t9-v1",
+    "decision": "REFINE",
+    "reason": "Specific affectionate habit to revive, invites constructive next step; avoid claim about decline being universal by framing if one exists.",
+    "group": "affection rituals",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      10,
+      9,
+      10,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش حركة حب ودك ترجع لنا إذا خفّت مع الانشغال؟",
+        "en": "If a little gesture of affection has faded as life got busy, which one would you like to bring back?"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r12-t1-v3",
+    "decision": "REFINE",
+    "reason": "Partially confirmed overlap with 90: 88 recalls any pleasant moment, 90 recalls spoken words. Keep focus on a lived moment; remove ambiguous different (different from partner or unusual?).",
+    "group": "session reflection",
+    "scores": [
+      8,
+      7,
+      9,
+      8,
+      8,
+      10,
+      8,
+      10,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "كل واحد يذكر لحظة حلوة عاشها في لعبنا الليلة ويقول وش خلاها مميزة له. حاولوا تختارون لحظتين مختلفتين.",
+        "en": "Each recall a lovely moment you experienced while playing tonight and explain what made it special. Try to choose two different moments."
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r12-t10-v1",
+    "decision": "REFINE",
+    "reason": "Joint future hope works as late close; Arabic أتمناه حنا الاثنين missing ل or restructuring, remedy grammatical snag.",
+    "group": "shared future",
+    "scores": [
+      8,
+      7,
+      8,
+      6,
+      8,
+      10,
+      10,
+      10,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "كمّلوا لبعض: «أكثر شي أتمناه لنا في السنين الجاية هو…».",
+        "en": "Take turns finishing: “One thing I really hope for us in the years ahead is…”"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r12-t11-v3",
+    "decision": "KEEP",
+    "reason": "Specific words that stayed with the listener provide distinct answer/action versus 88 broad moment. Partial overlap: retains fresh session-specific feedback.",
+    "group": "session reflection",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r12-t13-v1",
+    "decision": "REFINE",
+    "reason": "Reaffirming reasons to choose partner can be meaningful though familiar; wording شريكك from one speaker versus tell each other. Use shared turn explicitly.",
+    "group": "relationship values",
+    "scores": [
+      8,
+      7,
+      9,
+      8,
+      9,
+      10,
+      9,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "كل واحد يقول للثاني وش يخليه يختاره من جديد اليوم.",
+        "en": "Tell each other what makes you choose your partner all over again today."
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r12-t13-v3",
+    "decision": "KEEP",
+    "reason": "Mutually optional contact tied to specific first shared memory. Explicit consent and stage fit; no change.",
+    "group": "affection rituals",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r12-t5-v1",
+    "decision": "KEEP",
+    "reason": "Actually selecting an object creates shared playful output, not merely recalling tonight; distinctive end card.",
+    "group": "session keepsake",
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      9,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t1-v1",
+    "decision": "KEEP",
+    "reason": "Compare two first impressions is accessible but early-memory theme contributes to recall-heavy opening.",
+    "group": "first impressions",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t10-v2",
+    "decision": "REFINE",
+    "reason": "Partially confirmed with 102: childhood leisure answers can overlap. Distinct place focus warrants keep; use description of place itself as primary prompt, not go-to activity alone.",
+    "group": "childhood place",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      8,
+      9,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "كل واحد يوصف للثاني مكان من طفولته: كيف كان شكله ووش كان يحب يسوي هناك؟",
+        "en": "Each describe a place from your childhood: what was it like, and what did you love doing there?"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t12-v1",
+    "decision": "KEEP",
+    "reason": "Specific sound is distinct from place or activity and can recall unshared family experiences.",
+    "group": "childhood senses",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t13-v2",
+    "decision": "REFINE",
+    "reason": "Inside word plus origin is playful; together instruction unclear because قولوا and الثاني conflict. Clarify one speaks and other completes.",
+    "group": "shared humor",
+    "scores": [
+      9,
+      9,
+      9,
+      8,
+      7,
+      10,
+      8,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يقول كلمة ما يفهم سالفتها إلا أنتم، والثاني يكمل كيف بدأت السالفة. بعدها بدّلوا.",
+        "en": "One of you says a word only the two of you understand; your partner tells how the story started. Then switch."
+      }
+    },
+    "afterScores": [
+      9,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t13-v3",
+    "decision": "KEEP",
+    "reason": "Past curiosity versus later answer distinct from initial visible feature; discovery arc can surface unexpected detail.",
+    "group": "first impressions",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t14-v2",
+    "decision": "KEEP",
+    "reason": "An unseen detail from same photo invites two perspectives and complementary memory; strong concrete anchor.",
+    "group": "photo memories",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t2-v1",
+    "decision": "KEEP",
+    "reason": "An observed preference enables partner to expand; similar to guessing but no scores/options, with a cooperative discovery angle.",
+    "group": "personal preferences",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t2-v2",
+    "decision": "KEEP",
+    "reason": "Refreshing current good news supports repeated play and uplifting opening; modest originality.",
+    "group": "recent news",
+    "scores": [
+      8,
+      6,
+      8,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      6,
+      8,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t3-v2",
+    "decision": "REFINE",
+    "reason": "Partial confirmation with 95: this asks favorite holiday activity, not a visited place. Still useful, but title أيام الإجازة less specifically childhood; clarify title only.",
+    "group": "childhood activity",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "إجازات الطفولة",
+        "en": "Childhood holidays"
+      }
+    },
+    "afterScores": [
+      7,
+      6,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t4-v1",
+    "decision": "KEEP",
+    "reason": "Unplanned past success differs from new venue or small escape; the home alternative opens answer space.",
+    "group": "outings",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t4-v2",
+    "decision": "KEEP",
+    "reason": "Cooking mishap invites humor and actual personal story, not taste. Good fallback even before marriage.",
+    "group": "funny food stories",
+    "scores": [
+      8,
+      8,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      9,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t5-v2",
+    "decision": "KEEP",
+    "reason": "Specific first-call detail is intimate but fixed memory decreases replay; light stage suitable and not same as first impression.",
+    "group": "first impressions",
+    "scores": [
+      7,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      7,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t5-v3",
+    "decision": "KEEP",
+    "reason": "Early funny incident promotes shared laughter; overlaps recent funny story only in theme.",
+    "group": "shared humor",
+    "scores": [
+      8,
+      7,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t6-v2",
+    "decision": "KEEP",
+    "reason": "Food-specific sensory childhood memory adds family history, distinct from childhood sound.",
+    "group": "childhood senses",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t7-v2",
+    "decision": "KEEP",
+    "reason": "Reveals present relaxation preference through a liked detail, distinct from childhood locale or shared outing.",
+    "group": "personal places",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t7-v3",
+    "decision": "KEEP",
+    "reason": "Personal value assigned to ordinary object can uncover surprising story; not same as choosing new session memento.",
+    "group": "meaningful objects",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r2-t8-v1",
+    "decision": "REFINE",
+    "reason": "Concrete acting interaction is lively, but does not state who guesses. The partner should identify the order; no options added.",
+    "group": "silent food play",
+    "scores": [
+      8,
+      8,
+      9,
+      9,
+      7,
+      10,
+      8,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يمثّل طلب الثاني المعتاد من المطعم بدون ما يقول اسم الأكلة، والثاني يخمّنها. بعدها بدّلوا.",
+        "en": "Act out your partner’s usual restaurant order without naming the dish and let them guess it. Then switch."
+      }
+    },
+    "afterScores": [
+      9,
+      8,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t10-v1",
+    "decision": "REFINE",
+    "reason": "Specific shared challenge succeeded together; gendered فخور and awkward ضبطناه depending on event. Neutral wording still about shared pride.",
+    "group": "shared teamwork",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      9,
+      10,
+      9,
+      7,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش موقف تعاونّا فيه وكان إنجاز نفتخر فيه؟",
+        "en": "What did we handle together that made you proud of us?"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      10,
+      10,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t10-v3",
+    "decision": "REFINE",
+    "reason": "Evaluating a shared decision differs from teamwork success. Duplicate title 111; clearly identify decision concept.",
+    "group": "shared decisions",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      8,
+      10,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "قرار جمعنا",
+        "en": "A choice we made together"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t11-v2",
+    "decision": "KEEP",
+    "reason": "Past schedule adjustment that mattered is narrower than generic support, may prompt appreciation; stage 2 valid.",
+    "group": "shared effort",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t12-v1",
+    "decision": "KEEP",
+    "reason": "Asks about specific successful check-in, actionable preference; stage two appropriate despite reflective tone.",
+    "group": "emotional communication",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t12-v2",
+    "decision": "KEEP",
+    "reason": "Specific gesture remembered strongly likely overlaps meaningful gestures but spontaneous surprise theme worth retaining; replay limited.",
+    "group": "shared surprises",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t13-v3",
+    "decision": "KEEP",
+    "reason": "Missing photo prompt imagines a not-photographed early moment, distinct from details in existing photograph.",
+    "group": "photo memories",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t14-v1",
+    "decision": "REFINE",
+    "reason": "Tests continuity through change, different from daily favorite time. Shared heading 118 masks distinct focus.",
+    "group": "daily rituals",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      8,
+      9,
+      10,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "عادة ما تغيّرت",
+        "en": "A habit that stayed"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t14-v3",
+    "decision": "REFINE",
+    "reason": "Reinterpreting past memory with time differs from enduring habit; title needs to identify memory not continuity in general.",
+    "group": "evolving memories",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      8,
+      9,
+      10,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "ذكرى كبر معناها",
+        "en": "A memory that means more now"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t2-v1",
+    "decision": "REFINE",
+    "reason": "Partially confirmed overlap with story-r3-t4-v3: concrete care behavior can be same as gift-worthy gesture; both answer scopes differ (ongoing care versus value of gesture). Together prompt gendered مهتم; make reciprocal explicit.",
+    "group": "care gestures",
+    "scores": [
+      8,
+      6,
+      8,
+      8,
+      8,
+      10,
+      9,
+      7,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "كل واحد يقول للثاني وش أكثر شي يسويه ويخلّيه يحس باهتمامه.",
+        "en": "Tell each other what your partner does that makes you feel most cared for."
+      }
+    },
+    "afterScores": [
+      8,
+      6,
+      8,
+      9,
+      10,
+      10,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t2-v3",
+    "decision": "REFINE",
+    "reason": "Partially confirmed overlap with story-r3-t9-v1: short outing detail can come from same experience as desired replay, but one asks detail and the other future outing. Title currently claims unexpected outing that prompt does not require.",
+    "group": "outing memories",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      8,
+      9,
+      10,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "تفصيل من مشوارنا",
+        "en": "A little detail from our outing"
+      }
+    },
+    "afterScores": [
+      7,
+      6,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t3-v1",
+    "decision": "KEEP",
+    "reason": "يطلق فكرة جديدة قابلة للتغيير في كل جلسة، خفيف ومباشر ومشترك.",
+    "group": "تجارب مستقبلية",
+    "scores": [
+      8,
+      6,
+      7,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      6,
+      7,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t3-v3",
+    "decision": "KEEP",
+    "reason": "اختيار احتفال بسيط يبرز نجاحاً مشتركاً بدل السؤال عن أكبر إنجاز؛ ذكرى محددة رغم محدودية إعادة اللعب.",
+    "group": "ذكرى إنجاز",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      8,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t4-v3",
+    "decision": "KEEP",
+    "reason": "مع 119 تقارب جزئي: هنا قيمة اللفتة مقابل هدية، وهناك إحساس بالاهتمام؛ قد تتطابق الإجابة. راجع المجموعة قبل استبدال جوهري.",
+    "group": "لفتات الاهتمام",
+    "scores": [
+      7,
+      5,
+      8,
+      9,
+      10,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      7,
+      5,
+      8,
+      9,
+      10,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t5-v2",
+    "decision": "REFINE",
+    "reason": "تراكم عبارتي «قلتَه» و«فرحت يوم دريت» يفترض جنساً ويفرض قراءة طويلة. يُبقي اختيار شيء من بداية التعارف أسعد الطرف الآخر تذكّره.",
+    "group": "تفاصيل التعارف",
+    "scores": [
+      7,
+      7,
+      7,
+      6,
+      7,
+      8,
+      8,
+      6,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش شي عنك فرّحك يوم دريت إني للحين أذكره من أول تعارفنا؟",
+        "en": "What did you share with me when we first met that made you happy when you realized I still remembered it?"
+      }
+    },
+    "afterScores": [
+      7,
+      7,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t6-v1",
+    "decision": "KEEP",
+    "reason": "يستدعي أول لحظة عفوية، وليس حدثاً رومانسياً بالضرورة؛ قريب من بطاقة السكوت لكن النتيجة أوسع.",
+    "group": "بدايات الألفة",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      8,
+      9,
+      8,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      8,
+      9,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t7-v1",
+    "decision": "KEEP",
+    "reason": "المكان نفسه يصبح موضوع السالفة، بخلاف تفاصيل مشوار؛ يحمل ذاكرة حقيقية لكن يعود غالباً لنفس المكان.",
+    "group": "مكان وذكرى",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t8-v3",
+    "decision": "KEEP",
+    "reason": "يستخرج دليلاً على معرفة الشريك بذوق الطرف الآخر؛ ذكرى اختيار عملي لا مجرد مجاملة.",
+    "group": "فهم الذوق",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t9-v1",
+    "decision": "KEEP",
+    "reason": "التقارب مع story-r3-t2-v3 مؤكد جزئياً: هنا إعادة جو طلعة كاملة وهناك تفصيل بعينه. قد يختاران الطلعة نفسها؛ ليس تطابقاً حتمياً.",
+    "group": "خروج وذكريات",
+    "scores": [
+      7,
+      5,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      7,
+      5,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t9-v2",
+    "decision": "KEEP",
+    "reason": "النكهة رابط حسي يفتح ذكرى مختلفة عن سؤال المكان أو الإنجاز، ووجود بديل الشراب يوسّع الاختيار.",
+    "group": "ذاكرة حسية",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r3-t9-v3",
+    "decision": "KEEP",
+    "reason": "يسأل عن اكتشاف صفة في الشريك تحديداً من تجربة مشتركة؛ يختلف عن اكتشاف الشخص لنفسه.",
+    "group": "اكتشاف الشريك",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r4-t14-v1",
+    "decision": "REFINE",
+    "reason": "صيغة «كنت فاهمه غلط ... نفسك» مذكر في بطاقة معاً. المزاح عن التوقعات الشخصية مناسب دون لوم الطرف الآخر.",
+    "group": "مواقف الزواج الطريفة",
+    "scores": [
+      8,
+      8,
+      9,
+      7,
+      8,
+      9,
+      9,
+      6,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "كل واحد يقول وش كان عنده من فكرة غلط عن الزواج وصار يضحك عليها الحين.",
+        "en": "Each share something you got wrong about married life that you can laugh about now."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r4-t4-v3",
+    "decision": "REFINE",
+    "reason": "«كل واحد ... وهو صغير» مقبولة نحوياً، لكن «وش تغيّر في ذوقه» عام، والمقصود حس الدعابة تحديداً كما في الإنجليزية.",
+    "group": "فكاهة الطفولة",
+    "scores": [
+      8,
+      7,
+      8,
+      7,
+      7,
+      9,
+      9,
+      9,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "سولفوا عن شي كان يضحككم بطفولتكم. وش تغيّر في الأشياء اللي تضحككم الحين؟",
+        "en": "Tell each other what made you laugh as a child. What's changed about the things that make you laugh now?"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r4-t6-v3",
+    "decision": "KEEP",
+    "reason": "يعطي فرصة لإظهار جانب خفيف كان مخفياً، مختلف عن استرجاع نكتة طفولة ومناسب للمرحلة.",
+    "group": "طبع طريف",
+    "scores": [
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r4-t7-v2",
+    "decision": "KEEP",
+    "reason": "مألوفة وقليلة إعادة اللعب، لكنها ذكرى موحدة يسهل البدء بها دون إحراج.",
+    "group": "ذكرى وجبة أولى",
+    "scores": [
+      7,
+      5,
+      7,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      7,
+      5,
+      7,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t10-v2",
+    "decision": "KEEP",
+    "reason": "تجربة غير معتادة تُستخدم لفهم الذات لا لمجرد وصف أحداثها؛ مغاير لاكتشاف صفة الشريك في 130.",
+    "group": "اكتشاف الذات",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t12-v3",
+    "decision": "KEEP",
+    "reason": "إعادة الجملة بعينها تركز على الكلمات، بخلاف سؤال موقف الدعم العام، لكن اختيار الذكرى قد يكرر موقفاً واحداً.",
+    "group": "مساندة بالكلام",
+    "scores": [
+      8,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      8,
+      10
+    ],
+    "afterScores": [
+      8,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t14-v1",
+    "decision": "KEEP",
+    "reason": "الموقف يثبت صفة يقدّرها الشريك، يعطي تغذية عاطفية ملموسة بدل سلسلة مجاملات عامة.",
+    "group": "تقدير صفة",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t14-v2",
+    "decision": "KEEP",
+    "reason": "العادات اليومية التي انتقلت بين الزوجين موضوع مغاير للتقدير والامتنان؛ إجابات كثيرة ممكنة.",
+    "group": "تعلم متبادل",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t14-v3",
+    "decision": "KEEP",
+    "reason": "تحديد موقف قريب يعطي مساحة لإجابات حديثة، إلا أنه قريب من بطاقتي تقدير الصفة ومساندة الشريك ضمن عائلة الامتنان.",
+    "group": "امتنان قريب",
+    "scores": [
+      8,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t2-v1",
+    "decision": "KEEP",
+    "reason": "يناقش أثر المساندة الفعلي ويختلف عن استرجاع كلمة بعينها؛ قد يتقاطع مع الامتنان القريب.",
+    "group": "دعم عملي",
+    "scores": [
+      8,
+      6,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      6,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t2-v3",
+    "decision": "KEEP",
+    "reason": "يلاحظ عملاً متكرراً غير مقدر، مختلف عن الشكر على مفاجأة؛ قليل التحضير ويمكن إعادة اللعب.",
+    "group": "امتنان يومي",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t3-v2",
+    "decision": "KEEP",
+    "reason": "قصة اكتشاف نية طيبة بعد مرور وقت لها عنصر مفاجأة وتفسير، أكثر أصالة من مجرد سؤال أفضل لفتة.",
+    "group": "إعادة فهم لفتة",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t4-v1",
+    "decision": "REFINE",
+    "reason": "الفكرة قوية لإعادة اللعب، والجزء التفاعلي سؤال متابعة. العنوان يصف سالفة مفضلة بينما المطلوب اهتمام متجدد.",
+    "group": "اهتمامات حالية",
+    "scores": [
+      9,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "title": {
+        "ar": "وش شاغل بالنا",
+        "en": "What we're into lately"
+      }
+    },
+    "afterScores": [
+      9,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t4-v2",
+    "decision": "KEEP",
+    "reason": "تقارب حقيقي مع story-r5-t8-v3: الطرف الآخر تحمس بسبب شيء من الشريك. هنا محور انتقال الحماس إلى التجربة، والتداخل ملحوظ. أوصي بإبقاء هذه الأقوى، واستبدال الثانية بعد تحقق الترحيل.",
+    "group": "حماس ينتقل",
+    "scores": [
+      8,
+      5,
+      8,
+      9,
+      9,
+      9,
+      9,
+      8,
+      10
+    ],
+    "afterScores": [
+      8,
+      5,
+      8,
+      9,
+      9,
+      9,
+      9,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t7-v3",
+    "decision": "KEEP",
+    "reason": "محاكاة خفيفة مبنية على تلميحات حول تفضيل الشريك، لا تحتاج خيارات شاشة أو جواباً محفوظاً، وإعادة اللعب واسعة.",
+    "group": "تخمين شفهي",
+    "scores": [
+      9,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t8-v1",
+    "decision": "KEEP",
+    "reason": "التركيز شكر مفاجأة سابقة يختلف عن عمل يومي وعن كشف كواليس مفاجأة؛ لكنه يقع في عائلة الذكريات والامتنان الكثيفة.",
+    "group": "مفاجأة محل تقدير",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      7,
+      6,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t8-v2",
+    "decision": "KEEP",
+    "reason": "تفاعل استماع ثنائي يبرز اختلاف التفاصيل بلا تصحيح؛ أكثر قابلية لإنتاج لحظة جديدة من استذكار أحادي.",
+    "group": "ذكرى بمنظورين",
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      9,
+      9,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r5-t8-v3",
+    "decision": "REFINE",
+    "reason": "تداخل قوي مع story-r5-t4-v2، غالباً الفكرة نفسها والحماس نفسه. أوصي باستبدال جوهري بعد ضمان المعرف والترحيل؛ عدم تنفيذ هنا حفاظاً على الجلسات. | Critical review: specify the idea itself (including untried ideas), not shared enthusiasm to try something; near overlap remains monitored.",
+    "group": "حماس ينتقل",
+    "scores": [
+      6,
+      4,
+      6,
+      9,
+      9,
+      8,
+      9,
+      8,
+      10
+    ],
+    "afterScores": [
+      6,
+      5,
+      6,
+      9,
+      10,
+      8,
+      9,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش فكرة مني عجبتك من أول ما سمعتها، حتى لو ما جربناها؟ وش اللي شدّك فيها؟",
+        "en": "Which idea of mine did you like as soon as you heard it, even if we never tried it? What appealed to you about it?"
+      }
+    }
+  },
+  {
+    "id": "story-r5-t9-v2",
+    "decision": "REFINE",
+    "reason": "«متى تذكرت لك موعد مهم» عبارة مرتبكة؛ صقل يحفظ تذكّر موعد مهم بعينه بدل الاهتمام المجرد. | Critical review: shortened/clarified the proposed wording while preserving the interaction.",
+    "group": "تذكر موعد",
+    "scores": [
+      7,
+      6,
+      7,
+      6,
+      7,
+      9,
+      9,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش موعد مهم لك فرحت يوم دريت إني ما نسيته؟ سولف لي عن يومها.",
+        "en": "Which important date of yours were you happy I remembered? Tell me about that day."
+      }
+    },
+    "afterScores": [
+      7,
+      6,
+      7,
+      8,
+      9,
+      9,
+      9,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r6-t1-v1",
+    "decision": "KEEP",
+    "reason": "دور الزوج محدد بوضوح، السؤال عن اكتشاف حديث يستطيع تغييره في كل جلسة ولا يتطلب اعترافاً حساساً.",
+    "group": "اكتشاف الذات الحالي",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r6-t1-v2",
+    "decision": "KEEP",
+    "reason": "دور الزوجة وصيغة خطابها متطابقتان، فرصة مدح الذات من دون مقارنة أو قياس العلاقة.",
+    "group": "قرار وفخر",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r6-t14-v3",
+    "decision": "KEEP",
+    "reason": "يفتح تفصيلاً جديداً حتى بعد سنين، ولا يطلب سراً بالإكراه؛ عبارة «ودك» تحفظ الاختيار.",
+    "group": "شيء مجهول",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r6-t6-v1",
+    "decision": "REFINE",
+    "reason": "صيغة «متحمس له» مذكر مع دور either. نقل الحماس إلى عبارة غير محددة جنساً يحفظ الهدف الصغير الحالي. | Critical review: shortened/clarified the proposed wording while preserving the interaction.",
+    "group": "طموح شخصي",
+    "scores": [
+      8,
+      6,
+      8,
+      7,
+      9,
+      9,
+      9,
+      7,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش هدف صغير هالفترة يحمّسك، وودك تسولف لي عنه؟",
+        "en": "What small goal are you excited about lately that you’d like to tell me about?"
+      }
+    },
+    "afterScores": [
+      8,
+      6,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r6-t9-v2",
+    "decision": "KEEP",
+    "reason": "يولد تصرفاً مستقبلياً ملموساً في ظرف غياب الشريك؛ مختلف عن التذكر رغم اشتراك الدعم.",
+    "group": "مساندة عن بعد",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t10-v2",
+    "decision": "REFINE",
+    "reason": "مشكلة مؤكدة: «يخلي تمشيتنا تحسها موعد» تركيب مرتبك يفترض أن المشية تحس. صقل سعودي مع حفظ موعد المشي.",
+    "group": "موعد بسيط",
+    "scores": [
+      7,
+      7,
+      8,
+      5,
+      6,
+      9,
+      9,
+      7,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش تفصيل يحوّل تمشيتنا العادية لموعد رومانسي؟",
+        "en": "What little detail would turn our usual walk into a romantic date?"
+      }
+    },
+    "afterScores": [
+      7,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t12-v1",
+    "decision": "KEEP",
+    "reason": "المطلوب مدحة محفوظة بالذات، بخلاف وقت سماع أحبك؛ قد يتقاطع مع الذكرى الأولى للمدح وليس مطابقاً.",
+    "group": "مجاملة قديمة",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t13-v2",
+    "decision": "KEEP",
+    "reason": "يسأل عن تغير التفضيل لا عن إعادة جملة تاريخية؛ مناسب لسنوات زواج طويلة والمرحلة الرومانسية.",
+    "group": "تغير تفضيل الغزل",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t13-v3",
+    "decision": "KEEP",
+    "reason": "صيغة «تحب تسمع» مذكر مع either، والنص يمكن أن يعبر عن التوقيت المحبب دون فعل مخاطب. | Critical review: Original is conversational; «أحلى وقع» is less Saudi and more literary.",
+    "group": "توقيت كلمة حب",
+    "scores": [
+      7,
+      6,
+      8,
+      8,
+      9,
+      9,
+      9,
+      7,
+      10
+    ],
+    "afterScores": [
+      7,
+      6,
+      8,
+      8,
+      9,
+      9,
+      9,
+      7,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t14-v2",
+    "decision": "KEEP",
+    "reason": "«للحين تنجذب لي» مذكر ويحمل إيحاء اختبار لاستمرار الانجذاب. نفس الحدث القريب للتعبير عن الانجذاب بصيغة أخف. | Critical review: Original preserves individual attraction rather than implying a shared feeling; do not dilute it.",
+    "group": "انجذاب حديث",
+    "scores": [
+      7,
+      6,
+      8,
+      7,
+      9,
+      9,
+      9,
+      7,
+      9
+    ],
+    "afterScores": [
+      7,
+      6,
+      8,
+      7,
+      9,
+      9,
+      9,
+      7,
+      9
+    ]
+  },
+  {
+    "id": "story-r7-t2-v2",
+    "decision": "KEEP",
+    "reason": "مجاملة ذوقية محددة قد تنتج معلومة جديدة؛ لا تقتضي تحركاً جسدياً ويختلف جوابها عن التقدير العام.",
+    "group": "ستايل وإعجاب",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t2-v3",
+    "decision": "REFINE",
+    "reason": "«حاضر معك فعلًا» مفرد مذكر وقد يختلط بالحضور المكاني؛ المطلوب تركيز الشريك الذهني والعاطفي.",
+    "group": "انتباه وحضور",
+    "scores": [
+      8,
+      6,
+      8,
+      7,
+      7,
+      9,
+      9,
+      7,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش موقف حسّيت فيه إن كل انتباهي كان لك؟ ووش اللي خلاه مختلف؟",
+        "en": "When did you feel you had my full attention, and what made that moment different?"
+      }
+    },
+    "afterScores": [
+      8,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t3-v1",
+    "decision": "KEEP",
+    "reason": "افتراض جديد يُنتج كلاماً آنياً بدل استرجاع ما قيل فعلاً؛ مناسب للتقارب وإعادة اللعب.",
+    "group": "محاكاة لقاء أول",
+    "scores": [
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t6-v3",
+    "decision": "KEEP",
+    "reason": "تحدي ثلاث تلميحات محدد؛ جواب المكان المستقبلي يميزه عن تخمين شيء يحبه الثاني أو استرجاع الطلعة.",
+    "group": "تخمين طلعة",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t8-v1",
+    "decision": "KEEP",
+    "reason": "يتيح ربط أغنية بالعلاقة من حيث معناها، مختلف عن استرجاع صوت لمشهد قديم؛ قد تكون الإجابات ثابتة لفترة.",
+    "group": "أغنية وعلاقة",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r7-t8-v3",
+    "decision": "KEEP",
+    "reason": "صوت بيئي يفتح مرحلة شخصية من الحياة، لا يشترط أغنية. قرب حسي من النكهة لكن ليس الفكرة نفسها.",
+    "group": "ذاكرة سمعية",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r8-t10-v2",
+    "decision": "KEEP",
+    "reason": "عدم تناسق المرحلة الرابعة مؤكد: مطعم وتوقع طلب نشاط خفيف أقرب للمرحلة الثانية. أوصي بمراجعة النقل بمحرك اللعب قبل تنفيذه. لا تغيير للمرحلة هنا. | Pacing trial: A light restaurant surprise and expectation belongs in shared discovery, not late romantic closeness. | Critical correction: rejected pacing shift after actual engine trials reduced paid session length; stage retained.",
+    "group": "فكاهة الطعام",
+    "scores": [
+      7,
+      7,
+      8,
+      8,
+      9,
+      4,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      7,
+      7,
+      8,
+      8,
+      9,
+      4,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r8-t3-v3",
+    "decision": "KEEP",
+    "reason": "سيناريو يومي قريب يجرب معرفة ذوق الشريك؛ التخمين شفهياً وإعادة اللعب حسب المزاج.",
+    "group": "تخمين فطور",
+    "scores": [
+      9,
+      7,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      7,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r8-t6-v1",
+    "decision": "KEEP",
+    "reason": "يحرك الخيال ويساعد على اختيار وجهة عملية بدلاً من استرجاع رحلة؛ إعلان بدورين متبادلين.",
+    "group": "تسويق مرح",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r8-t7-v1",
+    "decision": "KEEP",
+    "reason": "اختيار تفصيلين قابلين للتنفيذ يصنع خطة ثنائية لا مجرد تذكر أول موعد، مناسب لمرحلة تقارب.",
+    "group": "موعد معاد",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r8-t8-v1",
+    "decision": "REFINE",
+    "reason": "ملاحظة اللغة مؤكدة: «مكان جلسة» مبهمة، والإنجليزية picnic أدق من العربية. الصقل يطابق الكشتة المنزلية ويخلي التنفيذ اختيارياً.",
+    "group": "كشتة منزلية",
+    "scores": [
+      8,
+      8,
+      8,
+      7,
+      7,
+      8,
+      9,
+      10,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "إذا ودكم، سوّوا كشتة صغيرة في ركن بالبيت باستخدام الأشياء اللي عندكم.",
+        "en": "If you both feel like it, turn a corner at home into a little picnic spot using what you already have."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      8,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r8-t9-v1",
+    "decision": "KEEP",
+    "reason": "ثلاث تفاصيل حسية واضحة ومقارنة وجهتين مختلفتين؛ خيال عملي لا استذكار فعلي.",
+    "group": "سفر تخيلي حسي",
+    "scores": [
+      9,
+      8,
+      8,
+      9,
+      10,
+      8,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      8,
+      9,
+      10,
+      8,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t1-v2",
+    "decision": "KEEP",
+    "reason": "الزوجة محددة في الدور والصياغة، و«إذا ودك» تحفظ خيار قول الرسالة مع عدم الإرسال الفعلي.",
+    "group": "رسالة صوتية مفاجئة",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t10-v2",
+    "decision": "KEEP",
+    "reason": "اللحظة تبرز استعادة القرب بعد ظرف محدد، لا يطلب تبرير البعد؛ الإجابة قد تظل ثابتة حتى تتغير الظروف.",
+    "group": "عودة بعد انشغال",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t2-v2",
+    "decision": "KEEP",
+    "reason": "ابتكار إشارة ثنائية عملية؛ دور الزوجة مضبوط والمخرج قرار مشترك لا أحادي.",
+    "group": "إشارة خاصة",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t3-v2",
+    "decision": "KEEP",
+    "reason": "تحديد عبارة يستخدمها الزوج بالفعل وتمييز سبب حبها، والدور الأنثوي صحيح؛ يُشبه المجاملات لكن الجواب عادة لفظية لا مدحة.",
+    "group": "عبارة الزوج المحببة",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t5-v2",
+    "decision": "REFINE",
+    "reason": "تقارب جزئي مع بداية الألفة 125 لكن معيار السكوت أدق. يزيل «تقدر تسكت» المذكر في دور either.",
+    "group": "سكوت مريح",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      9,
+      9,
+      9,
+      7,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "متى كانت أول مرة صار فيها السكوت بيننا مريح وما فيه إحراج؟",
+        "en": "When was the first time silence between us felt comfortable instead of awkward?"
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      10,
+      9,
+      10,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t5-v3",
+    "decision": "KEEP",
+    "reason": "رد الفعل الذهني عند أول مدحة يختلف عن تذكر نص المدحة في 156، رغم إمكانية استدعاء الموقف نفسه.",
+    "group": "أول مدحة",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      7,
+      6,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t6-v3",
+    "decision": "KEEP",
+    "reason": "السؤال نفسه واضح عن بداية انتظار الرسائل. العنوان واسع «أنتظر أشوفك»، لكن المعرف محمي باختبار نص صريح؛ إبقاء النص والعنوان في هذه الجولة لتجنب تعديل المثال المحمي بلا داعٍ. | Critical review: Protected flagship stays verbatim; title discrepancy documented, no rewrite to bypass regression.",
+    "group": "انتظار الرسالة",
+    "scores": [
+      7,
+      6,
+      8,
+      9,
+      8,
+      9,
+      8,
+      9,
+      10
+    ],
+    "afterScores": [
+      7,
+      6,
+      8,
+      9,
+      8,
+      9,
+      8,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t7-v2",
+    "decision": "REFINE",
+    "reason": "المقصود تفاصيل مفاجأة مرتبة فعلاً؛ «وش صار من وراي» قد يوحي بإخفاء سلوك سلبي. صياغة كواليس التحضير تحافظ على المفاجأة.",
+    "group": "كواليس مفاجأة",
+    "scores": [
+      8,
+      8,
+      9,
+      8,
+      8,
+      9,
+      9,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "وش مفاجأة سويتها لي وفيها تفصيل حلو للحين ما أدري عنه؟ وش كواليسها؟",
+        "en": "Which surprise did you plan for me that has a lovely detail I still don't know? Tell me what went on behind the scenes."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      8,
+      10
+    ]
+  },
+  {
+    "id": "story-r9-t9-v1",
+    "decision": "KEEP",
+    "reason": "ملاحظة لا يلتقطها غير الشريك تمنح إحساساً خصوصياً وتختلف عن الستايل الظاهر أو عبارة حب.",
+    "group": "تفصيل خفي محبوب",
+    "scores": [
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10
+    ]
+  },
+  {
+    "id": "timed-003",
+    "decision": "KEEP",
+    "reason": "لعبة كوميدية واضحة من ثلاث محاولات تتبادل فيها الأدوار. تشترك مع mind-053 في طلب الطعام فقط؛ اختراع الأعذار لا يختبر التفضيل. مرحة للبدء وقابلة لتجديد الأعذار؛ العبارتان متكافئتان دون خيارات.",
+    "group": "طلب الطعام / ارتجال أعذار",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "timed-006",
+    "decision": "REFINE",
+    "reason": "تقاطع جزئي مع timed-043 في الجملة المألوفة، لكن اختبار حفظ الوجه الجاد والمحاكاة مختلف عن اختراع نهاية. توضيح التناوب وإضافة قيد التقليد اللطيف يحمي التفاعل دون تغيير التحدي. مرحلة أولى جيدة.",
+    "group": "محاكاة / تحدي الضحك",
+    "scores": [
+      9,
+      8,
+      9,
+      8,
+      8,
+      9,
+      9,
+      9,
+      8
+    ],
+    "edit": {
+      "text": {
+        "ar": "طالعوا بعض بجدية. كل واحد يقلّد بلطف طريقة الثاني وهو يقول جملة دايم يسمعها منه. مين يضحك أول؟",
+        "en": "Look at each other with a straight face. Take turns gently mimicking how your partner says a familiar line. Who laughs first?"
+      }
+    },
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "timed-009",
+    "decision": "KEEP",
+    "reason": "قيد الإيه واللا يجعل السؤال اليومي تحديًا حقيقيًا بنتائج تتغير كل يوم. عدد الأسئلة والتبديل واضحان باللغتين. آلية مستقلة مناسبة للافتتاحية المجانية.",
+    "group": "حوار تحت قيد لغوي",
+    "scores": [
+      9,
+      7,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      7,
+      8,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-013",
+    "decision": "KEEP",
+    "reason": "تمثيل مكالمة نسيان اسم غرض منزلي يسمح بارتجال شخصي. تخمين شفهي بلا خيارات أو أسرار مخزنة؛ يختلف عن وصف طبخة في timed-048 في المشهد ونوع الإجابة، لكن تجمعهما آلية الوصف.",
+    "group": "تخمين وصفي / مكالمة منزلية",
+    "scores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-014",
+    "decision": "REFINE",
+    "reason": "نقد اختيار مناسب لذوق الشريك تفاعل مفيد؛ يشبه إعلان story-r8-t6-v1 لكن المتكلم يختار منتجًا ويقيمه كناقد، لا يعلن مكانًا. عبارة اختر/شريكك مذكر بينما الدور either؛ صياغة اللاعب صاحب الدور محايدة وتوضح المقصود.",
+    "group": "عرض ذوق الشريك / نقد",
+    "scores": [
+      8,
+      7,
+      8,
+      7,
+      9,
+      9,
+      9,
+      6,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "اللي عليه الدور يختار أكلة أو كتاب أو أغنية على ذوق الطرف الثاني، ويمدح اختياره كأنه ناقد مشهور.",
+        "en": "Whoever has the turn picks a dish, book or song their partner would enjoy and praises the choice like a famous critic."
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "timed-015",
+    "decision": "REFINE",
+    "reason": "الفكرة تستثمر مبالغة محطة المشوار الواحد، تختلف عن أعذار العشاء رغم طابع الارتجال المشترك. عدد المحطات المذكور يحتمل الإجمالي أو الإضافات؛ ثبّت ثلاث محطات إضافية مع التبادل دون تغيير الآلية.",
+    "group": "ارتجال / مشوار يمتد",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      7,
+      9,
+      7,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يقول «بنمر مكان واحد بس»، والثاني يخترع ثلاث محطات زيادة، وحدة بعد وحدة. بعدها بدّلوا.",
+        "en": "One says, “Just one quick stop.” Their partner invents three more stops, one at a time. Then switch."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-021",
+    "decision": "REFINE",
+    "reason": "قلّدوا حماس بعض لشي تحبونه يحتمل أن المقلد يمثل حماسه هو. فصل المقلد والمخمّن صراحة يؤكد أن المقصود حماس الشريك، والتبادل واللطف يحميان اللعبة. تقارب مع timed-006 في المحاكاة لكن الجواب هنا تحديد الاهتمام.",
+    "group": "محاكاة اهتمام / تخمين",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      6,
+      8,
+      7,
+      7,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يقلّد بلطف طريقة حماس الثاني لشي يحبه، والثاني يخمّن وش الشي. بعدها بدّلوا.",
+        "en": "Take turns gently mimicking your partner’s excitement about something they love. Your partner guesses what it is."
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      8,
+      9,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "timed-023",
+    "decision": "REFINE",
+    "reason": "الغزل بقيد لغوي يميزها عن بطاقات الغزل الحرة في آخر السهرة. صيغة القيد الإنجليزية “love” أوسع من «أحبك»، و“gorgeous” لا تعادل «جميل» بدقة؛ وحّد القيد بترجمة محادثية تشمل صيغ المذكر والمؤنث.",
+    "group": "غزل تحت قيد لغوي",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      7,
+      10,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "تغزّلوا ببعض بدون كلمات «أحبك» و«حلو» و«جميل» أو صيغة منها. كل واحد يطلع بجملة من عنده.",
+        "en": "Flirt with each other without saying “I love you,” “cute” or “beautiful,” or a variation of those. Each come up with your own line."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "timed-025",
+    "decision": "REFINE",
+    "reason": "لقطة الجاهزية الوهمية مميزة بتفاعل النظرة وحدها، لكن جاهز مذكر في بطاقة للطرفين. اقتباس سعودي محايد يؤدي المفارقة نفسها؛ النص لا يتطلب لمسًا. المرحلة الثالثة أخف من موضوعات التدرج ونوصي بقياس أثر نقلها قبل أي تغيير.",
+    "group": "تمثيل / مفارقة الاستعداد",
+    "scores": [
+      8,
+      8,
+      9,
+      9,
+      9,
+      6,
+      9,
+      7,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يمثل إنه توّه يبدأ يتجهز للطلعة ويقول «والله إني خلصت!»، والثاني يرد عليه بنظرة بس. بعدها بدّلوا.",
+        "en": "One of you acts as though you have only just started getting ready and says, “I’m done, honestly!” Your partner answers with just a look. Then switch."
+      },
+      "title": {
+        "ar": "والله إني خلصت",
+        "en": "Done, honestly"
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      9,
+      9,
+      9,
+      6,
+      9,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "timed-032",
+    "decision": "REFINE",
+    "reason": "اختراع حركة مشتركة مع أغنية يحول التفاعل إلى عادة مرحة قابلة للتجديد. المحرك الأصلي يفرض الموافقة في iOS لهذا المعرّف؛ النص نفسه ينبغي ألا يفرض تجربتها. أبقِ الاختيار والتخطي واضحين.",
+    "group": "حركة مشتركة / موسيقى",
+    "scores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      8,
+      9,
+      10,
+      7
+    ],
+    "edit": {
+      "text": {
+        "ar": "اخترعوا حركة خفيفة تسوونها سوا إذا اشتغلت أغنية تحبونها. جربوها الحين إذا ودكم الاثنين.",
+        "en": "Make up a little move you could do together when a song you love comes on. Try it now if you both want to."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      8,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-042",
+    "decision": "REFINE",
+    "reason": "تخمين نهاية حادثة حقيقية يضيف آلية غير استرجاع الذكرى وحده؛ قد تتكرر النتائج عندما تنفد السوالف. وضّح من يكشف النهاية بعد التخمين. المرحلة الرابعة متأخرة للضحك الخفيف؛ لا ننقلها بلا قياس.",
+    "group": "حكاية / توقع النهاية",
+    "scores": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      6,
+      8,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يحكي بداية موقف طريف صار له فعلًا ويوقف قبل النهاية. الثاني يتوقع وش صار، وبعدها صاحب السالفة يقول النهاية الحقيقية. بدّلوا.",
+        "en": "One of you tells the start of a funny thing that really happened to them and stops before the ending. Their partner predicts what happened, then the storyteller reveals the real ending. Switch."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      6,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-043",
+    "decision": "REFINE",
+    "reason": "ملاحظة التقارب مع timed-006 مؤكدة جزئيًا: كلاهما يستدعي عبارة مألوفة، لكن المطلوب هنا تأليف نهاية لا التقليد أو ضبط الضحك. إبراز التوقف قبل النهاية والاختراع يفصل التجربتين. المرحلة الرابعة غير مبررة بالرومانسية وحدها؛ تبقى دون نقل حتى القياس.",
+    "group": "ارتجال / نهاية جملة",
+    "scores": [
+      8,
+      7,
+      8,
+      8,
+      8,
+      6,
+      9,
+      9,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يبدأ جملة دايم يسمعها من الثاني ويوقف قبل يكملها. الثاني يخترع لها نهاية جديدة تضحك. بعدها بدّلوا.",
+        "en": "One of you starts a line they often hear from their partner and stops before finishing. Their partner invents a funny new ending. Then switch."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      10,
+      6,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-045",
+    "decision": "REFINE",
+    "reason": "ملاحظة الوضوح مؤكدة: من يفتح هدية اختارها لشريكه؟ النص يقصد إظهار هدية متخيلة للشريك قبل محاكاة ردة فعله. تثبيت المشهد يزيل التردد ويحافظ على الصمت والتناوب دون لمس.",
+    "group": "تمثيل صامت / هدية",
+    "scores": [
+      8,
+      7,
+      8,
+      7,
+      6,
+      7,
+      7,
+      8,
+      10
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يمثل إنه يورّي الثاني هدية اختارها له، كأنه يفك تغليفها قدامه. والثاني يمثل ردة فعله. كل هذا بدون كلام، وبعدها بدّلوا.",
+        "en": "One of you mimes showing your partner a gift you picked for them, as if unwrapping it in front of them. Their partner acts out their reaction. No talking, then switch."
+      }
+    },
+    "afterScores": [
+      8,
+      7,
+      8,
+      9,
+      9,
+      7,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-048",
+    "decision": "KEEP",
+    "reason": "وصف طريقة الطبخ يؤدي إلى تخمين أكلة واحدة، يختلف عن تمثيل طلب الشريك في story-r2-t8-v1. سهل وواضح ومتبادل، وإن كان يعتمد آلية تخمين الوصف الموجودة في timed-013. لا خيارات واجهة.",
+    "group": "تخمين وصفي / طبخ",
+    "scores": [
+      8,
+      6,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      8,
+      6,
+      8,
+      9,
+      10,
+      9,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-056",
+    "decision": "KEEP",
+    "reason": "ختام مميز لأنه يعود إلى الجلسة الحالية وليس ذكرى قديمة؛ النتيجة تتغير مع كل جلسة. خطر محدود إن لم يضحك الزوجان في الجلسة، لكن لا نوسع المعنى دون حاجة؛ التخطي متاح.",
+    "group": "ختام / إعادة لقطة الجلسة",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-extra-001",
+    "decision": "KEEP",
+    "reason": "محاكمة خيالية لأكل الحلى استمرار لعب أدوار واضح وغير متكلف. يتقاطع موضوعيًا مع afterhours-044 في آخر قطعة، إلا أن النتيجة دفاع كوميدي وحكم بدل إعطاء الحلى بجملة غزل. اختلاف حقيقي.",
+    "group": "ارتجال / قضية آخر حلى",
+    "scores": [
+      9,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      9,
+      9,
+      9,
+      10,
+      10,
+      9,
+      10,
+      10
+    ]
+  },
+  {
+    "id": "timed-extra-014",
+    "decision": "REFINE",
+    "reason": "المؤثرات الصوتية تجعلها لعبة مشتركة مميزة، لكن «دخلته للبيت يوم يوصل طلب الأكل» يخلط بين الوصول للبيت ووصول الطلب. صياغة تصرّح بمحاكاة دخول اللاعب للبيت وتزامنه مع وصول الطلب؛ الإنجليزي صار أوضح.",
+    "group": "تمثيل / مؤثرات صوتية",
+    "scores": [
+      8,
+      8,
+      8,
+      7,
+      6,
+      6,
+      8,
+      8,
+      9
+    ],
+    "edit": {
+      "text": {
+        "ar": "واحد يمثل كيف يدخل البيت وقت وصول طلب الأكل، والثاني يسوي المؤثرات الصوتية للمشهد. بعدها بدّلوا.",
+        "en": "One of you acts out walking into the house as the food delivery arrives, while the other creates the sound effects for the scene. Then switch."
+      }
+    },
+    "afterScores": [
+      8,
+      8,
+      8,
+      9,
+      9,
+      6,
+      9,
+      10,
+      9
+    ]
+  },
+  {
+    "id": "timed-extra-018",
+    "decision": "KEEP",
+    "reason": "إكمال مشهد منزلي متكرر من نقطة توقف مفاجئة يسمح بارتجال جديد ويشمل الزوجين. لا تكرار مباشر مع timed-043 لأنه مشهد تمثيلي كامل، لا جملة واحدة. المرحلة الرابعة خفيفة؛ لا تغيير تصنيف دون اختبار.",
+    "group": "تمثيل / إكمال مشهد",
+    "scores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      6,
+      9,
+      10,
+      10
+    ],
+    "afterScores": [
+      9,
+      8,
+      9,
+      9,
+      10,
+      6,
+      9,
+      10,
+      10
+    ]
+  }
+]

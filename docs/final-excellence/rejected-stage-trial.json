@@ -1,0 +1,303 @@
+{
+  "fullTrial": [
+    {
+      "level": 1,
+      "mean_before": 76.2,
+      "mean_trial": 70.2,
+      "min_delta": -6
+    },
+    {
+      "level": 2,
+      "mean_before": 92.8,
+      "mean_trial": 90.8,
+      "min_delta": -2
+    },
+    {
+      "level": 3,
+      "mean_before": 118.26666666666667,
+      "mean_trial": 119.33333333333333,
+      "min_delta": 0
+    },
+    {
+      "level": 4,
+      "mean_before": 96.46666666666667,
+      "mean_trial": 94.66666666666667,
+      "min_delta": -76
+    },
+    {
+      "level": 5,
+      "mean_before": 120.26666666666667,
+      "mean_trial": 109.33333333333333,
+      "min_delta": -78
+    }
+  ],
+  "subsetSearchTop15": [
+    {
+      "ids": [],
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 0,
+      "fullLoss": 0,
+      "min": 0,
+      "later": 0
+    },
+    {
+      "ids": [
+        "mind-027"
+      ],
+      "levels": [
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 15,
+      "fullLoss": 0,
+      "min": -1,
+      "later": 60
+    },
+    {
+      "ids": [
+        "mind-037"
+      ],
+      "levels": [
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 15,
+      "fullLoss": 0,
+      "min": -1,
+      "later": 60
+    },
+    {
+      "ids": [
+        "mind-056"
+      ],
+      "levels": [
+        -1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 15,
+      "fullLoss": 0,
+      "min": -1,
+      "later": 60
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-037"
+      ],
+      "levels": [
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 30,
+      "fullLoss": 0,
+      "min": -2,
+      "later": 120
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-056"
+      ],
+      "levels": [
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 30,
+      "fullLoss": 0,
+      "min": -2,
+      "later": 120
+    },
+    {
+      "ids": [
+        "mind-037",
+        "mind-056"
+      ],
+      "levels": [
+        -2,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 30,
+      "fullLoss": 0,
+      "min": -2,
+      "later": 120
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-037",
+        "mind-056"
+      ],
+      "levels": [
+        -3,
+        0,
+        0,
+        0,
+        0
+      ],
+      "loss": 45,
+      "fullLoss": 0,
+      "min": -3,
+      "later": 180
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-037",
+        "mind-043",
+        "mind-049",
+        "mind-056"
+      ],
+      "levels": [
+        -5,
+        -2,
+        -0.13333333333333333,
+        0,
+        -2.8
+      ],
+      "loss": 149,
+      "fullLoss": 42,
+      "min": -42,
+      "later": 270
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-037",
+        "mind-043",
+        "mind-056",
+        "mind-extra-014"
+      ],
+      "levels": [
+        -5,
+        -2,
+        -0.13333333333333333,
+        0,
+        -2.8
+      ],
+      "loss": 149,
+      "fullLoss": 42,
+      "min": -42,
+      "later": 270
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-037",
+        "mind-049",
+        "mind-056",
+        "mind-extra-014"
+      ],
+      "levels": [
+        -5,
+        -2,
+        -0.13333333333333333,
+        0,
+        -2.8
+      ],
+      "loss": 149,
+      "fullLoss": 42,
+      "min": -42,
+      "later": 270
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-037",
+        "mind-043",
+        "mind-056"
+      ],
+      "levels": [
+        -4,
+        -1,
+        -0.06666666666666667,
+        0,
+        -2.933333333333333
+      ],
+      "loss": 120,
+      "fullLoss": 44,
+      "min": -44,
+      "later": 225
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-037",
+        "mind-049",
+        "mind-056"
+      ],
+      "levels": [
+        -4,
+        -1,
+        -0.06666666666666667,
+        0,
+        -2.933333333333333
+      ],
+      "loss": 120,
+      "fullLoss": 44,
+      "min": -44,
+      "later": 225
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-037",
+        "mind-056",
+        "mind-extra-014"
+      ],
+      "levels": [
+        -4,
+        -1,
+        -0.06666666666666667,
+        0,
+        -2.933333333333333
+      ],
+      "loss": 120,
+      "fullLoss": 44,
+      "min": -44,
+      "later": 225
+    },
+    {
+      "ids": [
+        "mind-027",
+        "mind-043",
+        "mind-049"
+      ],
+      "levels": [
+        -3,
+        -2,
+        -0.13333333333333333,
+        0,
+        -2.933333333333333
+      ],
+      "loss": 121,
+      "fullLoss": 44,
+      "min": -44,
+      "later": 150
+    }
+  ],
+  "decision": "No stage shifts: zero shifts was the only zero-loss candidate in sorted results. Full trial 300/300 completed but the content allocation regressed."
+}

@@ -6,6 +6,7 @@ import {games} from '../web/catalog.mjs';
 import {createSession,transition,publicView,serializeSession,restoreSession} from '../core/game-engine.mjs';
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const rendered=read('../content/presentation-library.json');
+const premiumSnapshot=read('../docs/final-excellence/baseline-catalog.json');
 const review=read('../content/presentation-review.json');
 const baseline=read('../content/archive/wifee-547-before-premium.json');
 const premium=read('../content/premium-refinement.json');
@@ -36,7 +37,7 @@ test('editorial decisions remove their targets and keep the stronger counterpart
     const card=baseline.find(c=>c.id===id);assert.ok(card,id);
     assert.deepEqual(card.text,edit.text,id);
     const live=rendered.find(c=>c.id===id);
-    if(live)assert.deepEqual(live.text,edits[id]?.text??edit.text,id);
+    if(live)assert.deepEqual(premiumSnapshot.find(c=>c.id===id).text,edits[id]?.text??edit.text,id);
     else assert.equal(premium.decisions.find(d=>d.id===id)?.action,'retire',id);
   }
   assert.ok(rendered.some(c=>c.text.ar.includes('بيننا')),'Natural uses of بيننا remain');
