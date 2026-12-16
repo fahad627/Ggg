@@ -64,7 +64,6 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
         case .afterhours: return "moon.stars"
         }
     }
-    var isFree: Bool { self == .mind || self == .unspoken }
     var collectsPair: Bool { [.mind, .sync, .lines, .moments, .messages].contains(self) }
 }
 
@@ -85,6 +84,7 @@ struct LibraryCard: Codable, Identifiable, Equatable {
     var duration: Int?
     var tags: [String]
     var role: String
+    // Legacy shared-catalog / saved-session field. Never gates iOS access.
     var premium: Bool
     var intro: Bool? = nil
 }
@@ -199,7 +199,7 @@ struct ProductEvent: Codable {
     var at: Date
     var game: NativeGame?
     var stage: Int?
-    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "session_fun_high", "session_fun_neutral", "session_fun_low", "achievement_unlocked", "paywall_viewed", "purchase_started", "purchase_completed", "purchase_cancelled", "purchase_restored"]
+    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "session_fun_high", "session_fun_neutral", "session_fun_low", "achievement_unlocked"]
 }
 
 enum WeeklyInvitation {
@@ -1539,7 +1539,8 @@ enum NativeRules {
         "afterhours-018", "afterhours-019"
     ]
 
-    static func isPreviewCard(_ card: LibraryCard) -> Bool {
+    // Historical web-catalog parity only; not an iOS entitlement.
+    static func legacyWebPreviewCard(_ card: LibraryCard) -> Bool {
         switch card.game {
         case "story": return !card.premium && card.stage == 1
         case "mind", "timed", "afterhours": return previewIDs.contains(card.id) || additionalCards.contains { $0.id == card.id && !$0.premium }
@@ -1554,9 +1555,8 @@ enum NativeRules {
             (card.game == "timed" && ["timed-018", "timed-032", "timed-033", "timed-053"].contains(card.id))
     }
 
-    static func canResume(_ session: NativeSession, unlocked: Bool) -> Bool {
-        NativeGame.activeGames.contains(session.game) &&
-            (unlocked || (session.cards.allSatisfy(isPreviewCard) && (session.reserve ?? []).allSatisfy(isPreviewCard)))
+    static func canResume(_ session: NativeSession) -> Bool {
+        NativeGame.activeGames.contains(session.game)
     }
 
     static func dailySession(settings: PlayerSettings, library: [LibraryCard], date: Date = Date()) -> NativeSession? {
@@ -1565,7 +1565,7 @@ enum NativeRules {
         for offset in 0..<rotation.count {
             let game = rotation[((day % rotation.count + rotation.count) % rotation.count + offset) % rotation.count]
             var eligible = library.filter {
-                $0.game == game.rawValue && isPreviewCard($0) &&
+                $0.game == game.rawValue &&
                 ($0.age == 0 || $0.age == settings.relationshipAge) &&
                 $0.stage <= settings.effectiveLevel && !$0.tags.contains(where: settings.excludedTags.contains)
             }.sorted { $0.id < $1.id }
@@ -1578,7 +1578,7 @@ enum NativeRules {
             let cycle = Int(floor(Double(day) / Double(rotation.count)))
             let pick = ((cycle % eligible.count) + eligible.count) % eligible.count
             var session = NativeSession(game: game, settings: settings, cards: [eligible[pick]])
-            // Daily challenge is one fixed prompt; it never unlocks paid content.
+            // Daily challenge is one fixed prompt.
             session.reserve = [eligible[pick]]
             session.dailyKey = DailyInvitation.key(at: date)
             return session
@@ -1626,9 +1626,8 @@ enum NativeRules {
         let index = WeeklyInvitation.index(at: date)
         for offset in 0..<rotation.count {
             let game = rotation[(index + offset) % rotation.count]
-            // A short free session: keep the weekly spotlight within the user's chosen ceiling.
-            // At most three stages can be represented in the free pool.
-            if var session = makeSession(game: game, settings: short, library: library, history: history, unlocked: false) {
+            // A short session within the user's chosen ceiling.
+            if var session = makeSession(game: game, settings: short, library: library, history: history) {
                 session.weeklyKey = WeeklyInvitation.key(at: date)
                 return session
             }
@@ -1731,12 +1730,11 @@ enum NativeRules {
         }
     }
 
-    private static func playableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], unlocked: Bool) -> [LibraryCard] {
-        guard unlocked || NativeGame.activeGames.contains(game) || game.isFree else { return [] }
+    private static func playableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard]) -> [LibraryCard] {
         return library.filter {
             $0.game == game.rawValue && ($0.age == 0 || $0.age == settings.relationshipAge) &&
             !$0.tags.contains(where: settings.excludedTags.contains) &&
-            (unlocked || isPreviewCard($0)) && $0.stage <= settings.effectiveLevel
+            $0.stage <= settings.effectiveLevel
         }
     }
 
@@ -2463,11 +2461,11 @@ enum NativeRules {
         library.compactMap(presentationCard)
     }
 
-    static func makeCombinedSession(settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool, shuffle: ([LibraryCard]) -> [LibraryCard] = { $0.shuffled() }) -> NativeSession? {
+    static func makeCombinedSession(settings: PlayerSettings, library: [LibraryCard], history: [String], shuffle: ([LibraryCard]) -> [LibraryCard] = { $0.shuffled() }) -> NativeSession? {
         let pool = presentationLibrary(library)
-        guard var session = makeSession(game: .story, settings: settings, library: pool, history: history, unlocked: unlocked, shuffle: shuffle) else { return nil }
-        let extras = playableCards(game: .mind, settings: settings, library: pool, unlocked: unlocked) +
-                     playableCards(game: .timed, settings: settings, library: pool, unlocked: unlocked)
+        guard var session = makeSession(game: .story, settings: settings, library: pool, history: history, shuffle: shuffle) else { return nil }
+        let extras = playableCards(game: .mind, settings: settings, library: pool) +
+                     playableCards(game: .timed, settings: settings, library: pool)
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         var used = Set(session.cards.map(\.id))
         var sourceCounts: [String: Int] = [:]
@@ -2489,13 +2487,13 @@ enum NativeRules {
         return session
     }
 
-    static func hasPlayableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], unlocked: Bool) -> Bool {
-        !playableCards(game: game, settings: settings, library: library, unlocked: unlocked).isEmpty
+    static func hasPlayableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard]) -> Bool {
+        !playableCards(game: game, settings: settings, library: library).isEmpty
     }
 
-    static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool, shuffle: ([LibraryCard]) -> [LibraryCard] = { $0.shuffled() }) -> NativeSession? {
+    static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], shuffle: ([LibraryCard]) -> [LibraryCard] = { $0.shuffled() }) -> NativeSession? {
         let age = settings.relationshipAge
-        let cards = playableCards(game: game, settings: settings, library: library, unlocked: unlocked)
+        let cards = playableCards(game: game, settings: settings, library: library)
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         let preferred = Set(settings.preferredTags)
         let recentIdeas = Set(history.suffix(30).map(conceptID))

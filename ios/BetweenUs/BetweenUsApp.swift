@@ -23,7 +23,6 @@ struct WorldButton: ButtonStyle {
 
 struct BetweenUsRoot: View {
     @StateObject private var model = AppModel()
-    @StateObject private var storefront = Storefront()
     @AppStorage("baynana-language") private var languageCode = Language.initial.rawValue
     @Environment(\.scenePhase) private var scenePhase
     @State private var tab = 0
@@ -35,8 +34,6 @@ struct BetweenUsRoot: View {
     @State private var eraseConfirmation = false
     @State private var historyConfirmation = false
     @State private var resumeMessage = false
-    @State private var starting = false
-    @State private var paywall = false
     @State private var custom = false
     @State private var about = false
     @State private var legalDocument: NativeLegalDocument?
@@ -76,30 +73,28 @@ struct BetweenUsRoot: View {
         .alert(t("ما قدرنا نفتح الجلسة", "Could not open the session"), isPresented: $resumeMessage) {
             Button(t("تمام", "OK"), role: .cancel) {}
         } message: {
-            Text(t("تأكدوا من تفضيلات المحتوى أو من استحقاق النسخة الكاملة. الجلسة المحفوظة ما انحذفت.", "Check your content preferences or full-access entitlement. Your saved session has not been deleted."))
+            Text(t("تأكدوا من تفضيلات المحتوى. الجلسة المحفوظة ما انحذفت.", "Check your content preferences. Your saved session has not been deleted."))
         }
         .confirmationDialog(t("حذف بيانات اللعب من هذا الجهاز؟", "Delete all play data on this device?"), isPresented: $eraseConfirmation, titleVisibility: .visible) {
             Button(t("حذف جميع بيانات اللعب", "Delete all play data"), role: .destructive) { model.eraseAll() }
             Button(t("إلغاء", "Cancel"), role: .cancel) {}
         } message: {
-            Text(t("تنحذف الجلسة والأسماء والبطاقات الخاصة والسجل. مشتريات Apple تبقى قابلة للاستعادة.", "This deletes the session, names, custom cards and history. Apple purchases remain restorable."))
+            Text(t("تنحذف الجلسة والأسماء والبطاقات الخاصة والسجل.", "This deletes the session, names, custom cards and history."))
         }
         .confirmationDialog(t("مسح سجل البطاقات؟", "Clear card history?"), isPresented: $historyConfirmation) {
             Button(t("مسح السجل", "Clear history"), role: .destructive) { model.clearHistory() }
             Button(t("إلغاء", "Cancel"), role: .cancel) {}
         }
-        .sheet(isPresented: $paywall) { PurchaseSheet(storefront: storefront, library: model.library, language: language).onAppear { model.log("paywall_viewed") } }
         .sheet(isPresented: $about) { AboutBetweenUs(language: language) }
         .sheet(isPresented: $custom) { CustomCardSheet(model: model, language: language) }
         .sheet(item: $legalDocument) { LegalDocumentSheet(document: $0, language: language) }
         .fullScreenCover(isPresented: $model.showSession) {
             ZStack {
-                NativeSessionView(model: model, storefront: storefront, language: language)
+                NativeSessionView(model: model, language: language)
                     .environment(\.layoutDirection, language == .ar ? .rightToLeft : .leftToRight)
             }
         }
         .task {
-            storefront.recordEvent = { name in model.log(name) }
             model.log("app_opened")
             syncAmbience()
         }
@@ -107,10 +102,6 @@ struct BetweenUsRoot: View {
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { model.persist() }
             syncAmbience()
-        }
-        .onChange(of: storefront.unlocked) { _, unlocked in
-            if storefront.entitlementsReady && model.showSession, let session = model.archive.session,
-               !NativeRules.canResume(session, unlocked: unlocked) { model.pause() }
         }
     }
 
@@ -152,7 +143,7 @@ struct BetweenUsRoot: View {
                             .frame(minHeight: 180)
                             .clipShape(RoundedRectangle(cornerRadius: 34))
                             .overlay(alignment: .bottomLeading) {
-                                Text(storefront.unlocked ? t("مفتوحة بالكامل", "Full access") : t("تجربة مجانية", "Free to try"))
+                                Text(t("كل البطاقات معكم", "All cards included"))
                                     .font(.subheadline.weight(.medium))
                                     .foregroundStyle(Color.cream)
                                     .padding(.horizontal, 12)
@@ -167,7 +158,7 @@ struct BetweenUsRoot: View {
                             Spacer()
                             Text(t("جهاز واحد", "One phone"))
                         }.font(.caption).foregroundStyle(.secondary)
-                        Button(starting ? t("لحظة...", "One moment…") : t("يلا نلعب", "Let’s play")) { open(game) }.buttonStyle(WorldButton()).disabled(starting).accessibilityIdentifier("start-native-session")
+                        Button(t("يلا نلعب", "Let’s play")) { open(game) }.buttonStyle(WorldButton()).accessibilityIdentifier("start-native-session")
                     }
                     .padding(.horizontal, 22)
                     .padding(.top, 18)
@@ -184,13 +175,13 @@ struct BetweenUsRoot: View {
                 pendingDaily = true; pendingWeekly = false; pendingGame = nil
                 requestStart()
             } label: {
-                Label(model.archive.completedDailyKey == DailyInvitation.key() ? t("تحدي اليوم · تم", "Today’s challenge · Done") : t("مفاجأة اليوم · مجانية", "Today’s surprise · Free"), systemImage: "gift")
+                Label(model.archive.completedDailyKey == DailyInvitation.key() ? t("تحدي اليوم · تم", "Today’s challenge · Done") : t("مفاجأة اليوم", "Today’s surprise"), systemImage: "gift")
             }.font(.subheadline.weight(.semibold)).padding(.horizontal, 22).frame(minHeight: 44)
             Button {
                 pendingWeekly = true; pendingDaily = false; pendingGame = nil
                 requestStart()
             } label: {
-                Label(model.archive.completedWeeklyKey == WeeklyInvitation.key() ? t("جلسة الأسبوع · تم", "Weekly session · Done") : t("جلسة الأسبوع · مجانية قصيرة", "Weekly session · Free and short"), systemImage: "sparkles")
+                Label(model.archive.completedWeeklyKey == WeeklyInvitation.key() ? t("جلسة الأسبوع · تم", "Weekly session · Done") : t("جلسة الأسبوع · قصيرة", "Weekly session · Short"), systemImage: "sparkles")
             }.font(.subheadline).padding(.horizontal, 22).frame(minHeight: 44)
         }
     }
@@ -256,11 +247,6 @@ struct BetweenUsRoot: View {
                     TopicSettings(model: model, language: language)
                 }
             }
-            Section(t("النسخة الكاملة", "Full access")) {
-                Button(storefront.unlocked ? t("النسخة الكاملة مفتوحة", "Full access is unlocked") : t("اكتشفوا النسخة الكاملة", "Explore full access")) { paywall = true }
-                Button(t("استعادة المشتريات", "Restore purchases")) { Task { await storefront.restore() } }.disabled(storefront.busy)
-                if let message = storefront.message(language) { Text(message).font(.footnote) }
-            }
             Section(t("الخصوصية", "Privacy")) {
                 Toggle(t("ملاحظات التجربة الاختيارية", "Optional playtest feedback"), isOn: Binding(get: { model.archive.settings.analyticsEnabled == true }, set: { model.analyticsConsent($0) }))
                 Text(t("عند التفعيل، نحفظ أوقات اللعب والتخطي وتقييم المتعة على جهازكم فقط، بدون الأسماء أو الإجابات. ما ينرسل شيء تلقائيًا.", "When enabled, play times, skips and fun ratings stay on this device, without names or answers. Nothing is sent automatically.")).font(.footnote).foregroundStyle(.secondary)
@@ -319,13 +305,11 @@ struct BetweenUsRoot: View {
     }
 
     private func requestStart() {
-        guard !starting else { return }
         if let session = model.archive.session, !session.isFinished { replaceSession = true }
         else { startPending() }
     }
 
     private func startPending() {
-        guard !starting else { return }
         let daily = pendingDaily
         let weekly = pendingWeekly
         let game = pendingGame
@@ -339,28 +323,15 @@ struct BetweenUsRoot: View {
             model.startDaily(presented: true)
             if !model.showSession { resumeMessage = true }
         } else if let game {
-            starting = true
-            Task {
-                if !storefront.entitlementsReady { await storefront.refreshEntitlements() }
-                defer { starting = false }
-                guard scenePhase == .active else { return }
-                model.start(game, unlocked: storefront.unlocked, presented: true)
-                if !model.showSession { resumeMessage = true }
-            }
+            guard scenePhase == .active else { return }
+            model.start(game, presented: true)
+            if !model.showSession { resumeMessage = true }
         }
     }
 
     private func resumeSaved() {
-        guard !starting, let session = model.archive.session else { return }
-        if model.resume(unlocked: storefront.unlocked) { return }
-        guard NativeGame.activeGames.contains(session.game) else { resumeMessage = true; return }
-        starting = true
-        Task {
-            await storefront.refreshEntitlements()
-            defer { starting = false }
-            guard scenePhase == .active else { return }
-            if !model.resume(unlocked: storefront.unlocked) { paywall = true }
-        }
+        guard model.archive.session != nil, scenePhase == .active else { return }
+        if !model.resume() { resumeMessage = true }
     }
     private func t(_ ar: String, _ en: String) -> String { language.text(ar, en) }
     private func setting<Value>(_ keyPath: WritableKeyPath<PlayerSettings, Value>) -> Binding<Value> {
@@ -414,7 +385,7 @@ struct AboutBetweenUs: View {
                     Text(t("أنتم أدرى بعلاقتكم", "You know your relationship best")).font(.title2.bold())
                     Text(t("اللعبة للترفيه وليست علاجًا أو اختبارًا للتوافق. النقاط تعني نتيجة التخمين داخل اللعبة فقط. تقدرون تتجاوزون أي بطاقة، وتوقفون متى ما ودكم. وايفي تطبيق مستقل، ولا يدّعي اعتماد المؤلفين أو المعاهد المذكورة.", "This is entertainment, not therapy or a compatibility test. Scores reflect in-game guesses only. Skip any card or stop whenever you wish. WIFEE is independent and does not claim endorsement by the authors or organizations mentioned."))
                     Text(t("جربوا قبل ما تشترون", "Try before you buy")).font(.title2.bold())
-                    Text(t("التجربتين فيها محتوى مجاني. الشراء مرة واحدة يفتح محتوى سوا وآخر السهرة كامل، بدون اشتراك.", "Both experiences include free content. One purchase unlocks Together and After Hours, with no subscription."))
+                    Text(t("وايفي تطبيق مدفوع مرة واحدة من App Store. سوا وآخر السهرة وكل البطاقات متاحة بدون شراء إضافي أو اشتراك.", "WIFEE is purchased once on the App Store. Together, After Hours and all cards are included, with no in-app purchases or subscriptions."))
                     Button(t("يلا نلعب", "Let’s play")) { dismiss() }.buttonStyle(WorldButton())
                 }.padding(24)
             }

@@ -1,5 +1,4 @@
 import XCTest
-import StoreKitTest
 import AVFoundation
 @testable import BetweenUs
 
@@ -8,7 +7,7 @@ final class BetweenUsTests: XCTestCase {
         var settings = PlayerSettings()
         settings.level = 5
         settings.partnerLevel = 2
-        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: NativeRules.library(), history: [], unlocked: true))
+        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: NativeRules.library(), history: []))
         XCTAssertTrue(session.cards.allSatisfy { $0.stage <= 2 })
         XCTAssertEqual(session.cards.first?.kind, "choice")
     }
@@ -16,7 +15,7 @@ final class BetweenUsTests: XCTestCase {
     @MainActor
     func testStoryChoiceIsSharedAndAdvancesWithoutHandoff() throws {
         let model = AppModel(persistLocally: false)
-        model.start(.story, unlocked: true)
+        model.start(.story)
         XCTAssertEqual(model.archive.session?.phase, "prompt")
         XCTAssertEqual(model.archive.session?.card?.kind, "choice")
         model.answer("a")
@@ -30,7 +29,7 @@ final class BetweenUsTests: XCTestCase {
     @MainActor
     func testLegacyStoryPathResumesWithoutSelectionOrSkipping() throws {
         let model = AppModel(persistLocally: false)
-        model.start(.story, unlocked: true)
+        model.start(.story)
         model.archive.session?.phase = "path"
         let id = model.archive.session?.card?.id
         let index = model.archive.session?.index
@@ -47,14 +46,14 @@ final class BetweenUsTests: XCTestCase {
         let curated = NativeRules.presentationLibrary(library)
         XCTAssertTrue(curated.allSatisfy { $0.game == "mind" || ($0.options == nil && $0.kind != "choice") })
         XCTAssertTrue(curated.allSatisfy { !NativeRules.retiredPresentationIDs.contains($0.id) })
-        let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: PlayerSettings(), library: library, history: [], unlocked: true))
+        let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: PlayerSettings(), library: library, history: []))
         XCTAssertTrue(NativeRules.valid(session))
         XCTAssertEqual(session.cards.first?.game, "story")
         XCTAssertTrue(session.cards.contains { $0.game == "mind" })
         XCTAssertTrue(session.cards.contains { $0.game == "timed" })
         XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
         let model = AppModel(persistLocally: false)
-        model.start(.story, unlocked: true, presented: true)
+        model.start(.story, presented: true)
         XCTAssertEqual(model.archive.session?.combinedJourney, true)
         var guesses = 0
         for _ in 0..<100 {
@@ -83,27 +82,21 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(model.archive.session?.completed, model.archive.session?.cards.count)
     }
 
-    func testCuratedSessionsRespectBothLimitsAndFreeEntitlement() throws {
+    func testCuratedSessionsRespectBothLimits() throws {
         let library = try NativeRules.library()
         let curated = NativeRules.presentationLibrary(library)
         for age in 1...5 {
             for level in 1...5 {
-                for unlocked in [false, true] {
-                    var settings = PlayerSettings()
-                    settings.relationshipAge = age
-                    settings.partnerLevel = level
-                    let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: library, history: [], unlocked: unlocked))
-                    XCTAssertTrue(NativeRules.valid(session))
-                    XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
-                    XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
-                    XCTAssertTrue(session.cards.allSatisfy { curated.contains($0) })
-                    XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
-                    if !unlocked {
-                        XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard))
-                        XCTAssertTrue((session.reserve ?? []).allSatisfy(NativeRules.isPreviewCard))
-                        XCTAssertTrue(NativeRules.canResume(session, unlocked: false))
-                    }
-                }
+                var settings = PlayerSettings()
+                settings.relationshipAge = age
+                settings.partnerLevel = level
+                let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: library, history: []))
+                XCTAssertTrue(NativeRules.valid(session))
+                XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+                XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
+                XCTAssertTrue(session.cards.allSatisfy { curated.contains($0) })
+                XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+
             }
         }
     }
@@ -120,7 +113,7 @@ final class BetweenUsTests: XCTestCase {
         saved.phase = "guess"
         saved.answers = ["husband": "a"]
         model.archive.session = saved
-        XCTAssertTrue(model.resume(unlocked: true))
+        XCTAssertTrue(model.resume())
         let restored = try XCTUnwrap(model.archive.session)
         XCTAssertEqual(restored.card?.id, retained.id)
         XCTAssertTrue(restored.answers.isEmpty)
@@ -137,11 +130,11 @@ final class BetweenUsTests: XCTestCase {
             model.startDaily(date: date, presented: true)
             let daily = try XCTUnwrap(model.archive.session)
             XCTAssertTrue(NativeGame.presentedGames.contains(daily.game))
-            XCTAssertTrue(daily.cards.allSatisfy { curatedIDs.contains($0.id) && NativeRules.isPreviewCard($0) })
+            XCTAssertTrue(daily.cards.allSatisfy { curatedIDs.contains($0.id) })
             model.startWeekly(date: date, presented: true)
             let weekly = try XCTUnwrap(model.archive.session)
             XCTAssertTrue(NativeGame.presentedGames.contains(weekly.game))
-            XCTAssertTrue(weekly.cards.allSatisfy { curatedIDs.contains($0.id) && NativeRules.isPreviewCard($0) })
+            XCTAssertTrue(weekly.cards.allSatisfy { curatedIDs.contains($0.id) })
         }
     }
 
@@ -166,7 +159,7 @@ final class BetweenUsTests: XCTestCase {
         }
         XCTAssertEqual(cards.count, 726)
         XCTAssertEqual(Set(cards.map(\.id)).count, cards.count)
-        XCTAssertEqual(cards.filter(NativeRules.isPreviewCard).count, 158)
+        XCTAssertEqual(cards.filter(NativeRules.legacyWebPreviewCard).count, 158)
         for card in cards {
             XCTAssertFalse(card.title.ar.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, card.id)
             XCTAssertFalse(card.title.en.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, card.id)
@@ -240,19 +233,17 @@ final class BetweenUsTests: XCTestCase {
         settings.level = 1
         settings.partnerLevel = 1
         for game in NativeGame.activeGames {
-            for unlocked in [false, true] {
-                let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: library, history: [], unlocked: unlocked))
-                XCTAssertTrue(session.cards.allSatisfy { $0.stage == 1 })
-                if !unlocked { XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard)) }
-            }
+            let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: library, history: []))
+            XCTAssertTrue(session.cards.allSatisfy { $0.stage == 1 })
+
         }
     }
 
-    func testDailyRotationVisitsEachFreeMindCardBeforeRepeating() throws {
+    func testDailyRotationVisitsEachMindCardBeforeRepeating() throws {
         let library = try NativeRules.library()
         let start = Date(timeIntervalSince1970: 1_800_000_000)
         let settings = PlayerSettings()
-        let count = library.filter { $0.game == "mind" && NativeRules.isPreviewCard($0) }.count
+        let count = library.filter { $0.game == "mind" }.count
         let results = try (0..<(count * 4)).compactMap { offset -> String? in
             let day = start.addingTimeInterval(Double(offset) * 86400)
             let session = try XCTUnwrap(NativeRules.dailySession(settings: settings, library: library, date: day))
@@ -265,7 +256,7 @@ final class BetweenUsTests: XCTestCase {
     @MainActor
     func testEntirelySkippedSessionIsNotCountedAsCompletion() throws {
         let model = AppModel(persistLocally: false)
-        model.start(.story, unlocked: false)
+        model.start(.story)
         let total = try XCTUnwrap(model.archive.session?.cards.count)
         for _ in 0..<total { model.next(done: false) }
         XCTAssertTrue(model.archive.session?.isFinished == true)
@@ -303,7 +294,7 @@ final class BetweenUsTests: XCTestCase {
     func testBonusOffersTwoAdditionalTurnsOnlyOnce() throws {
         let model = AppModel(persistLocally: false)
         model.archive.settings.rounds = 4
-        model.start(.mind, unlocked: false)
+        model.start(.mind)
         for _ in 0..<4 {
             let option = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
             model.answer(option)
@@ -341,10 +332,10 @@ final class BetweenUsTests: XCTestCase {
         let pool = [oldest, middle, newest]
         let history = [oldest.id, middle.id, newest.id]
         for _ in 0..<10 {
-            let session = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: settings, library: pool, history: history, unlocked: true))
+            let session = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: settings, library: pool, history: history))
             XCTAssertEqual(session.cards.first?.id, oldest.id)
         }
-        let fresh = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: settings, library: pool, history: [oldest.id, middle.id], unlocked: true))
+        let fresh = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: settings, library: pool, history: [oldest.id, middle.id]))
         XCTAssertEqual(fresh.cards.first?.id, newest.id)
     }
 
@@ -362,49 +353,41 @@ final class BetweenUsTests: XCTestCase {
         let library = try NativeRules.library()
         var settings = PlayerSettings()
         settings.rounds = 10
-        for unlocked in [false, true] {
-            for _ in 0..<20 {
-                let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: library, history: [], unlocked: unlocked))
-                XCTAssertEqual(session.cards.count, 10)
-                XCTAssertEqual(session.cards.first?.intro, true)
-                XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
-                XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
-                XCTAssertTrue(session.cards.contains { $0.kind == "action" })
-                XCTAssertTrue(session.cards.contains { $0.kind == "question" })
-                if !unlocked {
-                    XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard))
-                }
-            }
+        for _ in 0..<20 {
+            let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: library, history: []))
+            XCTAssertEqual(session.cards.count, 10)
+            XCTAssertEqual(session.cards.first?.intro, true)
+            XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+            XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+            XCTAssertTrue(session.cards.contains { $0.kind == "action" })
+            XCTAssertTrue(session.cards.contains { $0.kind == "question" })
+
         }
     }
 
     func testStoryAvoidsSiblingVariantsWhenEnoughIdeasAreAvailable() throws {
         let library = try NativeRules.library()
-        for unlocked in [false, true] {
-            for _ in 0..<20 {
-                let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: library, history: [], unlocked: unlocked))
-                XCTAssertEqual(Set(session.cards.map(NativeRules.ideaFamily)).count, session.cards.count)
-            }
+        for _ in 0..<20 {
+            let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: library, history: []))
+            XCTAssertEqual(Set(session.cards.map(NativeRules.ideaFamily)).count, session.cards.count)
         }
     }
 
     func testGiftChoicesOfferDistinctRealStylesWhenAvailable() throws {
         let library = try NativeRules.library()
-        for unlocked in [false, true] {
-            let session = try XCTUnwrap(NativeRules.makeSession(game: .timed, settings: PlayerSettings(), library: library, history: [], unlocked: unlocked))
-            let choices = NativeRules.doorCards(session)
-            XCTAssertEqual(choices.count, 3)
-            XCTAssertEqual(Set(choices.map(NativeRules.giftStyle)).count, 3)
-            XCTAssertTrue(choices.allSatisfy { $0.stage == session.stage })
-            if !unlocked { XCTAssertTrue(choices.allSatisfy(NativeRules.isPreviewCard)) }
-        }
+        let session = try XCTUnwrap(NativeRules.makeSession(game: .timed, settings: PlayerSettings(), library: library, history: []))
+        let choices = NativeRules.doorCards(session)
+        XCTAssertEqual(choices.count, 3)
+        XCTAssertEqual(Set(choices.map(NativeRules.giftStyle)).count, 3)
+        XCTAssertTrue(choices.allSatisfy { $0.stage == session.stage })
+
     }
 
     @MainActor
     func testOpenedGiftCountAndStyleRemainStableUntilNextRound() throws {
         let model = AppModel(persistLocally: false)
         model.archive.settings.haptics = false
-        model.start(.timed, unlocked: false)
+        model.start(.timed)
         let before = try XCTUnwrap(model.archive.session)
         let offered = NativeRules.doorCards(before, history: model.archive.history)
         let index = try XCTUnwrap(offered.indices.last)
@@ -420,12 +403,12 @@ final class BetweenUsTests: XCTestCase {
         let library = try NativeRules.library()
         var settings = PlayerSettings()
         settings.level = 1
-        XCTAssertTrue(NativeRules.hasPlayableCards(game: .mind, settings: settings, library: library, unlocked: false))
+        XCTAssertTrue(NativeRules.hasPlayableCards(game: .mind, settings: settings, library: library))
         settings.excludedTags = Array(Set(library.filter { $0.game == "mind" }.flatMap(\.tags)))
-        XCTAssertFalse(NativeRules.hasPlayableCards(game: .mind, settings: settings, library: library, unlocked: false))
+        XCTAssertFalse(NativeRules.hasPlayableCards(game: .mind, settings: settings, library: library))
     }
 
-    func testLinkedStoryRoundRespectsStageHistoryAndFreeAccess() throws {
+    func testLinkedStoryRoundRespectsStageAndHistory() throws {
         let library = try NativeRules.library()
         let previous = try XCTUnwrap(library.first { $0.id == "story-r1-t1-v1" })
         let current = try XCTUnwrap(library.first { $0.id == "story-r2-t1-v1" })
@@ -436,7 +419,7 @@ final class BetweenUsTests: XCTestCase {
         NativeRules.linkNextRound(&session, previous: previous, history: [])
         XCTAssertEqual(session.card?.id, linked.id)
         XCTAssertNotNil(session.roundBridge)
-        XCTAssertTrue(NativeRules.canResume(session, unlocked: false))
+        XCTAssertTrue(NativeRules.canResume(session))
         session.cards[1] = current
         session.roundBridge = nil
         NativeRules.linkNextRound(&session, previous: previous, history: [linked.id])
@@ -447,7 +430,7 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(session.card?.id, current.id)
     }
 
-    func testWeeklySessionIsShortFreeAndHonorsContentCeiling() throws {
+    func testWeeklySessionIsShortAndHonorsContentCeiling() throws {
         let library = try NativeRules.library()
         var settings = PlayerSettings()
         settings.level = 1
@@ -458,7 +441,7 @@ final class BetweenUsTests: XCTestCase {
             let session = try XCTUnwrap(NativeRules.weeklySession(settings: settings, library: library, history: [], date: week))
             XCTAssertEqual(session.cards.count, 3)
             XCTAssertEqual(session.weeklyKey, WeeklyInvitation.key(at: week))
-            XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard))
+
             XCTAssertTrue(session.cards.allSatisfy { $0.stage <= 1 })
         }
         XCTAssertEqual(settings.rounds, 10)
@@ -536,11 +519,11 @@ final class BetweenUsTests: XCTestCase {
     func testFirstVisibleCardEventForDirectAndMysteryPlay() throws {
         let model = AppModel(persistLocally: false)
         model.analyticsConsent(true)
-        model.start(.story, unlocked: false)
+        model.start(.story)
         XCTAssertEqual(model.archive.events?.filter { $0.name == "first_reveal_completed" }.count, 1)
         model.next(done: true)
         XCTAssertEqual(model.archive.events?.filter { $0.name == "first_reveal_completed" }.count, 1)
-        model.start(.timed, unlocked: true)
+        model.start(.timed)
         XCTAssertEqual(model.archive.session?.phase, "doors")
         XCTAssertEqual(model.archive.events?.filter { $0.name == "first_reveal_completed" }.count, 1)
         model.door(0)
@@ -548,7 +531,7 @@ final class BetweenUsTests: XCTestCase {
         model.door(0)
         XCTAssertEqual(model.archive.events?.filter { $0.name == "first_reveal_completed" }.count, 2)
         model.analyticsConsent(false)
-        model.start(.mind, unlocked: false)
+        model.start(.mind)
         XCTAssertTrue(model.archive.events?.isEmpty == true)
     }
 
@@ -569,7 +552,7 @@ final class BetweenUsTests: XCTestCase {
     func testFunFeedbackIsOptInAndRecordedOnlyOnce() throws {
         let model = AppModel(persistLocally: false)
         model.archive.settings.rounds = 1
-        model.start(.mind, unlocked: false)
+        model.start(.mind)
         let option = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
         model.answer(option)
         model.revealMindChoice()
@@ -592,7 +575,7 @@ final class BetweenUsTests: XCTestCase {
         let model = AppModel(persistLocally: false)
         model.analyticsConsent(true)
         model.archive.settings.rounds = 1
-        model.start(.mind, unlocked: false)
+        model.start(.mind)
         let option = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
         model.answer(option)
         model.revealMindChoice()
@@ -608,15 +591,13 @@ final class BetweenUsTests: XCTestCase {
 
     func testMysteryBoxesStayWithinCurrentStage() throws {
         let library = try NativeRules.library()
-        for unlocked in [false, true] {
-            var session = try XCTUnwrap(NativeRules.makeSession(game: .timed, settings: PlayerSettings(), library: library, history: [], unlocked: unlocked))
-            while !session.isFinished {
-                let choices = NativeRules.doorCards(session)
-                XCTAssertFalse(choices.isEmpty)
-                XCTAssertTrue(choices.allSatisfy { $0.stage == session.stage })
-                if !unlocked { XCTAssertTrue(choices.allSatisfy(NativeRules.isPreviewCard)) }
-                session.index += 1
-            }
+        var session = try XCTUnwrap(NativeRules.makeSession(game: .timed, settings: PlayerSettings(), library: library, history: []))
+        while !session.isFinished {
+            let choices = NativeRules.doorCards(session)
+            XCTAssertFalse(choices.isEmpty)
+            XCTAssertTrue(choices.allSatisfy { $0.stage == session.stage })
+
+            session.index += 1
         }
     }
 
@@ -626,17 +607,12 @@ final class BetweenUsTests: XCTestCase {
             var settings = PlayerSettings()
             settings.relationshipAge = age
             for game in NativeGame.activeGames {
-                for unlocked in [false, true] {
-                    let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: library, history: [], unlocked: unlocked))
-                    XCTAssertFalse(session.cards.isEmpty)
-                    XCTAssertTrue(session.cards.allSatisfy { $0.age == 0 || $0.age == age })
-                    if !unlocked {
-                        XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard))
-                        XCTAssertTrue((session.reserve ?? []).allSatisfy(NativeRules.isPreviewCard))
-                    }
-                    if game == .story && unlocked {
-                        XCTAssertEqual(Set(session.cards.map(\.stage)), Set(1...5))
-                    }
+                let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: library, history: []))
+                XCTAssertFalse(session.cards.isEmpty)
+                XCTAssertTrue(session.cards.allSatisfy { $0.age == 0 || $0.age == age })
+
+                if game == .story {
+                    XCTAssertEqual(Set(session.cards.map(\.stage)), Set(1...5))
                 }
             }
         }
@@ -660,7 +636,7 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(session.card?.stage, repeated.stage)
     }
 
-    func testDailyChallengeIsStableFreeAndOneCard() throws {
+    func testDailyChallengeIsStableAndOneCard() throws {
         let library = try NativeRules.library()
         let date = Date(timeIntervalSince1970: 1_800_000_000)
         let first = try XCTUnwrap(NativeRules.dailySession(settings: PlayerSettings(), library: library, date: date))
@@ -668,8 +644,8 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(first.cards.count, 1)
         XCTAssertEqual(first.cards.first?.id, second.cards.first?.id)
         XCTAssertEqual(first.dailyKey, second.dailyKey)
-        XCTAssertTrue(first.cards.allSatisfy(NativeRules.isPreviewCard))
-        XCTAssertTrue(NativeRules.canResume(first, unlocked: false))
+
+        XCTAssertTrue(NativeRules.canResume(first))
         XCTAssertNotEqual(DailyInvitation.key(at: date), DailyInvitation.key(at: date.addingTimeInterval(86400)))
     }
 
@@ -677,7 +653,7 @@ final class BetweenUsTests: XCTestCase {
     func testIndividualGuessPointsAndAttemptsFollowGuessingPlayer() throws {
         let model = AppModel(persistLocally: false)
         model.archive.settings.haptics = false
-        model.start(.mind, unlocked: false)
+        model.start(.mind)
         XCTAssertEqual(model.archive.session?.firstRole, "husband")
         XCTAssertEqual(model.archive.session?.phase, "answer")
         let first = try XCTUnwrap(model.archive.session?.card?.options?.first?.id)
@@ -705,13 +681,21 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(model.archive.session?.guessPoints?["wife"], 1)
     }
 
-    func testSavedPaidSessionRequiresVerifiedAccess() throws {
-        let library = try NativeRules.library()
-        let paid = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: library, history: [], unlocked: true))
-        XCTAssertFalse(NativeRules.canResume(paid, unlocked: false))
-        XCTAssertTrue(NativeRules.canResume(paid, unlocked: true))
-        let preview = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: library, history: [], unlocked: false))
-        XCTAssertTrue(NativeRules.canResume(preview, unlocked: false))
+    @MainActor
+    func testPreviouslyRestrictedSavedSessionResumesWithoutPurchase() throws {
+        let model = AppModel(persistLocally: false)
+        let card = try XCTUnwrap(NativeRules.presentationLibrary(model.library).first { $0.premium && $0.game == "mind" })
+        var prior = NativeSession(game: .story, settings: PlayerSettings(), cards: [card])
+        prior.combinedJourney = true
+        prior.curatedPresentation = true
+        prior.reserve = [card]
+        prior.phase = "guess"
+        prior.answers = ["husband": "a"]
+        model.archive.session = try JSONDecoder().decode(NativeSession.self, from: JSONEncoder().encode(prior))
+        XCTAssertTrue(model.resume())
+        XCTAssertEqual(model.archive.session?.card?.id, card.id)
+        XCTAssertEqual(model.archive.session?.answers["husband"], "a")
+        XCTAssertEqual(model.archive.session?.id, prior.id)
     }
 
     @MainActor
@@ -741,7 +725,7 @@ final class BetweenUsTests: XCTestCase {
     func testEveryGameStartsHiddenWithoutRepeats() throws {
         let cards = try NativeRules.library()
         for game in NativeGame.allCases {
-            let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: PlayerSettings(), library: cards, history: [], unlocked: true))
+            let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: PlayerSettings(), library: cards, history: []))
             XCTAssertEqual(session.phase, "hidden")
             XCTAssertTrue(session.answers.isEmpty)
             XCTAssertTrue(NativeRules.valid(session))
@@ -750,24 +734,40 @@ final class BetweenUsTests: XCTestCase {
         }
     }
 
-    func testFreeStoryCannotLoadPaidIslands() throws {
-        let cards = try NativeRules.library()
-        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: cards, history: [], unlocked: false))
-        XCTAssertTrue(session.cards.allSatisfy { !$0.premium && $0.stage == 1 })
-        for game in NativeGame.activeGames {
-            let preview = try XCTUnwrap(NativeRules.makeSession(game: game, settings: PlayerSettings(), library: cards, history: [], unlocked: false))
-            XCTAssertTrue(preview.cards.allSatisfy(NativeRules.isPreviewCard))
-            XCTAssertTrue((preview.reserve ?? []).allSatisfy(NativeRules.isPreviewCard))
-            let fullCount = cards.filter { $0.game == game.rawValue }.count
-            let freeCount = cards.filter { $0.game == game.rawValue && NativeRules.isPreviewCard($0) }.count
-            XCTAssertGreaterThanOrEqual(freeCount, 10)
-            XCTAssertGreaterThan(fullCount, freeCount)
+    func testAll198PresentedCardsAreEligibleWithoutPurchase() throws {
+        let all = try NativeRules.library()
+        let curated = NativeRules.presentationLibrary(all)
+        XCTAssertEqual(curated.count, 198)
+        var covered = Set<String>()
+        for age in 1...5 {
+            var settings = PlayerSettings()
+            settings.relationshipAge = age
+            settings.level = 5
+            settings.partnerLevel = 5
+            let together = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: all, history: []))
+            let evening = try XCTUnwrap(NativeRules.makeSession(game: .afterhours, settings: settings, library: curated, history: []))
+            for session in [together, evening] {
+                XCTAssertTrue(NativeRules.canResume(session))
+                let pool = (session.reserve ?? []) + session.cards
+                XCTAssertTrue(pool.allSatisfy { $0.age == 0 || $0.age == age })
+                covered.formUnion(pool.map(\.id))
+            }
+        }
+        XCTAssertEqual(covered, Set(curated.map(\.id)))
+        for card in curated {
+            var settings = PlayerSettings()
+            settings.relationshipAge = card.age == 0 ? 1 : card.age
+            settings.level = 5
+            settings.partnerLevel = 5
+            let game = try XCTUnwrap(NativeGame(rawValue: card.game))
+            let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: [card], history: []))
+            XCTAssertEqual(session.card?.id, card.id)
         }
     }
 
     func testStoryMovesThroughAllFiveIslands() throws {
         let cards = try NativeRules.library()
-        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: cards, history: [], unlocked: true))
+        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: PlayerSettings(), library: cards, history: []))
         XCTAssertEqual(Set(session.cards.map(\.stage)), Set(1...5))
         XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
     }
@@ -776,13 +776,13 @@ final class BetweenUsTests: XCTestCase {
         let cards = try NativeRules.library()
         var settings = PlayerSettings()
         settings.excludedTags = ["romance", "closeness"]
-        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: cards, history: [], unlocked: true))
+        let session = try XCTUnwrap(NativeRules.makeSession(game: .story, settings: settings, library: cards, history: []))
         XCTAssertTrue(session.cards.allSatisfy { Set($0.tags).isDisjoint(with: settings.excludedTags) })
     }
 
     func testSessionRoundTripRetainsPrivateHandoffState() throws {
         let cards = try NativeRules.library()
-        var session = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: PlayerSettings(), library: cards, history: [], unlocked: true))
+        var session = try XCTUnwrap(NativeRules.makeSession(game: .mind, settings: PlayerSettings(), library: cards, history: []))
         session.answers["husband"] = "a"
         session.actor = "wife"
         let encoded = try JSONEncoder().encode(session)
@@ -814,23 +814,26 @@ final class BetweenUsTests: XCTestCase {
 
     @MainActor
     func testActiveGamesStartWithoutPhoneHandoff() throws {
-        for unlocked in [false, true] {
-            for game in NativeGame.activeGames {
-                let model = AppModel(persistLocally: false)
-                model.start(game, unlocked: unlocked)
-                let session = try XCTUnwrap(model.archive.session)
-                XCTAssertNotEqual(session.phase, "hidden", game.rawValue)
-                XCTAssertTrue(["prompt", "consent", "answer", "doors"].contains(session.phase))
-            }
+        for game in NativeGame.activeGames {
+            let model = AppModel(persistLocally: false)
+            model.start(game)
+            let session = try XCTUnwrap(model.archive.session)
+            XCTAssertNotEqual(session.phase, "hidden", game.rawValue)
+            XCTAssertTrue(["prompt", "consent", "answer", "doors"].contains(session.phase))
         }
     }
 
-    func testCustomCardCannotBypassPaidGameAccess() throws {
+    func testCustomAfterHoursCardNeedsNoPurchaseAndRespectsComfort() throws {
         let library = try NativeRules.library()
         var custom = try XCTUnwrap(library.first { $0.game == "afterhours" })
-        custom.id = "custom-unpaid-test"
-        custom.premium = false
-        XCTAssertNil(NativeRules.makeSession(game: .afterhours, settings: PlayerSettings(), library: [custom], history: [], unlocked: false))
+        custom.id = "custom-paid-app-test"
+        custom.stage = 3
+        custom.age = 0
+        var settings = PlayerSettings()
+        settings.level = 5
+        XCTAssertEqual(NativeRules.makeSession(game: .afterhours, settings: settings, library: [custom], history: [])?.card?.id, custom.id)
+        settings.level = 1
+        XCTAssertNil(NativeRules.makeSession(game: .afterhours, settings: settings, library: [custom], history: []))
     }
 
     func testProgressiveGamesHonorRequestedRoundCount() throws {
@@ -839,7 +842,7 @@ final class BetweenUsTests: XCTestCase {
             for count in [5, 10, 15, 20] {
                 var settings = PlayerSettings()
                 settings.rounds = count
-                let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: cards, history: [], unlocked: true))
+                let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: cards, history: []))
                 XCTAssertEqual(session.cards.count, count, "\(game): \(count) rounds")
                 XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
             }
@@ -854,7 +857,7 @@ final class BetweenUsTests: XCTestCase {
             model.archive.settings.durationMinutes = 0
             model.archive.settings.sound = false
             model.archive.settings.haptics = false
-            model.start(game, unlocked: true)
+            model.start(game)
             let count = try XCTUnwrap(model.archive.session).cards.count
             var steps = 0
             while let session = model.archive.session, !session.isFinished, steps < 150 {
@@ -910,84 +913,6 @@ final class BetweenUsTests: XCTestCase {
     }
 
     @MainActor
-    private func purchaseSession() throws -> SKTestSession {
-        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "BetweenUs", withExtension: "storekit"))
-        let session = try SKTestSession(contentsOf: url)
-        session.resetToDefaultState()
-        session.clearTransactions()
-        session.disableDialogs = true
-        return session
-    }
-
-    @MainActor
-    private func waitForStore(_ condition: @MainActor () -> Bool) async throws {
-        for _ in 0..<100 {
-            if condition() { return }
-            try await Task.sleep(for: .milliseconds(100))
-        }
-        XCTAssertTrue(condition(), "The StoreKit update did not arrive within ten seconds")
-    }
-
-    @MainActor
-    func testLocalStoreKitPurchaseRestoreAndRefund() async throws {
-        executionTimeAllowance = 60
-        let session = try purchaseSession()
-        defer { session.clearTransactions(); session.resetToDefaultState() }
-        let store = Storefront()
-        await store.load()
-        _ = try XCTUnwrap(store.fullProduct, "The local StoreKit product must load before this test continues")
-        XCTAssertFalse(store.unlocked)
-        await store.purchase()
-        XCTAssertTrue(store.unlocked)
-        XCTAssertNil(store.status)
-        let restored = Storefront()
-        await restored.load()
-        XCTAssertTrue(restored.unlocked)
-        await restored.restore()
-        XCTAssertEqual(restored.status, "restored")
-        let transaction = try XCTUnwrap(session.allTransactions().first)
-        try session.refundTransaction(identifier: transaction.identifier)
-        try await waitForStore { !store.unlocked && !restored.unlocked }
-    }
-
-    @MainActor
-    func testLocalStoreKitPendingApprovalClearsPendingMessage() async throws {
-        executionTimeAllowance = 60
-        let session = try purchaseSession()
-        defer { session.clearTransactions(); session.resetToDefaultState() }
-        session.askToBuyEnabled = true
-        let store = Storefront()
-        await store.load()
-        _ = try XCTUnwrap(store.fullProduct, "The local StoreKit product must load before this test continues")
-        await store.purchase()
-        XCTAssertFalse(store.unlocked)
-        XCTAssertEqual(store.status, "pending")
-        let pending = try XCTUnwrap(session.allTransactions().first)
-        try session.approveAskToBuyTransaction(identifier: pending.identifier)
-        try await waitForStore { store.unlocked && store.status == nil }
-    }
-
-    @MainActor
-    func testLocalStoreKitFailedAndCancelledPurchaseNeverUnlocks() async throws {
-        let session = try purchaseSession()
-        defer { session.clearTransactions(); session.resetToDefaultState() }
-        let store = Storefront()
-        await store.load()
-        _ = try XCTUnwrap(store.fullProduct)
-        try await session.setSimulatedError(.generic(.networkError(URLError(.notConnectedToInternet))), forAPI: .purchase)
-        await store.purchase()
-        XCTAssertFalse(store.unlocked)
-        XCTAssertFalse(store.busy)
-        XCTAssertEqual(store.status, "network")
-        try await session.setSimulatedError(.generic(.userCancelled), forAPI: .purchase)
-        await store.purchase()
-        XCTAssertFalse(store.unlocked)
-        XCTAssertFalse(store.busy)
-        XCTAssertEqual(store.status, "cancelled")
-        try await session.setSimulatedError(nil, forAPI: .purchase)
-    }
-
-    @MainActor
     func testAnalyticsOptInExportAndErasure() {
         let model = AppModel(persistLocally: false)
         model.log("app_opened")
@@ -1029,11 +954,11 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertNil(restored.music)
     }
 
-    func testPremiumCatalogCoverageConsentAndEntitlements() throws {
+    func testCompleteCatalogCoverageAndConsent() throws {
         let all = try NativeRules.library()
         let cards = NativeRules.presentationLibrary(all)
         XCTAssertEqual(cards.count, 198)
-        XCTAssertEqual(cards.filter(NativeRules.isPreviewCard).count, 70)
+        XCTAssertEqual(cards.filter(NativeRules.legacyWebPreviewCard).count, 70)
         XCTAssertEqual(cards.filter { $0.game == "afterhours" }.count, 18)
         XCTAssertEqual(cards.filter { $0.game == "mind" }.count, 44)
         XCTAssertEqual(cards.filter { $0.game == "timed" }.count, 18)
@@ -1043,15 +968,13 @@ final class BetweenUsTests: XCTestCase {
                 settings.relationshipAge = age
                 settings.level = level
                 settings.partnerLevel = level
-                for unlocked in [false, true] {
-                    let together = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: all, history: [], unlocked: unlocked))
-                    let evening = try XCTUnwrap(NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: [], unlocked: unlocked))
-                    for session in [together, evening] {
-                        XCTAssertTrue(NativeRules.valid(session))
-                        XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
-                        XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
-                        if !unlocked { XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard)) }
-                    }
+                let together = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: all, history: []))
+                let evening = try XCTUnwrap(NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: []))
+                for session in [together, evening] {
+                    XCTAssertTrue(NativeRules.valid(session))
+                    XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
+                    XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
+
                 }
             }
             for game in ["story", "afterhours"] {
@@ -1129,7 +1052,7 @@ final class BetweenUsTests: XCTestCase {
         }
         let all = try NativeRules.library()
         let cards = NativeRules.presentationLibrary(all)
-        for age in 1...5 { for level in 1...5 { for unlocked in [false, true] { for seed in [UInt64(11), UInt64(29), UInt64(73)] {
+        for age in 1...5 { for level in 1...5 { for seed in [UInt64(11), UInt64(29), UInt64(73)] {
             var settings = PlayerSettings()
             settings.relationshipAge = age
             settings.level = level
@@ -1138,26 +1061,26 @@ final class BetweenUsTests: XCTestCase {
                 var rng = RNG(state: seed)
                 return items.shuffled(using: &rng)
             }
-            let together = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: all, history: [], unlocked: unlocked, shuffle: shuffle))
-            let evening = try XCTUnwrap(NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: [], unlocked: unlocked, shuffle: shuffle))
+            let together = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: all, history: [], shuffle: shuffle))
+            let evening = try XCTUnwrap(NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: [], shuffle: shuffle))
             for session in [together, evening] {
                 XCTAssertTrue(NativeRules.valid(session))
                 XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
                 XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
                 XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
-                if !unlocked { XCTAssertTrue(session.cards.allSatisfy(NativeRules.isPreviewCard)) }
+
                 let decoded = try JSONDecoder().decode(NativeSession.self, from: JSONEncoder().encode(session))
                 XCTAssertEqual(decoded.cards, session.cards)
                 let repeatSession = session.game == .story
-                    ? NativeRules.makeCombinedSession(settings: settings, library: all, history: session.cards.map(\.id), unlocked: unlocked, shuffle: shuffle)
-                    : NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: session.cards.map(\.id), unlocked: unlocked, shuffle: shuffle)
+                    ? NativeRules.makeCombinedSession(settings: settings, library: all, history: session.cards.map(\.id), shuffle: shuffle)
+                    : NativeRules.makeSession(game: .afterhours, settings: settings, library: cards, history: session.cards.map(\.id), shuffle: shuffle)
                 let repeated = try XCTUnwrap(repeatSession)
                 XCTAssertTrue(NativeRules.valid(repeated))
                 XCTAssertEqual(Set(repeated.cards.map(\.id)).count, repeated.cards.count)
                 XCTAssertTrue(repeated.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
-                if !unlocked { XCTAssertTrue(repeated.cards.allSatisfy(NativeRules.isPreviewCard)) }
+
             }
-        } } } }
+        } } }
     }
 
     @MainActor
