@@ -68,10 +68,10 @@ jobs:
           preferred = next((phone for phone in phones if phone["name"] in ("iPhone 17 Pro", "iPhone 16 Pro")), None)
           print((preferred or phones[0])["udid"])
           ')"
-          # StoreKitTest needs a fully booted simulator and a locally signed app/test host.
+          # Boot the simulator before running native unit/UI tests.
           xcrun simctl boot "$device" || true
           xcrun simctl bootstatus "$device" -b
-          xcodebuild -project ios/BetweenUs.xcodeproj -scheme BetweenUs-StoreKit \
+          xcodebuild -project ios/BetweenUs.xcodeproj -scheme BetweenUs \
             -configuration Debug -destination "platform=iOS Simulator,id=$device" \
             -derivedDataPath "$RUNNER_TEMP/between-us-build" \
             -resultBundlePath "$RUNNER_TEMP/native-tests.xcresult" \

@@ -64,7 +64,6 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
         case .afterhours: return "moon.stars"
         }
     }
-    var isFree: Bool { self == .mind || self == .unspoken }
     var collectsPair: Bool { [.mind, .sync, .lines, .moments, .messages].contains(self) }
 }
 
@@ -85,6 +84,7 @@ struct LibraryCard: Codable, Identifiable, Equatable {
     var duration: Int?
     var tags: [String]
     var role: String
+    // Legacy shared-catalog / saved-session field. Never gates iOS access.
     var premium: Bool
     var intro: Bool? = nil
 }
@@ -199,7 +199,7 @@ struct ProductEvent: Codable {
     var at: Date
     var game: NativeGame?
     var stage: Int?
-    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "session_fun_high", "session_fun_neutral", "session_fun_low", "achievement_unlocked", "paywall_viewed", "purchase_started", "purchase_completed", "purchase_cancelled", "purchase_restored"]
+    static let names: Set<String> = ["app_opened", "onboarding_started", "onboarding_completed", "game_selected", "session_started", "first_interaction_completed", "first_reveal_completed", "stage_completed", "challenge_completed", "card_skipped", "session_completed", "session_abandoned", "session_resumed", "session_fun_high", "session_fun_neutral", "session_fun_low", "achievement_unlocked"]
 }
 
 enum WeeklyInvitation {
@@ -1539,7 +1539,8 @@ enum NativeRules {
         "afterhours-018", "afterhours-019"
     ]
 
-    static func isPreviewCard(_ card: LibraryCard) -> Bool {
+    // Historical web-catalog parity only; not an iOS entitlement.
+    static func legacyWebPreviewCard(_ card: LibraryCard) -> Bool {
         switch card.game {
         case "story": return !card.premium && card.stage == 1
         case "mind", "timed", "afterhours": return previewIDs.contains(card.id) || additionalCards.contains { $0.id == card.id && !$0.premium }
@@ -1554,9 +1555,8 @@ enum NativeRules {
             (card.game == "timed" && ["timed-018", "timed-032", "timed-033", "timed-053"].contains(card.id))
     }
 
-    static func canResume(_ session: NativeSession, unlocked: Bool) -> Bool {
-        NativeGame.activeGames.contains(session.game) &&
-            (unlocked || (session.cards.allSatisfy(isPreviewCard) && (session.reserve ?? []).allSatisfy(isPreviewCard)))
+    static func canResume(_ session: NativeSession) -> Bool {
+        NativeGame.activeGames.contains(session.game)
     }
 
     static func dailySession(settings: PlayerSettings, library: [LibraryCard], date: Date = Date()) -> NativeSession? {
@@ -1565,7 +1565,7 @@ enum NativeRules {
         for offset in 0..<rotation.count {
             let game = rotation[((day % rotation.count + rotation.count) % rotation.count + offset) % rotation.count]
             var eligible = library.filter {
-                $0.game == game.rawValue && isPreviewCard($0) &&
+                $0.game == game.rawValue &&
                 ($0.age == 0 || $0.age == settings.relationshipAge) &&
                 $0.stage <= settings.effectiveLevel && !$0.tags.contains(where: settings.excludedTags.contains)
             }.sorted { $0.id < $1.id }
@@ -1578,7 +1578,7 @@ enum NativeRules {
             let cycle = Int(floor(Double(day) / Double(rotation.count)))
             let pick = ((cycle % eligible.count) + eligible.count) % eligible.count
             var session = NativeSession(game: game, settings: settings, cards: [eligible[pick]])
-            // Daily challenge is one fixed prompt; it never unlocks paid content.
+            // Daily challenge is one fixed prompt.
             session.reserve = [eligible[pick]]
             session.dailyKey = DailyInvitation.key(at: date)
             return session
@@ -1626,9 +1626,8 @@ enum NativeRules {
         let index = WeeklyInvitation.index(at: date)
         for offset in 0..<rotation.count {
             let game = rotation[(index + offset) % rotation.count]
-            // A short free session: keep the weekly spotlight within the user's chosen ceiling.
-            // At most three stages can be represented in the free pool.
-            if var session = makeSession(game: game, settings: short, library: library, history: history, unlocked: false) {
+            // A short session within the user's chosen ceiling.
+            if var session = makeSession(game: game, settings: short, library: library, history: history) {
                 session.weeklyKey = WeeklyInvitation.key(at: date)
                 return session
             }
@@ -1731,12 +1730,11 @@ enum NativeRules {
         }
     }
 
-    private static func playableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], unlocked: Bool) -> [LibraryCard] {
-        guard unlocked || NativeGame.activeGames.contains(game) || game.isFree else { return [] }
+    private static func playableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard]) -> [LibraryCard] {
         return library.filter {
             $0.game == game.rawValue && ($0.age == 0 || $0.age == settings.relationshipAge) &&
             !$0.tags.contains(where: settings.excludedTags.contains) &&
-            (unlocked || isPreviewCard($0)) && $0.stage <= settings.effectiveLevel
+            $0.stage <= settings.effectiveLevel
         }
     }
 
@@ -2271,13 +2269,13 @@ enum NativeRules {
     }
     private static let presentationEdits: [String: PresentationEdit] = [
         "afterhours-003": .init(text: .init(ar: "خلّوا الجوال على جنب لحظة. بعدها كل واحد يقول للثاني وش ودّه في باقي الليلة.", en: "Set the phone aside for a moment. Then tell each other what you would enjoy for the rest of tonight.")),
-        "afterhours-006": .init(title: .init(ar: "مدحة بغيابي", en: "When I’m not there"), text: .init(ar: "وش مدحة تقولها عني وأنا مو موجود؟ قلها لي الحين.", en: "What do you tell other people you love about me? Let me hear it now.")),
-        "afterhours-009": .init(title: .init(ar: "اسمي بصوتك", en: "My name in your voice"), text: .init(ar: "نادوا بعض باسم الدلع اللي يحبّه الثاني، وبنبرة الغزل اللي تعجبه.", en: "Use your partner’s favorite pet name in the flirty voice they love hearing from you.")),
+        "afterhours-006": .init(title: .init(ar: "مدحة بغيابي", en: "When I’m not there"), text: .init(ar: "وش مدحة ممكن تقولها عني بغيابي؟ قولوا لبعض الحين.", en: "What compliment might you give me when I’m not around? Tell each other now.")),
+        "afterhours-009": .init(title: .init(ar: "اسمي بصوتك", en: "My name in your voice"), text: .init(ar: "كل واحد ينادي الثاني باسم الدلع اللي يحب يسمعه منه عادة، وبطريقته المفضلة.", en: "Each use the familiar pet name your partner loves hearing from you, in the tone they like best.")),
         "afterhours-012": .init(text: .init(ar: "وش لفتة حنان ودك فيها مني الحين؟ جربوها إذا ودكم الاثنين.", en: "What affectionate gesture would you love from me right now? Try it if you both want to.")),
         "afterhours-013": .init(text: .init(ar: "اختاروا سوا كلمة توصف الجو اللي تبونه الحين. كل واحد يقول وش خلاه يختارها.", en: "Choose a word together for the mood you would enjoy now. Each share why you chose it.")),
-        "afterhours-015": .init(text: .init(ar: "اعزم شريكك على موعد معك بجملة غزل، وخله يرد عليك. بعدها بدّلوا.", en: "Invite your partner on a date with a flirty line and let them answer. Then switch.")),
+        "afterhours-015": .init(title: .init(ar: "دعوة بغزل", en: "A flirty invitation"), text: .init(ar: "واحد يعزم الثاني على موعد بجملة غزل، والثاني يرد. بعدها بدّلوا.", en: "One of you invites the other on a date with a flirty line, and the other replies. Then switch.")),
         "afterhours-020": .init(title: .init(ar: "كأننا هناك", en: "As if we were there"), text: .init(ar: "تخيلوا إن سهرتكم في مكان تحبونه. كل واحد يوصف تفصيل يحسّس الثاني إنه هناك.", en: "Imagine spending tonight somewhere you love. Each describe a detail that makes your partner feel they are there.")),
-        "afterhours-023": .init(text: .init(ar: "تذكروا أول جملة غزل قالها واحد فيكم للثاني. اللي قالها يعيدها، والثاني يرد كأنه يسمعها لأول مرة.", en: "Remember an early flirty line one of you said to the other. The person who said it repeats it, and their partner answers as though hearing it for the first time.")),
+        "afterhours-023": .init(text: .init(ar: "تذكروا جملة غزل من أول أيام تعارفكم. اللي قالها يعيدها، والثاني يرد كأنه يسمعها لأول مرة.", en: "Remember a flirty line from your early days together. The person who said it repeats it, and their partner answers as if hearing it for the first time.")),
         "afterhours-025": .init(text: .init(ar: "كل واحد يكمل: «أحب اللي بيننا لأنه…». اسمعوا جواب بعض على راحتكم.", en: "Each finish: “I love what we share because…” Take your time listening to each other.")),
         "afterhours-029": .init(text: .init(ar: "لو بتهدي شريكك منظر حلو، وش بتختار له؟ اوصفه بالكلام وقول ليه اخترته له.", en: "If you could give your partner a beautiful view, what would it be? Describe it and explain why you chose it for them.")),
         "afterhours-030": .init(text: .init(ar: "كل واحد يقول للثاني جملة غزل عفوية كان ودّه يسمعها منه الليلة.", en: "Tell your partner the flirty line you would love to hear from them tonight.")),
@@ -2288,105 +2286,134 @@ enum NativeRules {
         "afterhours-048": .init(title: .init(ar: "بوسة وكلمة", en: "A kiss and a loving word"), text: .init(ar: "إذا ودكم الاثنين، كل واحد يبوس جبين الثاني ويقول له كلمة حب على باله.", en: "If you both want to, kiss each other on the forehead and share a loving thought."), tags: ["romance", "closeness"]),
         "afterhours-050": .init(title: .init(ar: "تبقى معي", en: "Words to take with me"), text: .init(ar: "ودّعوا هالليلة بجملة حب فيها تفصيل حلو صار بينكم اليوم.", en: "Say goodnight with a loving line that includes a sweet detail from your day together.")),
         "afterhours-055": .init(text: .init(ar: "وش شي عادي يذكّرك فيني؟ قل لي جملة حب تدخل فيها هالشي.", en: "What ordinary thing reminds you of me? Work it into a loving line for me.")),
-        "afterhours-extra-001": .init(text: .init(ar: "عطوا بعض لقب دلع جديد يناسب جوّكم الليلة.", en: "Give each other a new pet name that fits tonight’s mood.")),
+        "afterhours-extra-001": .init(text: .init(ar: "إذا ودكم، اخترعوا لبعض اسم دلع جديد يناسب جوّكم الليلة، وكل واحد يقول إذا عجبه اسمه.", en: "If you feel like it, make up a new pet name for each other to suit tonight’s mood, and say whether you like yours.")),
         "afterhours-extra-003": .init(title: .init(ar: "تحلى معك", en: "Better with you"), text: .init(ar: "وش اللي يحلّي سهرتك إذا كنت أنا معك؟", en: "What makes an evening sweeter when I’m there with you?")),
         "afterhours-extra-007": .init(title: .init(ar: "ورقة لبكرة", en: "A note for tomorrow"), text: .init(ar: "لو بتخبي لي ورقة حب ألقاها بكرة، وش بتكتب فيها؟ قلها لي الحين.", en: "If you hid a love note for me to find tomorrow, what would it say? Let me hear it tonight.")),
         "afterhours-extra-009": .init(text: .init(ar: "كل واحد يهدي الثاني شي ما ينشرى، ويوصف هديته بكلام من عنده.", en: "Give your partner something money cannot buy and describe your gift in your own words.")),
+        "mind-002": .init(text: .init(ar: "لو عندنا ساعة برا البيت، وش أكثر شي ودي نسويه؟", en: "If we had an hour out of the house, what would I most like us to do?")),
         "mind-011": .init(text: .init(ar: "لو عليّ ملصق تعليمات، وش الجملة اللي تناسبني أكثر؟", en: "If I came with an instruction label, which line would fit me best?")),
         "mind-016": .init(title: .init(ar: "صورتنا المضحكة", en: "Our funny photo"), text: .init(ar: "لو بختار صورة مضحكة لنا، وش غالبًا بختار؟", en: "Which kind of funny photo of us would I pick?")),
+        "mind-019": .init(text: .init(ar: "إذا خلصت شي كان شاغل بالي، وش أكثر شي ودي تسويه؟", en: "When I finish something that’s been on my mind, what would I most love you to do?"), options: [.init(id: "a", label: .init(ar: "تمدح جهدي", en: "Praise my effort")), .init(id: "b", label: .init(ar: "نحتفل بشي خفيف ناكله", en: "Celebrate with a snack")), .init(id: "c", label: .init(ar: "تعطيني وقت أروق", en: "Give me time to unwind"))]),
         "mind-020": .init(title: .init(ar: "الرسالة اللي أنتظرها", en: "The message I’d love"), text: .init(ar: "وش الرسالة اللي بتفرحني لو وصلتني منك بنص اليوم؟", en: "Which message from you would brighten my day?")),
-        "mind-026": .init(title: .init(ar: "يا ليتها تختفي", en: "One less chore"), text: .init(ar: "وش شغلة بالبيت أتمنى تختفي من نفسها؟", en: "Which household chore would I most like to disappear?"), options: [.init(id: "a", label: .init(ar: "أدور أغراضي الضايعة", en: "Looking for my lost things")), .init(id: "b", label: .init(ar: "أجهز مشروبي المفضل", en: "Making my favorite drink")), .init(id: "c", label: .init(ar: "أرتب الملابس", en: "Putting the clothes away"))]),
+        "mind-026": .init(title: .init(ar: "يا ليتها تختفي", en: "One less chore"), text: .init(ar: "وش شغلة أسويها بالبيت ودّي تصير من نفسها؟", en: "Which everyday task at home do I wish would take care of itself?"), options: [.init(id: "a", label: .init(ar: "أدور أغراضي الضايعة", en: "Looking for my lost things")), .init(id: "b", label: .init(ar: "أجهز مشروبي المفضل", en: "Making my favorite drink")), .init(id: "c", label: .init(ar: "أرتب الملابس", en: "Putting the clothes away"))]),
+        "mind-043": .init(text: .init(ar: "إذا قلت لك إن فيه شي مضايقني، وش الطريقة اللي غالبًا تريحني؟", en: "If I tell you something is bothering me, what kind of support usually helps me?")),
         "mind-045": .init(text: .init(ar: "لو بنسافر ثلاثة أيام، وش نوع الجدول اللي يروّقني؟", en: "On a three-day trip together, what kind of schedule would I enjoy?")),
+        "mind-054": .init(text: .init(ar: "إذا قدامنا ثلاث طرق لنفس المكان، وش أهم شي عندي وأنا أختار الطريق؟", en: "If we had three routes to the same place, what would matter most when I chose the route?"), options: [.init(id: "a", label: .init(ar: "أوصل أسرع حتى لو فيه زحمة", en: "Get there fastest, even with traffic")), .init(id: "b", label: .init(ar: "أستمتع بالمنظر حتى لو الطريق أطول", en: "Enjoy the scenery, even on a longer route")), .init(id: "c", label: .init(ar: "أرتاح من الزحمة حتى لو أتأخر شوي", en: "Avoid traffic, even if I arrive a little later"))]),
+        "mind-055": .init(title: .init(ar: "قبل اليوم المهم", en: "The night before"), text: .init(ar: "إذا عندي يوم مهم بكرة، وش أول شي غالبًا أسويه الليلة؟", en: "If I have an important day tomorrow, what would I usually do first tonight?")),
         "mind-056": .init(title: .init(ar: "متى أبي رأيك؟", en: "When would I want your opinion?"), text: .init(ar: "إذا بختار شي يخصني، متى أحب تشاركني برأيك؟", en: "When I choose something personal, when do I prefer you to share your opinion?")),
-        "mind-extra-001": .init(title: .init(ar: "تذكار يشبهنا", en: "A keepsake of us"), text: .init(ar: "وش تذكار من حياتنا أحسه يمثلنا أكثر؟", en: "Which keepsake from our life together would feel most like us?")),
+        "mind-extra-001": .init(title: .init(ar: "تذكار يشبهنا", en: "A keepsake of us"), text: .init(ar: "وش تذكار من حياتنا أحسه يمثلنا أكثر؟", en: "Which keepsake from our life together would feel most like us?"), options: [.init(id: "a", label: .init(ar: "أول هدية بيننا أو شي منها", en: "Our first gift or something from it")), .init(id: "b", label: .init(ar: "غرض له سالفة تضحك", en: "An object with a funny story")), .init(id: "c", label: .init(ar: "تذكار من طلعة", en: "A keepsake from an outing"))]),
         "story-r1-t1-v2": .init(title: .init(ar: "روبوت البيت", en: "Our home robot"), text: .init(ar: "لو عندكم روبوت بالبيت، وش أول شغلة بتخلونه يسويها عنكم؟ وليه؟", en: "If you had a robot at home, what job would you give it first, and why?")),
+        "story-r1-t12-v3": .init(text: .init(ar: "وش تفصيل ودك نحافظ عليه في جلساتنا سوا؟", en: "What little detail would you like us to keep whenever we spend time together?")),
         "story-r1-t13-v1": .init(text: .init(ar: "وش مكان قريب ما قد رحناه وودك نكتشفه سوا؟", en: "What nearby place have we never been to that you would love us to discover together?"), age: 0),
         "story-r1-t13-v2": .init(text: .init(ar: "لو بطلب لك عشا اليوم على ذوقك، وش تتمنى أطلب؟", en: "If I ordered dinner for you tonight, what would you hope I chose?")),
         "story-r1-t13-v3": .init(text: .init(ar: "وش حركة عفوية تصير بيننا وتضحكك؟", en: "What's a spontaneous little thing we do together that makes you laugh?"), age: 0),
-        "story-r1-t14-v3": .init(text: .init(ar: "وش شي كنت تحبه زمان وتغيّر ذوقك فيه، وأنا يمكن ما دريت؟", en: "What did you used to like that you have gone off without me realizing?")),
+        "story-r1-t14-v1": .init(text: .init(ar: "وش نشاط كان على ذوقك قبل ما نتعرف، وودك أسمع سالفتك معه؟", en: "What activity did you enjoy before we met that you’d like to tell me about?")),
+        "story-r1-t14-v3": .init(text: .init(ar: "وش شي كان يعجبك زمان وتغيّر ذوقك فيه، وأنا يمكن ما دريت؟", en: "What did you use to like but no longer enjoy, that I might not know about?")),
         "story-r1-t2-v3": .init(text: .init(ar: "تخيلوا إنكم قابلتوا نفسكم بعد عشرين سنة. وش أول سؤال بتسألونه؟", en: "Imagine meeting your future selves twenty years from now. What would you ask first?")),
         "story-r1-t3-v2": .init(title: .init(ar: "كلمة من عندنا", en: "Our made-up word"), text: .init(ar: "اخترعوا كلمة مالها معنى، وحاولوا تستخدمونها في سالفة عادية بدون ما تضحكون.", en: "Invent a nonsense word and try using it in an ordinary conversation without laughing.")),
+        "story-r1-t4-v1": .init(text: .init(ar: "عبّروا لبعض عن فرحتكم بالجلسة بحركة أو نظرة، بدون ولا كلمة.", en: "Show each other you’re happy to be together with a gesture or a look, without saying a word.")),
         "story-r1-t4-v3": .init(title: .init(ar: "سالفة تضحك", en: "A funny little story"), text: .init(ar: "وش موقف خفيف صار لأحد فيكم مؤخرًا ويستاهل تسولفون عنه؟", en: "What funny little thing happened to either of you recently that is worth telling?")),
-        "story-r1-t7-v3": .init(text: .init(ar: "وش شي جربناه سوا وما توقعنا بيعجبنا لهالدرجة؟", en: "What did we try together that we enjoyed much more than we expected?")),
+        "story-r1-t7-v2": .init(title: .init(ar: "مكاننا المعتاد", en: "Our usual spot"), text: .init(ar: "وش مكان صرنا نختاره إذا احتَرنا وين نروح؟", en: "Where do we always end up when we cannot decide where to go?")),
+        "story-r1-t7-v3": .init(title: .init(ar: "أعجبنا أكثر مما توقعنا", en: "An unexpected favorite"), text: .init(ar: "وش شي جربناه سوا وما توقعنا بيعجبنا لهالدرجة؟", en: "What did we try together that we enjoyed much more than we expected?")),
         "story-r10-t14-v3": .init(text: .init(ar: "وش شي جديد عرفته عني من لعبنا الليلة؟ قولوا لبعض.", en: "What is something new you learned about me from playing tonight? Tell each other."), age: 0),
         "story-r10-t2-v1": .init(text: .init(ar: "كل واحد يوصف لشريكه لحظة حلوة يتمنى يهديها له، كأنه يعيشها الحين.", en: "Describe a lovely moment you would give your partner, as though they were living it right now.")),
         "story-r10-t5-v3": .init(text: .init(ar: "اسألوا بعض وش أسلوب الغزل اللي تحبونه، وجربوه الحين بكلام من عندكم.", en: "Ask each other what kind of flirting you enjoy, then try it in your own words.")),
         "story-r11-t1-v1": .init(text: .init(ar: "وش صار يعني لك الحب بعد ما عشنا هالأيام سوا؟", en: "What has love come to mean to you through our life together?")),
-        "story-r11-t11-v1": .init(text: .init(ar: "وش تفصيل ودك يكون موجود في موعدنا الجاي؟ وليه يهمك؟", en: "What detail would you love to include on our next date, and why does it matter to you?")),
+        "story-r11-t1-v2": .init(text: .init(ar: "وش أكثر شي بيننا تحس إنه قرّبنا لبعض مع الوقت؟", en: "What has brought us closer over time more than anything else?")),
+        "story-r11-t11-v1": .init(text: .init(ar: "مهما كانت خطة موعدنا الجاي، وش تفصيل ودك ما يفوتنا؟ وليه يهمك؟", en: "Whatever we plan for our next date, what’s one little detail you wouldn’t want us to miss, and why?")),
+        "story-r11-t14-v2": .init(title: .init(ar: "موعد ما خطر ببالنا", en: "A new date idea"), text: .init(ar: "وش فكرة لموعد ما قلتها لي من قبل؟", en: "What date idea have you never shared with me?")),
         "story-r11-t4-v1": .init(text: .init(ar: "وش اختيار سويته اليوم ودك أمدحه فيك؟", en: "Which choice you made today would you like me to appreciate?")),
-        "story-r11-t5-v2": .init(text: .init(ar: "تخيل إني توّي قلت لك جملة غزل وارتبكت. وش بترد عليّ؟ خلني أسمع ردك الحين.", en: "Imagine I have just tried to flirt with you and got a little shy. What would you say back? Let me hear it now.")),
-        "story-r12-t10-v1": .init(text: .init(ar: "كمّلوا لبعض: «أكثر شي أتمناه حنا الاثنين في السنين الجاية هو…».", en: "Take turns finishing: “One thing I really hope for us in the years ahead is…”")),
-        "story-r12-t13-v1": .init(text: .init(ar: "وش اللي يخليك تختار شريكك من جديد اليوم؟ قولوا لبعض.", en: "What makes you choose your partner all over again today? Tell each other."), age: 0),
+        "story-r11-t5-v1": .init(text: .init(ar: "وش صفة حلوة في علاقتنا ودك تظل بيننا مهما انشغلنا مع السنين؟", en: "What quality in our relationship would you love us to keep, no matter how busy life gets over the years?")),
+        "story-r11-t5-v2": .init(text: .init(ar: "لو قلت لك جملة غزل وارتبكت، وش بيكون ردك؟ خلني أسمع ردك الحين.", en: "If I tried to flirt with you and got a little shy, what would you say back? Let me hear it now.")),
+        "story-r11-t9-v1": .init(text: .init(ar: "وش حركة حب ودك ترجع لنا إذا خفّت مع الانشغال؟", en: "If a little gesture of affection has faded as life got busy, which one would you like to bring back?")),
+        "story-r12-t1-v3": .init(text: .init(ar: "كل واحد يذكر لحظة حلوة عاشها في لعبنا الليلة ويقول وش خلاها مميزة له. حاولوا تختارون لحظتين مختلفتين.", en: "Each recall a lovely moment you experienced while playing tonight and explain what made it special. Try to choose two different moments.")),
+        "story-r12-t10-v1": .init(text: .init(ar: "كمّلوا لبعض: «أكثر شي أتمناه لنا في السنين الجاية هو…».", en: "Take turns finishing: “One thing I really hope for us in the years ahead is…”")),
+        "story-r12-t13-v1": .init(text: .init(ar: "كل واحد يقول للثاني وش يخليه يختاره من جديد اليوم.", en: "Tell each other what makes you choose your partner all over again today."), age: 0),
         "story-r12-t13-v3": .init(title: .init(ar: "أول مسكة يد", en: "The first time we held hands"), text: .init(ar: "إذا ودكم الاثنين، امسكوا يدين بعض وسولفوا عن أول مرة مسكتوها. وش تتذكرون منها؟", en: "If you both want to, hold hands and recall the first time you did. What do you remember?")),
         "story-r12-t5-v1": .init(title: .init(ar: "تذكار الليلة", en: "A keepsake of tonight"), text: .init(ar: "اختاروا شي من اللي حولكم يصير تذكار لهالليلة، وقولوا ليش اخترتوه.", en: "Choose something around you as a little keepsake of tonight and tell each other why you chose it.")),
         "story-r12-t9-v2": .init(text: .init(ar: "كل واحد يقول وش وده يسوي بعد اللعب. شوفوا كيف تراعون رغباتكم الاثنين.", en: "Each share what you would like to do after playing and how you can make room for both wishes.")),
         "story-r2-t1-v1": .init(text: .init(ar: "كل واحد يحكي وش أول تفصيل لفت نظره في الثاني يوم تعارفوا.", en: "Take turns sharing the first little thing you noticed about each other when you met.")),
-        "story-r2-t13-v2": .init(text: .init(ar: "قولوا كلمة ما يفهم سالفتها إلا أنتم، والثاني يكمل كيف بدأت.", en: "Say a phrase only the two of you understand and let your partner finish the story of how it started."), age: 0),
+        "story-r2-t10-v2": .init(text: .init(ar: "كل واحد يوصف للثاني مكان من طفولته: كيف كان شكله ووش كان يحب يسوي هناك؟", en: "Each describe a place from your childhood: what was it like, and what did you love doing there?")),
+        "story-r2-t13-v2": .init(text: .init(ar: "واحد يقول كلمة ما يفهم سالفتها إلا أنتم، والثاني يكمل كيف بدأت السالفة. بعدها بدّلوا.", en: "One of you says a word only the two of you understand; your partner tells how the story started. Then switch."), age: 0),
         "story-r2-t14-v2": .init(text: .init(ar: "تذكروا صورة قديمة لكم. كل واحد يحكي عن تفصيل من هاليوم ما يبان بالصورة.", en: "Think of an old photo of you together. Each share a detail from that day that the picture does not show.")),
+        "story-r2-t3-v2": .init(title: .init(ar: "إجازات الطفولة", en: "Childhood holidays"), text: .init(ar: "كل واحد يحكي عن أجمل شي كان يسويه في الإجازة وهو صغير.", en: "Tell your partner what you loved doing on days off as a child.")),
         "story-r2-t5-v2": .init(text: .init(ar: "وش تفصيل تتذكرونه من أول مكالمة بينكم؟ سولفوا عنه.", en: "What detail do you remember from your first phone call? Tell each other about it.")),
         "story-r2-t5-v3": .init(text: .init(ar: "سولفوا عن موقف من بداياتكم للحين تضحكون إذا تذكرتوه.", en: "Tell the story of an early moment together that still makes you laugh.")),
+        "story-r2-t8-v1": .init(text: .init(ar: "واحد يمثّل طلب الثاني المعتاد من المطعم بدون ما يقول اسم الأكلة، والثاني يخمّنها. بعدها بدّلوا.", en: "Act out your partner’s usual restaurant order without naming the dish and let them guess it. Then switch.")),
+        "story-r3-t10-v1": .init(text: .init(ar: "وش موقف تعاونّا فيه وكان إنجاز نفتخر فيه؟", en: "What did we handle together that made you proud of us?")),
+        "story-r3-t10-v3": .init(title: .init(ar: "قرار جمعنا", en: "A choice we made together"), text: .init(ar: "وش قرار أخذناه سوا وتشوفه من أجمل قراراتنا؟", en: "Which shared decision are you especially happy we made?")),
         "story-r3-t12-v1": .init(text: .init(ar: "متى سألتك عن حالك بطريقة خلتك ترتاح وتسولف معي؟", en: "When did the way I checked in with you make it easy to open up?")),
         "story-r3-t12-v2": .init(text: .init(ar: "وش حركة عفوية مني للحين ما نسيتها؟ سولف لي عن يومها.", en: "What spontaneous gesture of mine have you never forgotten? Tell me about that day.")),
         "story-r3-t13-v3": .init(text: .init(ar: "وش لحظة من بداياتنا ودك لو عندنا صورة لها؟", en: "Which moment from our early days do you wish we had a photo of?"), age: 0),
-        "story-r3-t2-v1": .init(title: .init(ar: "اهتمام يوصلك", en: "Care you can feel"), text: .init(ar: "وش أكثر شي أسويه يخليك تحس إني مهتم فيك؟ قولوا لبعض.", en: "What do I do that makes you feel cared for? Tell each other.")),
+        "story-r3-t14-v1": .init(title: .init(ar: "عادة ما تغيّرت", en: "A habit that stayed"), text: .init(ar: "وش عادة حلوة بيننا صمدت رغم تغيّر حياتنا؟", en: "Which lovely habit has stayed with us as life changed?")),
+        "story-r3-t14-v3": .init(title: .init(ar: "ذكرى كبر معناها", en: "A memory that means more now"), text: .init(ar: "وش ذكرى قديمة صار معناها أكبر مع الوقت؟", en: "Which old memory has become more meaningful with time?")),
+        "story-r3-t2-v1": .init(title: .init(ar: "اهتمام يوصلك", en: "Care you can feel"), text: .init(ar: "كل واحد يقول للثاني وش أكثر شي يسويه ويخلّيه يحس باهتمامه.", en: "Tell each other what your partner does that makes you feel most cared for.")),
         "story-r3-t2-v2": .init(title: .init(ar: "إحساس ودك يزيد", en: "More of this feeling"), text: .init(ar: "وش إحساس تحب تعيشه معي أكثر في أيامنا العادية؟", en: "What feeling would you love to share more often in our everyday life?")),
+        "story-r3-t2-v3": .init(title: .init(ar: "تفصيل من مشوارنا", en: "A little detail from our outing"), text: .init(ar: "وش أجمل تفصيل تتذكره من مشوار قصير لنا؟", en: "What little detail do you remember fondly from a short outing together?")),
         "story-r3-t3-v1": .init(text: .init(ar: "وش شي جديد ودكم تجربونه سوا؟", en: "What is something new you would enjoy trying together?")),
-        "story-r3-t5-v2": .init(text: .init(ar: "وش شي قلتَه لي أول تعارفنا وفرحت يوم دريت إني للحين أتذكره؟", en: "What did you tell me when we first met that you were happy to find I still remembered?")),
+        "story-r3-t5-v2": .init(text: .init(ar: "وش شي عنك فرّحك يوم دريت إني للحين أذكره من أول تعارفنا؟", en: "What did you share with me when we first met that made you happy when you realized I still remembered it?")),
         "story-r3-t8-v3": .init(text: .init(ar: "متى حسّيت إني عرفت ذوقك من اختيار بسيط سويته لك؟", en: "When did a small choice I made for you show that I knew your taste?")),
         "story-r3-t9-v1": .init(text: .init(ar: "وش مشوار أو طلعة لنا ودك نعيش جوّها مرة ثانية؟", en: "Which outing of ours would you love to relive?")),
         "story-r3-t9-v3": .init(text: .init(ar: "وش شي اكتشفته فيني وإحنا نجرب شي جديد سوا؟", en: "What did you discover about me when we tried something new together?")),
-        "story-r4-t14-v1": .init(text: .init(ar: "وش شي عن الزواج كنت فاهمه غلط، وصرت تضحك على نفسك بسببه؟ قولوا لبعض.", en: "What did you get wrong about married life that you can laugh at yourself about now? Tell each other.")),
+        "story-r4-t14-v1": .init(text: .init(ar: "كل واحد يقول وش كان عنده من فكرة غلط عن الزواج وصار يضحك عليها الحين.", en: "Each share something you got wrong about married life that you can laugh about now.")),
+        "story-r4-t4-v3": .init(text: .init(ar: "سولفوا عن شي كان يضحككم بطفولتكم. وش تغيّر في الأشياء اللي تضحككم الحين؟", en: "Tell each other what made you laugh as a child. What's changed about the things that make you laugh now?")),
         "story-r4-t6-v3": .init(text: .init(ar: "كل واحد يحكي عن شي طريف في شخصيته ما كان يبينه للثاني بالبداية.", en: "Each share a funny side of yourself your partner did not see at first.")),
         "story-r4-t7-v2": .init(title: .init(ar: "أول وجبة", en: "Our first meal"), text: .init(ar: "وش أول وجبة تتذكرون أكلتوها سوا؟ سولفوا عن يومها.", en: "What is the first meal you remember sharing? Tell each other about that day.")),
         "story-r5-t12-v3": .init(text: .init(ar: "وش جملة قلتها لك في يوم صعب وهدّت بالك؟ قلها لي مثل ما تتذكرها.", en: "What did I say on a difficult day that put you at ease? Tell me the words as you remember them.")),
         "story-r5-t14-v1": .init(text: .init(ar: "كل واحد يذكر موقف خلاه يقدّر صفة في الثاني أكثر من قبل.", en: "Each describe a moment that made you appreciate a quality in your partner more than before."), age: 0),
         "story-r5-t14-v3": .init(text: .init(ar: "سولفوا عن موقف قريب خلاكم تقولون في نفسكم عن الثاني: «يا زين إنك معي».", en: "Share a recent moment when you thought about your partner, “I’m so glad you’re here with me.”")),
         "story-r5-t3-v2": .init(text: .init(ar: "كل واحد يحكي عن حركة من الثاني ما فهم معناها الحلو إلا بعد فترة. وش اللي خلاه يفهمها؟", en: "Each recall a gesture whose loving intention you only understood later. What made it click?")),
-        "story-r5-t4-v1": .init(text: .init(ar: "سولفوا بالدور عن شي مهتمين فيه هالفترة. اللي يسمع يسأل سؤال وده يعرف جوابه.", en: "Take turns talking about something you are into lately. The listener asks something they are curious to know.")),
+        "story-r5-t4-v1": .init(title: .init(ar: "وش شاغل بالنا", en: "What we're into lately"), text: .init(ar: "سولفوا بالدور عن شي مهتمين فيه هالفترة. اللي يسمع يسأل سؤال وده يعرف جوابه.", en: "Take turns talking about something you are into lately. The listener asks something they are curious to know.")),
         "story-r5-t4-v2": .init(text: .init(ar: "متى حماسي لشي خلاك تتحمس تجربه أنت بعد؟ قولوا لبعض.", en: "When did my excitement about something make you want to try it too? Tell each other.")),
         "story-r5-t7-v3": .init(text: .init(ar: "واحد يعطي تلميحات لشي يحبه الثاني، والثاني يخمّن وش هو. بعدها بدّلوا.", en: "Give clues about something your partner loves and let them guess what you have in mind. Then switch.")),
-        "story-r5-t8-v3": .init(title: .init(ar: "فكرتك عجبتني", en: "I loved your idea"), text: .init(ar: "وش فكرة مني حمّستك أول ما سمعتها؟ قل لي وش اللي عجبك فيها.", en: "Which idea of mine excited you as soon as you heard it? Tell me what you liked about it.")),
-        "story-r5-t9-v2": .init(text: .init(ar: "متى تذكرت لك موعد مهم وفرحت إني ما نسيته؟ سولف لي عن يومها.", en: "When were you happy that I remembered an important date for you? Tell me about it.")),
+        "story-r5-t8-v3": .init(title: .init(ar: "فكرتك عجبتني", en: "I loved your idea"), text: .init(ar: "وش فكرة مني عجبتك من أول ما سمعتها، حتى لو ما جربناها؟ وش اللي شدّك فيها؟", en: "Which idea of mine did you like as soon as you heard it, even if we never tried it? What appealed to you about it?")),
+        "story-r5-t9-v2": .init(text: .init(ar: "وش موعد مهم لك فرحت يوم دريت إني ما نسيته؟ سولف لي عن يومها.", en: "Which important date of yours were you happy I remembered? Tell me about that day.")),
         "story-r6-t1-v1": .init(text: .init(ar: "قل لزوجتك شي جديد اكتشفته عن نفسك هالفترة.", en: "Tell your wife something new you have learned about yourself lately.")),
         "story-r6-t1-v2": .init(text: .init(ar: "قولي لزوجك عن قرار أخذتيه وحسيتي إنك فخورة بنفسك.", en: "Tell your husband about a decision you made that left you proud of yourself.")),
         "story-r6-t11-v2": .init(text: .init(ar: "كيف تحب تقول لي إنك تحتاج وقت لحالك، وأنت مرتاح إني فاهمك؟", en: "How would you like to tell me you need some time to yourself, knowing I understand?")),
-        "story-r6-t6-v1": .init(text: .init(ar: "وش هدف صغير متحمس له هالفترة وودك أسمع عنه؟", en: "What small goal are you excited about lately that you would like to tell me about?")),
+        "story-r6-t6-v1": .init(text: .init(ar: "وش هدف صغير هالفترة يحمّسك، وودك تسولف لي عنه؟", en: "What small goal are you excited about lately that you’d like to tell me about?")),
         "story-r6-t7-v3": .init(text: .init(ar: "كيف تحب أمدح إنجازك؟ وش يخلي المدح يوصل لك؟", en: "How do you like me to recognize your achievements? What makes that praise meaningful?")),
-        "story-r7-t10-v2": .init(text: .init(ar: "وش تفصيل يخلي تمشيتنا تحسها موعد رومانسي؟", en: "What would make our walk feel like a romantic date?"), stage: 4),
+        "story-r7-t10-v2": .init(text: .init(ar: "وش تفصيل يحوّل تمشيتنا العادية لموعد رومانسي؟", en: "What little detail would turn our usual walk into a romantic date?"), stage: 4),
         "story-r7-t12-v1": .init(text: .init(ar: "وش مدحة قلتها لك من زمان وللحين تذكرها؟", en: "What compliment from me do you still remember after all this time?")),
         "story-r7-t13-v2": .init(text: .init(ar: "وش تغيّر في الغزل اللي يعجبك مع السنين؟", en: "How has the kind of flirting you enjoy changed over the years?"), stage: 4),
         "story-r7-t13-v3": .init(title: .init(ar: "وقتها أحلى", en: "The perfect moment"), text: .init(ar: "وش أحلى وقت تحب تسمع فيه كلمة «أحبك» مني؟", en: "When do you most love hearing me say “I love you”?")),
         "story-r7-t14-v2": .init(text: .init(ar: "متى هالفترة حسّيت إنك للحين تنجذب لي؟", en: "When recently did you feel that spark of attraction to me?"), stage: 4),
         "story-r7-t2-v1": .init(text: .init(ar: "وش شي في اهتمامي بنفسي يعجبك ويمكن ما انتبهت له أنا؟", en: "What do you like about how I care for myself that I might not have noticed?")),
+        "story-r7-t2-v3": .init(text: .init(ar: "وش موقف حسّيت فيه إن كل انتباهي كان لك؟ ووش اللي خلاه مختلف؟", en: "When did you feel you had my full attention, and what made that moment different?")),
         "story-r7-t5-v1": .init(text: .init(ar: "وش تحس لما تلتقي عيوننا ونبتسم لبعض؟", en: "How do you feel when our eyes meet and we smile at each other?")),
         "story-r7-t8-v3": .init(text: .init(ar: "وش صوت يذكّرك بمرحلة حلوة من حياتنا؟ سولف لي عنه.", en: "What sound brings back a lovely chapter of our life? Tell me about it.")),
         "story-r8-t3-v3": .init(text: .init(ar: "تخيلوا بكرة بتفطرون سوا على راحتكم. كل واحد يخمّن وش بيطلب الثاني، والثاني يقول له إذا عرف ذوقه.", en: "Imagine a leisurely breakfast together tomorrow. Each guess what your partner would order and let them tell you whether you got it right."), stage: 2),
         "story-r8-t6-v1": .init(text: .init(ar: "كل واحد يحمّس الثاني لمكان قريب على ذوقه، كأنه يسوي له إعلان.", en: "Each pitch a nearby place your partner would love, as though you were making an ad for it."), stage: 2),
+        "story-r8-t8-v1": .init(text: .init(ar: "إذا ودكم، سوّوا كشتة صغيرة في ركن بالبيت باستخدام الأشياء اللي عندكم.", en: "If you both feel like it, turn a corner at home into a little picnic spot using what you already have.")),
         "story-r8-t9-v2": .init(title: .init(ar: "خارج الصورة", en: "Outside the frame"), text: .init(ar: "تذكروا سفرة أو طلعة لكم. كل واحد يحكي عن شي صار فيها وما انصور.", en: "Think of a trip or outing together. Each tell a story from it that never made it into a photo.")),
         "story-r9-t2-v2": .init(text: .init(ar: "وش إشارة حلوة ودك زوجك يفهم منها إنك تبين وقت معه؟ قولي له، واختاروا إشارتكم سوا.", en: "What sweet signal would you like to use to tell your husband you want time with him? Tell him and choose your signal together.")),
         "story-r9-t2-v3": .init(title: .init(ar: "نظرة تسمعك", en: "A listening look"), text: .init(ar: "وش في طريقة نظراتي لك يخليك تحس إني أسمعك؟", en: "What about the way I look at you helps you feel heard?")),
         "story-r9-t3-v2": .init(title: .init(ar: "كلمتك أحبها", en: "That phrase of yours"), text: .init(ar: "وش كلمة معتاد زوجك يقولها وصرتي تحبين تسمعينها أكثر مع الوقت؟ قولي له ليش.", en: "What familiar phrase from your husband have you grown to love hearing? Tell him why.")),
-        "story-r9-t7-v2": .init(text: .init(ar: "وش مفاجأة رتبتها لي وفيها تفصيل حلو للحين ما أدري عنه؟ سولف لي وش صار من وراي.", en: "What surprise did you plan for me with a lovely detail I still do not know about? Tell me what went on behind the scenes.")),
+        "story-r9-t5-v2": .init(text: .init(ar: "متى كانت أول مرة صار فيها السكوت بيننا مريح وما فيه إحراج؟", en: "When was the first time silence between us felt comfortable instead of awkward?")),
+        "story-r9-t7-v2": .init(text: .init(ar: "وش مفاجأة سويتها لي وفيها تفصيل حلو للحين ما أدري عنه؟ وش كواليسها؟", en: "Which surprise did you plan for me that has a lovely detail I still don't know? Tell me what went on behind the scenes.")),
         "story-r9-t9-v2": .init(title: .init(ar: "ما تمسك الضحكة", en: "You cannot help laughing"), text: .init(ar: "وش حركة بسيطة مني تضحكك حتى لو حاولت تمسك ضحكتك؟", en: "What little thing I do makes you laugh even when you try not to?")),
         "timed-001": .init(text: .init(ar: "اختاروا كلمة تمنعونها في السالفة. كل واحد يقول أربع جمل عن الأكل بدون ما يستخدمها. اللي يغلط يعيد جملته بطريقة تضحك.", en: "Choose a word to ban from the conversation. Each say four sentences about food without using it. If you slip, repeat your sentence in a funny way."), role: "together"),
         "timed-002": .init(text: .init(ar: "واحد يحرك يده فوق أو تحت أو يمين أو يسار، والثاني يسوي العكس. بعد أربع حركات بدّلوا.", en: "One moves a hand up, down, left or right while the other moves in the opposite direction. Swap after four moves.")),
         "timed-003": .init(text: .init(ar: "مثّلوا إنكم بتطلبون عشا: واحد يقول «أي شي»، والثاني يقترح ثلاث أكلات. اللي قال «أي شي» يرفض كل اقتراح بعذر مضحك من عنده. بعدها بدّلوا.", en: "Act out ordering dinner: one of you says “Anything,” and the other suggests three dishes. The person who said “Anything” invents a funny excuse to reject each one. Then switch.")),
-        "timed-006": .init(text: .init(ar: "واجهوا بعض بوجه جاد. كل واحد يقول للثاني جملة معتاد يسمعها منه، بنفس طريقته. مين يضحك أول؟", en: "Face each other with a straight face. Take turns repeating a familiar line in your partner’s usual delivery. Who laughs first?")),
+        "timed-006": .init(text: .init(ar: "طالعوا بعض بجدية. كل واحد يقلّد بلطف طريقة الثاني وهو يقول جملة دايم يسمعها منه. مين يضحك أول؟", en: "Look at each other with a straight face. Take turns gently mimicking how your partner says a familiar line. Who laughs first?")),
         "timed-013": .init(text: .init(ar: "مثّلوا مكالمة: واحد يبي غرض من البيت بس ناسي اسمه، ويوصفه للثاني عشان يخمّنه. بعدها بدّلوا.", en: "Act out a phone call: one of you needs something from home but cannot remember its name. Describe it for your partner to guess, then switch.")),
-        "timed-014": .init(text: .init(ar: "اختر لشريكك أكلة أو كتاب أو أغنية على ذوقه، وامدح اختيارك كأنك ناقد مشهور.", en: "Pick a dish, book or song your partner would enjoy and give it the grand review of a famous critic.")),
+        "timed-014": .init(text: .init(ar: "اللي عليه الدور يختار أكلة أو كتاب أو أغنية على ذوق الطرف الثاني، ويمدح اختياره كأنه ناقد مشهور.", en: "Whoever has the turn picks a dish, book or song their partner would enjoy and praises the choice like a famous critic.")),
+        "timed-015": .init(text: .init(ar: "واحد يقول «بنمر مكان واحد بس»، والثاني يخترع ثلاث محطات زيادة، وحدة بعد وحدة. بعدها بدّلوا.", en: "One says, “Just one quick stop.” Their partner invents three more stops, one at a time. Then switch.")),
         "timed-016": .init(text: .init(ar: "قولوا أسماء أكلات بالتناوب، كل اسم يبدأ بآخر حرف مسموع من اللي قبله. جربوا خمس كلمات.", en: "Take turns naming foods. Each name starts with the last sound of the previous one. Try five words.")),
-        "timed-023": .init(title: .init(ar: "غزل بكلام جديد", en: "Fresh words for flirting"), text: .init(ar: "تغزّلوا في بعض بدون كلمات «أحبك» و«حلو» و«جميل». كل واحد يطلع بجملة من عنده.", en: "Flirt with each other without saying “love,” “beautiful” or “gorgeous.” Each come up with your own line.")),
-        "timed-025": .init(title: .init(ar: "والله إني جاهز", en: "Ready, honestly"), text: .init(ar: "واحد يمثل إنه توّه يبدأ يتجهز للطلعة ويقول «والله إني جاهز»، والثاني يرد عليه بنظرة بس. بعدها بدّلوا.", en: "One of you acts as though you have only just started getting ready and announces, “I’m ready, honestly!” Your partner answers with just a look. Then switch.")),
+        "timed-021": .init(text: .init(ar: "واحد يقلّد بلطف طريقة حماس الثاني لشي يحبه، والثاني يخمّن وش الشي. بعدها بدّلوا.", en: "Take turns gently mimicking your partner’s excitement about something they love. Your partner guesses what it is.")),
+        "timed-023": .init(title: .init(ar: "غزل بكلام جديد", en: "Fresh words for flirting"), text: .init(ar: "تغزّلوا ببعض بدون كلمات «أحبك» و«حلو» و«جميل» أو صيغة منها. كل واحد يطلع بجملة من عنده.", en: "Flirt with each other without saying “I love you,” “cute” or “beautiful,” or a variation of those. Each come up with your own line.")),
+        "timed-025": .init(title: .init(ar: "والله إني خلصت", en: "Done, honestly"), text: .init(ar: "واحد يمثل إنه توّه يبدأ يتجهز للطلعة ويقول «والله إني خلصت!»، والثاني يرد عليه بنظرة بس. بعدها بدّلوا.", en: "One of you acts as though you have only just started getting ready and says, “I’m done, honestly!” Your partner answers with just a look. Then switch.")),
         "timed-029": .init(text: .init(ar: "اختاروا كلمة، وكل واحد يقول كلمة على نفس قافيتها. حاولوا توصلون خمس كلمات مختلفة.", en: "Choose a word and take turns finding rhyming words. Try to reach five different words."), role: "together"),
-        "timed-032": .init(title: .init(ar: "حركتنا", en: "Our little move"), text: .init(ar: "اخترعوا حركة خفيفة تسوونها سوا إذا اشتغلت أغنية تحبونها. جربوها الحين.", en: "Make up a little move you could do together when a song you love comes on. Try it now.")),
+        "timed-032": .init(title: .init(ar: "حركتنا", en: "Our little move"), text: .init(ar: "اخترعوا حركة خفيفة تسوونها سوا إذا اشتغلت أغنية تحبونها. جربوها الحين إذا ودكم الاثنين.", en: "Make up a little move you could do together when a song you love comes on. Try it now if you both want to.")),
         "timed-033": .init(text: .init(ar: "اتفقوا على ثلاث حركات يد بسيطة. كل واحد يختار حركة في باله، وسوّوها بنفس اللحظة. جربوا ثلاث مرات وشوفوا متى تتطابقون.", en: "Agree on three simple hand moves. Privately pick one each and perform them at the same moment. Try three times and see when you match.")),
-        "timed-043": .init(text: .init(ar: "واحد يبدأ جملة معتاد يسمعها من الثاني، والثاني يكملها بنهاية تضحك وما كانت على البال. بعدها بدّلوا.", en: "Start a line you often hear from your partner. They finish it with a funny twist you would never expect. Then switch.")),
-        "timed-045": .init(text: .init(ar: "واحد يمثل إنه يفتح هدية اختارها لشريكه ويوريه إياها، والثاني يمثل ردة فعله. كل هذا بدون كلام، وبعدها بدّلوا.", en: "Mime opening a gift you have chosen for your partner and showing it to them. They act out their reaction without speaking. Then switch.")),
+        "timed-042": .init(text: .init(ar: "واحد يحكي بداية موقف طريف صار له فعلًا ويوقف قبل النهاية. الثاني يتوقع وش صار، وبعدها صاحب السالفة يقول النهاية الحقيقية. بدّلوا.", en: "One of you tells the start of a funny thing that really happened to them and stops before the ending. Their partner predicts what happened, then the storyteller reveals the real ending. Switch.")),
+        "timed-043": .init(text: .init(ar: "واحد يبدأ جملة دايم يسمعها من الثاني ويوقف قبل يكملها. الثاني يخترع لها نهاية جديدة تضحك. بعدها بدّلوا.", en: "One of you starts a line they often hear from their partner and stops before finishing. Their partner invents a funny new ending. Then switch.")),
+        "timed-045": .init(text: .init(ar: "واحد يمثل إنه يورّي الثاني هدية اختارها له، كأنه يفك تغليفها قدامه. والثاني يمثل ردة فعله. كل هذا بدون كلام، وبعدها بدّلوا.", en: "One of you mimes showing your partner a gift you picked for them, as if unwrapping it in front of them. Their partner acts out their reaction. No talking, then switch.")),
         "timed-048": .init(text: .init(ar: "واحد يشرح طريقة طبخة يعرفها الثاني بدون ما يقول اسمها، والثاني يخمّن وش هي. بعدها بدّلوا.", en: "Describe how to make a dish your partner knows without naming it. They guess the dish, then you switch."), stage: 2),
         "timed-056": .init(text: .init(ar: "وش أكثر لقطة ضحكتكم في هالجلسة؟ اختاروا وحدة وعيشوها مرة ثانية بنفس الحركة أو الجملة.", en: "Which moment made you laugh most in this session? Pick one and replay the gesture or line.")),
         "timed-extra-001": .init(title: .init(ar: "قضية آخر قطعة", en: "The missing dessert case"), text: .init(ar: "تخيلوا إن آخر قطعة حلى اختفت. واحد محامي يدافع عن اللي أكلها بعذر مضحك، والثاني قاضي يرد عليه. بعدها بدّلوا.", en: "Imagine the last piece of dessert has vanished. One of you plays a lawyer with a funny defense for whoever ate it; the other plays the judge and replies. Then switch.")),
         "timed-extra-009": .init(text: .init(ar: "اخترعوا مهنة غريبة. واحد يمثل شغلها بدون كلام، والثاني يخمّن وش يسوي. بعدها بدّلوا.", en: "Invent an unusual job. One acts out the work without speaking while the other guesses what they do. Then swap.")),
-        "timed-extra-014": .init(title: .init(ar: "وصل الطلب", en: "Dinner has arrived"), text: .init(ar: "واحد يمثل دخلته للبيت يوم يوصل طلب الأكل، والثاني يسوي له المؤثرات الصوتية. بعدها بدّلوا.", en: "Act out your own entrance when the food delivery arrives. Your partner supplies the sound effects. Then switch.")),
+        "timed-extra-014": .init(title: .init(ar: "وصل الطلب", en: "Dinner has arrived"), text: .init(ar: "واحد يمثل كيف يدخل البيت وقت وصول طلب الأكل، والثاني يسوي المؤثرات الصوتية للمشهد. بعدها بدّلوا.", en: "One of you acts out walking into the house as the food delivery arrives, while the other creates the sound effects for the scene. Then switch.")),
         "timed-extra-018": .init(text: .init(ar: "واحد يبدأ يمثل موقف يتكرر عندكم بالبيت ويوقف بنصه، والثاني يكمل المشهد من عنده. بعدها بدّلوا.", en: "Start acting out a familiar scene from home and freeze halfway through. Your partner takes over and finishes it. Then switch.")),
     ]
     // END GENERATED PRESENTATION REVIEW
@@ -2434,11 +2461,11 @@ enum NativeRules {
         library.compactMap(presentationCard)
     }
 
-    static func makeCombinedSession(settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
+    static func makeCombinedSession(settings: PlayerSettings, library: [LibraryCard], history: [String], shuffle: ([LibraryCard]) -> [LibraryCard] = { $0.shuffled() }) -> NativeSession? {
         let pool = presentationLibrary(library)
-        guard var session = makeSession(game: .story, settings: settings, library: pool, history: history, unlocked: unlocked) else { return nil }
-        let extras = playableCards(game: .mind, settings: settings, library: pool, unlocked: unlocked) +
-                     playableCards(game: .timed, settings: settings, library: pool, unlocked: unlocked)
+        guard var session = makeSession(game: .story, settings: settings, library: pool, history: history, shuffle: shuffle) else { return nil }
+        let extras = playableCards(game: .mind, settings: settings, library: pool) +
+                     playableCards(game: .timed, settings: settings, library: pool)
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         var used = Set(session.cards.map(\.id))
         var sourceCounts: [String: Int] = [:]
@@ -2460,17 +2487,18 @@ enum NativeRules {
         return session
     }
 
-    static func hasPlayableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], unlocked: Bool) -> Bool {
-        !playableCards(game: game, settings: settings, library: library, unlocked: unlocked).isEmpty
+    static func hasPlayableCards(game: NativeGame, settings: PlayerSettings, library: [LibraryCard]) -> Bool {
+        !playableCards(game: game, settings: settings, library: library).isEmpty
     }
 
-    static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], unlocked: Bool) -> NativeSession? {
+    static func makeSession(game: NativeGame, settings: PlayerSettings, library: [LibraryCard], history: [String], shuffle: ([LibraryCard]) -> [LibraryCard] = { $0.shuffled() }) -> NativeSession? {
         let age = settings.relationshipAge
-        let cards = playableCards(game: game, settings: settings, library: library, unlocked: unlocked)
+        let cards = playableCards(game: game, settings: settings, library: library)
         let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
         let preferred = Set(settings.preferredTags)
         let recentIdeas = Set(history.suffix(30).map(conceptID))
-        let ordered = cards.shuffled().sorted { left, right in
+        // Injection is used only for deterministic test ordering; production retains shuffled().
+        let ordered = shuffle(cards).sorted { left, right in
             if (seen[left.id] == nil) != (seen[right.id] == nil) { return seen[left.id] == nil }
             if game == .story && (left.intro == true) != (right.intro == true) { return left.intro == true }
             let leftPreference = !preferred.isDisjoint(with: left.tags)

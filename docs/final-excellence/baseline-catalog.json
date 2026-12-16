@@ -1,0 +1,5130 @@
+[
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-005",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "كل واحد يذكر للثاني شي في ضحكته يحبه، ويقول له متى يفرح بسماعها.",
+      "en": "Tell each other what you love about your partner's laugh and when you enjoy hearing it."
+    },
+    "title": {
+      "ar": "ضحكتك",
+      "en": "Your laugh"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-006",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "وش مدحة تقولها عني وأنا مو موجود؟ قلها لي الحين.",
+      "en": "What do you tell other people you love about me? Let me hear it now."
+    },
+    "title": {
+      "ar": "مدحة بغيابي",
+      "en": "When I’m not there"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-009",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "romance",
+      "closeness"
+    ],
+    "text": {
+      "ar": "نادوا بعض باسم الدلع اللي يحبّه الثاني، وبنبرة الغزل اللي تعجبه.",
+      "en": "Use your partner’s favorite pet name in the flirty voice they love hearing from you."
+    },
+    "title": {
+      "ar": "اسمي بصوتك",
+      "en": "My name in your voice"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-010",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "كل واحد يكمل للثاني: «إذا غبت عني، أول شي أشتاق له فيك هو…».",
+      "en": "Take turns finishing this sentence for each other: “When we're apart, the first thing I miss about you is…”."
+    },
+    "title": {
+      "ar": "اشتقت لك",
+      "en": "What I miss"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-012",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "romance",
+      "closeness"
+    ],
+    "text": {
+      "ar": "وش لفتة حنان ودك فيها مني الحين؟ جربوها إذا ودكم الاثنين.",
+      "en": "What affectionate gesture would you love from me right now? Try it if you both want to."
+    },
+    "title": {
+      "ar": "قرب يناسبنا",
+      "en": "Closeness that suits us"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-015",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "اعزم شريكك على موعد معك بجملة غزل، وخله يرد عليك. بعدها بدّلوا.",
+      "en": "Invite your partner on a date with a flirty line and let them answer. Then switch."
+    },
+    "title": {
+      "ar": "دعوة للحين",
+      "en": "An invitation for now"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-023",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "تذكروا أول جملة غزل قالها واحد فيكم للثاني. اللي قالها يعيدها، والثاني يرد كأنه يسمعها لأول مرة.",
+      "en": "Remember an early flirty line one of you said to the other. The person who said it repeats it, and their partner answers as though hearing it for the first time."
+    },
+    "title": {
+      "ar": "جملة من البدايات",
+      "en": "A line from the beginning"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-030",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "كل واحد يقول للثاني جملة غزل عفوية كان ودّه يسمعها منه الليلة.",
+      "en": "Tell your partner the flirty line you would love to hear from them tonight."
+    },
+    "title": {
+      "ar": "غزل الحين",
+      "en": "Flirt right now"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-035",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "closeness"
+    ],
+    "text": {
+      "ar": "إذا ودكم الاثنين، واحد يكتب كلمة حب بإصبعه على كف الثاني، والثاني يخمّنها. بعدها بدّلوا.",
+      "en": "If you both want to, trace a loving word on your partner’s palm with a fingertip and let them guess it. Then switch."
+    },
+    "title": {
+      "ar": "على كفك",
+      "en": "In the palm of your hand"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-041",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "وش لحظة رومانسية بيننا تمنيت إنها تطول؟ سولف لي عنها.",
+      "en": "Which romantic moment between us did you wish would last longer? Take me back to it."
+    },
+    "title": {
+      "ar": "ليتها تطول",
+      "en": "Wish it had lasted"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-044",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "romance",
+      "play",
+      "spoken"
+    ],
+    "text": {
+      "ar": "تخيلوا باقي آخر قطعة من حلى تحبونه. كل واحد يحاول يقنع الثاني ياخذها بجملة غزل من عنده.",
+      "en": "Imagine there is one piece of your favorite dessert left. Each try to persuade the other to take it with a flirty line."
+    },
+    "title": {
+      "ar": "آخر قطعة حلى",
+      "en": "The last dessert"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-046",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "فيه كلام حب بخاطرك من زمان وما قلته لي؟ هذي فرصتك تقوله.",
+      "en": "Is there something loving you have wanted to tell me for a while? This is your moment."
+    },
+    "title": {
+      "ar": "بخاطري لك",
+      "en": "Something I’ve wanted to say"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-048",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "romance",
+      "closeness"
+    ],
+    "text": {
+      "ar": "إذا ودكم الاثنين، كل واحد يبوس جبين الثاني ويقول له كلمة حب على باله.",
+      "en": "If you both want to, kiss each other on the forehead and share a loving thought."
+    },
+    "title": {
+      "ar": "بوسة وكلمة",
+      "en": "A kiss and a loving word"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-050",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "ودّعوا هالليلة بجملة حب فيها تفصيل حلو صار بينكم اليوم.",
+      "en": "Say goodnight with a loving line that includes a sweet detail from your day together."
+    },
+    "title": {
+      "ar": "تبقى معي",
+      "en": "Words to take with me"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-055",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "romance",
+      "closeness",
+      "spoken"
+    ],
+    "text": {
+      "ar": "وش شي عادي يذكّرك فيني؟ قل لي جملة حب تدخل فيها هالشي.",
+      "en": "What ordinary thing reminds you of me? Work it into a loving line for me."
+    },
+    "title": {
+      "ar": "شي يذكّرني فيك",
+      "en": "A reminder of you"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-extra-001",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "appreciation",
+      "spoken"
+    ],
+    "text": {
+      "ar": "عطوا بعض لقب دلع جديد يناسب جوّكم الليلة.",
+      "en": "Give each other a new pet name that fits tonight’s mood."
+    },
+    "title": {
+      "ar": "لقب اليوم",
+      "en": "Today's nickname"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-extra-003",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "appreciation",
+      "spoken"
+    ],
+    "text": {
+      "ar": "وش اللي يحلّي سهرتك إذا كنت أنا معك؟",
+      "en": "What makes an evening sweeter when I’m there with you?"
+    },
+    "title": {
+      "ar": "تحلى معك",
+      "en": "Better with you"
+    }
+  },
+  {
+    "age": 0,
+    "game": "afterhours",
+    "id": "afterhours-extra-007",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "appreciation",
+      "expression",
+      "spoken"
+    ],
+    "text": {
+      "ar": "لو بتخبي لي ورقة حب ألقاها بكرة، وش بتكتب فيها؟ قلها لي الحين.",
+      "en": "If you hid a love note for me to find tomorrow, what would it say? Let me hear it tonight."
+    },
+    "title": {
+      "ar": "ورقة لبكرة",
+      "en": "A note for tomorrow"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-001",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "موقف ضحكني",
+          "en": "Something that made me laugh"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "شي شغل بالي",
+          "en": "Something on my mind"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "شي ودي نسويه سوا",
+          "en": "Something I'd like us to do"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "play",
+      "expression"
+    ],
+    "text": {
+      "ar": "إذا جلسنا نسولف بعد يوم طويل، وش غالبًا أبدأ فيه؟",
+      "en": "When we talk after a long day, what do I usually bring up first?"
+    },
+    "title": {
+      "ar": "سالفة بيننا",
+      "en": "A story between us"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-002",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "مقهى",
+          "en": "A café"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "ممشى",
+          "en": "A walking trail"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نتمشى بالسيارة",
+          "en": "A drive"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "leisure"
+    ],
+    "text": {
+      "ar": "لو عندنا ساعة برا البيت، وين ودي نروح؟",
+      "en": "If we had an hour to go out, where would I want to go?"
+    },
+    "title": {
+      "ar": "طلعة سريعة",
+      "en": "A quick outing"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-003",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أفطر على راحتي",
+          "en": "Have a leisurely breakfast"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أرجع أنام",
+          "en": "Go back to sleep"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أطلع من بدري",
+          "en": "Head out early"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "time-together"
+    ],
+    "text": {
+      "ar": "لو صحيت بيوم إجازة وما وراي شي، وش أول شي بسويه؟",
+      "en": "If I woke up on a day off with nothing to do, what would I do first?"
+    },
+    "title": {
+      "ar": "إجازة",
+      "en": "A day off"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-004",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "رسالة لطيفة",
+          "en": "A sweet message"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أكلتي المفضلة",
+          "en": "My favorite meal"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "وقت فاضي سوا",
+          "en": "Unhurried time together"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "care"
+    ],
+    "text": {
+      "ar": "وش المفاجأة اللي بتفرحني أكثر اليوم؟",
+      "en": "Which little surprise would make me happiest today?"
+    },
+    "title": {
+      "ar": "مفاجأة صغيرة",
+      "en": "A small surprise"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-005",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "جلسة كأنها مقهى",
+          "en": "A café vibe"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "سينما بالبيت",
+          "en": "A home cinema"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "جلسة تحت النجوم",
+          "en": "A night under the stars"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "home",
+      "play"
+    ],
+    "text": {
+      "ar": "لو بيدي أختار أجواء جلستنا الليلة، وش أختار؟",
+      "en": "If I could set the mood for tonight, what would I pick?"
+    },
+    "title": {
+      "ar": "جو السهرة",
+      "en": "Tonight’s vibe"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-006",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "كلمة قلتها غلط",
+          "en": "A word I said wrong"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "خطة ما ضبطت",
+          "en": "A plan that went wrong"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "توقع قلته بثقة وطلع غلط",
+          "en": "A confident prediction that was wrong"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "play",
+      "memories"
+    ],
+    "text": {
+      "ar": "أي نوع من مواقفي المضحكة أحب أرجع أسولف عنه؟",
+      "en": "Which kind of funny incident do I love retelling?"
+    },
+    "title": {
+      "ar": "موقف ما أنساه",
+      "en": "A funny memory"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-008",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أغاني نحبها",
+          "en": "Favorite songs"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "بودكاست",
+          "en": "A podcast"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "سوالفنا بس",
+          "en": "Just our conversation"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "home"
+    ],
+    "text": {
+      "ar": "وش أحب أسمع وإحنا نرتب البيت سوا؟",
+      "en": "What would I enjoy hearing while we tidy up together?"
+    },
+    "title": {
+      "ar": "صوت الخلفية",
+      "en": "Background sound"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-009",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أجلس بمكاني بهدوء",
+          "en": "Sit quietly"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أتمشى شوي",
+          "en": "Go for a walk"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أشغل شي أسمعه",
+          "en": "Listen to something"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "travel",
+      "dreams"
+    ],
+    "text": {
+      "ar": "إذا احتجت أروق شوي، وش غالبًا أختار؟",
+      "en": "When I need to unwind, what do I usually choose?"
+    },
+    "title": {
+      "ar": "وقت هادي",
+      "en": "Quiet time"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-010",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "تفاجئني بشي على ذوقك",
+          "en": "Surprise me with your own choice"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "تختار من أشياء قلت لك أحبها",
+          "en": "Pick from things I've said I like"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نختارها سوا",
+          "en": "Choose it together"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "care"
+    ],
+    "text": {
+      "ar": "إذا بتجيب لي هدية، كيف أحب تختارها؟",
+      "en": "If you're getting me a gift, how do I like you to choose it?"
+    },
+    "title": {
+      "ar": "هديتي",
+      "en": "My gift"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-011",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "لا تسولف معي قبل القهوة",
+          "en": "No talking before coffee"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "ممكن أغيّر السالفة فجأة",
+          "en": "May change the subject suddenly"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أضحك على النكتة بعد شوي",
+          "en": "May get the joke a bit late"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "play",
+      "conversation"
+    ],
+    "text": {
+      "ar": "لو عليّ ملصق تعليمات، وش الجملة اللي تناسبني أكثر؟",
+      "en": "If I came with an instruction label, which line would fit me best?"
+    },
+    "title": {
+      "ar": "تعليمات الاستخدام",
+      "en": "My instruction label"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-012",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "ترتيب المكان",
+          "en": "How the place is arranged"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "جو الناس",
+          "en": "The people and their vibe"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تفصيل صغير غريب",
+          "en": "An unusual little detail"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "adventure",
+      "conversation"
+    ],
+    "text": {
+      "ar": "إذا دخلنا مكان أول مرة، وش غالبًا أول شي أنتبه له؟",
+      "en": "When we go somewhere for the first time, what do I usually notice first?"
+    },
+    "title": {
+      "ar": "أول شي ألاحظه",
+      "en": "First thing I notice"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-014",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "تفاجئني برسالة",
+          "en": "Surprise me with a message"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "تقولها لي وإحنا سوا",
+          "en": "Ask me in person"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نتفق من بدري",
+          "en": "Plan it ahead together"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "time-together"
+    ],
+    "text": {
+      "ar": "إذا بتعزمني على طلعة، وش الطريقة اللي بتفرحني أكثر؟",
+      "en": "If you're inviting me on a date, which way would make me happiest?"
+    },
+    "title": {
+      "ar": "عزيمة",
+      "en": "An invitation"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-016",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "وجه متفاجئ",
+          "en": "A surprised face"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "وقفة رسمية بزيادة",
+          "en": "An overly formal pose"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "صورة عفوية من طلعة",
+          "en": "A candid photo from an outing"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "memories",
+      "play"
+    ],
+    "text": {
+      "ar": "لو بختار صورة مضحكة لنا، وش غالبًا بختار؟",
+      "en": "Which kind of funny photo of us would I pick?"
+    },
+    "title": {
+      "ar": "صورتنا المضحكة",
+      "en": "Our funny photo"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-018",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "توريني مرة وأنا أجرب",
+          "en": "Show me once, then let me try"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نجرب خطوة خطوة",
+          "en": "Try it together step by step"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أجرب لحالي وأسألك إذا احتجت",
+          "en": "Let me try alone and ask if needed"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "care",
+      "support"
+    ],
+    "text": {
+      "ar": "إذا بتعلمني شي جديد، وش الطريقة اللي تضبط معي أكثر؟",
+      "en": "If you're teaching me something new, which approach works best for me?"
+    },
+    "title": {
+      "ar": "علمني",
+      "en": "Teach me"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-019",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "تمدح جهدي",
+          "en": "Praise my effort"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نحتفل بسناك",
+          "en": "Celebrate with a snack"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تعطيني وقت أروق",
+          "en": "Give me time to unwind"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "adventure"
+    ],
+    "text": {
+      "ar": "إذا خلصت شي كان شاغل بالي، وش ودي تسوي؟",
+      "en": "When I finish something that's been on my mind, what would I love you to do?"
+    },
+    "title": {
+      "ar": "فرحة إنجاز",
+      "en": "Celebrating a win"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-020",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "تذكرتك",
+          "en": "Thinking of you"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "رتبت لنا طلعة",
+          "en": "I planned an outing"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "كيف أقدر أساعدك؟",
+          "en": "How can I help?"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "care"
+    ],
+    "text": {
+      "ar": "وش الرسالة اللي بتفرحني لو وصلتني منك بنص اليوم؟",
+      "en": "Which message from you would brighten my day?"
+    },
+    "title": {
+      "ar": "الرسالة اللي أنتظرها",
+      "en": "The message I’d love"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-021",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أركز أفوز",
+          "en": "I aim to win"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أستانس بالتجربة",
+          "en": "I enjoy trying"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أحب نتعاون",
+          "en": "I prefer teamwork"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "play"
+    ],
+    "text": {
+      "ar": "إذا لعبنا لعبة جديدة، وش أسلوبي غالبًا؟",
+      "en": "How do I usually approach a new game?"
+    },
+    "title": {
+      "ar": "روح المنافسة",
+      "en": "A little competition"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-024",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "كلمة حلوة",
+          "en": "Warm words"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "اهتمام بيومي",
+          "en": "Interest in my day"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "شوي وقت أرتاح",
+          "en": "A little time to settle"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "care"
+    ],
+    "text": {
+      "ar": "إذا رجعت البيت، وش الاستقبال اللي يفرحني أكثر؟",
+      "en": "When I get home, what kind of welcome makes me happiest?"
+    },
+    "title": {
+      "ar": "تحية الرجعة",
+      "en": "Welcome home"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-026",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أدور أغراضي الضايعة",
+          "en": "Looking for my lost things"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أجهز مشروبي المفضل",
+          "en": "Making my favorite drink"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أرتب الملابس",
+          "en": "Putting the clothes away"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "home",
+      "play"
+    ],
+    "text": {
+      "ar": "وش شغلة بالبيت أتمنى تختفي من نفسها؟",
+      "en": "Which household chore would I most like to disappear?"
+    },
+    "title": {
+      "ar": "يا ليتها تختفي",
+      "en": "One less chore"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-027",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "فطور سوا",
+          "en": "Breakfast together"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "كلمة طيبة",
+          "en": "A kind word"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تمشية قصيرة",
+          "en": "A short walk"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "time-together"
+    ],
+    "text": {
+      "ar": "وش العادة اللي أحب نضيفها لصباحنا؟",
+      "en": "Which habit would I like us to add to our mornings?"
+    },
+    "title": {
+      "ar": "عادة صباحية",
+      "en": "A morning habit"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-029",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "صوت هادي وكلمة حلوة",
+          "en": "A gentle voice and a sweet word"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "صوت مذيع يقول خبر عاجل",
+          "en": "A breaking-news announcer"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تناديني باسم دلع",
+          "en": "My affectionate nickname"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "conversation",
+      "play"
+    ],
+    "text": {
+      "ar": "لو سجلت لي منبه بصوتك، وش أبي أسمع إذا صحيت؟",
+      "en": "If you recorded my alarm, what would I want to hear when I wake up?"
+    },
+    "title": {
+      "ar": "منبهي",
+      "en": "My alarm"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-030",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أدور بديل بسرعة",
+          "en": "Find an alternative quickly"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أهوّنها بتعليق",
+          "en": "Lighten the mood"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أراجع التفاصيل بهدوء",
+          "en": "Check the details calmly"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "play",
+      "care"
+    ],
+    "text": {
+      "ar": "لو تلخبط حجز طلعتنا، وش غالبًا بسوي أول شي؟",
+      "en": "If our outing reservation gets mixed up, what would I do first?"
+    },
+    "title": {
+      "ar": "دوري في الورطة",
+      "en": "My role in a mix-up"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-031",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "نسولف",
+          "en": "Talking"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نسمع شي يعجبنا",
+          "en": "Listening to something we like"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "هدوء ونطالع الطريق",
+          "en": "Quietly watching the road"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "travel"
+    ],
+    "text": {
+      "ar": "إذا ركبنا السيارة سوا، وش أستمتع فيه أكثر؟",
+      "en": "When we're in the car together, what do I enjoy most?"
+    },
+    "title": {
+      "ar": "سوالف السيارة",
+      "en": "Car conversations"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-032",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أبدأ السالفة من بعيد",
+          "en": "Start the story way back"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أقول الزبدة على طول",
+          "en": "Get straight to the punchline"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أخليك تكمل معي",
+          "en": "Let you finish it with me"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "play"
+    ],
+    "text": {
+      "ar": "إذا صار لنا موقف يضحك، وش غالبًا أسوي إذا بسولف عنه لأحد؟",
+      "en": "When something funny happens to us, how do I usually retell it?"
+    },
+    "title": {
+      "ar": "السالفة الضاحكة",
+      "en": "A funny story"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-036",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أرتب بسرعة",
+          "en": "Tidy up quickly"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أجهز القهوة",
+          "en": "Make coffee"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أسألك كم عندنا وقت",
+          "en": "Ask how much time we have"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "conversation",
+      "play"
+    ],
+    "text": {
+      "ar": "إذا جتنا زيارة فجأة، وش غالبًا أول شي بسويه؟",
+      "en": "If a guest arrived unexpectedly, what would I do first?"
+    },
+    "title": {
+      "ar": "زيارة مفاجئة",
+      "en": "Unexpected guest"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-037",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "صورة",
+          "en": "A photo"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "تذكار صغير",
+          "en": "A small keepsake"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نسولف عنها",
+          "en": "Tell its story"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "memories"
+    ],
+    "text": {
+      "ar": "كيف أحب نحتفظ بذكرى طلعة حلوة؟",
+      "en": "How do I like us to preserve a memory of a fun outing?"
+    },
+    "title": {
+      "ar": "أثر الذكرى",
+      "en": "Keeping a memory"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-038",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أضحك",
+          "en": "I laugh"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أستحي",
+          "en": "I get shy"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أبدأ أسأل عن التفاصيل",
+          "en": "I ask how it happened"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "care"
+    ],
+    "text": {
+      "ar": "لو فاجأتني بشي حلو، وش غالبًا أول ردة فعل مني؟",
+      "en": "If you surprised me with something lovely, what would my first reaction be?"
+    },
+    "title": {
+      "ar": "رد المفاجأة",
+      "en": "Reacting to a surprise"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-039",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "احتفال بيننا",
+          "en": "Just the two of us"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "مع المقربين",
+          "en": "With close people"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تجربة جديدة",
+          "en": "A new experience"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "care"
+    ],
+    "text": {
+      "ar": "إذا حققت إنجاز، كيف أحب نحتفل فيه؟",
+      "en": "When I achieve something, how do I like to celebrate?"
+    },
+    "title": {
+      "ar": "شكل الاحتفال",
+      "en": "How to celebrate"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-043",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "تسمعني بدون حلول",
+          "en": "Listen without offering solutions"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "نسولف عن حل سوا",
+          "en": "Talk through a solution together"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تعطيني شوي مساحة",
+          "en": "Give me some space"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "care",
+      "conversation"
+    ],
+    "text": {
+      "ar": "إذا قلت لك إني متضايق، وش الطريقة اللي غالبًا تريحني؟",
+      "en": "If I tell you I'm upset, what kind of support usually helps me?"
+    },
+    "title": {
+      "ar": "إذا احتجت دعم",
+      "en": "When I need support"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-044",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أتصل عليك على طول",
+          "en": "Call you straight away"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أنتظر لين أشوفك",
+          "en": "Wait until I see you"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أرسل تلميح وأخليك تخمّن",
+          "en": "Send a clue and let you guess"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "conversation"
+    ],
+    "text": {
+      "ar": "لو جاني خبر حلو، كيف غالبًا بعلمك فيه؟",
+      "en": "If I got good news, how would I usually tell you?"
+    },
+    "title": {
+      "ar": "خبر حلو",
+      "en": "Good news"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-045",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "جدول مرتب من الصبح لليل",
+          "en": "A full planned itinerary"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "طلعة وحدة باليوم",
+          "en": "One outing each day"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "بدون مواعيد",
+          "en": "No fixed plans"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "travel"
+    ],
+    "text": {
+      "ar": "لو بنسافر ثلاثة أيام، وش نوع الجدول اللي يروّقني؟",
+      "en": "On a three-day trip together, what kind of schedule would I enjoy?"
+    },
+    "title": {
+      "ar": "سفرة تروق لي",
+      "en": "Travel my way"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-046",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "وين؟",
+          "en": "Where?"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "كم بنطول؟",
+          "en": "How long?"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "وش ألبس؟",
+          "en": "What should I wear?"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "adventure",
+      "play"
+    ],
+    "text": {
+      "ar": "إذا قلت لي نطلع الحين بدون ما تحدد وين، وش أول شي بسألك؟",
+      "en": "If you said we were going out right now without telling me where, what would I ask first?"
+    },
+    "title": {
+      "ar": "يلا نطلع",
+      "en": "Let’s go"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-048",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "شاي وسوالف",
+          "en": "Tea and conversation"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "هواء وتمشية",
+          "en": "Fresh air and a walk"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "هدوء بدون كلام",
+          "en": "Comfortable silence"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "care"
+    ],
+    "text": {
+      "ar": "لو عندنا استراحة عشرين دقيقة، وش بختار نسوي؟",
+      "en": "If we had a twenty-minute break, what would I choose to do?"
+    },
+    "title": {
+      "ar": "استراحة قصيرة",
+      "en": "A short break"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-049",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "تقول بالضبط وش عجبك",
+          "en": "Say exactly what you appreciated"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "تساعدني بشي بالمقابل",
+          "en": "Help me with something in return"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "نقضي وقت حلو سوا",
+          "en": "Spend some lovely time together"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "conversation"
+    ],
+    "text": {
+      "ar": "إذا بتشكرني، وش أكثر شي يخليني أحس إن شكرك من قلب؟",
+      "en": "When you thank me, what makes it feel most heartfelt?"
+    },
+    "title": {
+      "ar": "شكرك يفرق",
+      "en": "Your thanks matter"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-053",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أختار شي مجرب",
+          "en": "Pick something familiar"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أدور مطعم جديد",
+          "en": "Look for a new restaurant"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أخليك تختار",
+          "en": "Let you choose"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "travel"
+    ],
+    "text": {
+      "ar": "إذا قلنا نطلب عشاء وإحنا محتارين، وش غالبًا أسوي؟",
+      "en": "When we can't decide what to order for dinner, what do I usually do?"
+    },
+    "title": {
+      "ar": "اختيار العشاء",
+      "en": "Choosing dinner"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-054",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أسرع طريق حتى لو زحمة",
+          "en": "The fastest route even in traffic"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "طريق منظره حلو ولو أطول",
+          "en": "A scenic route even if longer"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "طريق هادي ولو يتأخر شوي",
+          "en": "A quiet route even if slower"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "travel"
+    ],
+    "text": {
+      "ar": "إذا قدامنا ثلاث طرق لنفس المكان، وش غالبًا بختار؟",
+      "en": "If we had three routes to the same place, which would I choose?"
+    },
+    "title": {
+      "ar": "الطريق على ذوقي",
+      "en": "My kind of route"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-055",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أجهز أغراضي",
+          "en": "Get my things ready"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أنام بدري",
+          "en": "Go to bed early"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أراجع خطتي",
+          "en": "Review my plan"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "conversation",
+      "travel",
+      "play"
+    ],
+    "text": {
+      "ar": "إذا عندي يوم مهم بكرة، وش غالبًا أسوي الليلة؟",
+      "en": "If I have an important day tomorrow, what am I likely to do tonight?"
+    },
+    "title": {
+      "ar": "بداية يومي",
+      "en": "Starting my day"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-056",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "من البداية",
+          "en": "At the start"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "بين خيارين",
+          "en": "When choosing between two"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "بعد ما أقرر",
+          "en": "After I decide"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "conversation"
+    ],
+    "text": {
+      "ar": "إذا بختار شي يخصني، متى أحب تشاركني برأيك؟",
+      "en": "When I choose something personal, when do I prefer you to share your opinion?"
+    },
+    "title": {
+      "ar": "متى أبي رأيك؟",
+      "en": "When would I want your opinion?"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-extra-001",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "شي من أول هدية",
+          "en": "Something from our first gift"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "غرض له سالفة تضحك",
+          "en": "An object with a funny story"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "تذكار من طلعة",
+          "en": "A keepsake from an outing"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "play"
+    ],
+    "text": {
+      "ar": "وش تذكار من حياتنا أحسه يمثلنا أكثر؟",
+      "en": "Which keepsake from our life together would feel most like us?"
+    },
+    "title": {
+      "ar": "تذكار يشبهنا",
+      "en": "A keepsake of us"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-extra-002",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أطبخ وأرتجل",
+          "en": "Cook and improvise"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أتذوق وأعلّق",
+          "en": "Taste and comment"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أرتب التقديم",
+          "en": "Make the presentation look great"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "play"
+    ],
+    "text": {
+      "ar": "لو دخلت برنامج طبخ معك، وش غالبًا يكون دوري؟",
+      "en": "If we entered a cooking show together, what would my role be?"
+    },
+    "title": {
+      "ar": "برنامج الطبخ",
+      "en": "Cooking show"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-extra-005",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "نظرة تعرفها",
+          "en": "A familiar look"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أسأل عن الوقت",
+          "en": "Ask the time"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أقول خلنا نتمشى شوي",
+          "en": "Suggest stepping outside"
+        }
+      }
+    ],
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "play"
+    ],
+    "text": {
+      "ar": "لو كنا بمناسبة طويلة وودّي نمشي، وش الإشارة اللي غالبًا بعطيك؟",
+      "en": "If we were at a long gathering and I wanted to leave, how would I signal you?"
+    },
+    "title": {
+      "ar": "جملة الهروب",
+      "en": "Exit line"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-extra-010",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أكمل المشوار بالسيارة",
+          "en": "Keep driving to our destination"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أدور مكان نتدفى فيه",
+          "en": "Find somewhere warm"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أقترح نتمشى تحت المطر إذا الجو آمن",
+          "en": "Suggest walking in the rain if it's safe"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "play"
+    ],
+    "text": {
+      "ar": "لو نزل مطر فجأة وإحنا طالعين، وش غالبًا بسوي؟",
+      "en": "If it suddenly rained while we were out, what would I probably do?"
+    },
+    "title": {
+      "ar": "مطر فجأة",
+      "en": "Sudden rain"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-extra-013",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "لغز مضحك",
+          "en": "A funny riddle"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "تلميح عن ذكرى",
+          "en": "A clue from a memory"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "إشارة لمكان",
+          "en": "A location hint"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "play"
+    ],
+    "text": {
+      "ar": "لو خبّيت لك هدية بالبيت، وش نوع التلميح اللي غالبًا بعطيك؟",
+      "en": "If I hid a gift at home, what kind of clue would I probably give you?"
+    },
+    "title": {
+      "ar": "خريطة الكنز",
+      "en": "Treasure map"
+    }
+  },
+  {
+    "age": 0,
+    "game": "mind",
+    "id": "mind-extra-014",
+    "kind": "choice",
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "شي أتمنى نجربه",
+          "en": "Something I hope we try"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "شي أقدّره فينا",
+          "en": "Something I appreciate about us"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "موقف ما أبي ننساه",
+          "en": "A moment I don't want us to forget"
+        }
+      }
+    ],
+    "premium": true,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences",
+      "play"
+    ],
+    "text": {
+      "ar": "لو تركت لنا رسالة نفتحها بعد سنة، وش أكثر شي بكتب عنه؟",
+      "en": "If I left us a message to open in a year, what would I write about?"
+    },
+    "title": {
+      "ar": "رسايل المستقبل",
+      "en": "Future messages"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t11-v1",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش مشوار قصير يحسّسك إننا أخذنا إجازة صغيرة؟",
+      "en": "What short outing feels like a little holiday to you?"
+    },
+    "title": {
+      "ar": "وقت نروق فيه",
+      "en": "Time to unwind"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t11-v2",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش وقت من يومنا تحب نقضيه سوا، حتى لو كان قصير؟ وش اللي يميّزه عندك؟",
+      "en": "What part of our day do you enjoy sharing, even if it's brief? What makes it special?"
+    },
+    "title": {
+      "ar": "وقتنا المفضل",
+      "en": "Our favorite time"
+    }
+  },
+  {
+    "age": 4,
+    "game": "story",
+    "id": "story-r1-t12-v3",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش تفصيل في جلساتنا تحب نحافظ عليه؟",
+      "en": "What do you want us to keep doing whenever we spend time together?"
+    },
+    "title": {
+      "ar": "فسحة لنا",
+      "en": "Room for us"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t13-v1",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش مكان قريب ما قد رحناه وودك نكتشفه سوا؟",
+      "en": "What nearby place have we never been to that you would love us to discover together?"
+    },
+    "title": {
+      "ar": "نكتشف مكان",
+      "en": "Somewhere to explore"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r1-t13-v2",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "لو بطلب لك عشا اليوم على ذوقك، وش تتمنى أطلب؟",
+      "en": "If I ordered dinner for you tonight, what would you hope I chose?"
+    },
+    "title": {
+      "ar": "طلب على كيفك",
+      "en": "Your favorite order"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t13-v3",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش حركة عفوية تصير بيننا وتضحكك؟",
+      "en": "What's a spontaneous little thing we do together that makes you laugh?"
+    },
+    "title": {
+      "ar": "عادة تضحكنا",
+      "en": "A funny little habit"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t14-v1",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش نشاط كنت تحبه قبل ما نتعرف وودك تسولف لي عنه؟",
+      "en": "What activity did you enjoy before we met that you'd like to tell me about?"
+    },
+    "title": {
+      "ar": "شي من أيامك",
+      "en": "Something from your past"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t14-v3",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش شي كنت تحبه زمان وتغيّر ذوقك فيه، وأنا يمكن ما دريت؟",
+      "en": "What did you used to like that you have gone off without me realizing?"
+    },
+    "title": {
+      "ar": "لسه نكتشف",
+      "en": "Still discovering"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t2-v1",
+    "intro": true,
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "ورّوا بعض النظرة اللي تقول «يلا نمشي» من غير ما تتكلمون.",
+      "en": "Show each other the look that says 'Let's go' without a word."
+    },
+    "title": {
+      "ar": "ترجمة النظرات",
+      "en": "Translate that look"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t4-v1",
+    "intro": true,
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "قولوا لبعض «أنا مستانس معك» بدون ولا كلمة.",
+      "en": "Tell each other 'I'm happy to be with you' without saying a word."
+    },
+    "title": {
+      "ar": "بدون كلام",
+      "en": "Without words"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t4-v3",
+    "intro": true,
+    "kind": "question",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "وش موقف خفيف صار لأحد فيكم مؤخرًا ويستاهل تسولفون عنه؟",
+      "en": "What funny little thing happened to either of you recently that is worth telling?"
+    },
+    "title": {
+      "ar": "سالفة تضحك",
+      "en": "A funny little story"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r1-t5-v2",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش عادة عندك ودك أفهم سببها؟",
+      "en": "Which of your habits would you like me to understand better?"
+    },
+    "title": {
+      "ar": "نكتشف بعض",
+      "en": "Getting to know you"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r1-t5-v3",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش سالفة تحب تفتحها معي بس ما لقينا لها وقت؟",
+      "en": "What's something you'd like to talk about together that we haven't made time for?"
+    },
+    "title": {
+      "ar": "سالفة جديدة",
+      "en": "Something to talk about"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r1-t7-v1",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش أكلة ما كنت تحبها وصرت تطلبها بسببي؟",
+      "en": "Have I introduced you to a dish you now enjoy?"
+    },
+    "title": {
+      "ar": "صار لنا ذوق",
+      "en": "Our shared favorites"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r1-t7-v2",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش مكان صرنا نختاره إذا احتَرنا وين نروح؟",
+      "en": "Where do we always end up when we cannot decide where to go?"
+    },
+    "title": {
+      "ar": "صار لنا ذوق",
+      "en": "Our shared favorites"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t7-v3",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش شي جربناه سوا وما توقعنا بيعجبنا لهالدرجة؟",
+      "en": "What did we try together that we enjoyed much more than we expected?"
+    },
+    "title": {
+      "ar": "صار لنا ذوق",
+      "en": "Our shared favorites"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r1-t8-v3",
+    "kind": "question",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش تفصيل بالبيت يخلّيك تحس إنه مكاننا؟",
+      "en": "What detail at home makes it feel like our place?"
+    },
+    "title": {
+      "ar": "عوايدنا الصغيرة",
+      "en": "Our little routines"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r10-t14-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "closeness"
+    ],
+    "text": {
+      "ar": "وش شي جديد عرفته عني من لعبنا الليلة؟ قولوا لبعض.",
+      "en": "What is something new you learned about me from playing tonight? Tell each other."
+    },
+    "title": {
+      "ar": "أثر الليلة",
+      "en": "What tonight means"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r11-t1-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 5,
+    "tags": [
+      "expression",
+      "romance"
+    ],
+    "text": {
+      "ar": "وش صار يعني لك الحب بعد ما عشنا هالأيام سوا؟",
+      "en": "What has love come to mean to you through our life together?"
+    },
+    "title": {
+      "ar": "حب له معنى",
+      "en": "Love that means something"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r11-t1-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 5,
+    "tags": [
+      "expression",
+      "romance"
+    ],
+    "text": {
+      "ar": "وش شي بيننا تحس إنه قرّبنا لبعض مع الوقت أكثر من غيره؟",
+      "en": "What's something that you feel has brought us closer over time more than anything else?"
+    },
+    "title": {
+      "ar": "اللي يقرّبنا",
+      "en": "What brings us closer"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r11-t11-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 5,
+    "tags": [
+      "expression",
+      "romance"
+    ],
+    "text": {
+      "ar": "وش تفصيل ودك يكون موجود في موعدنا الجاي؟ وليه يهمك؟",
+      "en": "What detail would you love to include on our next date, and why does it matter to you?"
+    },
+    "title": {
+      "ar": "موعدنا بعدين",
+      "en": "A date to look forward to"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r11-t14-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 5,
+    "tags": [
+      "expression",
+      "romance"
+    ],
+    "text": {
+      "ar": "وش فكرة لموعد ما قلتها لي من قبل؟",
+      "en": "What date idea have you never shared with me?"
+    },
+    "title": {
+      "ar": "أمنية أشاركها",
+      "en": "A wish to share"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r11-t5-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 5,
+    "tags": [
+      "expression",
+      "romance"
+    ],
+    "text": {
+      "ar": "وش صفة في علاقتنا تتمنى تظل واضحة حتى مع زحمة السنين؟",
+      "en": "What quality in our relationship do you hope remains clear even as the years get busy?"
+    },
+    "title": {
+      "ar": "بيننا مع السنين",
+      "en": "Us over the years"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r11-t5-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 5,
+    "tags": [
+      "expression",
+      "romance"
+    ],
+    "text": {
+      "ar": "تخيل إني توّي قلت لك جملة غزل وارتبكت. وش بترد عليّ؟ خلني أسمع ردك الحين.",
+      "en": "Imagine I have just tried to flirt with you and got a little shy. What would you say back? Let me hear it now."
+    },
+    "title": {
+      "ar": "نبدأ بالكلام",
+      "en": "Finding our loving words"
+    }
+  },
+  {
+    "age": 3,
+    "game": "story",
+    "id": "story-r11-t9-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 5,
+    "tags": [
+      "expression",
+      "romance"
+    ],
+    "text": {
+      "ar": "وش حركة حب قلّت مع الانشغال وودك ترجع؟",
+      "en": "What affectionate gesture has become less frequent that you would like back?"
+    },
+    "title": {
+      "ar": "نرجع لفتة حب",
+      "en": "Bringing affection back"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r12-t1-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "closeness"
+    ],
+    "text": {
+      "ar": "كل واحد يذكر لحظة مختلفة من اللعب الليلة ويقول وش اللي حلاها عنده.",
+      "en": "Each recall a different moment from tonight's game and what made it special."
+    },
+    "title": {
+      "ar": "أحلى لحظة",
+      "en": "Our favorite moment"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r12-t10-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "closeness"
+    ],
+    "text": {
+      "ar": "كمّلوا لبعض: «أكثر شي أتمناه حنا الاثنين في السنين الجاية هو…».",
+      "en": "Take turns finishing: “One thing I really hope for us in the years ahead is…”"
+    },
+    "title": {
+      "ar": "فصل جديد",
+      "en": "A new chapter"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r12-t11-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "closeness"
+    ],
+    "text": {
+      "ar": "كل واحد يختار جملة قالها الثاني الليلة وعلقت في باله. قولوا وش خلاها مميزة.",
+      "en": "Each pick something your partner said tonight that stayed with you. Tell them what made it special."
+    },
+    "title": {
+      "ar": "كلام علق ببالنا",
+      "en": "Words that stayed"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r12-t13-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "closeness"
+    ],
+    "text": {
+      "ar": "وش اللي يخليك تختار شريكك من جديد اليوم؟ قولوا لبعض.",
+      "en": "What makes you choose your partner all over again today? Tell each other."
+    },
+    "title": {
+      "ar": "أختارك من جديد",
+      "en": "Choosing you again"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r12-t13-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "closeness"
+    ],
+    "text": {
+      "ar": "إذا ودكم الاثنين، امسكوا يدين بعض وسولفوا عن أول مرة مسكتوها. وش تتذكرون منها؟",
+      "en": "If you both want to, hold hands and recall the first time you did. What do you remember?"
+    },
+    "title": {
+      "ar": "أول مسكة يد",
+      "en": "The first time we held hands"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r12-t5-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "closeness"
+    ],
+    "text": {
+      "ar": "اختاروا شي من اللي حولكم يصير تذكار لهالليلة، وقولوا ليش اخترتوه.",
+      "en": "Choose something around you as a little keepsake of tonight and tell each other why you chose it."
+    },
+    "title": {
+      "ar": "تذكار الليلة",
+      "en": "A keepsake of tonight"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t1-v1",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي وش أول تفصيل لفت نظره في الثاني يوم تعارفوا.",
+      "en": "Take turns sharing the first little thing you noticed about each other when you met."
+    },
+    "title": {
+      "ar": "وجهة نظر",
+      "en": "Two perspectives"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t10-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "travel"
+    ],
+    "text": {
+      "ar": "كل واحد يوصف مكان كان يروح له وهو صغير، ويقول للثاني وش كان يحب يسوي هناك.",
+      "en": "Each describe a place you visited as a child and tell your partner what you loved doing there."
+    },
+    "title": {
+      "ar": "مكان من طفولتنا",
+      "en": "A childhood place"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t12-v1",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "travel"
+    ],
+    "text": {
+      "ar": "كل واحد يذكر صوت كان يسمعه كثير وهو صغير، ويحكي للثاني وش يذكّره فيه.",
+      "en": "Each recall a sound you often heard as a child and tell your partner what it reminds you of."
+    },
+    "title": {
+      "ar": "صوت من الطفولة",
+      "en": "A childhood sound"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t13-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "travel"
+    ],
+    "text": {
+      "ar": "قولوا كلمة ما يفهم سالفتها إلا أنتم، والثاني يكمل كيف بدأت.",
+      "en": "Say a phrase only the two of you understand and let your partner finish the story of how it started."
+    },
+    "title": {
+      "ar": "كلمة لها سالفة",
+      "en": "A phrase with a story"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r2-t13-v3",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "travel"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي عن شي كان عنده فضول يعرفه عن الثاني بالبداية، ويقول وش اكتشف مع الوقت.",
+      "en": "Share something you were curious about when you first met and what you learned over time."
+    },
+    "title": {
+      "ar": "وش كنت أتمنى أعرف",
+      "en": "What I wondered about"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r2-t14-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "travel"
+    ],
+    "text": {
+      "ar": "تذكروا صورة قديمة لكم. كل واحد يحكي عن تفصيل من هاليوم ما يبان بالصورة.",
+      "en": "Think of an old photo of you together. Each share a detail from that day that the picture does not show."
+    },
+    "title": {
+      "ar": "تفاصيل الصورة",
+      "en": "Details of a picture"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t2-v1",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يذكر شي يحبه الثاني وصار يعرفه مع الوقت، ويخليه يكمل السالفة.",
+      "en": "Each share something you've learned your partner loves, then let them finish the story."
+    },
+    "title": {
+      "ar": "شي أعرفه عنك",
+      "en": "Something I know about you"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t2-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يشارك الثاني أحلى خبر بسيط صار معه مؤخرًا، حتى لو كان شي يومي.",
+      "en": "Each share a small piece of good news from recently, even if it's an everyday thing."
+    },
+    "title": {
+      "ar": "خبر حلو",
+      "en": "A little good news"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t3-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي عن أجمل شي كان يسويه في الإجازة وهو صغير.",
+      "en": "Tell your partner what you loved doing on days off as a child."
+    },
+    "title": {
+      "ar": "أيام الإجازة",
+      "en": "Days off"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t4-v1",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي عن مشوار ما كان مخطط له وطلع حلو، أو وقت عفوي بالبيت.",
+      "en": "Each share an unplanned outing that turned out lovely, or a spontaneous moment at home."
+    },
+    "title": {
+      "ar": "طلعة عفوية",
+      "en": "A spontaneous outing"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t4-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي عن تجربة طبخ طريفة صارت له، حتى لو قبل الزواج.",
+      "en": "Share a funny cooking experience, even one from before you married."
+    },
+    "title": {
+      "ar": "طبخة لها سالفة",
+      "en": "A dish with a story"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r2-t5-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "وش تفصيل تتذكرونه من أول مكالمة بينكم؟ سولفوا عنه.",
+      "en": "What detail do you remember from your first phone call? Tell each other about it."
+    },
+    "title": {
+      "ar": "أول اتصال",
+      "en": "Our first call"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r2-t5-v3",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "سولفوا عن موقف من بداياتكم للحين تضحكون إذا تذكرتوه.",
+      "en": "Tell the story of an early moment together that still makes you laugh."
+    },
+    "title": {
+      "ar": "ضحكة من البدايات",
+      "en": "A laugh from our early days"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r2-t6-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي عن أكلة كان يحبها وهو صغير، ووش يذكره فيها.",
+      "en": "Each tell your partner about a food you loved as a child and what it reminds you of."
+    },
+    "title": {
+      "ar": "مذاق من زمان",
+      "en": "A taste from long ago"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t7-v2",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يوصف مكان يروق فيه، ويذكر تفصيل صغير يخليه يحبه.",
+      "en": "Describe a place where you feel at ease and one detail you love about it."
+    },
+    "title": {
+      "ar": "مكان أرتاح فيه",
+      "en": "A place to relax"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t7-v3",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يذكر غرض عادي صار له قيمة عنده، ويحكي للثاني ليه.",
+      "en": "Each name an ordinary object that became meaningful to you and explain why."
+    },
+    "title": {
+      "ar": "غرض عزيز",
+      "en": "A cherished object"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r2-t8-v1",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play"
+    ],
+    "text": {
+      "ar": "كل واحد يمثّل طلب الثاني من المطعم بدون ما يقول اسم الأكلة.",
+      "en": "Act out each other’s restaurant order without naming the dish."
+    },
+    "title": {
+      "ar": "طلبنا المعتاد",
+      "en": "Our usual order"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t10-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش موقف تعاونّا فيه وفخور إننا ضبطناه؟",
+      "en": "What did we handle together that makes you proud of us?"
+    },
+    "title": {
+      "ar": "حنا فريق",
+      "en": "A team of two"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t10-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش قرار أخذناه سوا وتشوفه من أجمل قراراتنا؟",
+      "en": "Which shared decision are you especially happy we made?"
+    },
+    "title": {
+      "ar": "حنا فريق",
+      "en": "A team of two"
+    }
+  },
+  {
+    "age": 4,
+    "game": "story",
+    "id": "story-r3-t11-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش مرة غيّرنا جدولنا عشان بعض وكانت تستاهل؟",
+      "en": "When did changing our plans for each other feel worth it?"
+    },
+    "title": {
+      "ar": "لقينا وقت",
+      "en": "Making time"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t12-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "متى سألتك عن حالك بطريقة خلتك ترتاح وتسولف معي؟",
+      "en": "When did the way I checked in with you make it easy to open up?"
+    },
+    "title": {
+      "ar": "طريقة السؤال",
+      "en": "Checking in"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t12-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش حركة عفوية مني للحين ما نسيتها؟ سولف لي عن يومها.",
+      "en": "What spontaneous gesture of mine have you never forgotten? Tell me about that day."
+    },
+    "title": {
+      "ar": "مفاجأة ما تنسى",
+      "en": "An unforgettable surprise"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t13-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش لحظة من بداياتنا ودك لو عندنا صورة لها؟",
+      "en": "Which moment from our early days do you wish we had a photo of?"
+    },
+    "title": {
+      "ar": "صورة ناقصة",
+      "en": "The missing photo"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r3-t14-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش عادة حلوة بيننا صمدت رغم تغيّر حياتنا؟",
+      "en": "Which lovely habit has stayed with us as life changed?"
+    },
+    "title": {
+      "ar": "أشياء استمرت",
+      "en": "Things that lasted"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r3-t14-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش ذكرى قديمة صار معناها أكبر مع الوقت؟",
+      "en": "Which old memory has become more meaningful with time?"
+    },
+    "title": {
+      "ar": "أشياء استمرت",
+      "en": "Things that lasted"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t2-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "support",
+      "appreciation"
+    ],
+    "text": {
+      "ar": "وش أكثر شي أسويه يخليك تحس إني مهتم فيك؟ قولوا لبعض.",
+      "en": "What do I do that makes you feel cared for? Tell each other."
+    },
+    "title": {
+      "ar": "اهتمام يوصلك",
+      "en": "Care you can feel"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t2-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories"
+    ],
+    "text": {
+      "ar": "وش أجمل تفصيل تتذكره من مشوار قصير لنا؟",
+      "en": "What little detail do you remember fondly from a short outing together?"
+    },
+    "title": {
+      "ar": "طلعة غير متوقعة",
+      "en": "A lovely surprise outing"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t3-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "plans",
+      "dreams"
+    ],
+    "text": {
+      "ar": "وش شي جديد ودكم تجربونه سوا؟",
+      "en": "What is something new you would enjoy trying together?"
+    },
+    "title": {
+      "ar": "تجربة تجمعنا",
+      "en": "An experience for two"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t3-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories"
+    ],
+    "text": {
+      "ar": "وش إنجاز بسيط احتفلنا فيه سوا وخلى يومنا أحلى؟",
+      "en": "What small achievement did we celebrate together that made our day sweeter?"
+    },
+    "title": {
+      "ar": "خبر فرّحنا",
+      "en": "Good news together"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r3-t4-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories"
+    ],
+    "text": {
+      "ar": "وش لفتة بسيطة بيننا تعني لك أكثر من أي هدية غالية؟",
+      "en": "What little gesture between us means more to you than an expensive gift?"
+    },
+    "title": {
+      "ar": "قيمة ما تنشرى",
+      "en": "Priceless meaning"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r3-t5-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories"
+    ],
+    "text": {
+      "ar": "وش شي قلتَه لي أول تعارفنا وفرحت يوم دريت إني للحين أتذكره؟",
+      "en": "What did you tell me when we first met that you were happy to find I still remembered?"
+    },
+    "title": {
+      "ar": "أول سوالف",
+      "en": "Our early conversations"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r3-t6-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories"
+    ],
+    "text": {
+      "ar": "متى أول مرة حسّيت إنك تقدر تكون على طبيعتك معي؟",
+      "en": "When did you first feel you could be yourself with me?"
+    },
+    "title": {
+      "ar": "بداية الألفة",
+      "en": "Feeling at home together"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r3-t7-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories"
+    ],
+    "text": {
+      "ar": "وش مكان صار له معنى خاص بعد ما رحناه سوا؟",
+      "en": "Which place became special after we went there together?"
+    },
+    "title": {
+      "ar": "أول مكان لنا",
+      "en": "Our first special place"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r3-t8-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories"
+    ],
+    "text": {
+      "ar": "متى حسّيت إني عرفت ذوقك من اختيار بسيط سويته لك؟",
+      "en": "When did a small choice I made for you show that I knew your taste?"
+    },
+    "title": {
+      "ar": "عرفت ذوقك",
+      "en": "Knowing your taste"
+    }
+  },
+  {
+    "age": 3,
+    "game": "story",
+    "id": "story-r3-t9-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش مشوار أو طلعة لنا ودك نعيش جوّها مرة ثانية؟",
+      "en": "Which outing of ours would you love to relive?"
+    },
+    "title": {
+      "ar": "مشوار حلو",
+      "en": "A favorite outing"
+    }
+  },
+  {
+    "age": 3,
+    "game": "story",
+    "id": "story-r3-t9-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش أكلة أو مشروب يذكّرك بلحظة حلوة بيننا، بالبيت أو برا؟",
+      "en": "What food or drink reminds you of a lovely moment together, at home or out?"
+    },
+    "title": {
+      "ar": "نكهة لها ذكرى",
+      "en": "A taste with a memory"
+    }
+  },
+  {
+    "age": 3,
+    "game": "story",
+    "id": "story-r3-t9-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 2,
+    "tags": [
+      "memories",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش شي اكتشفته فيني وإحنا نجرب شي جديد سوا؟",
+      "en": "What did you discover about me when we tried something new together?"
+    },
+    "title": {
+      "ar": "شي فاجأني فيك",
+      "en": "Something that surprised me"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r4-t14-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "preferences",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش شي عن الزواج كنت فاهمه غلط، وصرت تضحك على نفسك بسببه؟ قولوا لبعض.",
+      "en": "What did you get wrong about married life that you can laugh at yourself about now? Tell each other."
+    },
+    "title": {
+      "ar": "توقع تغيّر",
+      "en": "An expectation that changed"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r4-t4-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي عن شي كان يضحكه وهو صغير، وش تغيّر في ذوقه مع الوقت؟",
+      "en": "Tell each other what made you laugh as a child and how your sense of humor has changed."
+    },
+    "title": {
+      "ar": "شي كنت أضحك عليه",
+      "en": "What used to make me laugh"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r4-t6-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي عن شي طريف في شخصيته ما كان يبينه للثاني بالبداية.",
+      "en": "Each share a funny side of yourself your partner did not see at first."
+    },
+    "title": {
+      "ar": "شي ما كنت أقوله",
+      "en": "Something I rarely shared"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r4-t7-v2",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "preferences"
+    ],
+    "text": {
+      "ar": "وش أول وجبة تتذكرون أكلتوها سوا؟ سولفوا عن يومها.",
+      "en": "What is the first meal you remember sharing? Tell each other about that day."
+    },
+    "title": {
+      "ar": "أول وجبة",
+      "en": "Our first meal"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t10-v2",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "تذكروا مرة جربتوا شي غير معتاد سوا. كل واحد يحكي وش اكتشف عن نفسه في هالتجربة.",
+      "en": "Recall trying something different together. Each share what you learned about yourself through it."
+    },
+    "title": {
+      "ar": "كسرنا الروتين",
+      "en": "Breaking our routine"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t12-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "وش جملة قلتها لك في يوم صعب وهدّت بالك؟ قلها لي مثل ما تتذكرها.",
+      "en": "What did I say on a difficult day that put you at ease? Tell me the words as you remember them."
+    },
+    "title": {
+      "ar": "حنان وسط اليوم",
+      "en": "Everyday tenderness"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t14-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "كل واحد يذكر موقف خلاه يقدّر صفة في الثاني أكثر من قبل.",
+      "en": "Each describe a moment that made you appreciate a quality in your partner more than before."
+    },
+    "title": {
+      "ar": "صفة تكبر بعيني",
+      "en": "Something I value more"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t14-v2",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "كل واحد يقول للثاني شغلة تعلّمها منه، حتى لو كانت عادة يومية بسيطة.",
+      "en": "Tell each other something you've learned from your partner, even a small everyday habit."
+    },
+    "title": {
+      "ar": "أتعلم منك",
+      "en": "Learning from you"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t14-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "سولفوا عن موقف قريب خلاكم تقولون في نفسكم عن الثاني: «يا زين إنك معي».",
+      "en": "Share a recent moment when you thought about your partner, “I’m so glad you’re here with me.”"
+    },
+    "title": {
+      "ar": "أثر موقف",
+      "en": "What stayed with me"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t2-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "كل واحد يذكر مرة حس فيها إن الثاني وقف معه، ويقول له وش فرّق معه وقتها.",
+      "en": "Each recall a time you felt supported by your partner and explain what made a difference."
+    },
+    "title": {
+      "ar": "مساندة ما نسيتها",
+      "en": "Support I remember"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t2-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "كل واحد يشكر الثاني على شغلة يومية يقدّرها، حتى لو ما قد انتبه إنها تفرق معه.",
+      "en": "Thank your partner for an everyday thing you appreciate, even if they haven't realized it matters."
+    },
+    "title": {
+      "ar": "شي يخفف يومي",
+      "en": "Something that eases my day"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t3-v2",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي عن حركة من الثاني ما فهم معناها الحلو إلا بعد فترة. وش اللي خلاه يفهمها؟",
+      "en": "Each recall a gesture whose loving intention you only understood later. What made it click?"
+    },
+    "title": {
+      "ar": "فهمته متأخر",
+      "en": "Something I understood later"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t4-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "سولفوا بالدور عن شي مهتمين فيه هالفترة. اللي يسمع يسأل سؤال وده يعرف جوابه.",
+      "en": "Take turns talking about something you are into lately. The listener asks something they are curious to know."
+    },
+    "title": {
+      "ar": "سالفتي المفضلة",
+      "en": "A story I enjoy"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t4-v2",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "متى حماسي لشي خلاك تتحمس تجربه أنت بعد؟ قولوا لبعض.",
+      "en": "When did my excitement about something make you want to try it too? Tell each other."
+    },
+    "title": {
+      "ar": "حماسك",
+      "en": "Your enthusiasm"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t7-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "واحد يعطي تلميحات لشي يحبه الثاني، والثاني يخمّن وش هو. بعدها بدّلوا.",
+      "en": "Give clues about something your partner loves and let them guess what you have in mind. Then switch."
+    },
+    "title": {
+      "ar": "محقق التفاصيل",
+      "en": "Detail detective"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r5-t8-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "كل واحد يشكر الثاني على مفاجأة بسيطة للحين يذكرها.",
+      "en": "Thank your partner for a little surprise you still remember."
+    },
+    "title": {
+      "ar": "مفاجآتك",
+      "en": "Your surprises"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r5-t8-v2",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "اختاروا ذكرى حلوة. كل واحد يحكي كيف عاشها من وجهة نظره، بدون ما تصححون تفاصيل بعض.",
+      "en": "Choose a happy memory. Each tell it from your own perspective, without correcting each other's details."
+    },
+    "title": {
+      "ar": "سالفتنا من جهتين",
+      "en": "Our story from both sides"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t8-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "وش فكرة مني حمّستك أول ما سمعتها؟ قل لي وش اللي عجبك فيها.",
+      "en": "Which idea of mine excited you as soon as you heard it? Tell me what you liked about it."
+    },
+    "title": {
+      "ar": "فكرتك عجبتني",
+      "en": "I loved your idea"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r5-t9-v2",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "appreciation"
+    ],
+    "text": {
+      "ar": "متى تذكرت لك موعد مهم وفرحت إني ما نسيته؟ سولف لي عن يومها.",
+      "en": "When were you happy that I remembered an important date for you? Tell me about it."
+    },
+    "title": {
+      "ar": "منتبه لي",
+      "en": "Paying attention"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r6-t1-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "husband",
+    "stage": 3,
+    "tags": [
+      "expression",
+      "support"
+    ],
+    "text": {
+      "ar": "قل لزوجتك شي جديد اكتشفته عن نفسك هالفترة.",
+      "en": "Tell your wife something new you have learned about yourself lately."
+    },
+    "title": {
+      "ar": "شي اكتشفته",
+      "en": "Something I learned"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r6-t1-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "wife",
+    "stage": 3,
+    "tags": [
+      "appreciation",
+      "memories"
+    ],
+    "text": {
+      "ar": "قولي لزوجك عن قرار أخذتيه وحسيتي إنك فخورة بنفسك.",
+      "en": "Tell your husband about a decision you made that left you proud of yourself."
+    },
+    "title": {
+      "ar": "فخورة بنفسي",
+      "en": "Proud of myself"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r6-t14-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "support",
+      "dreams",
+      "travel"
+    ],
+    "text": {
+      "ar": "وش شي عنك للحين ما أعرفه وودك تسولف لي عنه؟",
+      "en": "What's something about you I still don't know and you'd like to tell me?"
+    },
+    "title": {
+      "ar": "شي ما أعرفه",
+      "en": "Something I don't know"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r6-t6-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "support",
+      "dreams"
+    ],
+    "text": {
+      "ar": "وش هدف صغير متحمس له هالفترة وودك أسمع عنه؟",
+      "en": "What small goal are you excited about lately that you would like to tell me about?"
+    },
+    "title": {
+      "ar": "خطوة تهمك",
+      "en": "A step that matters"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r6-t9-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "support",
+      "dreams"
+    ],
+    "text": {
+      "ar": "إذا عندك يوم مهم وما أقدر أكون معك، وش شي أقدر أسويه من بعيد يخفف عليك؟",
+      "en": "If you have an important day and I can’t be there, what could I do from afar to make it a little easier?"
+    },
+    "title": {
+      "ar": "معك من بعيد",
+      "en": "With you from afar"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r7-t10-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش تفصيل يخلي تمشيتنا تحسها موعد رومانسي؟",
+      "en": "What would make our walk feel like a romantic date?"
+    },
+    "title": {
+      "ar": "نتمشى سوا",
+      "en": "Walking together"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r7-t12-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش مدحة قلتها لك من زمان وللحين تذكرها؟",
+      "en": "What compliment from me do you still remember after all this time?"
+    },
+    "title": {
+      "ar": "مدحة لها أثر",
+      "en": "A compliment that stayed"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r7-t13-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش تغيّر في الغزل اللي يعجبك مع السنين؟",
+      "en": "How has the kind of flirting you enjoy changed over the years?"
+    },
+    "title": {
+      "ar": "غزل من سنين",
+      "en": "Flirting through the years"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r7-t13-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش أحلى وقت تحب تسمع فيه كلمة «أحبك» مني؟",
+      "en": "When do you most love hearing me say “I love you”?"
+    },
+    "title": {
+      "ar": "وقتها أحلى",
+      "en": "The perfect moment"
+    }
+  },
+  {
+    "age": 5,
+    "game": "story",
+    "id": "story-r7-t14-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "متى هالفترة حسّيت إنك للحين تنجذب لي؟",
+      "en": "When recently did you feel that spark of attraction to me?"
+    },
+    "title": {
+      "ar": "إعجاب يكبر",
+      "en": "Growing admiration"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r7-t2-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش تفصيل في ستايلي يعجبك ويمكن ما قلت لي عنه؟",
+      "en": "What detail of my style do you like but may not have mentioned?"
+    },
+    "title": {
+      "ar": "نتكشّخ لبعض",
+      "en": "Dressing up for each other"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r7-t2-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش موقف بيننا حسّيت فيه إني حاضر معك فعلًا، ووش اللي خلاه مختلف؟",
+      "en": "When have you felt I was really present with you, and what made that moment different?"
+    },
+    "title": {
+      "ar": "اهتمام واضح",
+      "en": "Feeling noticed"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r7-t3-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "لو أنا قدامك اليوم كأننا بأول موعد، وش أول شي بتقوله لي؟",
+      "en": "If we were sitting together as if it were our first date, what would you say to me first?"
+    },
+    "title": {
+      "ar": "أول موعد",
+      "en": "First date"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r7-t6-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "لو عندك فكرة لطلعة مفاجأة لنا، عطيني ثلاث تلميحات عن المكان، وخلني أخمّن.",
+      "en": "Imagine planning a surprise outing for us. Give me three clues about the place and let me guess."
+    },
+    "title": {
+      "ar": "ثلاث تلميحات",
+      "en": "Three clues"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r7-t8-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش أغنية تحسها تقول شي عن علاقتنا؟ وليه؟",
+      "en": "Which song says something about our relationship, and why?"
+    },
+    "title": {
+      "ar": "أغنيتنا",
+      "en": "A song for us"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r7-t8-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 3,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش صوت يذكّرك بمرحلة حلوة من حياتنا؟ سولف لي عنه.",
+      "en": "What sound brings back a lovely chapter of our life? Tell me about it."
+    },
+    "title": {
+      "ar": "صوت له معنى",
+      "en": "A meaningful sound"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r8-t10-v2",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "plans",
+      "romance",
+      "travel"
+    ],
+    "text": {
+      "ar": "تذكروا طلبًا من مطعم فاجأكم مرة، حلو أو مضحك. كل واحد يقول وش توقعه قبل ما يوصله.",
+      "en": "Remember a restaurant order that surprised you once, in a good or funny way. Each say what you expected before it arrived."
+    },
+    "title": {
+      "ar": "الطلب اللي ما ننساه",
+      "en": "An unforgettable order"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r8-t3-v3",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "plans",
+      "romance"
+    ],
+    "text": {
+      "ar": "تخيلوا بكرة بتفطرون سوا على راحتكم. كل واحد يخمّن وش بيطلب الثاني، والثاني يقول له إذا عرف ذوقه.",
+      "en": "Imagine a leisurely breakfast together tomorrow. Each guess what your partner would order and let them tell you whether you got it right."
+    },
+    "title": {
+      "ar": "فطور على كيفنا",
+      "en": "Breakfast our way"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r8-t6-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "plans",
+      "romance"
+    ],
+    "text": {
+      "ar": "كل واحد يحمّس الثاني لمكان قريب على ذوقه، كأنه يسوي له إعلان.",
+      "en": "Each pitch a nearby place your partner would love, as though you were making an ad for it."
+    },
+    "title": {
+      "ar": "دليلنا السياحي",
+      "en": "Our local guide"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r8-t7-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "plans",
+      "romance"
+    ],
+    "text": {
+      "ar": "تذكروا أول موعد واختاروا تفصيلين تقدرون تعيدونهم قريب.",
+      "en": "Recall your first date and pick two details you could recreate soon."
+    },
+    "title": {
+      "ar": "نعيد أول موعد",
+      "en": "Recreating our first date"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r8-t8-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "plans",
+      "romance"
+    ],
+    "text": {
+      "ar": "اختاروا ركن بالبيت وحوّلوه لمكان جلسة بأشياء موجودة عندكم.",
+      "en": "Choose a corner at home and turn it into a picnic spot using what you have."
+    },
+    "title": {
+      "ar": "كشتة بالبيت",
+      "en": "An indoor picnic"
+    }
+  },
+  {
+    "age": 3,
+    "game": "story",
+    "id": "story-r8-t9-v1",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "plans",
+      "romance",
+      "travel"
+    ],
+    "text": {
+      "ar": "كل واحد يوصف مكان يتمنى يزوره مع الثاني بثلاث تفاصيل: منظر وصوت ونكهة. تخيلوا المكانين سوا.",
+      "en": "Each describe somewhere you'd love to visit together using three details: a sight, a sound and a flavor. Imagine both places together."
+    },
+    "title": {
+      "ar": "سفرة من مكاننا",
+      "en": "Travel from here"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r9-t1-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "wife",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "expression"
+    ],
+    "text": {
+      "ar": "لو بترسلين لزوجك رسالة صوتية تخليه يبتسم بنص يومه، وش بتقولين؟ قوليها له الحين إذا ودك.",
+      "en": "If you sent your husband a voice message to make him smile in the middle of his day, what would you say? Say it to him now if you like."
+    },
+    "title": {
+      "ar": "صوتك يفرق",
+      "en": "Your voice matters"
+    }
+  },
+  {
+    "age": 3,
+    "game": "story",
+    "id": "story-r9-t10-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش موقف بعد فترة انشغال حسّيت فيه إننا رجعنا قريبين من بعض؟",
+      "en": "After a busy stretch, what moment made you feel we were close again?"
+    },
+    "title": {
+      "ar": "رجعنا لبعض",
+      "en": "Together again"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r9-t2-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "wife",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "plans"
+    ],
+    "text": {
+      "ar": "وش إشارة حلوة ودك زوجك يفهم منها إنك تبين وقت معه؟ قولي له، واختاروا إشارتكم سوا.",
+      "en": "What sweet signal would you like to use to tell your husband you want time with him? Tell him and choose your signal together."
+    },
+    "title": {
+      "ar": "إشارتنا",
+      "en": "Our signal"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r9-t3-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "wife",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "memories"
+    ],
+    "text": {
+      "ar": "وش كلمة معتاد زوجك يقولها وصرتي تحبين تسمعينها أكثر مع الوقت؟ قولي له ليش.",
+      "en": "What familiar phrase from your husband have you grown to love hearing? Tell him why."
+    },
+    "title": {
+      "ar": "كلمتك أحبها",
+      "en": "That phrase of yours"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r9-t5-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "متى أول مرة حسّيت إنك تقدر تسكت معي بدون ما يكون السكوت محرج؟",
+      "en": "When did you first feel you could sit quietly with me without the silence being awkward?"
+    },
+    "title": {
+      "ar": "أول لحظة طمأنينة",
+      "en": "The first moment of ease"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r9-t5-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش كان يدور ببالك أول مرة مدحتك؟",
+      "en": "What went through your mind the first time I complimented you?"
+    },
+    "title": {
+      "ar": "خجل البدايات",
+      "en": "Our early shyness"
+    }
+  },
+  {
+    "age": 1,
+    "game": "story",
+    "id": "story-r9-t6-v3",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "متى اكتشفت إنك صرت تنتظر رسالتي؟",
+      "en": "When did you realize you were starting to look forward to my messages?"
+    },
+    "title": {
+      "ar": "أنتظر أشوفك",
+      "en": "Looking forward to you"
+    }
+  },
+  {
+    "age": 2,
+    "game": "story",
+    "id": "story-r9-t7-v2",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش مفاجأة رتبتها لي وفيها تفصيل حلو للحين ما أدري عنه؟ سولف لي وش صار من وراي.",
+      "en": "What surprise did you plan for me with a lovely detail I still do not know about? Tell me what went on behind the scenes."
+    },
+    "title": {
+      "ar": "تفصيل ما انتبهت له",
+      "en": "A detail I missed"
+    }
+  },
+  {
+    "age": 0,
+    "game": "story",
+    "id": "story-r9-t9-v1",
+    "kind": "question",
+    "premium": true,
+    "role": "either",
+    "stage": 4,
+    "tags": [
+      "romance"
+    ],
+    "text": {
+      "ar": "وش تفصيل صغير فيني تنتبه له ويمكن محد غيرك يلاحظه؟",
+      "en": "What little detail about me do you notice that others might miss?"
+    },
+    "title": {
+      "ar": "تفاصيل أحبها",
+      "en": "Details I love"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-003",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "acting"
+    ],
+    "text": {
+      "ar": "مثّلوا إنكم بتطلبون عشا: واحد يقول «أي شي»، والثاني يقترح ثلاث أكلات. اللي قال «أي شي» يرفض كل اقتراح بعذر مضحك من عنده. بعدها بدّلوا.",
+      "en": "Act out ordering dinner: one of you says “Anything,” and the other suggests three dishes. The person who said “Anything” invents a funny excuse to reject each one. Then switch."
+    },
+    "title": {
+      "ar": "آخر طلب",
+      "en": "The final order"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-006",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "acting"
+    ],
+    "text": {
+      "ar": "واجهوا بعض بوجه جاد. كل واحد يقول للثاني جملة معتاد يسمعها منه، بنفس طريقته. مين يضحك أول؟",
+      "en": "Face each other with a straight face. Take turns repeating a familiar line in your partner’s usual delivery. Who laughs first?"
+    },
+    "title": {
+      "ar": "تحدي الوجه الجاد",
+      "en": "Straight face"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-009",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "conversation"
+    ],
+    "text": {
+      "ar": "واحد يسأل الثاني ثلاث أسئلة سريعة عن يومه، والثاني يجاوب من غير ما يقول إيه أو لا. بعدها بدّلوا وشوفوا مين قدر يكمل.",
+      "en": "Ask your partner three quick questions about their day. They must answer without saying yes or no. Switch roles and see who makes it through."
+    },
+    "title": {
+      "ar": "ممنوع إيه ولا لا",
+      "en": "No yes or no"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-013",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "acting"
+    ],
+    "text": {
+      "ar": "مثّلوا مكالمة: واحد يبي غرض من البيت بس ناسي اسمه، ويوصفه للثاني عشان يخمّنه. بعدها بدّلوا.",
+      "en": "Act out a phone call: one of you needs something from home but cannot remember its name. Describe it for your partner to guess, then switch."
+    },
+    "title": {
+      "ar": "مكالمة مستعجلة",
+      "en": "A quick call"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-014",
+    "kind": "action",
+    "premium": false,
+    "role": "either",
+    "stage": 1,
+    "tags": [
+      "play",
+      "acting"
+    ],
+    "text": {
+      "ar": "اختر لشريكك أكلة أو كتاب أو أغنية على ذوقه، وامدح اختيارك كأنك ناقد مشهور.",
+      "en": "Pick a dish, book or song your partner would enjoy and give it the grand review of a famous critic."
+    },
+    "title": {
+      "ar": "ناقد الذوق",
+      "en": "Taste critic"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-015",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "invention"
+    ],
+    "text": {
+      "ar": "واحد يقول «بنمر مكان واحد بس»، والثاني يضيف محطة جديدة في كل جملة. كملوا ثلاث محطات وبعدين بدّلوا.",
+      "en": "One says 'Just one quick stop.' The other adds a stop in each line. Build three stops, then switch."
+    },
+    "title": {
+      "ar": "المشوار البسيط",
+      "en": "Just a quick errand"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-021",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "expression",
+      "appreciation",
+      "conversation"
+    ],
+    "text": {
+      "ar": "قلّدوا حماس بعض لشي تحبونه، بلطف ومن غير تجريح. خمنوا وش الشي.",
+      "en": "Kindly imitate each other's excitement about something you love. Guess what it is."
+    },
+    "title": {
+      "ar": "تقليد الحماس",
+      "en": "Excitement impression"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-023",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "expression",
+      "appreciation",
+      "invention"
+    ],
+    "text": {
+      "ar": "تغزّلوا في بعض بدون كلمات «أحبك» و«حلو» و«جميل». كل واحد يطلع بجملة من عنده.",
+      "en": "Flirt with each other without saying “love,” “beautiful” or “gorgeous.” Each come up with your own line."
+    },
+    "title": {
+      "ar": "غزل بكلام جديد",
+      "en": "Fresh words for flirting"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-025",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "expression",
+      "appreciation",
+      "acting"
+    ],
+    "text": {
+      "ar": "واحد يمثل إنه توّه يبدأ يتجهز للطلعة ويقول «والله إني جاهز»، والثاني يرد عليه بنظرة بس. بعدها بدّلوا.",
+      "en": "One of you acts as though you have only just started getting ready and announces, “I’m ready, honestly!” Your partner answers with just a look. Then switch."
+    },
+    "title": {
+      "ar": "والله إني جاهز",
+      "en": "Ready, honestly"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-032",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 3,
+    "tags": [
+      "expression",
+      "appreciation",
+      "acting"
+    ],
+    "text": {
+      "ar": "اخترعوا حركة خفيفة تسوونها سوا إذا اشتغلت أغنية تحبونها. جربوها الحين.",
+      "en": "Make up a little move you could do together when a song you love comes on. Try it now."
+    },
+    "title": {
+      "ar": "حركتنا",
+      "en": "Our little move"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-042",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "conversation"
+    ],
+    "text": {
+      "ar": "كل واحد يحكي بداية موقف طريف صار معه فعلًا، ويوقف قبل النهاية. الثاني يتوقع وش صار، وبعدها اسمعوا النهاية الحقيقية.",
+      "en": "Each tell the start of a real funny incident and stop before the ending. Your partner predicts what happened, then hear the real ending."
+    },
+    "title": {
+      "ar": "سالفة انقلبت",
+      "en": "The unexpected twist"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-043",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "invention"
+    ],
+    "text": {
+      "ar": "واحد يبدأ جملة معتاد يسمعها من الثاني، والثاني يكملها بنهاية تضحك وما كانت على البال. بعدها بدّلوا.",
+      "en": "Start a line you often hear from your partner. They finish it with a funny twist you would never expect. Then switch."
+    },
+    "title": {
+      "ar": "بدّلوا الجملة",
+      "en": "Switch the line"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-045",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "romance",
+      "acting"
+    ],
+    "text": {
+      "ar": "واحد يمثل إنه يفتح هدية اختارها لشريكه ويوريه إياها، والثاني يمثل ردة فعله. كل هذا بدون كلام، وبعدها بدّلوا.",
+      "en": "Mime opening a gift you have chosen for your partner and showing it to them. They act out their reaction without speaking. Then switch."
+    },
+    "title": {
+      "ar": "لقطة بدون صوت",
+      "en": "Silent clip"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-048",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 2,
+    "tags": [
+      "closeness",
+      "acting"
+    ],
+    "text": {
+      "ar": "واحد يشرح طريقة طبخة يعرفها الثاني بدون ما يقول اسمها، والثاني يخمّن وش هي. بعدها بدّلوا.",
+      "en": "Describe how to make a dish your partner knows without naming it. They guess the dish, then you switch."
+    },
+    "title": {
+      "ar": "وش الطبخة؟",
+      "en": "Guess the dish"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-056",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 5,
+    "tags": [
+      "closeness",
+      "conversation"
+    ],
+    "text": {
+      "ar": "وش أكثر لقطة ضحكتكم في هالجلسة؟ اختاروا وحدة وعيشوها مرة ثانية بنفس الحركة أو الجملة.",
+      "en": "Which moment made you laugh most in this session? Pick one and replay the gesture or line."
+    },
+    "title": {
+      "ar": "آخر لقطة",
+      "en": "Last little scene"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-extra-001",
+    "kind": "action",
+    "premium": false,
+    "role": "together",
+    "stage": 1,
+    "tags": [
+      "play",
+      "expression",
+      "acting"
+    ],
+    "text": {
+      "ar": "تخيلوا إن آخر قطعة حلى اختفت. واحد محامي يدافع عن اللي أكلها بعذر مضحك، والثاني قاضي يرد عليه. بعدها بدّلوا.",
+      "en": "Imagine the last piece of dessert has vanished. One of you plays a lawyer with a funny defense for whoever ate it; the other plays the judge and replies. Then switch."
+    },
+    "title": {
+      "ar": "قضية آخر قطعة",
+      "en": "The missing dessert case"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-extra-014",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "play",
+      "expression",
+      "acting"
+    ],
+    "text": {
+      "ar": "واحد يمثل دخلته للبيت يوم يوصل طلب الأكل، والثاني يسوي له المؤثرات الصوتية. بعدها بدّلوا.",
+      "en": "Act out your own entrance when the food delivery arrives. Your partner supplies the sound effects. Then switch."
+    },
+    "title": {
+      "ar": "وصل الطلب",
+      "en": "Dinner has arrived"
+    }
+  },
+  {
+    "age": 0,
+    "game": "timed",
+    "id": "timed-extra-018",
+    "kind": "action",
+    "premium": true,
+    "role": "together",
+    "stage": 4,
+    "tags": [
+      "play",
+      "expression",
+      "acting"
+    ],
+    "text": {
+      "ar": "واحد يبدأ يمثل موقف يتكرر عندكم بالبيت ويوقف بنصه، والثاني يكمل المشهد من عنده. بعدها بدّلوا.",
+      "en": "Start acting out a familiar scene from home and freeze halfway through. Your partner takes over and finishes it. Then switch."
+    },
+    "title": {
+      "ar": "لقطة مجمدة",
+      "en": "Freeze frame"
+    }
+  }
+]

@@ -84,12 +84,12 @@ final class AppModel: ObservableObject {
         return String(decoding: encoded, as: UTF8.self)
     }
 
-    func start(_ game: NativeGame, unlocked: Bool, presented: Bool = false) {
+    func start(_ game: NativeGame, presented: Bool = false) {
         let all = library + archive.customCards
         let pool = presented ? NativeRules.presentationLibrary(all) : all
         let candidate = presented && game == .story
-            ? NativeRules.makeCombinedSession(settings: archive.settings, library: all, history: archive.history, unlocked: unlocked)
-            : NativeRules.makeSession(game: game, settings: archive.settings, library: pool, history: archive.history, unlocked: unlocked)
+            ? NativeRules.makeCombinedSession(settings: archive.settings, library: all, history: archive.history)
+            : NativeRules.makeSession(game: game, settings: archive.settings, library: pool, history: archive.history)
         guard var session = candidate else {
             issue = "filtered"
             return
@@ -103,8 +103,8 @@ final class AppModel: ObservableObject {
             var settings = archive.settings
             settings.rounds = 3
             let pool = NativeRules.presentationLibrary(library)
-            let journey = NativeRules.makeCombinedSession(settings: settings, library: library, history: archive.history, unlocked: false)
-            let evening = NativeRules.makeSession(game: .afterhours, settings: settings, library: pool, history: archive.history, unlocked: false)
+            let journey = NativeRules.makeCombinedSession(settings: settings, library: library, history: archive.history)
+            let evening = NativeRules.makeSession(game: .afterhours, settings: settings, library: pool, history: archive.history)
             let candidate = WeeklyInvitation.game == .afterhours ? (evening ?? journey) : (journey ?? evening)
             guard var session = candidate else { issue = "filtered"; return }
             session.weeklyKey = WeeklyInvitation.key(at: date)
@@ -185,9 +185,9 @@ final class AppModel: ObservableObject {
         persist()
     }
 
-    func resume(unlocked: Bool) -> Bool {
+    func resume() -> Bool {
         refreshSavedContent()
-        guard let session = archive.session, NativeRules.canResume(session, unlocked: unlocked) else { return false }
+        guard let session = archive.session, NativeRules.canResume(session) else { return false }
         showSession = true
         log("session_resumed", game: session.game)
         return true

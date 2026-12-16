@@ -1,3 +1,11 @@
+# WIFEE — current release decision
+
+16 December 2026: the iPhone commercial model is **Paid App, one-time upfront App Store purchase**. All 198 cards and both experiences are included. No IAP, subscription, paywall, internal restore or entitlement lookup. The existing web commercial model is unchanged. Price, signing, App Store Connect settings, and launch require owner approval. See [paid-app implementation](docs/paid-app/Implementation.md).
+
+---
+
+Historical release notes below describe the earlier version, not current iOS requirements.
+
 # جاهزية بيننا — الإصدار الثاني
 
 الإصدار الجديد على فرع `develop/world-for-two`، ويُراجع عبر Pull Request قبل اعتماده للمستخدمين. نقطة الرجوع للإصدار السابق `b7035e1`.
