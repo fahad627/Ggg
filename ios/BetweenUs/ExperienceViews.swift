@@ -442,21 +442,9 @@ struct NativeSessionView: View {
             }
             if session.completed > 0 {
                 Button(t("جولة ثانية", "Play another round")) {
-                    model.start(session.game == .afterhours ? .afterhours : .story, presented: true)
+                    model.start(.story, presented: true)
                     if model.issue == "filtered" { replayUnavailable = true }
                 }.buttonStyle(WorldButton())
-                if session.game != .afterhours {
-                    let next = NativeGame.presentedGames.filter { $0 != session.game }.filter { game in
-                        NativeRules.hasPlayableCards(game: game, settings: model.archive.settings, library: model.library)
-                    }
-                    if !next.isEmpty {
-                        let suggested = next[model.archive.completedSessions % next.count]
-                        Button(t("نجرب \(suggested.title.ar)؟", "Try \(suggested.title.en)?")) {
-                            model.start(suggested, presented: true)
-                            if model.issue == "filtered" { replayUnavailable = true }
-                        }.buttonStyle(WorldButton(filled: false))
-                    }
-                }
             }
             if model.archive.settings.analyticsEnabled == true && session.completed > 0 {
                 if session.funFeedback == nil {
