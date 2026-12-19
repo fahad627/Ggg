@@ -19,8 +19,8 @@ enum Language: String, Codable {
 enum NativeGame: String, CaseIterable, Codable, Identifiable {
     case story, mind, lines, moments, unspoken, sync, timed, curtain, messages, afterhours
     static let activeGames: [NativeGame] = [.story, .mind, .timed, .afterhours]
-    static let presentedGames: [NativeGame] = [.story, .afterhours]
-    var presentedGame: NativeGame { self == .mind || self == .timed ? .story : self }
+    static let presentedGames: [NativeGame] = [.story]
+    var presentedGame: NativeGame { [.mind, .timed, .afterhours].contains(self) ? .story : self }
     var id: String { rawValue }
     var title: Localized {
         switch self {
@@ -38,7 +38,7 @@ enum NativeGame: String, CaseIterable, Codable, Identifiable {
     }
     var summary: Localized {
         switch self {
-        case .story: return .init(ar: "سوالف وضحك وتخمين وتحديات تعيشونها سوا.", en: "Talk, laugh, guess and play together in one shared journey.")
+        case .story: return .init(ar: "سوالف وضحك وتخمين وتحديات، لين توصلون للحظات الغزل والكلام من القلب.", en: "Talk, laugh, guess and play, then share affectionate moments as you grow closer.")
         case .mind: return .init(ar: "كل واحد يختار بالسر، والثاني يخمّن. شوفوا وش تعرفون عن بعض ووش يفاجئكم!", en: "Take turns choosing in secret and guessing each other’s answers. See what surprises you!")
         case .lines: return .init(ar: "نص جملة منك، وحكاية كاملة بينكم.", en: "Finish a thought. Discover the story between your words.")
         case .moments: return .init(ar: "نفس الذكرى، وتفاصيل يشوفها كل واحد بطريقته.", en: "One shared past, remembered in two different ways.")
@@ -2462,26 +2462,75 @@ enum NativeRules {
     }
 
     static func makeCombinedSession(settings: PlayerSettings, library: [LibraryCard], history: [String], shuffle: ([LibraryCard]) -> [LibraryCard] = { $0.shuffled() }) -> NativeSession? {
+        // Keep card source IDs for consent, compatibility and catalog parity.
+        // Only the public experience and session planner are unified.
         let pool = presentationLibrary(library)
-        guard var session = makeSession(game: .story, settings: settings, library: pool, history: history, shuffle: shuffle) else { return nil }
-        let extras = playableCards(game: .mind, settings: settings, library: pool) +
-                     playableCards(game: .timed, settings: settings, library: pool)
-        let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
-        var used = Set(session.cards.map(\.id))
-        var sourceCounts: [String: Int] = [:]
-        for index in session.cards.indices.dropFirst() {
-            let current = session.cards[index]
-            guard index % 2 == 1 || (current.stage == 2 && sourceCounts["mind", default: 0] == 0) else { continue }
-            let eligible = extras.filter { $0.stage == current.stage && !used.contains($0.id) }
-            let prior = Array(session.cards.prefix(index))
-            let varied = variedIdeas(eligible, after: prior, recent: Set(history.suffix(30).map(conceptID)))
-            let fresh = replayPool(varied, seen: seen)
-            guard let chosen = fresh.min(by: { (sourceCounts[$0.game, default: 0]) < (sourceCounts[$1.game, default: 0]) }) else { continue }
-            session.cards[index] = chosen
-            used.insert(chosen.id)
-            sourceCounts[chosen.game, default: 0] += 1
+        let eligible = NativeGame.activeGames.flatMap {
+            playableCards(game: $0, settings: settings, library: pool)
         }
-        session.reserve = (session.reserve ?? []) + extras
+        let stages = Set(eligible.map(\.stage)).sorted()
+        guard !stages.isEmpty else { return nil }
+        let seen = history.enumerated().reduce(into: [String: Int]()) { $0[$1.element] = $1.offset }
+        let preferred = Set(settings.preferredTags)
+        let recent = Set(history.suffix(30).map(conceptID))
+        let ordered = shuffle(eligible)
+        let target = min(eligible.count, max(settings.rounds, stages.count))
+        let capacities = stages.map { stage in eligible.filter { $0.stage == stage }.count }
+        var quotas = stages.map { _ in 0 }
+        var remaining = target
+        while remaining > 0 {
+            for index in stages.indices where quotas[index] < capacities[index] && remaining > 0 {
+                quotas[index] += 1
+                remaining -= 1
+            }
+        }
+        // Make a romantic closing when permitted without increasing the comfort ceiling.
+        let finaleStage = stages.last
+        var selected: [LibraryCard] = []
+        var sourceCounts: [String: Int] = [:]
+        for index in stages.indices {
+            var available = ordered.filter { $0.stage == stages[index] }
+            for slot in 0..<quotas[index] {
+                var candidates = available
+                let isOpening = selected.isEmpty
+                let isFinale = stages[index] == finaleStage && slot == quotas[index] - 1
+                if isOpening {
+                    let story = candidates.filter { $0.game == "story" }
+                    let introductions = story.filter { $0.intro == true }
+                    if !introductions.isEmpty { candidates = introductions }
+                    else if !story.isEmpty { candidates = story }
+                } else if isFinale {
+                    let romance = candidates.filter { $0.game == "afterhours" }
+                    if !romance.isEmpty { candidates = romance }
+                } else {
+                    // Let the stage's lighter, non-romantic mechanics lead where available.
+                    let nonRomantic = candidates.filter { $0.game != "afterhours" }
+                    if stages[index] < 3 && !nonRomantic.isEmpty { candidates = nonRomantic }
+                    // Prefer a source not yet encountered, particularly guessing and challenges.
+                    let unseenTypes = ["timed", "mind"].filter { sourceCounts[$0, default: 0] == 0 }
+                    if let source = unseenTypes.first(where: { type in candidates.contains { $0.game == type } }) {
+                        candidates = candidates.filter { $0.game == source }
+                    } else if let previous = selected.last {
+                        let different = candidates.filter { $0.game != previous.game }
+                        if !different.isEmpty { candidates = different }
+                    }
+                }
+                candidates = replayPool(variedIdeas(candidates, after: selected, recent: recent), seen: seen)
+                let next = candidates.max { lhs, rhs in
+                    func score(_ card: LibraryCard) -> Int {
+                        rhythmScore(card, after: selected.last, game: .story)
+                        + (preferred.isDisjoint(with: card.tags) ? 0 : 2)
+                        - sourceCounts[card.game, default: 0]
+                    }
+                    return score(lhs) < score(rhs)
+                } ?? available[0]
+                selected.append(next)
+                sourceCounts[next.game, default: 0] += 1
+                available.removeAll { $0.id == next.id }
+            }
+        }
+        var session = NativeSession(game: .story, settings: settings, cards: selected)
+        session.reserve = ordered
         session.combinedJourney = true
         session.curatedPresentation = true
         return session
@@ -2664,7 +2713,7 @@ enum NativeRules {
         Set(session.cards.map(\.id)).count == session.cards.count &&
         ["husband", "wife"].contains(session.actor) &&
         ["husband", "wife"].contains(session.firstRole) &&
-        session.cards.allSatisfy { ($0.game == session.game.rawValue || (session.combinedJourney == true && session.game == .story && ["mind", "timed"].contains($0.game))) && (1...5).contains($0.stage) }
+        session.cards.allSatisfy { ($0.game == session.game.rawValue || (session.combinedJourney == true && session.game == .story && ["mind", "timed", "afterhours"].contains($0.game))) && (1...5).contains($0.stage) }
     }
 }
 
