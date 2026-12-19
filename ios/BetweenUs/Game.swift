@@ -2506,8 +2506,9 @@ enum NativeRules {
                     // Let the stage's lighter, non-romantic mechanics lead where available.
                     let nonRomantic = candidates.filter { $0.game != "afterhours" }
                     if stages[index] < 3 && !nonRomantic.isEmpty { candidates = nonRomantic }
-                    // Prefer a source not yet encountered, particularly guessing and challenges.
-                    let unseenTypes = ["timed", "mind"].filter { sourceCounts[$0, default: 0] == 0 }
+                    // Guessing cards are concentrated in stage 1; challenges span later stages.
+                    // Reserve the scarce early slot for guessing, then introduce challenges.
+                    let unseenTypes = ["mind", "timed"].filter { sourceCounts[$0, default: 0] == 0 }
                     if let source = unseenTypes.first(where: { type in candidates.contains { $0.game == type } }) {
                         candidates = candidates.filter { $0.game == source }
                     } else if let previous = selected.last {
