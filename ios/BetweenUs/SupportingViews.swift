@@ -74,9 +74,9 @@ struct CustomCardSheet: View {
                 Section(language.text("بطاقة منكم لكم", "A card from you, for you")) {
                     TextField(language.text("عنوان البطاقة", "Card title"), text: $title)
                     TextField(language.text("عنوان البطاقة بالإنجليزي", "Card title in English"), text: $englishTitle)
-                    Picker(language.text("اللعبة", "Game"), selection: $game) {
-                        Text(NativeGame.story.title.text(language)).tag(NativeGame.story)
-                        Text(NativeGame.afterhours.title.text(language)).tag(NativeGame.afterhours)
+                    Picker(language.text("نوع البطاقة", "Card type"), selection: $game) {
+                        Text(language.text("سوالف", "Conversation")).tag(NativeGame.story)
+                        Text(language.text("رومانسية", "Romance")).tag(NativeGame.afterhours)
                     }
                     TextField(language.text("سؤالكم بالعربي", "Your question in Arabic"), text: $arabic, axis: .vertical)
                         .lineLimit(3...6)
