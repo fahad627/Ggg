@@ -40,8 +40,8 @@ final class BetweenUsTests: XCTestCase {
     }
 
     @MainActor
-    func testPresentedJourneyUsesTwoExperiencesAndOpenConversation() throws {
-        XCTAssertEqual(NativeGame.presentedGames, [.story, .afterhours])
+    func testPresentedJourneyUsesOneExperienceAndOpenConversation() throws {
+        XCTAssertEqual(NativeGame.presentedGames, [.story])
         let library = try NativeRules.library()
         let curated = NativeRules.presentationLibrary(library)
         XCTAssertTrue(curated.allSatisfy { $0.game == "mind" || ($0.options == nil && $0.kind != "choice") })
@@ -51,6 +51,7 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(session.cards.first?.game, "story")
         XCTAssertTrue(session.cards.contains { $0.game == "mind" })
         XCTAssertTrue(session.cards.contains { $0.game == "timed" })
+        XCTAssertTrue(session.cards.contains { $0.game == "afterhours" })
         XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
         let model = AppModel(persistLocally: false)
         model.start(.story, presented: true)
@@ -80,6 +81,51 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertGreaterThan(guesses, 0)
         XCTAssertTrue(model.archive.session?.isFinished == true)
         XCTAssertEqual(model.archive.session?.completed, model.archive.session?.cards.count)
+    }
+
+    func testUnifiedJourneyCanExhaustEligiblePoolAndClosesWithRomance() throws {
+        let library = try NativeRules.library()
+        let curated = NativeRules.presentationLibrary(library)
+        for age in 1...5 {
+            for level in 1...5 {
+                var settings = PlayerSettings()
+                settings.relationshipAge = age
+                settings.partnerLevel = level
+                settings.rounds = 500
+                let expected = curated.filter { ($0.age == 0 || $0.age == age) && $0.stage <= level }
+                let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: library, history: []))
+                XCTAssertTrue(NativeRules.valid(session))
+                XCTAssertEqual(Set(session.cards.map(\.id)), Set(expected.map(\.id)))
+                XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+                settings.rounds = 10
+                let short = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: library, history: []))
+                if level >= 3 && expected.contains(where: { $0.game == "afterhours" && $0.stage == short.cards.last?.stage }) {
+                    XCTAssertTrue(short.cards.contains { $0.game == "afterhours" })
+                }
+            }
+        }
+    }
+
+    @MainActor
+    func testRomanticCardInUnifiedJourneyPreservesConsentAndLegacyResume() throws {
+        let model = AppModel(persistLocally: false)
+        let cards = NativeRules.presentationLibrary(model.library)
+        let romantic = try XCTUnwrap(cards.first { $0.game == "afterhours" && NativeRules.requiresConsent($0) })
+        var settings = PlayerSettings()
+        settings.relationshipAge = romantic.age == 0 ? 1 : romantic.age
+        let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: [romantic], history: []))
+        model.archive.session = session
+        model.reveal()
+        XCTAssertEqual(model.archive.session?.phase, "consent")
+        model.next(done: true)
+        XCTAssertEqual(model.archive.session?.index, 0)
+        model.consentToActivity()
+        model.next(done: true)
+        XCTAssertTrue(model.archive.session?.isFinished == true)
+        model.archive.session = NativeSession(game: .afterhours, settings: settings, cards: [romantic])
+        XCTAssertTrue(model.resume())
+        XCTAssertEqual(model.archive.session?.card?.id, romantic.id)
+        XCTAssertEqual(model.archive.session?.game.presentedGame, .story)
     }
 
     func testCuratedSessionsRespectBothLimits() throws {
@@ -745,8 +791,7 @@ final class BetweenUsTests: XCTestCase {
             settings.level = 5
             settings.partnerLevel = 5
             let together = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: all, history: []))
-            let evening = try XCTUnwrap(NativeRules.makeSession(game: .afterhours, settings: settings, library: curated, history: []))
-            for session in [together, evening] {
+            for session in [together] {
                 XCTAssertTrue(NativeRules.canResume(session))
                 let pool = (session.reserve ?? []) + session.cards
                 XCTAssertTrue(pool.allSatisfy { $0.age == 0 || $0.age == age })
@@ -759,8 +804,7 @@ final class BetweenUsTests: XCTestCase {
             settings.relationshipAge = card.age == 0 ? 1 : card.age
             settings.level = 5
             settings.partnerLevel = 5
-            let game = try XCTUnwrap(NativeGame(rawValue: card.game))
-            let session = try XCTUnwrap(NativeRules.makeSession(game: game, settings: settings, library: [card], history: []))
+            let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: [card], history: []))
             XCTAssertEqual(session.card?.id, card.id)
         }
     }
