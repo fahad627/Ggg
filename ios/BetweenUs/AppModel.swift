@@ -87,7 +87,7 @@ final class AppModel: ObservableObject {
     func start(_ game: NativeGame, presented: Bool = false) {
         let all = library + archive.customCards
         let pool = presented ? NativeRules.presentationLibrary(all) : all
-        let candidate = presented && game == .story
+        let candidate = presented && NativeGame.presentedGames.contains(game.presentedGame)
             ? NativeRules.makeCombinedSession(settings: archive.settings, library: all, history: archive.history)
             : NativeRules.makeSession(game: game, settings: archive.settings, library: pool, history: archive.history)
         guard var session = candidate else {
@@ -102,10 +102,7 @@ final class AppModel: ObservableObject {
         if presented {
             var settings = archive.settings
             settings.rounds = 3
-            let pool = NativeRules.presentationLibrary(library)
-            let journey = NativeRules.makeCombinedSession(settings: settings, library: library, history: archive.history)
-            let evening = NativeRules.makeSession(game: .afterhours, settings: settings, library: pool, history: archive.history)
-            let candidate = WeeklyInvitation.game == .afterhours ? (evening ?? journey) : (journey ?? evening)
+            let candidate = NativeRules.makeCombinedSession(settings: settings, library: library, history: archive.history)
             guard var session = candidate else { issue = "filtered"; return }
             session.weeklyKey = WeeklyInvitation.key(at: date)
             session.curatedPresentation = true
@@ -126,7 +123,7 @@ final class AppModel: ObservableObject {
             return
         }
         if presented {
-            if session.game == .mind || session.game == .timed {
+            if session.game == .mind || session.game == .timed || session.game == .afterhours {
                 session.game = .story
                 session.combinedJourney = true
             }
