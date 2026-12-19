@@ -145,8 +145,7 @@ func run() throws {
         settings.level = 5
         settings.partnerLevel = 5
         let sessions = [
-            NativeRules.makeCombinedSession(settings: settings, library: all, history: []),
-            NativeRules.makeSession(game: .afterhours, settings: settings, library: nativePresented, history: [])
+            NativeRules.makeCombinedSession(settings: settings, library: all, history: [])
         ]
         for session in sessions {
             guard let session = session, NativeRules.canResume(session) else {
@@ -164,8 +163,7 @@ func run() throws {
         settings.relationshipAge = card.age == 0 ? 1 : card.age
         settings.level = 5
         settings.partnerLevel = 5
-        guard let game = NativeGame(rawValue: card.game),
-              let session = NativeRules.makeSession(game: game, settings: settings, library: [card], history: []),
+        guard let session = NativeRules.makeCombinedSession(settings: settings, library: [card], history: []),
               session.card?.id == card.id else {
             errors.append("Paid-app individual card not selectable: \(card.id)")
             continue
