@@ -1,6 +1,6 @@
 # WIFEE for iOS
 
-Paid App: one-time upfront App Store purchase. The presented library contains 198 bilingual cards (180 Together, 18 After Hours); all are included without IAP or subscriptions. The native engine retains legacy catalog metadata for archive compatibility and web parity, not access control.
+Paid App: one-time upfront App Store purchase. The presented library contains 198 bilingual cards in one Together experience (including the former 18 After Hours cards); all are included without IAP or subscriptions. The native engine retains legacy catalog metadata for archive compatibility and web parity, not access control.
 
 ## Build
 
