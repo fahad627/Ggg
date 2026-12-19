@@ -83,6 +83,30 @@ final class BetweenUsTests: XCTestCase {
         XCTAssertEqual(model.archive.session?.completed, model.archive.session?.cards.count)
     }
 
+    func testDefaultUnifiedJourneyIncludesGuessingBeforeLeavingStageOne() throws {
+        let library = try NativeRules.library()
+        for age in 1...5 {
+            var settings = PlayerSettings()
+            settings.relationshipAge = age
+            settings.level = 5
+            settings.partnerLevel = 5
+            settings.rounds = 10
+            for reverse in [false, true] {
+                let shuffle: ([LibraryCard]) -> [LibraryCard] = { cards in
+                    reverse ? Array(cards.reversed()) : cards
+                }
+                let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: library, history: [], shuffle: shuffle))
+                XCTAssertEqual(session.cards.count, 10)
+                XCTAssertEqual(session.cards.first?.game, "story")
+                XCTAssertTrue(session.cards.contains { $0.game == "mind" && $0.stage == 1 })
+                XCTAssertTrue(session.cards.contains { $0.game == "timed" })
+                XCTAssertEqual(session.cards.last?.game, "afterhours")
+                XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
+                XCTAssertTrue(NativeRules.valid(session))
+            }
+        }
+    }
+
     func testUnifiedJourneyCanExhaustEligiblePoolAndClosesWithRomance() throws {
         let library = try NativeRules.library()
         let curated = NativeRules.presentationLibrary(library)
