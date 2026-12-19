@@ -23,6 +23,24 @@ final class BetweenUsUITests: XCTestCase {
         add(settingsShot)
     }
 
+    func testPaidAppHasNoPurchaseOrRestoreControls() throws {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-baynana-language", "en"]
+        app.launch()
+        XCTAssertTrue(app.buttons["start-native-session"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(app.staticTexts["All cards included"].firstMatch.exists)
+        XCTAssertEqual(app.buttons.matching(identifier: "start-native-session").count, 1)
+        XCTAssertFalse(app.staticTexts["After Hours"].exists)
+        XCTAssertFalse(app.staticTexts["Free to try"].exists)
+        let settings = app.buttons["Settings"].firstMatch
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        XCTAssertTrue(app.switches["Sound effects"].firstMatch.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["Restore purchases"].exists)
+        XCTAssertFalse(app.buttons["Explore full access"].exists)
+        XCTAssertFalse(app.buttons["Full access is unlocked"].exists)
+    }
+
     func testArabicSharedStoryAppearsDirectlyAndAdvances() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ar)", "-baynana-language", "ar"]

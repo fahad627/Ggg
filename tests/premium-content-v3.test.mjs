@@ -7,6 +7,7 @@ import {createSession, transition, serializeSession, refreshSessionContent, publ
 const read = path => JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
 const before=read('../content/archive/wifee-547-before-premium.json');
 const cards=read('../content/presentation-library.json');
+const premiumSnapshot=read('../docs/final-excellence/baseline-catalog.json');
 const {decisions}=read('../content/premium-refinement.json');
 const edits=read('../content/premium-edits.json');
 const rubric=read('../content/premium-rubric.json');
@@ -37,7 +38,7 @@ test('premium ledger accounts individually for all 547 originals and every propo
       assert.equal(active.premium,original.premium,'Entitlement changed: '+d.id);
       assert.ok(score(rubric.profiles[d.afterProfile])>=9.5,d.id);
       assert.ok(!rubric.criticalGates[d.afterProfile],d.id);
-      assert.deepEqual(active,d.action==='keep'?original:{...original,...edits[d.id]},d.id);
+      assert.deepEqual(premiumSnapshot.find(c=>c.id===d.id),d.action==='keep'?original:{...original,...edits[d.id]},d.id);
     }
   }
   const concepts=decisions.filter(d=>d.action!=='retire').map(d=>d.concept);

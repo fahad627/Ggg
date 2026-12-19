@@ -2,9 +2,7 @@ import SwiftUI
 
 struct NativeSessionView: View {
     @ObservedObject var model: AppModel
-    @ObservedObject var storefront: Storefront
     let language: Language
-    @State private var showPurchase = false
     @State private var replayUnavailable = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.scenePhase) private var scenePhase
@@ -79,7 +77,6 @@ struct NativeSessionView: View {
             Button(t("نُنهي ونحذف", "End and delete"), role: .destructive) { model.end() }
             Button(t("نكمّل", "Keep playing"), role: .cancel) {}
         }
-        .sheet(isPresented: $showPurchase) { PurchaseSheet(storefront: storefront, library: model.library, language: language) }
         .alert(t("ما لقينا بطاقات مناسبة", "No matching cards"), isPresented: $replayUnavailable) { Button(t("تمام", "OK"), role: .cancel) {} }
         .onChange(of: model.archive.session?.id) { _, _ in draft = ""; twistVisible = false; revealFocused = true }
         .onChange(of: model.archive.session?.index) { _, _ in draft = ""; twistVisible = false; revealFocused = true }
@@ -445,25 +442,9 @@ struct NativeSessionView: View {
             }
             if session.completed > 0 {
                 Button(t("جولة ثانية", "Play another round")) {
-                    model.start(session.game == .afterhours ? .afterhours : .story, unlocked: storefront.unlocked, presented: true)
+                    model.start(.story, presented: true)
                     if model.issue == "filtered" { replayUnavailable = true }
                 }.buttonStyle(WorldButton())
-                if session.game != .afterhours {
-                    let next = NativeGame.presentedGames.filter { $0 != session.game }.filter { game in
-                        NativeRules.hasPlayableCards(game: game, settings: model.archive.settings, library: model.library, unlocked: storefront.unlocked)
-                    }
-                    if !next.isEmpty {
-                        let suggested = next[model.archive.completedSessions % next.count]
-                        Button(t("نجرب \(suggested.title.ar)؟", "Try \(suggested.title.en)?")) {
-                            model.start(suggested, unlocked: storefront.unlocked, presented: true)
-                            if model.issue == "filtered" { replayUnavailable = true }
-                        }.buttonStyle(WorldButton(filled: false))
-                    }
-                }
-                if !storefront.unlocked && session.weeklyKey == nil && session.dailyKey == nil {
-                    Button(t("افتحوا باقي البطاقات · شراء مرة وحدة", "Unlock more cards · One-time purchase")) { model.log("paywall_viewed"); showPurchase = true }
-                        .buttonStyle(WorldButton(filled: false))
-                }
             }
             if model.archive.settings.analyticsEnabled == true && session.completed > 0 {
                 if session.funFeedback == nil {

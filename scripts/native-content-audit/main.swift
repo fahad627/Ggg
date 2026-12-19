@@ -112,7 +112,7 @@ func run() throws {
         let themes = referenceThemes(card).joined(separator: " | ")
         let fields: [String] = [
             card.id, card.game, String(card.stage), String(card.age),
-            card.kind, card.role, String(NativeRules.isPreviewCard(card)),
+            card.kind, card.role, String(NativeRules.legacyWebPreviewCard(card)),
             card.title.ar, card.text.ar, card.title.en, card.text.en,
             optionsAR, optionsEN, themes, "suggested_not_verified", "needs_human_review"
         ]
@@ -121,7 +121,7 @@ func run() throws {
     try ("\u{FEFF}" + rows.joined(separator: "\n") + "\n").write(to: output.appendingPathComponent("native-inventory.csv"), atomically: true, encoding: .utf8)
     let curated = NativeRules.presentationLibrary(all).map { original in
         var card = original
-        card.premium = !NativeRules.isPreviewCard(card)
+        card.premium = !NativeRules.legacyWebPreviewCard(card)
         return card
     }.sorted { $0.id < $1.id }
     try encoder.encode(curated).write(to: output.appendingPathComponent("native-presentation-library.json"))
@@ -136,7 +136,42 @@ func run() throws {
             seen[text] = card.id
         }
     }
-    let report = AuditReport(fullCount: all.count, activeCount: active.count, freeCount: active.filter(NativeRules.isPreviewCard).count, byGame: counts(active.map(\.game)), byStage: counts(active.map { "\($0.game):\($0.stage)" }), byRole: counts(active.map(\.role)), errors: errors, exactCandidates: exact, lexicalCandidates: lexical, limitation: "Lexical candidates are not confirmed semantic duplicates. Native source is evaluated, but human review of meaning, dialect, choice quality and emotional pacing remains required.")
+    // Verify the real iOS planner has no purchase gate for any presented card.
+    let nativePresented = NativeRules.presentationLibrary(all)
+    var eligibleIDs = Set<String>()
+    for age in 1...5 {
+        var settings = PlayerSettings()
+        settings.relationshipAge = age
+        settings.level = 5
+        settings.partnerLevel = 5
+        let sessions = [
+            NativeRules.makeCombinedSession(settings: settings, library: all, history: [])
+        ]
+        for session in sessions {
+            guard let session = session, NativeRules.canResume(session) else {
+                errors.append("Paid-app planner could not start or resume a supported experience")
+                continue
+            }
+            eligibleIDs.formUnion(((session.reserve ?? []) + session.cards).map(\.id))
+        }
+    }
+    if eligibleIDs != Set(nativePresented.map(\.id)) {
+        errors.append("Paid-app eligible pool does not cover the complete presented library")
+    }
+    for card in nativePresented {
+        var settings = PlayerSettings()
+        settings.relationshipAge = card.age == 0 ? 1 : card.age
+        settings.level = 5
+        settings.partnerLevel = 5
+        guard let session = NativeRules.makeCombinedSession(settings: settings, library: [card], history: []),
+              session.card?.id == card.id else {
+            errors.append("Paid-app individual card not selectable: \(card.id)")
+            continue
+        }
+    }
+    try encoder.encode(eligibleIDs.sorted()).write(to: output.appendingPathComponent("ios-paid-app-eligible-ids.json"))
+    print("Paid-app eligible catalog: \(eligibleIDs.count)/\(nativePresented.count)")
+    let report = AuditReport(fullCount: all.count, activeCount: active.count, freeCount: active.filter(NativeRules.legacyWebPreviewCard).count, byGame: counts(active.map(\.game)), byStage: counts(active.map { "\($0.game):\($0.stage)" }), byRole: counts(active.map(\.role)), errors: errors, exactCandidates: exact, lexicalCandidates: lexical, limitation: "Lexical candidates are not confirmed semantic duplicates. Native source is evaluated, but human review of meaning, dialect, choice quality and emotional pacing remains required.")
     try encoder.encode(report).write(to: output.appendingPathComponent("native-audit.json"))
     print("Native cards: \(active.count)/\(all.count); curated presentation: \(curated.count); exact candidates: \(exact.count); lexical candidates: \(lexical.count); structural errors: \(errors.count)")
     if !errors.isEmpty { throw NSError(domain: "NativeAudit", code: 2, userInfo: [NSLocalizedDescriptionKey: errors.joined(separator: "\n")]) }

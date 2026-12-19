@@ -1,0 +1,16 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+const root=new URL('../',import.meta.url);
+const read=p=>JSON.parse(readFileSync(new URL(p,root),'utf8'));
+const before=read('docs/final-excellence/baseline-catalog.json'), after=read('content/presentation-library.json'), decisions=read('docs/final-excellence/card-decisions.json');
+const weights=[20,15,15,15,10,10,5,5,5];
+const metrics=['interaction_20','originality_15','fun_impact_15','Saudi_dialect_15','clarity_10','pacing_10','English_5','roles_5','cultural_fit_5'];
+const score=s=>Math.round(s.reduce((n,x,i)=>n+x*weights[i],0))/100;
+const options=(c,l)=>c.options?.map(o=>`${o.id}: ${o.label[l]}`).join(' | ')??'';
+const headers=['original_id','final_id','experience','mechanic','stage_before','stage_after','age','role','purchase','decision','weighted_before','weighted_after','reason','semantic_group','migration','verification','title_ar_before','title_ar_after','text_ar_before','text_ar_after','title_en_before','title_en_after','text_en_before','text_en_after','options_ar_before','options_ar_after','options_en_before','options_en_after',...metrics.flatMap(x=>[x+'_before',x+'_after'])];
+const rows=decisions.map((d,i)=>{const a=before[i],b=after[i];if(a.id!==d.id||b.id!==d.id)throw Error('Audit and catalog do not match');
+return [a.id,b.id,a.game==='afterhours'?'آخر السهرة':'سوا',a.game,a.stage,b.stage,a.age,a.role,a.premium?'Paid':'Free',d.decision,score(d.scores),score(d.afterScores),d.reason,d.group,d.decision==='KEEP'?'Same ID; unchanged':'Same ID; existing refresh clears stale state for changed current card; completed history unchanged','VERIFIED: catalog lineage; editorial judgment internal; final native/browser CI separate',a.title.ar,b.title.ar,a.text.ar,b.text.ar,a.title.en,b.title.en,a.text.en,b.text.en,options(a,'ar'),options(b,'ar'),options(a,'en'),options(b,'en'),...metrics.flatMap((_,j)=>[d.scores[j],d.afterScores[j]])];});
+const quote=x=>'"'+String(x).replaceAll('"','""')+'"';
+const csv='\uFEFF'+[headers,...rows].map(row=>row.map(quote).join(',')).join('\n')+'\n';
+const url=new URL('docs/final-excellence/Full_Card_Audit.csv',root);
+if(process.argv.includes('--check')){if(csv!==readFileSync(url,'utf8'))throw Error('Regenerate Full_Card_Audit.csv');}else writeFileSync(url,csv);
+if(process.argv.includes('--json'))console.log(JSON.stringify([headers,...rows]));
