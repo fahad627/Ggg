@@ -26,7 +26,6 @@ struct BetweenUsRoot: View {
     @AppStorage("baynana-language") private var languageCode = Language.initial.rawValue
     @Environment(\.scenePhase) private var scenePhase
     @State private var tab = 0
-    @State private var selected: NativeGame = .story
     @State private var pendingGame: NativeGame?
     @State private var pendingDaily = false
     @State private var pendingWeekly = false
@@ -135,7 +134,7 @@ struct BetweenUsRoot: View {
                     Label(t("مستوحاة من كتب العلاقات · اعرفوا أكثر", "Inspired by relationship books · Learn more"), systemImage: "book.closed").font(.caption)
                 }.frame(minHeight: 44)
             }.padding(.horizontal, 24)
-            TabView(selection: $selected) {
+            VStack {
                 ForEach(NativeGame.presentedGames) { game in
                     VStack(alignment: .leading, spacing: 14) {
                         WorldScene(game: game)
@@ -163,11 +162,8 @@ struct BetweenUsRoot: View {
                     .padding(.horizontal, 22)
                     .padding(.top, 18)
                     .padding(.bottom, 34)
-                    .tag(game)
                 }
             }
-            .tabViewStyle(.page(indexDisplayMode: .always))
-            .indexViewStyle(.page(backgroundDisplayMode: .always))
             if let saved = model.archive.session, NativeGame.activeGames.contains(saved.game), !saved.isFinished {
                 Button(t("نكمّل جلستنا المحفوظة", "Continue our saved session")) { resumeSaved() }.padding(.horizontal, 22).frame(minHeight: 44)
             }
@@ -198,7 +194,7 @@ struct BetweenUsRoot: View {
                             .buttonStyle(WorldButton())
                     }.worldPanel()
                 } else {
-                    Text(t("أول تجربة تنتظركم. اختاروا عالمكم من اكتشف.", "Your first experience is waiting. Choose a world in Discover."))
+                    Text(t("أول تجربة تنتظركم. ابدؤوا جلستكم من اكتشف.", "Your first experience is waiting. Start your session in Discover."))
                         .foregroundStyle(.secondary)
                 }
                 Button { custom = true } label: { Label(t("نكتب بطاقة لنا", "Create a card for us"), systemImage: "square.and.pencil") }
@@ -372,8 +368,7 @@ struct AboutBetweenUs: View {
                     Text(t("تضحكون أكثر، وتعرفون بعض أكثر", "Laugh more. Discover more about each other.")).font(.largeTitle.bold())
                     Text(t("وايفي لعبة للزوجين تجمع الضحك والتخمين والمفاجآت والرومانسية. فكرتها إنكم تستمتعون بوقتكم سوا، وتكتشفون تفاصيل جديدة عن بعض من خلال اللعب، مو المحاضرات.", "WIFEE is a game for couples built around laughter, guessing, surprises and romance. Enjoy time together and discover something new about each other through play, not lectures."))
                     VStack(alignment: .leading, spacing: 14) {
-                        idea("water.waves", "سوا", "Together", "سوالف وتخمين وتحديات تضحكون وتكتشفون فيها بعض.", "Talk, guess and laugh together through a shared journey.")
-                        idea("moon.stars", "آخر السهرة", "After Hours", "غزل وكلام من القلب، بالأسلوب والحدود اللي تناسبكم.", "Affection and heartfelt conversation, on your own terms.")
+                        idea("water.waves", "سوا", "Together", "سوالف وتخمين وتحديات تتدرّج إلى غزل وكلام من القلب، على راحتكم.", "Talk, guess and laugh, then share heartfelt moments at your own pace.")
                     }.worldPanel()
                     Text(t("وش وراء الفكرة؟", "The ideas behind the game")).font(.title2.bold())
                     Text(t("الأسئلة والتحديات من صياغة وايفي. استلهمنا من كتب ومصادر عن العلاقات أفكار معرفة الشريك والتقدير والاستماع والمرح المشترك، وحوّلناها إلى لعب بطابع سعودي.", "Our prompts and challenges are written for WIFEE. Ideas from relationship books and resources—knowing your partner, appreciation, listening and shared fun—inspire an original game with a Saudi touch."))
@@ -385,7 +380,7 @@ struct AboutBetweenUs: View {
                     Text(t("أنتم أدرى بعلاقتكم", "You know your relationship best")).font(.title2.bold())
                     Text(t("اللعبة للترفيه وليست علاجًا أو اختبارًا للتوافق. النقاط تعني نتيجة التخمين داخل اللعبة فقط. تقدرون تتجاوزون أي بطاقة، وتوقفون متى ما ودكم. وايفي تطبيق مستقل، ولا يدّعي اعتماد المؤلفين أو المعاهد المذكورة.", "This is entertainment, not therapy or a compatibility test. Scores reflect in-game guesses only. Skip any card or stop whenever you wish. WIFEE is independent and does not claim endorsement by the authors or organizations mentioned."))
                     Text(t("جربوا قبل ما تشترون", "Try before you buy")).font(.title2.bold())
-                    Text(t("وايفي تطبيق مدفوع مرة واحدة من App Store. سوا وآخر السهرة وكل البطاقات متاحة بدون شراء إضافي أو اشتراك.", "WIFEE is purchased once on the App Store. Together, After Hours and all cards are included, with no in-app purchases or subscriptions."))
+                    Text(t("وايفي تطبيق مدفوع مرة واحدة من App Store. كل بطاقات سوا متاحة بدون شراء إضافي أو اشتراك.", "WIFEE is purchased once on the App Store. Together and all its cards are included, with no in-app purchases or subscriptions."))
                     Button(t("يلا نلعب", "Let’s play")) { dismiss() }.buttonStyle(WorldButton())
                 }.padding(24)
             }
