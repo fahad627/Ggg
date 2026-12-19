@@ -16,13 +16,13 @@
 
 خلّوا لكم وقت، وابدأوا حكاية جديدة.
 
-وايفي لعبة للزوجين تجمع السوالف والضحك والتخمين والتحديات والرومانسية. اختاروا تجربتكم وخلّوا الجوال يعطيكم بداية السالفة.
+وايفي لعبة للزوجين تجمع السوالف والضحك والتخمين والتحديات والرومانسية. ابدؤوا جلسة سوا وخلّوا الجوال يعطيكم بداية السالفة.
 
-في سوا، تتنقلون بين سوالف وذكريات وتخمين وتحديات خفيفة في جلسة واحدة. وفي آخر السهرة، تعيشون لحظات غزل واهتمام ورومانسية على راحتكم.
+في سوا، تتنقلون بين سوالف وذكريات وتخمين وتحديات خفيفة، ثم لحظات غزل واهتمام ورومانسية، كلها في جلسة واحدة على راحتكم.
 
 العبوا من جهاز واحد دون حساب. كل سؤال وتحدٍ اختياري، والتخطي متاح دون خصم.
 
-شراء التطبيق مرة واحدة من App Store يشمل 198 بطاقة وتجربتي سوا وآخر السهرة بالكامل، بدون اشتراكات أو مشتريات داخل التطبيق.
+شراء التطبيق مرة واحدة من App Store يشمل 198 بطاقة في تجربة سوا المتكاملة، بدون اشتراكات أو مشتريات داخل التطبيق.
 
 العربية باللهجة السعودية والإنجليزية، مع إعدادات للصوت والحركة والخصوصية. وايفي تجربة ترفيهية للزوجين، ونقاط اللعب تعبّر عن الجولة التي لعبتموها.
 
@@ -32,11 +32,11 @@ Make a little time for each other.
 
 WIFEE is a game for couples, with conversation, laughter, guessing, playful challenges and romance.
 
-Together blends memories, conversation, guessing and playful challenges into one session. After Hours is a separate romantic experience to enjoy at your own pace.
+Together blends memories, conversation, guessing and playful challenges, then affectionate moments, in one session at your own pace.
 
 Play on one device with no account. Every prompt and activity is optional, and skipping never deducts points.
 
-Purchase the app once on the App Store. All 198 cards and both experiences are included, with no subscriptions or in-app purchases.
+Purchase the app once on the App Store. All 198 cards in one Together experience are included, with no subscriptions or in-app purchases.
 
 Enjoy natural Saudi Arabic and English, with controls for sound, motion, and privacy. WIFEE is entertainment for couples. Game scores describe the rounds you played.
 
@@ -59,6 +59,6 @@ English, under 100 characters.
 | التخمين | تتوقع وش اختار؟ | Can you guess their choice? | جولة تخمين في سوا |
 | المفاجأة | افتحوا لحظة جديدة | Reveal a new moment | بطاقة في سوا |
 | الخصوصية | وقتكم، وعلى راحتكم | Your time, your pace | الكشف والتخطي |
-| الرومانسية | خلّوا لكم لحظة | Make time for each other | آخر السهرة |
+| الرومانسية | خلّوا لكم لحظة | Make time for each other | مرحلة الرومانسية في سوا |
 
 تلتقط الصور من البناء الذي اختُبر فعليًا. استخدم أسماء مستعارة ورسائل مؤلفة للتصوير بموافقة أصحابها. صدّر الأحجام المطلوبة في App Store Connect من المحاكي المناسب، مع فحص القص وRTL واللغة لكل صورة.
