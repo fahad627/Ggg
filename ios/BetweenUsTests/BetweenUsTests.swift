@@ -56,7 +56,7 @@ final class BetweenUsTests: XCTestCase {
         let model = AppModel(persistLocally: false)
         model.start(.story, presented: true)
         XCTAssertEqual(model.archive.session?.combinedJourney, true)
-        var guesses = 0
+        var guessers: [String] = []
         for _ in 0..<100 {
             guard let round = model.archive.session, !round.isFinished else { break }
             XCTAssertTrue(NativeRules.valid(round))
@@ -67,18 +67,27 @@ final class BetweenUsTests: XCTestCase {
                 let choice = try XCTUnwrap(round.card?.options?.first?.id)
                 model.answer(choice)
                 XCTAssertEqual(model.archive.session?.phase, "guess")
+                let guessingRound = try XCTUnwrap(model.archive.session)
+                guessers.append(guessingRound.actor)
+                if guessers.count == 2 {
+                    model.pause()
+                    XCTAssertTrue(model.resume())
+                    XCTAssertEqual(model.archive.session?.stage, guessingRound.stage)
+                    XCTAssertEqual(model.archive.session?.phase, "guess")
+                    XCTAssertEqual(model.archive.session?.answers, guessingRound.answers)
+                }
                 model.revealMindChoice()
                 XCTAssertEqual(model.archive.session?.phase, "mindReveal")
                 model.judgeMind(correct: true)
                 XCTAssertEqual(model.archive.session?.index, round.index + 1)
-                guesses += 1
             } else {
                 if round.phase == "consent" { model.consentToActivity() }
                 model.next(done: true)
                 XCTAssertEqual(model.archive.session?.index, round.index + 1)
             }
         }
-        XCTAssertGreaterThan(guesses, 0)
+        XCTAssertEqual(guessers.count, 2)
+        XCTAssertEqual(Set(guessers), ["husband", "wife"])
         XCTAssertTrue(model.archive.session?.isFinished == true)
         XCTAssertEqual(model.archive.session?.completed, model.archive.session?.cards.count)
     }
@@ -98,13 +107,39 @@ final class BetweenUsTests: XCTestCase {
                 let session = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: library, history: [], shuffle: shuffle))
                 XCTAssertEqual(session.cards.count, 10)
                 XCTAssertEqual(session.cards.first?.game, "story")
-                XCTAssertTrue(session.cards.contains { $0.game == "mind" && $0.stage == 1 })
+                let guesses = session.cards.enumerated().filter { $0.element.game == "mind" }
+                XCTAssertEqual(guesses.count, 2)
+                XCTAssertEqual(guesses.first?.element.stage, 1)
+                XCTAssertTrue(guesses.last.map { $0.offset >= 5 && $0.element.stage > 1 } == true)
                 XCTAssertTrue(session.cards.contains { $0.game == "timed" })
                 XCTAssertEqual(session.cards.last?.game, "afterhours")
                 XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
                 XCTAssertTrue(NativeRules.valid(session))
             }
         }
+    }
+
+    @MainActor
+    func testExcludingRomanceFiltersBundledAndLegacyCustomCards() throws {
+        let model = AppModel(persistLocally: false)
+        model.addCustom(title: "لنا", englishTitle: "For us", text: "كلام حب", english: "Words of love", game: .afterhours)
+        let custom = try XCTUnwrap(model.archive.customCards.first)
+        let catalog = NativeRules.presentationLibrary(model.library + [custom])
+        let flirt = try XCTUnwrap(catalog.first { $0.id == "timed-023" })
+        let conversation = try XCTUnwrap(catalog.first { $0.id == "story-r1-t4-v3" })
+        var settings = PlayerSettings()
+        settings.excludedTags = ["romance"]
+        settings.rounds = 500
+        let plan = try XCTUnwrap(NativeRules.makeCombinedSession(settings: settings, library: model.library + [custom], history: []))
+        XCTAssertFalse(plan.cards.contains { $0.game == "afterhours" || $0.tags.contains("romance") })
+        XCTAssertEqual(Set(plan.cards.map(\.id)), Set(plan.reserve?.map(\.id) ?? []))
+        var saved = NativeSession(game: .story, settings: settings, cards: [flirt, custom, conversation])
+        saved.combinedJourney = true
+        saved.reserve = saved.cards
+        model.archive.session = saved
+        XCTAssertTrue(model.resume())
+        XCTAssertEqual(model.archive.session?.cards.map(\.id), [conversation.id])
+        XCTAssertEqual(model.archive.session?.reserve?.map(\.id), [conversation.id])
     }
 
     func testUnifiedJourneyCanExhaustEligiblePoolAndClosesWithRomance() throws {

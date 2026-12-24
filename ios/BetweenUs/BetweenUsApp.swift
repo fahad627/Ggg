@@ -25,6 +25,7 @@ struct BetweenUsRoot: View {
     @StateObject private var model = AppModel()
     @AppStorage("baynana-language") private var languageCode = Language.initial.rawValue
     @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var tab = 0
     @State private var pendingGame: NativeGame?
     @State private var pendingDaily = false
@@ -127,42 +128,51 @@ struct BetweenUsRoot: View {
     }
 
     private var discover: some View {
+        GeometryReader { geometry in
+            let compact = geometry.size.height < 650 || dynamicTypeSize.isAccessibilitySize
+            ScrollView {
+                discoverContent(compact: compact)
+                    .frame(maxWidth: 580)
+                    .frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    private var referencesButton: some View {
+        Button { about = true } label: {
+            Label(t("مستوحاة من كتب العلاقات · اعرفوا أكثر", "Inspired by relationship books · Learn more"), systemImage: "book.closed").font(.caption)
+        }.frame(minHeight: 44)
+    }
+
+    private func discoverContent(compact: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            VStack(alignment: .leading, spacing: 5) {
-                Text(t("لعبة للزوجين، تضحكون وتكتشفون شي جديد عن بعض.", "A game for couples to share a laugh and discover something new about each other.")).font(.subheadline.weight(.semibold))
-                Button { about = true } label: {
-                    Label(t("مستوحاة من كتب العلاقات · اعرفوا أكثر", "Inspired by relationship books · Learn more"), systemImage: "book.closed").font(.caption)
-                }.frame(minHeight: 44)
-            }.padding(.horizontal, 24)
-            VStack {
-                ForEach(NativeGame.presentedGames) { game in
-                    VStack(alignment: .leading, spacing: 14) {
-                        WorldScene(game: game)
-                            .frame(maxHeight: .infinity)
-                            .frame(minHeight: 180)
-                            .clipShape(RoundedRectangle(cornerRadius: 34))
-                            .overlay(alignment: .bottomLeading) {
-                                Text(t("كل البطاقات معكم", "All cards included"))
-                                    .font(.subheadline.weight(.medium))
-                                    .foregroundStyle(Color.cream)
-                                    .padding(.horizontal, 12)
-                                    .padding(.vertical, 8)
-                                    .background(Color.night, in: Capsule())
-                                    .padding(12)
-                            }
-                        Text(game.title.text(language)).font(.system(.largeTitle, design: .rounded, weight: .semibold))
-                        Text(game.summary.text(language)).font(.body).fixedSize(horizontal: false, vertical: true).foregroundStyle(.secondary)
-                        HStack {
-                            Label(t("على وقتكم", "At your pace"), systemImage: "clock")
-                            Spacer()
-                            Text(t("جهاز واحد", "One phone"))
-                        }.font(.caption).foregroundStyle(.secondary)
-                        Button(t("يلا نلعب", "Let’s play")) { open(game) }.buttonStyle(WorldButton()).accessibilityIdentifier("start-native-session")
+            if !compact {
+                VStack(alignment: .leading, spacing: 5) {
+                    Text(t("لعبة للزوجين، تضحكون وتكتشفون شي جديد عن بعض.", "A game for couples to share a laugh and discover something new about each other.")).font(.subheadline.weight(.semibold))
+                    referencesButton
+                }.padding(.horizontal, 24)
+            }
+            ForEach(NativeGame.presentedGames) { game in
+                VStack(alignment: .leading, spacing: 14) {
+                    if !compact { discoverScene(game, height: 230) }
+                    Text(game.title.text(language)).font(.system(.largeTitle, design: .rounded, weight: .semibold))
+                    if compact { startButton(game) }
+                    Text(game.summary.text(language)).font(.body).fixedSize(horizontal: false, vertical: true).foregroundStyle(.secondary)
+                    HStack {
+                        Label(t("على وقتكم", "At your pace"), systemImage: "clock")
+                        Spacer()
+                        Text(t("جهاز واحد", "One phone"))
+                    }.font(.caption).foregroundStyle(.secondary)
+                    if compact {
+                        discoverScene(game, height: 120)
+                        referencesButton
+                    } else {
+                        startButton(game)
                     }
-                    .padding(.horizontal, 22)
-                    .padding(.top, 18)
-                    .padding(.bottom, 34)
                 }
+                .padding(.horizontal, 22)
+                .padding(.top, 18)
+                .padding(.bottom, compact ? 16 : 34)
             }
             if let saved = model.archive.session, NativeGame.activeGames.contains(saved.game), !saved.isFinished {
                 Button(t("نكمّل جلستنا المحفوظة", "Continue our saved session")) { resumeSaved() }.padding(.horizontal, 22).frame(minHeight: 44)
@@ -180,6 +190,27 @@ struct BetweenUsRoot: View {
                 Label(model.archive.completedWeeklyKey == WeeklyInvitation.key() ? t("جلسة الأسبوع · تم", "Weekly session · Done") : t("جلسة الأسبوع · قصيرة", "Weekly session · Short"), systemImage: "sparkles")
             }.font(.subheadline).padding(.horizontal, 22).frame(minHeight: 44)
         }
+    }
+
+    private func discoverScene(_ game: NativeGame, height: CGFloat) -> some View {
+        WorldScene(game: game)
+            .frame(height: height)
+            .clipShape(RoundedRectangle(cornerRadius: 34))
+            .overlay(alignment: .bottomLeading) {
+                Text(t("كل البطاقات معكم", "All cards included"))
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Color.cream)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .background(Color.night, in: Capsule())
+                    .padding(12)
+            }
+    }
+
+    private func startButton(_ game: NativeGame) -> some View {
+        Button(t("يلا نلعب", "Let’s play")) { open(game) }
+            .buttonStyle(WorldButton())
+            .accessibilityIdentifier("start-native-session")
     }
 
     private var experiences: some View {

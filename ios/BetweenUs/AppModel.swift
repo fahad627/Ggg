@@ -145,12 +145,16 @@ final class AppModel: ObservableObject {
         func refresh(_ original: LibraryCard) -> LibraryCard? {
             let card: LibraryCard
             if bundledIDs.contains(original.id) {
-                guard let replacement = latest[original.id] else { return nil }
+                guard var replacement = latest[original.id] else { return nil }
+                if session.combinedJourney == true && replacement.game == "mind" {
+                    // The combined planner can place a guess in a later round than its catalog stage.
+                    replacement.stage = max(replacement.stage, original.stage)
+                }
                 card = replacement
             } else { card = original }
             guard card.stage >= floor, card.stage <= session.settings.effectiveLevel,
                   card.age == 0 || card.age == session.settings.relationshipAge,
-                  !card.tags.contains(where: session.settings.excludedTags.contains) else { return nil }
+                  NativeRules.includesTopics(of: card, settings: session.settings) else { return nil }
             return card
         }
         var seen = Set(prefix.map(\.id))

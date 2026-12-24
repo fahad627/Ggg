@@ -336,7 +336,8 @@
     "tags": [
       "play",
       "appreciation",
-      "spoken"
+      "spoken",
+      "romance"
     ],
     "text": {
       "ar": "إذا ودكم، اخترعوا لبعض اسم دلع جديد يناسب جوّكم الليلة، وكل واحد يقول إذا عجبه اسمه.",
@@ -358,7 +359,8 @@
     "tags": [
       "play",
       "appreciation",
-      "spoken"
+      "spoken",
+      "romance"
     ],
     "text": {
       "ar": "وش اللي يحلّي سهرتك إذا كنت أنا معك؟",
@@ -380,7 +382,8 @@
     "tags": [
       "appreciation",
       "expression",
-      "spoken"
+      "spoken",
+      "romance"
     ],
     "text": {
       "ar": "لو بتخبي لي ورقة حب ألقاها بكرة، وش بتكتب فيها؟ قلها لي الحين.",
@@ -1223,8 +1226,8 @@
       "play"
     ],
     "text": {
-      "ar": "وش شغلة أسويها بالبيت ودّي تصير من نفسها؟",
-      "en": "Which everyday task at home do I wish would take care of itself?"
+      "ar": "وش شغلة بالبيت ودّك تخلص من نفسها؟",
+      "en": "What’s one thing you do around the house that you wish would take care of itself?"
     },
     "title": {
       "ar": "يا ليتها تختفي",
@@ -1550,22 +1553,22 @@
       {
         "id": "a",
         "label": {
-          "ar": "أضحك",
-          "en": "I laugh"
+          "ar": "أضحك على طول",
+          "en": "Laugh right away"
         }
       },
       {
         "id": "b",
         "label": {
-          "ar": "أستحي",
-          "en": "I get shy"
+          "ar": "أسكت لحظة من المفاجأة",
+          "en": "Go quiet for a moment in surprise"
         }
       },
       {
         "id": "c",
         "label": {
-          "ar": "أبدأ أسأل عن التفاصيل",
-          "en": "I ask how it happened"
+          "ar": "أسألك على طول كيف دبّرتها",
+          "en": "Immediately ask how you pulled it off"
         }
       }
     ],
@@ -1577,8 +1580,8 @@
       "care"
     ],
     "text": {
-      "ar": "لو فاجأتني بشي حلو، وش غالبًا أول ردة فعل مني؟",
-      "en": "If you surprised me with something lovely, what would my first reaction be?"
+      "ar": "لو فاجأتني بشي حلو، وش أقرب ردة فعل لي في أول لحظة؟",
+      "en": "If you surprised me with something lovely, which first reaction sounds most like me?"
     },
     "title": {
       "ar": "رد المفاجأة",
@@ -2612,7 +2615,7 @@
     ],
     "text": {
       "ar": "وش أكلة ما كنت تحبها وصرت تطلبها بسببي؟",
-      "en": "Have I introduced you to a dish you now enjoy?"
+      "en": "What dish did you start ordering after I got you to try it?"
     },
     "title": {
       "ar": "صار لنا ذوق",
@@ -3038,7 +3041,7 @@
     "stage": 1,
     "tags": [
       "play",
-      "travel"
+      "memories"
     ],
     "text": {
       "ar": "واحد يقول كلمة ما يفهم سالفتها إلا أنتم، والثاني يكمل كيف بدأت السالفة. بعدها بدّلوا.",
@@ -3512,8 +3515,8 @@
       "memories"
     ],
     "text": {
-      "ar": "وش أجمل تفصيل تتذكره من مشوار قصير لنا؟",
-      "en": "What little detail do you remember fondly from a short outing together?"
+      "ar": "تذكر مشوار قصير طلعناه سوا. وش تفصيل صغير انتبهت له ويمكن أنا ما لاحظته؟",
+      "en": "Think of a short outing we took together. What little detail did you notice that I might have missed?"
     },
     "title": {
       "ar": "تفصيل من مشوارنا",
@@ -3674,8 +3677,8 @@
       "travel"
     ],
     "text": {
-      "ar": "وش مشوار أو طلعة لنا ودك نعيش جوّها مرة ثانية؟",
-      "en": "Which outing of ours would you love to relive?"
+      "ar": "لو بنعيد طلعة حلوة من طلعاتنا، وين نروح وش أول شي نسويه؟",
+      "en": "If we could repeat a favorite outing of ours, where would we go and what would we do first?"
     },
     "title": {
       "ar": "مشوار حلو",
@@ -3997,8 +4000,8 @@
       "appreciation"
     ],
     "text": {
-      "ar": "متى حماسي لشي خلاك تتحمس تجربه أنت بعد؟ قولوا لبعض.",
-      "en": "When did my excitement about something make you want to try it too? Tell each other."
+      "ar": "وش شي جربته فعلًا لأن حماسي له شجّعك؟ كل واحد يقول للثاني كيف طلعت التجربة معه.",
+      "en": "What did you actually try because you saw how excited I was about it? Take turns telling each other how it went."
     },
     "title": {
       "ar": "حماسك",
@@ -4077,8 +4080,8 @@
       "appreciation"
     ],
     "text": {
-      "ar": "وش فكرة مني عجبتك من أول ما سمعتها، حتى لو ما جربناها؟ وش اللي شدّك فيها؟",
-      "en": "Which idea of mine did you like as soon as you heard it, even if we never tried it? What appealed to you about it?"
+      "ar": "وش فكرة اقترحتها عليك وعجبتك، وللحين ما جرّبناها؟ وش اللي شدّك فيها؟",
+      "en": "What idea did I suggest that you liked and we still haven’t tried? What appealed to you about it?"
     },
     "title": {
       "ar": "فكرتك عجبتني",
@@ -4445,8 +4448,8 @@
       "travel"
     ],
     "text": {
-      "ar": "تذكروا طلبًا من مطعم فاجأكم مرة، حلو أو مضحك. كل واحد يقول وش توقعه قبل ما يوصله.",
-      "en": "Remember a restaurant order that surprised you once, in a good or funny way. Each say what you expected before it arrived."
+      "ar": "تذكروا مرة طلبتوا من مطعم وجاكم شي غير اللي توقعتوه. كل واحد يقول وش كان متوقع يوصله.",
+      "en": "Remember a time you ordered from a restaurant and got something different from what you expected. Each say what you thought would arrive."
     },
     "title": {
       "ar": "الطلب اللي ما ننساه",
@@ -4698,8 +4701,8 @@
       "en": "When did you realize you were starting to look forward to my messages?"
     },
     "title": {
-      "ar": "أنتظر أشوفك",
-      "en": "Looking forward to you"
+      "ar": "أنتظر رسالتك",
+      "en": "Looking forward to your messages"
     }
   },
   {
@@ -4901,7 +4904,8 @@
     "tags": [
       "expression",
       "appreciation",
-      "invention"
+      "invention",
+      "romance"
     ],
     "text": {
       "ar": "تغزّلوا ببعض بدون كلمات «أحبك» و«حلو» و«جميل» أو صيغة منها. كل واحد يطلع بجملة من عنده.",
