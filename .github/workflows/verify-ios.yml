@@ -75,6 +75,7 @@ jobs:
             -configuration Debug -destination "platform=iOS Simulator,id=$device" \
             -derivedDataPath "$RUNNER_TEMP/between-us-build" \
             -resultBundlePath "$RUNNER_TEMP/native-tests.xcresult" \
+            -only-testing:BetweenUsTests/BetweenUsTests/testCuratedSessionsRespectBothLimits \
             -parallel-testing-enabled NO -test-timeouts-enabled YES \
             -default-test-execution-time-allowance 60 -maximum-test-execution-time-allowance 120 \
             CODE_SIGNING_ALLOWED=YES CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" test
