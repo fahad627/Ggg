@@ -189,7 +189,7 @@ final class BetweenUsTests: XCTestCase {
 
     func testCuratedSessionsRespectBothLimits() throws {
         let library = try NativeRules.library()
-        let curated = NativeRules.presentationLibrary(library)
+        let curated = Dictionary(uniqueKeysWithValues: NativeRules.presentationLibrary(library).map { ($0.id, $0) })
         for age in 1...5 {
             for level in 1...5 {
                 var settings = PlayerSettings()
@@ -199,7 +199,16 @@ final class BetweenUsTests: XCTestCase {
                 XCTAssertTrue(NativeRules.valid(session))
                 XCTAssertEqual(Set(session.cards.map(\.id)).count, session.cards.count)
                 XCTAssertTrue(session.cards.allSatisfy { $0.stage <= level && ($0.age == 0 || $0.age == age) })
-                XCTAssertTrue(session.cards.allSatisfy { curated.contains($0) })
+                for card in session.cards {
+                    let original = try XCTUnwrap(curated[card.id])
+                    var expected = original
+                    if original.game == "mind" {
+                        // Only the planned position of a guess may advance beyond its catalog stage.
+                        XCTAssertGreaterThanOrEqual(card.stage, original.stage)
+                        expected.stage = card.stage
+                    }
+                    XCTAssertEqual(card, expected)
+                }
                 XCTAssertEqual(session.cards.map(\.stage), session.cards.map(\.stage).sorted())
 
             }
