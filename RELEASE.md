@@ -1,6 +1,6 @@
 # WIFEE — current release decision
 
-16 December 2026: the iPhone commercial model is **Paid App, one-time upfront App Store purchase**. All 198 cards and both experiences are included. No IAP, subscription, paywall, internal restore or entitlement lookup. The existing web commercial model is unchanged. Price, signing, App Store Connect settings, and launch require owner approval. See [paid-app implementation](docs/paid-app/Implementation.md).
+16 December 2026: the iPhone commercial model is **Paid App, one-time upfront App Store purchase**. All 198 cards are included in Together, including the former After Hours cards. No IAP, subscription, paywall, internal restore or entitlement lookup. The existing web commercial model is unchanged. Price, signing, App Store Connect settings, and launch require owner approval. See [paid-app implementation](docs/paid-app/Implementation.md).
 
 ---
 

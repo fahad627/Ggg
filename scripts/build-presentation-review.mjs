@@ -8,6 +8,7 @@ const review = await read('content/presentation-review.json');
 const premium = await read('content/premium-refinement.json');
 const edits = await read('content/premium-edits.json');
 const finalEdits = await read('content/final-excellence-edits.json');
+const launchEdits = await read('content/launch-review-edits.json');
 const before = await read('content/archive/wifee-547-before-premium.json');
 const byID = new Map(before.map(c => [c.id, c]));
 if (premium.decisions.length !== before.length || new Set(premium.decisions.map(d => d.id)).size !== before.length) throw Error('Every baseline card needs exactly one decision');
@@ -29,6 +30,14 @@ for (const [id, edit] of Object.entries(finalEdits)) {
   const card = activeByID.get(id);
   if (!card || Object.keys(edit).some(k => !['title','text','options'].includes(k))) throw Error(`Invalid final overlay ${id}`);
   if (edit.options && (card.game !== 'mind' || JSON.stringify(edit.options.map(o=>o.id)) !== JSON.stringify(card.options.map(o=>o.id)))) throw Error(`Choice identity changed ${id}`);
+  rewrites[id] = {...rewrites[id], ...edit, text: edit.text ?? card.text};
+}
+const finalCatalog = premiumCatalog.map(c => ({...c, ...finalEdits[c.id]}));
+const finalByID = new Map(finalCatalog.map(c => [c.id, c]));
+for (const [id, edit] of Object.entries(launchEdits)) {
+  const card = finalByID.get(id);
+  if (!card || Object.keys(edit).some(k => !['title', 'text', 'options', 'tags'].includes(k))) throw Error(`Invalid launch overlay ${id}`);
+  if (edit.options && (card.game !== 'mind' || JSON.stringify(edit.options.map(o => o.id)) !== JSON.stringify(card.options.map(o => o.id)))) throw Error(`Choice identity changed ${id}`);
   rewrites[id] = {...rewrites[id], ...edit, text: edit.text ?? card.text};
 }
 const quote = JSON.stringify;
@@ -66,7 +75,7 @@ const source = await readFile(url, 'utf8');
 const marker = /    \/\/ BEGIN GENERATED PRESENTATION REVIEW[\s\S]*?    \/\/ END GENERATED PRESENTATION REVIEW/;
 if (!marker.test(source)) throw Error('Missing native editorial generation markers');
 const next = source.replace(marker, () => lines.join('\n'));
-const catalog = premiumCatalog.map(c => ({...c, ...finalEdits[c.id]}));
+const catalog = finalCatalog.map(c => ({...c, ...launchEdits[c.id]}));
 // These eleven decisions predate the JSON ledger and must also stay retired on web resume.
 const legacyRetired = ['story-r1-t1-v1','story-r1-t1-v3','story-r1-t3-v1','story-r1-t4-v2','story-r3-t1-v2','story-r3-t3-v2','story-r1-t3-v3','mind-extra-003','mind-050','timed-041','afterhours-037'];
 const files = [

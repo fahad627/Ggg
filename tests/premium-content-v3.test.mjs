@@ -64,9 +64,14 @@ test('every retained stage remains available at every relationship age, with bal
   }
 });
 
-test('the five flagship cards remain verbatim and physical romantic gestures use existing consent',()=>{
-  for(const id of ['story-r7-t3-v1','afterhours-030','story-r9-t6-v3','story-r9-t9-v1','story-r9-t5-v3'])
-    assert.deepEqual(cards.find(c=>c.id===id),before.find(c=>c.id===id),id);
+test('flagship prompts remain verbatim and physical romantic gestures use existing consent',()=>{
+  for(const id of ['story-r7-t3-v1','afterhours-030','story-r9-t6-v3','story-r9-t9-v1','story-r9-t5-v3']){
+    const original=before.find(c=>c.id===id);
+    const expected=id==='story-r9-t6-v3'
+      ? {...original,title:{ar:'أنتظر رسالتك',en:'Looking forward to your messages'}}
+      : original;
+    assert.deepEqual(cards.find(c=>c.id===id),expected,id);
+  }
   for(const id of ['afterhours-035','afterhours-048']){
     const c=deck.find(c=>c.id===id);assert.ok(!c.tags.includes('spoken'));
     let s=createSession('afterhours',settings,[c]);

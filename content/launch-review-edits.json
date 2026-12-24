@@ -1,0 +1,117 @@
+{
+  "afterhours-extra-001": {
+    "tags": [
+      "play",
+      "appreciation",
+      "spoken",
+      "romance"
+    ]
+  },
+  "afterhours-extra-003": {
+    "tags": [
+      "play",
+      "appreciation",
+      "spoken",
+      "romance"
+    ]
+  },
+  "afterhours-extra-007": {
+    "tags": [
+      "appreciation",
+      "expression",
+      "spoken",
+      "romance"
+    ]
+  },
+  "timed-023": {
+    "tags": [
+      "expression",
+      "appreciation",
+      "invention",
+      "romance"
+    ]
+  },
+  "mind-026": {
+    "text": {
+      "ar": "وش شغلة بالبيت ودّك تخلص من نفسها؟",
+      "en": "What’s one thing you do around the house that you wish would take care of itself?"
+    }
+  },
+  "mind-038": {
+    "text": {
+      "ar": "لو فاجأتني بشي حلو، وش أقرب ردة فعل لي في أول لحظة؟",
+      "en": "If you surprised me with something lovely, which first reaction sounds most like me?"
+    },
+    "options": [
+      {
+        "id": "a",
+        "label": {
+          "ar": "أضحك على طول",
+          "en": "Laugh right away"
+        }
+      },
+      {
+        "id": "b",
+        "label": {
+          "ar": "أسكت لحظة من المفاجأة",
+          "en": "Go quiet for a moment in surprise"
+        }
+      },
+      {
+        "id": "c",
+        "label": {
+          "ar": "أسألك على طول كيف دبّرتها",
+          "en": "Immediately ask how you pulled it off"
+        }
+      }
+    ]
+  },
+  "story-r1-t7-v1": {
+    "text": {
+      "ar": "وش أكلة ما كنت تحبها وصرت تطلبها بسببي؟",
+      "en": "What dish did you start ordering after I got you to try it?"
+    }
+  },
+  "story-r2-t13-v2": {
+    "tags": [
+      "play",
+      "memories"
+    ]
+  },
+  "story-r3-t2-v3": {
+    "text": {
+      "ar": "تذكر مشوار قصير طلعناه سوا. وش تفصيل صغير انتبهت له ويمكن أنا ما لاحظته؟",
+      "en": "Think of a short outing we took together. What little detail did you notice that I might have missed?"
+    }
+  },
+  "story-r3-t9-v1": {
+    "text": {
+      "ar": "لو بنعيد طلعة حلوة من طلعاتنا، وين نروح وش أول شي نسويه؟",
+      "en": "If we could repeat a favorite outing of ours, where would we go and what would we do first?"
+    }
+  },
+  "story-r5-t4-v2": {
+    "text": {
+      "ar": "وش شي جربته فعلًا لأن حماسي له شجّعك؟ كل واحد يقول للثاني كيف طلعت التجربة معه.",
+      "en": "What did you actually try because you saw how excited I was about it? Take turns telling each other how it went."
+    }
+  },
+  "story-r5-t8-v3": {
+    "text": {
+      "ar": "وش فكرة اقترحتها عليك وعجبتك، وللحين ما جرّبناها؟ وش اللي شدّك فيها؟",
+      "en": "What idea did I suggest that you liked and we still haven’t tried? What appealed to you about it?"
+    }
+  },
+  "story-r8-t10-v2": {
+    "text": {
+      "ar": "تذكروا مرة طلبتوا من مطعم وجاكم شي غير اللي توقعتوه. كل واحد يقول وش كان متوقع يوصله.",
+      "en": "Remember a time you ordered from a restaurant and got something different from what you expected. Each say what you thought would arrive."
+    }
+  },
+  "story-r9-t6-v3": {
+    "title": {
+      "ar": "أنتظر رسالتك",
+      "en": "Looking forward to your messages"
+    }
+  }
+}

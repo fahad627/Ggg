@@ -1,6 +1,22 @@
 import XCTest
 
 final class BetweenUsUITests: XCTestCase {
+    func testLargeTextKeepsPlayButtonBeforeTheScene() {
+        for (language, title) in [("ar", "كل البطاقات معكم"), ("en", "All cards included")] {
+            let app = XCUIApplication()
+            app.launchArguments = ["-AppleLanguages", "(\(language))", "-baynana-language", language,
+                                   "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
+            let start = app.buttons["start-native-session"].firstMatch
+            XCTAssertTrue(start.waitForExistence(timeout: 15))
+            XCTAssertTrue(start.isHittable)
+            let sceneLabel = app.staticTexts[title].firstMatch
+            XCTAssertTrue(sceneLabel.exists)
+            XCTAssertLessThan(start.frame.maxY, sceneLabel.frame.minY)
+            app.terminate()
+        }
+    }
+
     func testLegacyLightPreferenceDoesNotExposeAppearancePicker() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(ar)", "-baynana-language", "ar", "-baynana-appearance", "2"]
